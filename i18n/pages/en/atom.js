@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altAtom": "Protons, neutrons and electrons waiting in three trays, and the atom they are dragged together into",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

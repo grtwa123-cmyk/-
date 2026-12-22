@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altChemotaxis": "一个引诱物浓度向右升高的培养皿，其中的细菌时而直行时而翻滚；细菌位置的直方图；以及行进距离随时间变化的双对数图",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

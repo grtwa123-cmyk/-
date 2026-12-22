@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altPendulum": "一排摆动的单摆，或从上方俯视的傅科摆，或牛顿摆",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

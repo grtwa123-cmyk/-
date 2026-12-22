@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altRefraction": "光线在两种介质的界面上弯折，以及以公切线决定折射角的子波",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

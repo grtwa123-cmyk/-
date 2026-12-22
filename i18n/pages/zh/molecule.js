@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altMolecule": "所选分子的三维模型，拖动可旋转，滚动可缩放",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

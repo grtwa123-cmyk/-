@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altKinetics": "빨간 입자와 파란 입자가 부딪쳐 보라색 생성물이 되는 모습과, 측정한 반응 확률을 볼츠만 인자와 견준 막대",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

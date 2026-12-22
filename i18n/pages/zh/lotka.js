@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altLotka": "捕食者与猎物数量随时间起伏，旁边是两者相互对照画出的闭合轨迹",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

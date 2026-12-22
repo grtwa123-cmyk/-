@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altEnzyme": "Enzyme molecules changing state as they bind substrate and release product, above a plot of reaction rate against substrate concentration",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

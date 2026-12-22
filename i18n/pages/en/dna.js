@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altDna": "A 3D model of a DNA double helix, which turns when dragged and zooms when scrolled",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

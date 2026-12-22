@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altSolar": "The planets circling the Sun, with a black hole wherever one has been dropped",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

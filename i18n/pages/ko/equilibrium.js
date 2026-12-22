@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altEquilibrium": "피스톤이 움직이는 용기 속 A·B·C 분자들과, 시간에 따른 농도 그래프, 그리고 반응 지수를 평형상수에 견준 눈금",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

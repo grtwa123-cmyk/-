@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altPhases": "서로 끌고 미는 입자들이 담긴 상자와, 쌍분포함수, 그리고 속력의 막대그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altPhotoelectric": "금속판에 부딪쳐 전자를 건너편 집전판으로 튕겨 내는 빛과, 진동수에 따른 전자의 최대 에너지 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

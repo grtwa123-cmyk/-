@@ -647,6 +647,10 @@
     // Order markers, with the missing ones called out where they would be.
     const missing = mm.missing;
     ctx.textAlign = "center";
+    // Number as many of the orders as there is room for, always the same ones
+    // either side of the middle.
+    const step = Math.abs(X(yOf(p.lam / p.d, p.L)) - X(0));
+    const stride = [1, 2, 3, 4, 6].find((n) => n * step >= 21) || 12;
     for (let m = -12; m <= 12; m++) {
       if (m === 0) continue;
       const s = (m * p.lam) / p.d;
@@ -659,7 +663,7 @@
       ctx.setLineDash(gone ? [3, 3] : []);
       ctx.beginPath(); ctx.moveTo(x, plotT); ctx.lineTo(x, plotB); ctx.stroke();
       ctx.setLineDash([]);
-      if (!narrow || Math.abs(m) <= 4) {
+      if (m % stride === 0) {
         text(String(m), x, plotB + 14,
           gone ? "rgba(238, 138, 120,0.85)" : "rgba(231, 235, 233,0.45)", fsv, "center");
       }

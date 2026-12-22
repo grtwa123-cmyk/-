@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altGenerator": "水轮带动线圈中的磁铁旋转，线圈连着灯泡；下方是穿过线圈的磁通量和感应电压的轨迹",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

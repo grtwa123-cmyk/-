@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altPhases": "一盒相互吸引又排斥的粒子，下方是对分布函数和速率直方图",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

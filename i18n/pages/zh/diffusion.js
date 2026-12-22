@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altDiffusion": "一个被带孔的膜隔开的盒子、在其间游走的粒子，以及两侧粒子数的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

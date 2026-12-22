@@ -402,7 +402,8 @@
       ctx.fillStyle = "rgba(232, 133, 115, 0.95)";
       ctx.font = "700 15px Pretendard Variable, Pretendard, system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(i18nText("refractionTIR", "Total internal reflection"), ox, oy - 12 - L);
+      // In the lower medium, which nothing enters: that is what the words say.
+      ctx.fillText(i18nText("refractionTIR", "Total internal reflection"), ox, H - 44);
     }
   }
 

@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altAtom": "세 개의 접시에 담긴 양성자·중성자·전자와, 끌어다 모아 만드는 원자",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

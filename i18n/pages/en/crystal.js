@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altCrystal": "A 3D model of the chosen crystal lattice, which turns when dragged and zooms when scrolled",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

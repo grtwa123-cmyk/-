@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altGenerator": "A water wheel turning a magnet inside a coil wired to a light bulb, above a trace of the flux through the coil and the voltage it induces",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

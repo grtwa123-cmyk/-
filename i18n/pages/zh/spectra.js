@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altSpectra": "氢原子能级图，电子在能级间跃迁；下方是其光子逐渐积累成的光谱",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altAtom": "三个托盘里的质子、中子和电子，以及由它们拖拽拼成的原子",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

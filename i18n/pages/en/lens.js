@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altLens": "A lens on its axis with an object on one side, a fan of rays bending through it, and the image they form",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

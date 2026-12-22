@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altElectrolysis": "Two electrodes in a beaker of water, with hydrogen and oxygen collecting in upturned tubes above them",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altChemotaxis": "A dish with an attractant gradient rising to the right, bacteria running and tumbling in it, a histogram of where they are, and a log–log graph of how far they get against how long",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

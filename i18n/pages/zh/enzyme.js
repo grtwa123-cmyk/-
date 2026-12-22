@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altEnzyme": "酶分子结合底物、释放产物时状态不断变化，下方是反应速率随底物浓度变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

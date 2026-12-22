@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altLotka": "시간에 따라 오르내리는 포식자와 피식자의 수, 그리고 둘을 서로에 대해 그렸을 때 나타나는 고리",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

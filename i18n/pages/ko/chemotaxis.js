@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altChemotaxis": "오른쪽으로 갈수록 유인물질이 짙어지는 접시에서 달리고 구르는 세균, 세균이 있는 위치의 막대그래프, 그리고 시간에 따라 얼마나 멀리 갔는지의 로그 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

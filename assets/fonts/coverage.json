@@ -8,32 +8,30 @@
     "U+2208",
     "U+221D",
     "U+222C",
+    "U+2261",
     "U+2295",
     "U+2299",
     "U+22A5",
-    "U+23F8",
     "U+2500",
     "U+2550",
     "U+266F",
-    "U+2715",
+    "U+27C2",
     "U+27E8",
-    "U+27E9",
-    "U+1F507",
-    "U+1F50A"
+    "U+27E9"
   ],
-  "unsupportedChars": "ᴛ⃗⇌∈∝∬⊕⊙⊥⏸─═♯✕⟨⟩🔇🔊",
+  "unsupportedChars": "ᴛ⃗⇌∈∝∬≡⊕⊙⊥─═♯⟂⟨⟩",
   "faces": {
     "latin": {
       "file": "PretendardVariable.latin.woff2",
       "unicodeRange": "U+0-10FF, U+1200-312F, U+3190-A95F, U+A980-ABFF, U+D800-10FFFF",
-      "codepoints": 292,
-      "kb": 59.5
+      "codepoints": 293,
+      "kb": 59.8
     },
     "hangul": {
       "file": "PretendardVariable.hangul.woff2",
       "unicodeRange": "U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF",
       "codepoints": 2401,
-      "kb": 400.2
+      "kb": 400.6
     }
   }
 }

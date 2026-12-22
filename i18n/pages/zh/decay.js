@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altDecay": "逐个衰变的原子核阵列，以及剩余数量随时间变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

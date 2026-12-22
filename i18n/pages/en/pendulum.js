@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altPendulum": "A row of pendulums swinging, or a Foucault pendulum seen from above, or a Newton's cradle",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

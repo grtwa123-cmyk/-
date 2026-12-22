@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altNeuron": "带有通道的神经膜，下方是膜电位、门控变量和离子电流随时间变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -233,7 +233,7 @@
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       fieldTop,
       fieldBot: panelA - barsH - 24,   // room for the "observed" caption
       barsTop: panelA - barsH,

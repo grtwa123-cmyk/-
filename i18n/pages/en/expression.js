@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altExpression": "A field of cells, each shaded by how many mRNA molecules it holds, beside a histogram of those counts with a Poisson curve of the same mean drawn over it",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

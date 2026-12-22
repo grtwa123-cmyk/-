@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altSemiconductor": "Three crystals, intrinsic, n-type and p-type, wired side by side to one battery, with their electrons and holes drifting opposite ways",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

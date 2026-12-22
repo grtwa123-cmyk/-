@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altCircuit": "一节电池带动最多三个串联或并联的电阻，电荷沿导线移动",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

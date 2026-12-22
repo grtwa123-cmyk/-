@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altExpression": "一片细胞，按各自所含 mRNA 分子数着色；旁边是这些数量的直方图，并叠加同均值的泊松曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

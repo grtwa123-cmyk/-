@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altSpectra": "The energy levels of hydrogen with an electron dropping between them, above the spectrum its photons build up",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

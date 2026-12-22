@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altGas": "Gas particles bouncing in a cylinder closed by a piston, beside a graph of pressure against volume",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

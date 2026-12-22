@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altSolar": "行星绕太阳运行，黑洞出现在被放下的位置",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

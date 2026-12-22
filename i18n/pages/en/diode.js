@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altDiode": "A crystal that is n-type on one side and p-type on the other, wired to a battery, with electrons and holes gathering at the junction between them",
   "ammeter": "Current",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",

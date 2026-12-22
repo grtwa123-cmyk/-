@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altRedox": "Two beakers with metal electrodes, joined by a salt bridge and by a wire carrying electrons through a voltmeter",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

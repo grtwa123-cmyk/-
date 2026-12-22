@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altRefraction": "A light ray bending at the boundary between two media, with the wavelets whose common tangent sets the angle",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

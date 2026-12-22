@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altEquilibrium": "装有可移动活塞的容器，内有 A、B、C 分子；下方是浓度随时间变化的曲线，以及反应商与平衡常数的对照",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

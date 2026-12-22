@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altExpression": "가진 mRNA 수만큼 진하게 칠해진 세포들과, 그 수의 막대그래프 위에 같은 평균의 푸아송 곡선을 겹쳐 그린 그림",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

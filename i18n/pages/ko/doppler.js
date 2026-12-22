@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altDoppler": "움직이는 음원에서 퍼지는 원형 파면. 앞쪽은 촘촘하고 뒤쪽은 늘어나 있음",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

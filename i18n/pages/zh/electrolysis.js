@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altElectrolysis": "一杯水中的两根电极，氢气和氧气收集在上方倒置的试管里",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altDoppler": "Circular wavefronts spreading from a moving source, crowded ahead of it and stretched out behind",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

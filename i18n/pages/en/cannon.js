@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altCannon": "The Earth with a cannon on a mountain top, and the paths of the balls fired from it",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

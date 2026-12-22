@@ -1,5 +1,7 @@
 window.i18nRegister("zh", {
   "addPlanetHint": "在画布上拖动即可发射行星",
+  "altOrbit": "一颗恒星、发射到它周围的行星，以及行星留下的轨迹",
+  "altOrbitplot": "轨道周期随半长轴变化的双对数图，每完成一圈便增加一个点",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

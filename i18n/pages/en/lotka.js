@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altLotka": "Predator and prey numbers rising and falling over time, beside the loop they trace when plotted against each other",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

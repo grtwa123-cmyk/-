@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altRedox": "금속 전극이 담긴 비커 두 개가 염다리와, 전압계를 거쳐 전자가 흐르는 전선으로 이어진 모습",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

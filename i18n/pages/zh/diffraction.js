@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altDiffraction": "一块狭缝板、它在远处屏幕上形成的图样，以及该图样的强度曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

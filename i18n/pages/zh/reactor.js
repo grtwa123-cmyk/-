@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altReactor": "反应堆压力容器的剖面，显示水位、按温度着色的燃料棒和控制棒；旁边是功率、温度和反应性随时间变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

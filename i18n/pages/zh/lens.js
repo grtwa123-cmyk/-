@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altLens": "光轴上的透镜，一侧放着物体，一束光线经透镜弯折并形成像",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

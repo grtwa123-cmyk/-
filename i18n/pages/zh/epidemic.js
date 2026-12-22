@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altEpidemic": "一群圆点从易感变为感染再到康复，旁边是三类人数随时间变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

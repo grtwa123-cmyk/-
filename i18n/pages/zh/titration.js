@@ -3,6 +3,7 @@ window.i18nRegister("zh", {
   "acidConcLabel": "酸浓度 Cₐ",
   "acidHCl": "盐酸",
   "acidVolLabel": "试样体积 Vₐ",
+  "altTitration": "滴定管向酸液烧瓶中滴入氢氧化钠，旁边是 pH 随加入体积变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altDecay": "하나씩 붕괴해 가는 원자핵의 격자와, 남은 수를 시간에 따라 그린 곡선",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

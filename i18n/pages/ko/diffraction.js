@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altDiffraction": "슬릿 판, 그것이 먼 스크린에 만드는 무늬, 그리고 그 무늬의 세기 곡선",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

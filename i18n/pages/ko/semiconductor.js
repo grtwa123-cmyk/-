@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altSemiconductor": "전지 하나에 나란히 이은 고유·n형·p형 결정 세 개와, 서로 반대로 흐르는 전자와 양공",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

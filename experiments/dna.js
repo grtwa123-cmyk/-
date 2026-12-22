@@ -228,8 +228,9 @@
     ctx2d.textAlign = "center";
     ctx2d.textBaseline = "middle";
     for (const it of items) {
-      const px = Math.max(8, Math.min(17, it.size * (it.end ? 1.1 : 1.35)));
-      if (px < 8.5) continue;
+      const seen = it.size * (it.end ? 1.1 : 1.35);
+      if (seen < 8.5) continue;                 // too far off to be worth naming
+      const px = Math.max(10, Math.min(17, seen));
       // Skip anything a nearer label already covers, so back-facing bases
       // don't print through the front of the helix.
       if (placed.some((p) => Math.hypot(p.x - it.x, p.y - it.y) < px * 0.85)) continue;

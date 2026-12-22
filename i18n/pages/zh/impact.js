@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altImpact": "一枚鸡蛋落在地面或软垫上，下方是着地过程中受力的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -347,7 +347,10 @@
     // ── Concentrations against time.
     {
       const top = L.pTop, bot = L.pBot;
-      let hi = 0.5;
+      // Where the rate law says C will settle, for comparison only. It is on
+      // the scale too, or a squeeze draws the prediction above the chart.
+      const cEq = equilibriumC(N.A, N.B, N.C, p) / p.V;
+      let hi = Math.max(0.5, cEq);
       for (const h of history) hi = Math.max(hi, h.a, h.b, h.c);
       hi = Math.ceil(hi * 1.15 * 2) / 2;
       const t0 = Math.max(0, simT - HISTORY_SPAN);
@@ -369,8 +372,6 @@
       ctx.save();
       ctx.beginPath(); ctx.rect(L.x0, top, L.x1 - L.x0, bot - top); ctx.clip();
 
-      // Where the rate law says C will settle, for comparison only.
-      const cEq = equilibriumC(N.A, N.B, N.C, p) / p.V;
       ctx.setLineDash([5, 4]);
       ctx.strokeStyle = "rgba(126, 187, 147,0.4)";
       ctx.beginPath(); ctx.moveTo(L.x0, Y(cEq)); ctx.lineTo(L.x1, Y(cEq)); ctx.stroke();

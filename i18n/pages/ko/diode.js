@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altDiode": "한쪽은 n형, 다른 쪽은 p형인 결정에 전지를 이은 모습과, 그 접합부에 모이는 전자와 양공",
   "ammeter": "전류",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",

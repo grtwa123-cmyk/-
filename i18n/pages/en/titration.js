@@ -3,6 +3,7 @@ window.i18nRegister("en", {
   "acidConcLabel": "Acid concentration Cₐ",
   "acidHCl": "Hydrochloric acid",
   "acidVolLabel": "Sample volume Vₐ",
+  "altTitration": "A burette dripping sodium hydroxide into a flask of acid, beside a graph of pH against the volume added",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

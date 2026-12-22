@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altString": "양끝이 고정된 채 진동하는 줄과, 배음마다의 세기를 나타낸 막대",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

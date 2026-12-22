@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altSelection": "유전자형에 따라 색칠한 개체들과 관측·기대 비율, 그리고 세대에 따른 대립유전자 빈도 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

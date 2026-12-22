@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altNeuron": "통로가 있는 신경 막과, 시간에 따른 막전위·게이트·이온 전류 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

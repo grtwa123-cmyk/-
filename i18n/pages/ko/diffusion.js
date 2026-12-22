@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altDiffusion": "구멍 뚫린 막으로 나뉜 상자, 그 사이를 돌아다니는 입자들, 그리고 양쪽에 몇 개씩 있는지의 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

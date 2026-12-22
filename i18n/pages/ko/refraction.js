@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altRefraction": "두 매질의 경계에서 꺾이는 광선과, 공통 접선이 그 각도를 정하는 작은 파동들",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

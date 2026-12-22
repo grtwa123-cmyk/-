@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altWave": "두 점파원에서 나온 물결이 겹치는 모습과, 옆 스크린에 표시된 밝고 어두운 무늬",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

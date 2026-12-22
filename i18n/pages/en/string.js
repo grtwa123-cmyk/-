@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altString": "A plucked string vibrating between two fixed ends, above bars for the strength of each harmonic",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

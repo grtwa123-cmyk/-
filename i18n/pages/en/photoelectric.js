@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altPhotoelectric": "Light striking a metal plate and knocking electrons across to a collector, above a graph of their greatest energy against frequency",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

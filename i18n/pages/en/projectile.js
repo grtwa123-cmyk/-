@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altProjectile": "The path of a projectile through the air, above a plot of its range against the launch angle",
   "angleLabel": "Launch angle θ",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",

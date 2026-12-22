@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altPhotoelectric": "光照射金属板，把电子打到对面的收集极；下方是电子最大动能随频率变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altCoalescent": "맨 아래가 지금 세대인 가계도. 모든 개체의 부모가 흐리게 그려져 있고, 표본의 계통이 과거로 가며 합쳐지는 모습이 도드라지며, 각 나무가 얼마나 깊었는지의 막대그래프가 함께 있음",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

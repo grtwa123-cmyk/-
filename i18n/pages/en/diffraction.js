@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altDiffraction": "A slit mask, the pattern it throws on a distant screen, and the intensity curve of that pattern",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

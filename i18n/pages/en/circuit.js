@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altCircuit": "A battery driving up to three resistors in series or in parallel, with the charge carriers moving along the wires",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

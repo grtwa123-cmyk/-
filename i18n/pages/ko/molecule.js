@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altMolecule": "고른 분자의 3차원 모형. 끌면 돌고 스크롤하면 확대됨",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

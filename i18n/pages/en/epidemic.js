@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altEpidemic": "A population of dots turning from susceptible to infectious to recovered, beside the three counts plotted against time",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altSolar": "태양 둘레를 도는 행성들과, 떨어뜨린 자리에 놓인 블랙홀",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

@@ -120,7 +120,7 @@
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       padL: narrow ? 12 : 18,
       padR: narrow ? 12 : 18,
       top: narrow ? 18 : 24,
@@ -257,7 +257,10 @@
       drawRay(r, "rgba(248, 187, 120, 0.95)", 1.7);
     }
 
-    // Object.
+    // Object and image. Each arrow is named beyond its tip, and a name that
+    // would land on the one before it moves further out: with the object close
+    // to the lens the two tips nearly touch.
+    const named = [];
     const drawArrow = (x, y, colour, dashed, label) => {
       ctx.strokeStyle = colour;
       ctx.fillStyle = colour;
@@ -274,9 +277,15 @@
       if (label) {
         // The rays run right through where these labels sit, so each gets its
         // own plate rather than competing with the fan for legibility.
-        const ly = Y(y) + (y >= 0 ? -14 : 20);
         ctx.font = `600 ${fsv + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
         const tw = ctx.measureText(label).width;
+        let ly = Y(y) + (y >= 0 ? -14 : 20);
+        for (const o of named) {
+          if (Math.abs(o.x - X(x)) < (o.w + tw) / 2 + 12 && Math.abs(o.y - ly) < 19) {
+            ly = o.y + (y >= 0 ? -19 : 19);
+          }
+        }
+        named.push({ x: X(x), y: ly, w: tw });
         ctx.fillStyle = "rgba(12, 16, 15,0.82)";
         ctx.fillRect(X(x) - tw / 2 - 5, ly - fsv - 2, tw + 10, fsv + 7);
         text(label, X(x), ly, colour, fsv, "center", true);

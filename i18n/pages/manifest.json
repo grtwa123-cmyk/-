@@ -513,6 +513,7 @@
       "waveTitle"
     ],
     "atom": [
+      "altAtom",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -629,6 +630,7 @@
       "themeLight"
     ],
     "cannon": [
+      "altCannon",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -685,6 +687,7 @@
       "timeScaleLabel"
     ],
     "chemotaxis": [
+      "altChemotaxis",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -758,6 +761,7 @@
       "waveResumeBtn"
     ],
     "circuit": [
+      "altCircuit",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -820,6 +824,7 @@
       "themeLight"
     ],
     "coalescent": [
+      "altCoalescent",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -896,6 +901,7 @@
       "waveResumeBtn"
     ],
     "crystal": [
+      "altCrystal",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -953,6 +959,7 @@
       "webglUnavailable"
     ],
     "decay": [
+      "altDecay",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1012,6 +1019,7 @@
       "wavePauseBtn"
     ],
     "diffraction": [
+      "altDiffraction",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1077,6 +1085,7 @@
       "themeLight"
     ],
     "diffusion": [
+      "altDiffusion",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1145,6 +1154,7 @@
       "waveResumeBtn"
     ],
     "diode": [
+      "altDiode",
       "ammeter",
       "ariaLanguage",
       "ariaNotes",
@@ -1201,6 +1211,7 @@
       "voltageLabel"
     ],
     "dna": [
+      "altDna",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1256,6 +1267,7 @@
       "webglUnavailable"
     ],
     "doppler": [
+      "altDoppler",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1309,6 +1321,7 @@
       "waveResumeBtn"
     ],
     "electrolysis": [
+      "altElectrolysis",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1365,6 +1378,7 @@
       "waveResumeBtn"
     ],
     "enzyme": [
+      "altEnzyme",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1436,6 +1450,7 @@
       "themeLight"
     ],
     "epidemic": [
+      "altEpidemic",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1502,6 +1517,7 @@
       "themeLight"
     ],
     "equilibrium": [
+      "altEquilibrium",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1571,6 +1587,7 @@
       "waveResumeBtn"
     ],
     "expression": [
+      "altExpression",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1641,6 +1658,7 @@
       "wavePauseBtn"
     ],
     "gas": [
+      "altGas",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1692,6 +1710,7 @@
       "waveResumeBtn"
     ],
     "generator": [
+      "altGenerator",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1753,6 +1772,7 @@
       "themeLight"
     ],
     "impact": [
+      "altImpact",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1811,6 +1831,7 @@
       "verdictWaiting"
     ],
     "kinetics": [
+      "altKinetics",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1869,6 +1890,7 @@
       "wavePauseBtn"
     ],
     "lens": [
+      "altLens",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -1940,6 +1962,7 @@
       "themeLight"
     ],
     "lotka": [
+      "altLotka",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2001,6 +2024,7 @@
       "waveResumeBtn"
     ],
     "molecule": [
+      "altMolecule",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2065,6 +2089,7 @@
       "webglUnavailable"
     ],
     "neuron": [
+      "altNeuron",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2145,6 +2170,8 @@
     ],
     "orbit": [
       "addPlanetHint",
+      "altOrbit",
+      "altOrbitplot",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2199,6 +2226,7 @@
       "timeScaleLabel"
     ],
     "pendulum": [
+      "altPendulum",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2285,6 +2313,7 @@
       "themeLight"
     ],
     "phases": [
+      "altPhases",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2359,6 +2388,7 @@
       "waveResumeBtn"
     ],
     "photoelectric": [
+      "altPhotoelectric",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2427,6 +2457,7 @@
       "themeLight"
     ],
     "projectile": [
+      "altProjectile",
       "angleLabel",
       "ariaLanguage",
       "ariaNotes",
@@ -2491,6 +2522,7 @@
       "velocityLabel"
     ],
     "reactor": [
+      "altReactor",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2591,6 +2623,7 @@
       "themeLight"
     ],
     "redox": [
+      "altRedox",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2663,6 +2696,7 @@
       "waveResumeBtn"
     ],
     "refraction": [
+      "altRefraction",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2729,6 +2763,7 @@
       "themeLight"
     ],
     "resonance": [
+      "altResonance",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2799,6 +2834,7 @@
       "waveResumeBtn"
     ],
     "selection": [
+      "altSelection",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2875,6 +2911,7 @@
       "waveResumeBtn"
     ],
     "semiconductor": [
+      "altSemiconductor",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -2929,6 +2966,7 @@
       "voltageLabel"
     ],
     "solar": [
+      "altSolar",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -3107,6 +3145,7 @@
       "waveResumeBtn"
     ],
     "spectra": [
+      "altSpectra",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -3175,6 +3214,7 @@
       "themeLight"
     ],
     "string": [
+      "altString",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -3241,6 +3281,7 @@
       "acidConcLabel",
       "acidHCl",
       "acidVolLabel",
+      "altTitration",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",
@@ -3301,6 +3342,7 @@
       "wavePauseBtn"
     ],
     "wave": [
+      "altWave",
       "ariaLanguage",
       "ariaNotes",
       "ariaStage",

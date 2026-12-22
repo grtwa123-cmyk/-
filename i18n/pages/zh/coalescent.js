@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altCoalescent": "一幅谱系图：当前世代在最下方，每个个体的亲代以淡线画出，被抽样的谱系向过去追溯并逐渐合并；另有每棵树深度的直方图",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altGas": "피스톤으로 막은 실린더 안에서 튀는 기체 입자들과, 부피에 따른 압력 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

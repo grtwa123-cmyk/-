@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altImpact": "An egg falling onto a floor or a cushion, above a graph of the force on it during the landing",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

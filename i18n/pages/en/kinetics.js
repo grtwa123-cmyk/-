@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altKinetics": "Red and blue particles colliding and reacting into purple ones, beside bars comparing the measured reaction probability with the Boltzmann factor",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altElectrolysis": "물이 담긴 비커 속 전극 두 개와, 그 위에 거꾸로 세운 관에 모이는 수소와 산소",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

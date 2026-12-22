@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altSelection": "按基因型着色的个体群，附有观测与期望比例；下方是等位基因频率随世代变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

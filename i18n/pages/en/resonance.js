@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altResonance": "A driven mass on a spring, its displacement over time, and the curve of amplitude against drive frequency",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

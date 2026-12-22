@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altEquilibrium": "A vessel of A, B and C molecules with a movable piston, above plots of concentration against time and of the reaction quotient against the equilibrium constant",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

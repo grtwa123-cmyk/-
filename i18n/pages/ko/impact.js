@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altImpact": "바닥이나 쿠션으로 떨어지는 달걀과, 닿는 동안 받는 힘의 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

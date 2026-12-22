@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altWave": "Ripples from two point sources crossing, with the bright and dark fringes marked on a screen at the side",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

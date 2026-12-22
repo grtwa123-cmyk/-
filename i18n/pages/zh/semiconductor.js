@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altSemiconductor": "本征、n 型、p 型三块晶体并联在同一节电池上，电子和空穴朝相反方向漂移",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

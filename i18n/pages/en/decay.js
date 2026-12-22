@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altDecay": "A grid of nuclei decaying one by one, beside the count left plotted against time",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

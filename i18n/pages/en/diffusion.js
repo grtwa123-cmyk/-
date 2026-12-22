@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altDiffusion": "A box divided by a membrane with holes, particles wandering across it, and a graph of how many are on each side",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

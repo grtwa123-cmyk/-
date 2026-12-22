@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altPendulum": "나란히 흔들리는 진자들, 또는 위에서 본 푸코의 진자, 또는 뉴턴의 진자",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

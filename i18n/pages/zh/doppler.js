@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altDoppler": "从移动声源扩散的圆形波前，前方密集，后方稀疏",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altProjectile": "공기 속을 나는 포물체의 궤적과, 발사각에 따른 사거리 그래프",
   "angleLabel": "발사 각도 θ",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",

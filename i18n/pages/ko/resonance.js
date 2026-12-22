@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altResonance": "힘을 받아 흔들리는 용수철 끝의 추, 시간에 따른 변위, 그리고 구동 진동수에 따른 진폭 곡선",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

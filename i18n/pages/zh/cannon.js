@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altCannon": "山顶架着一门大炮的地球，以及炮弹飞出的轨迹",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altProjectile": "抛体在空气中的轨迹，下方是射程随发射角变化的曲线",
   "angleLabel": "发射角 θ",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",

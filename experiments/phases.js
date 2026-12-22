@@ -451,7 +451,7 @@
     const rest = H - top - boxH - gap * 2 - (narrow ? 28 : 32);
     L = {
       narrow,
-      fs: narrow ? 10 : 11, fsv: narrow ? 9 : 10,
+      fs: narrow ? 10 : 11, fsv: 10,
       x0: padL, x1: W - padR,
       bTop: top, bBot: top + boxH,
       pTop: top + boxH + gap,

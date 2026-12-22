@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altWave": "两个点波源的波纹相互交叠，侧面屏幕上标出明暗条纹",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

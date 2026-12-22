@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altReactor": "수위, 온도에 따라 색이 달라지는 연료봉, 제어봉이 보이는 원자로 용기의 단면과, 시간에 따른 출력·온도·반응도 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

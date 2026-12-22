@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altCannon": "산꼭대기에 대포가 놓인 지구와, 거기서 쏜 포탄들의 궤적",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

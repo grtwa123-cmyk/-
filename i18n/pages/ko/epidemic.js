@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altEpidemic": "감수성에서 감염, 회복으로 바뀌어 가는 점들의 집단과, 세 수를 시간에 따라 그린 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

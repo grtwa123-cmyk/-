@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altGenerator": "물레방아가 코일 속 자석을 돌리고 코일은 전구에 이어진 모습과, 코일을 지나는 자속과 유도된 전압의 기록",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

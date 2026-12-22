@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altPhases": "A box of particles that attract and repel each other, above their pair distribution and a histogram of their speeds",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

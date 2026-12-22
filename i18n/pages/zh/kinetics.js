@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altKinetics": "红蓝粒子碰撞并反应成紫色粒子，旁边的柱子对比实测反应概率与玻尔兹曼因子",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

@@ -3,6 +3,7 @@ window.i18nRegister("ko", {
   "acidConcLabel": "산 농도 Cₐ",
   "acidHCl": "염산",
   "acidVolLabel": "시료 부피 Vₐ",
+  "altTitration": "산이 담긴 플라스크에 수산화나트륨을 떨어뜨리는 뷰렛과, 넣은 부피에 따른 pH 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

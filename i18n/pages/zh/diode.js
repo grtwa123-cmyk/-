@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altDiode": "一侧为 n 型、另一侧为 p 型的晶体接在电池上，电子和空穴聚集在两者的结处",
   "ammeter": "电流",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",

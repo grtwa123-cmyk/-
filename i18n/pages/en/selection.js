@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altSelection": "A population of individuals coloured by genotype, with the observed and expected proportions, above a graph of allele frequency against generation",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

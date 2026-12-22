@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altResonance": "弹簧上受驱动的重物、其位移随时间的变化，以及振幅随驱动频率变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

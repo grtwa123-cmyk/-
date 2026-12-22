@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altSpectra": "수소의 에너지 준위 사이로 떨어지는 전자와, 그 광자들이 쌓아 가는 스펙트럼",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

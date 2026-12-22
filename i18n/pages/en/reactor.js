@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altReactor": "A cutaway of the reactor vessel showing the water level, the fuel rods coloured by temperature and the control rods, beside charts of power, temperature and reactivity against time",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

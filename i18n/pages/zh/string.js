@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altString": "两端固定、被拨动而振动的弦，下方的柱子表示各次谐波的强度",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

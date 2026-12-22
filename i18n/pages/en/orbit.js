@@ -1,5 +1,7 @@
 window.i18nRegister("en", {
   "addPlanetHint": "Drag on the canvas to launch a planet",
+  "altOrbit": "A star with the planets launched around it and the paths they leave",
+  "altOrbitplot": "A log–log plot of orbital period against semi-major axis, one point for each orbit completed",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

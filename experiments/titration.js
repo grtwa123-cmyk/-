@@ -231,6 +231,8 @@
   const APP = { cx: 128, buretteTop: 26, buretteBot: 236, buretteW: 20,
                 tipY: 262, flaskTop: 292, flaskBot: 466, flaskHalf: 62, neckHalf: 15 };
   const view = { k: 1, ox: 0, oy: 0, graph: null };
+  /** A type size for the apparatus that is never under 11 px once drawn. */
+  const apparatusPx = (px) => Math.max(px, 11 / view.k);
   function layout(width) {
     if (width >= 560) {
       Object.assign(view, { k: 1, ox: 0, oy: 0 });
@@ -269,7 +271,7 @@
 
     // Graduations every 10 mL (labels every 10)
     ctx.fillStyle = "rgba(237, 241, 239, 0.55)";
-    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.font = `${apparatusPx(11)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = "left";
     for (let m = 0; m <= VMAX; m += 10) {
       const y = t + ((b - t) * m) / VMAX;
@@ -289,7 +291,7 @@
 
     // Label
     ctx.fillStyle = "rgba(237, 241, 239, 0.85)";
-    ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.font = `600 ${apparatusPx(13)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.fillText(`NaOH ${p.Cb.toFixed(2)} M`, cx, t - 9);
     ctx.textAlign = "left";
@@ -359,7 +361,7 @@
 
     // Label
     ctx.fillStyle = "rgba(237, 241, 239, 0.85)";
-    ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.font = `600 ${apparatusPx(13)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.fillText(`${ACIDS[acidKey].formula} ${p.Ca.toFixed(2)} M · ${p.Va} mL`, cx, b + 22);
     ctx.textAlign = "left";
@@ -408,7 +410,8 @@
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();
       ctx.fillStyle = "rgba(248, 187, 120, 0.85)";
       ctx.textAlign = "center";
-      ctx.fillText(i18nText("titrationVeqMark", "equivalence"), x, g.y0 - 8);
+      const name = i18nText("titrationVeqMark", "equivalence"), half = ctx.measureText(name).width / 2;
+      ctx.fillText(name, Math.min(x, g.x1 - half), g.y0 - 8);
       ctx.textAlign = "left";
     }
     ctx.setLineDash([]);

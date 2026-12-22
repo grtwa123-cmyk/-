@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altCircuit": "전지 하나에 직렬 또는 병렬로 이은 저항 세 개까지의 회로와, 전선을 따라 움직이는 전하",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altNeuron": "A nerve membrane with its channels, above its voltage, gates and ionic currents plotted against time",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

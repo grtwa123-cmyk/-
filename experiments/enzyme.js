@@ -463,7 +463,10 @@
       // Double reciprocal: a straight line whose intercepts are the constants.
       const xMax = 1 / 4;
       const yMax = Math.max(1 / mmRate(4, a.Km, a.Vmax), 1 / mmRate(4, p.Km, p.Vmax)) * 1.1;
-      const X = (x) => plotL + ((x + xMax * 0.35) / (xMax * 1.35)) * (plotR - plotL);
+      // Far enough left to hold the intercept, wherever Kₘ has put it: a small
+      // Kₘ sends −1/Kₘ off a fixed axis, and with it the number being read.
+      const left = Math.max(xMax * 0.35, 1.3 / a.Km);
+      const X = (x) => plotL + ((x + left) / (xMax + left)) * (plotR - plotL);
       const Y = (y) => plotB - (y / yMax) * (plotB - plotT);
 
       // A double-reciprocal plot is only readable with a scale on it: without

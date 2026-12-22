@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altEnzyme": "기질을 붙잡고 생성물을 내놓으며 상태가 바뀌는 효소 분자들과, 기질 농도에 따른 반응 속도 그래프",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

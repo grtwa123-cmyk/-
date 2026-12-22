@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altMolecule": "A 3D model of the chosen molecule, which turns when dragged and zooms when scrolled",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

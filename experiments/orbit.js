@@ -672,7 +672,7 @@
     pctx.strokeRect(PAD.l, PAD.t, PW - PAD.l - PAD.r, PH - PAD.t - PAD.b);
     pctx.globalAlpha = 1;
 
-    pctx.font = `500 10px ${FONT}`;
+    pctx.font = `500 11px ${FONT}`;
     pctx.fillStyle = muted;
     pctx.textAlign = 'center';
     pctx.fillText(i18nText('orbitsPlotX', 'semi-major axis a (log)'), (PAD.l + PW - PAD.r) / 2, PH - 8);

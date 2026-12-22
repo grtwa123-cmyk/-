@@ -1,4 +1,5 @@
 window.i18nRegister("en", {
+  "altCoalescent": "A pedigree with the present generation along the bottom, every individual's parent drawn faintly, the sampled lineages picked out as they merge going back in time, and a histogram of how deep each tree turned out to be",
   "ariaLanguage": "Language",
   "ariaNotes": "Notes and formulas",
   "ariaStage": "Simulation",

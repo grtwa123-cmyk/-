@@ -1,5 +1,7 @@
 window.i18nRegister("ko", {
   "addPlanetHint": "캔버스를 드래그하면 행성이 발사됩니다.",
+  "altOrbit": "별과, 그 둘레로 쏘아 올린 행성들, 그리고 행성이 남긴 궤적",
+  "altOrbitplot": "장반경에 따른 공전 주기의 로그 그래프. 한 바퀴를 마칠 때마다 점이 하나씩 찍힘",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

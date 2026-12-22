@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altRedox": "两只插有金属电极的烧杯，由盐桥和一根经过电压表、传送电子的导线相连",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",

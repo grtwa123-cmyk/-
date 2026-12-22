@@ -1,4 +1,5 @@
 window.i18nRegister("ko", {
+  "altLens": "광축 위의 렌즈와 한쪽에 놓인 물체, 렌즈를 지나며 꺾이는 광선 다발, 그리고 그것이 만드는 상",
   "ariaLanguage": "언어",
   "ariaNotes": "설명과 공식",
   "ariaStage": "시뮬레이션",

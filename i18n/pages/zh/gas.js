@@ -1,4 +1,5 @@
 window.i18nRegister("zh", {
+  "altGas": "活塞封住的气缸内弹跳的气体粒子，以及压强随体积变化的曲线",
   "ariaLanguage": "语言",
   "ariaNotes": "说明与公式",
   "ariaStage": "模拟",
