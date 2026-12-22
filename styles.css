@@ -773,7 +773,7 @@ canvas {
 }
 
 /* On the canvas, so in the canvas's own colours rather than the page's. */
-.stage-3d .hint-3d {
+.hint-3d {
   position: absolute;
   left: 12px;
   bottom: 10px;
@@ -782,6 +782,71 @@ canvas {
   font-size: 0.8rem;
   line-height: 1.4;
   pointer-events: none;
+}
+
+/* ── A scene that fills the window ───────────────────────────────────
+   The black hole and the solar system want the room, so their picture takes
+   everything the bar and one column leave it. The column is the same title,
+   controls and values as on any other page; both of these used to float their
+   own in glass over the scene, and on a phone the controls lay on top of the
+   way back and the language buttons. */
+
+body.full {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.full .site-bar-in { max-width: none; }
+
+.scene-page { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; min-height: 0; }
+
+.scene { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #0b0e0d; }
+.scene canvas { position: absolute; inset: 0; height: auto; background: none; touch-action: none; }
+
+.scene-side {
+  overflow-y: auto;
+  padding: 1.6rem 1.5rem 2.25rem;
+  border-left: 1px solid var(--line);
+}
+.scene-side h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.025em; }
+.scene-side h2 { margin: 0; font-size: 1.15rem; }
+.scene-side .page-meta { margin: 0.45rem 0 0; }
+.scene-side .intro { margin: 0.9rem 0 1.3rem; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
+.scene-side .noscript-note { margin: 1.25rem 0 0; }
+
+/* Over the scene, so in the scene's colours rather than the page's. */
+.scene-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 1.5rem;
+  color: #a0aaa5;
+  text-align: center;
+}
+.scene-status[hidden] { display: none; }
+.scene-status p { margin: 0 0 0.4rem; }
+.scene-status strong { color: #e5e9e6; font-weight: 650; }
+.scene-status a { color: #8bb8dc; }
+
+/* The solar system's card: what is known about the body in view. */
+.body-card { margin: 1.2rem 0 1.4rem; }
+.body-card p { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+.body-card .property-list { margin: 0.9rem 0 0; }
+.property dt, .property dd { margin: 0; }
+.size-bar { height: 6px; margin-top: 1rem; border-radius: 2px; background: var(--line); }
+.size-bar div { height: 100%; min-width: 2px; border-radius: 2px; background: var(--accent); }
+
+.body-dot { display: inline-block; width: 0.62em; height: 0.62em; margin-right: 0.4em; border-radius: 50%; }
+
+@media (max-width: 860px) {
+  body.full { display: block; height: auto; overflow: visible; }
+  .scene-page { display: block; }
+  .scene { height: 60vh; height: 60svh; }
+  .scene-side { padding: 1.4rem var(--gutter) 3rem; border-left: 0; overflow: visible; }
 }
 
 /* A measurement plot in the control column. The canvas carries its own

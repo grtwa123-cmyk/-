@@ -6,7 +6,7 @@
   <a href="https://grtwa123-cmyk.github.io/-/">
     <img alt="Live demo" src="https://img.shields.io/badge/demo-live-2ea44f?style=flat-square" />
   </a>
-  <img alt="Experiments" src="https://img.shields.io/badge/experiments-36-8957e5?style=flat-square" />
+  <img alt="Experiments" src="https://img.shields.io/badge/experiments-43-8957e5?style=flat-square" />
   <img alt="Dependencies" src="https://img.shields.io/badge/runtime%20deps-0-blue?style=flat-square" />
   <img alt="No build" src="https://img.shields.io/badge/build-none-lightgrey?style=flat-square" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-EN%20%C2%B7%20KO%20%C2%B7%20ZH-orange?style=flat-square" />
@@ -19,7 +19,7 @@ slider and the address bar follows, paste that address somewhere and the page
 comes back running it. Only the settings you changed are in there, so a link
 carries the point and nothing else.
 
-The landing page offers two ways in, remembered between visits. **Wall** is the curved phantom-style index — drag horizontally to scroll infinitely through cards, drag vertically to nudge rows, **press and hold a card to enter**. **Table** is one ordinary table of every experiment, filterable by category: no WebGL, no CDN, no gesture, and it doubles as the fallback if the wall cannot start. Each row carries the same two colours the wall paints that experiment's card with — as a rail down its left edge, a wash under it on hover and a tint on its title — so the two views are recognisably one catalogue. The method badges differ in **shape** as well as hue (`●` measured, `∫` integrated, `≈` solved, `=` closed form, `◆` real data, `○` illustration), because six pills that differ only in colour are six pills a colour-blind reader cannot tell apart.
+The landing page offers two ways in, remembered between visits. **Wall** hangs every experiment as a card on the inside of a cylinder: drag, swipe or turn the wheel to go round it, press a card to open it, or tab through them. **Table** is one ordinary table of every experiment, filterable by subject: no WebGL, no CDN, no gesture, and it doubles as the fallback if the wall cannot start. Each experiment has one line drawing of what it does, in white on its subject's colour, and the wall, the table, the three subject pages and the social card all draw from the same set. Each row also says how its numbers are produced, with a mark that differs in **shape** (`●` measured, `∫` integrated, `≈` solved, `=` closed form, `◆` real data, `○` illustration) so that nobody has to tell six colours apart.
 
 ---
 
@@ -47,16 +47,16 @@ and it now sums the aperture instead of evaluating the pattern.
 
 | Badge | What it means | Count |
 | --- | --- | --- |
-| **Measured** | The mechanism runs and the textbook result is read back out of it. Nothing on the page types the answer in. | 26 |
-| **Integrated** | The equations of motion are stepped forward in time. What you see is where they go. | 3 |
-| **Real data** | A three-dimensional structure built from measured constants — geometry rather than simulation. | 4 |
+| **Measured** | The mechanism runs and the textbook result is read back out of it. Nothing on the page types the answer in. | 33 |
+| **Integrated** | The equations of motion are stepped forward in time. What you see is where they go. | 2 |
+| **Real data** | A three-dimensional structure built from measured constants — geometry rather than simulation. | 5 |
 | **Solved** | The governing equation is solved numerically every frame, rather than pieced together from special cases. | 1 |
 | **Illustration** | An animation of the idea. There is no quantitative model behind it. | 2 |
 
 A separate **✓ Verified** mark means a dedicated suite holds that page's physics
-against its closed form on every commit — 27 of the 36 so far. It is not stored
-anywhere: `tests/method-badges.test.mjs` derives it from what is actually in
-`tests/experiments/`, and fails if a page claims it without one. The same suite
+against its closed form on every commit. `tests/method-badges.test.mjs` compares
+it with what is actually in `tests/experiments/`, and fails if a page claims it
+without one. The same suite
 requires any page badged **Measured** to expose a `window.__*` hook, because a
 page that cannot be interrogated cannot support the claim.
 
@@ -166,7 +166,7 @@ port to collide with `npm run serve`.
 | `fonts` | The self-hosted Pretendard subset. Every Korean syllable, Latin character and symbol the three dictionaries can put on screen must be in the shipped font, or the check names the ones that fell out and points at `tools/build-font.py`. It also holds the site to `assets/fonts/coverage.json` — the characters Pretendard genuinely lacks and that therefore fall back — in both directions, so neither the font nor the note about it can drift. It also takes the non-ASCII glyphs off the *rendered* chrome rather than out of the dictionaries — the theme toggle picks its icon in JavaScript, so no dictionary ever sees it — and confirms the font costs no third-party request. |
 | `method-badges` | The badge each page shows about itself. The method on the page must match the catalogue, **Verified** must match what is actually in `tests/experiments/`, and anything badged **Measured** must expose a hook a measurement can be read from — so the claim can never outrun the evidence. |
 | `url-state` | That a link carries a setup. A moved slider appears in the query string and a default one does not, a shared URL brings the *model* back and not merely the slider positions, Reset empties it, and eight slider moves add nothing to the back button. And that the query string is treated as the untrusted input it is: out of range, off the step grid, not a number, longer than any real value, an id that is not a control — nine malformed values, all refused, none of them reaching the page. |
-| `bespoke3d` | The two pages with no `.js` file of their own, so nothing else reaches them: the Solar System tour and the black-hole renderer, each checked both with three.js delivered and with the CDN blocked — because a reader behind a corporate proxy gets the second one. |
+| `bespoke3d` | The two pages that draw with Three.js, the Solar System tour and the black-hole renderer, each checked both with three.js delivered and with the CDN blocked — because a reader behind a corporate proxy gets the second one. |
 
 The browser suites need `CHROMIUM_PATH`. In
 [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web),
@@ -180,14 +180,14 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 
 ```
 .
-├── index.html                  Curved-grid landing (Three.js wall)
+├── index.html                  Landing page: the wall and the table
 ├── physics.html                Physics hub (grid view)
 ├── chemistry.html              Chemistry hub (grid view)
 ├── biology.html                Biology hub (grid view)
 ├── 404.html                    Graceful not-found fallback
 ├── offline.html                Shown for a page never visited, with no network
 ├── sw.js                       Service worker — network first, cache as fallback
-├── styles.css                  Shared hub / experiment styles + per-theme tokens
+├── styles.css                  The stylesheet: tokens, bar, controls, both themes
 ├── i18n.js                     Loader + data-i18n binding; fetches one page's chunk
 ├── i18n/
 │   ├── en.js ko.js zh.js       Full dictionaries — the source, and the fallback
@@ -203,12 +203,13 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 │   ├── reset-defaults.js       One meaning for Reset, snapshotted per page
 │   ├── url-state.js            The query string mirrors the controls
 │   └── index/                  Landing-page modules
-│       ├── index.css           Curved-grid HUD + cursor styles
+│       ├── index.css           What only the landing page has
 │       ├── main.js             Scene, camera, input, scroll, transitions
-│       ├── card-texture.js     Procedural card canvas (gradient + grain + motif)
+│       ├── card-texture.js     One card: subject, title, drawing
 │       ├── boot.js            Picks wall vs table, loads the CDN only for the wall
 │       ├── table-view.js      Plain table of the catalogue (no dependencies)
-│       ├── motifs.js           36 line-art glyphs, one per experiment
+│       ├── motifs.js           The drawings, one per experiment
+│       ├── plates.js           Puts them on the subject pages
 │       └── experiments.js      Frozen catalogue of experiments
 └── experiments/
     ├── projectile.{html,js}
@@ -220,7 +221,7 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
     ├── orbit.{html,js}
     ├── impact.{html,js}
     ├── solar.{html,js}
-    ├── solarsystem.html        Bespoke 3D tour (inline JS)
+    ├── solarsystem.{html,js}   3D tour (Three.js)
     ├── blackhole.html          Bespoke WebGL ray tracer (inline JS + GLSL)
     ├── semiconductor.{html,js}
     ├── diode.{html,js}
@@ -254,14 +255,14 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 ## Architecture
 
 - **No build step.** Every page is `<script>`-includes only. Three.js loads as an ES module from the jsDelivr CDN; GSAP loads as a classic deferred script.
-- **Modules where they pay off.** The landing page is split into `boot.js` (picks the view), `main.js` (scene / input / loop), `card-texture.js` (the procedural card), `motifs.js` (36 small line-art glyphs), `table-view.js` (the plain view), and `experiments.js` (the catalogue). `table-view.js` imports only the catalogue, so choosing Table means Three.js and gsap are never requested at all. Each experiment ships its own `.js` because the simulations don't share more than a canvas and a slider.
-- **Theming via CSS custom properties.** `:root` defines the Physics palette; `body[data-theme="chemistry"]` swaps a handful of tokens. The categories never need a separate stylesheet.
-- **i18n** is one loader file. `data-i18n="key"` on any element + `i18n.applyLang('ko')` walks the DOM, replaces text content, updates `<html lang>`, and emits a `langchange` event the landing page listens for to re-render its canvas cards. A page displays 5–115 of the 1333 keys, so it fetches only its own chunk — a few KB rather than 98. The chunks are cut from source by `tools/split-i18n.py`, and a key that misses one pulls the whole dictionary in behind it and repaints, so getting a chunk wrong costs a request rather than showing a raw key.
+- **Modules where they pay off.** The landing page is split into `boot.js` (picks the view), `main.js` (scene / input / loop), `card-texture.js` (one card, drawn on a canvas), `motifs.js` (one line drawing per experiment), `table-view.js` (the plain view), and `experiments.js` (the catalogue). `table-view.js` imports only the catalogue and the drawings, so choosing Table means Three.js and gsap are never requested at all. Each experiment ships its own `.js` because the simulations don't share more than a canvas and a slider.
+- **One stylesheet, one set of tokens.** Surfaces are flat, edges are hairlines, and the only colour outside a simulation is the subject's own: blue for physics, ochre for chemistry, green for biology. `:root` defines the colours and `body[data-theme="chemistry"]` swaps three of them, in light and in dark.
+- **i18n** is one loader file. `data-i18n="key"` on any element + `i18n.applyLang('ko')` walks the DOM, replaces text content, updates `<html lang>`, and emits a `langchange` event the landing page listens for to re-render its canvas cards. A page uses less than a tenth of the dictionary, so it fetches only its own chunk — a few KB. The chunks are cut from source by `tools/split-i18n.py`, which also writes the dictionary's English back into the markup so that a page read before its script has run says the same thing, and a key that misses one pulls the whole dictionary in behind it and repaints, so getting a chunk wrong costs a request rather than showing a raw key.
 - **Numerical integration.** RK4, leapfrog, and sub-stepped Euler depending on the experiment. Mass and momentum are conserved where the physics calls for it.
 - **Real 3D where the science is 3D.** `assets/gl3d.js` is a small ball-and-stick viewer written straight on WebGL — perspective camera, depth buffer, Blinn–Phong shading, and orbit on both axes — with no runtime dependency, so the molecule, crystal, and DNA models keep working offline. Scenes are just lists of spheres and cylinders; a 2D overlay canvas carries the labels, positioned by projecting world points back to CSS pixels. The loop redraws only when something actually changed, so a model sitting still costs no frames at all.
-- **Light and dark.** A three-state toggle — auto, light, dark — with auto following the operating system, so a reader who has already told their machine which they want is not asked twice. `assets/theme.js` is loaded *blocking* from `<head>` and stamps the resolved theme on `<html>` before the first paint, because the alternative is a flash of the wrong theme on every navigation; the stylesheets then have exactly two cases to style and never an "auto" to reason about. Liquid Glass is re-derived rather than inverted: on a dark page the panes are lit by a white specular edge over a white tint, and on a light one that highlight has nothing to say, so the tint goes toward white while the borders and shadows carry the elevation. The simulation canvases stay dark in both — their colours are data, chosen against a dark field — and get a frame in light mode so they read as instruments set into the page rather than holes punched through it. The landing wall is WebGL and cannot be styled, so the page colour is handed to the renderer's clear colour and its fog, and the cards keep their colour at rest instead of the dark theme's grey-until-hovered.
+- **Light and dark.** A three-state toggle — auto, light, dark — with auto following the operating system, so a reader who has already told their machine which they want is not asked twice. `assets/theme.js` is loaded *blocking* from `<head>` and stamps the resolved theme on `<html>` before the first paint, because the alternative is a flash of the wrong theme on every navigation; the stylesheets then have exactly two cases to style and never an "auto" to reason about. Every colour is a token with a light and a dark value. The simulation canvases stay dark in both — their colours are data, chosen against a dark field — and all sit on one ground, `#121716`. The landing wall is WebGL and cannot be styled, so the page colour is handed to the renderer.
 - **One font, pinned.** The site self-hosts a 458 KB subset of [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL 1.1) rather than naming a stack of system faces. That is not decoration: the landing wall draws each card title into a canvas and wraps it by *measuring* it, so when `-apple-system` / `Segoe UI` / `Apple SD Gothic Neo` resolved to a different Korean face on every platform, the same card could break onto a different number of lines depending on who was looking. `tools/build-font.py` cuts the upstream variable font down to KS X 1001 — the 2 350-syllable national standard, which already contains every syllable the three dictionaries use — plus the Latin and the Greek and mathematical symbols the copy actually contains, found by scanning the source rather than by keeping a list. Pretendard carries no CJK ideographs, so Chinese still falls through to the system stack; `assets/fonts/coverage.json` records exactly which characters do, and the `fonts` suite fails if that ever stops being true.
-- **Procedural sound.** `assets/sfx.js` is a tiny Web Audio engine — every effect is synthesised from oscillators and noise buffers (no audio files, nothing to download), tied to each experiment's real events: a Geiger crackle per radioactive decay, the generator's hum rising with the wheel speed, a Doppler-shifted tone, electrolysis fizz, titration drips, and more. Audio unlocks on the first gesture and a floating 🔊 toggle (persisted to `localStorage`) mutes the whole site.
+- **Procedural sound.** `assets/sfx.js` is a tiny Web Audio engine — every effect is synthesised from oscillators and noise buffers (no audio files, nothing to download), tied to each experiment's real events: a Geiger crackle per radioactive decay, the generator's hum rising with the wheel speed, a Doppler-shifted tone, electrolysis fizz, titration drips, and more. Audio unlocks on the first gesture, and a button in the bar at the top (remembered in `localStorage`) mutes the whole site.
 - **WebGL black hole.** Vector Binet equation `a = −3Mh²x/r⁵` integrated with leapfrog (adaptive steps) for the exact photon-sphere shadow; Novikov–Thorne emissivity for the disk; bolometric beaming `I ∝ g⁴`.
 
 ---
@@ -270,9 +271,9 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 
 | Browser | Minimum | Notes |
 | --- | --- | --- |
-| Chrome / Edge | 96+ | Reference target. |
-| Firefox | 93+ | All experiments render. |
-| Safari | 15.4+ | iOS Safari needs `viewport-fit=cover` for the curved index — already set. |
+| Chrome / Edge | 111+ | Reference target. |
+| Firefox | 113+ | All experiments render. |
+| Safari | 16.4+ | `ctx.roundRect` and `color-mix()` set the floor. |
 
 The site requires WebGL 1.0 for the landing page and the WebGL experiments. Touch is fully supported (Pointer Events, `touch-action: none` where appropriate, pinch zoom on the index).
 
@@ -280,10 +281,10 @@ The site requires WebGL 1.0 for the landing page and the WebGL experiments. Touc
 
 ## Accessibility & i18n
 
-- **Keyboard reachable everywhere.** Every interactive element is a real `<a>`, `<button>`, or `<input>`. The landing-page canvas ships a visually hidden `<nav class="sr-only">` with anchor links to all 43 experiments, so screen readers and search engines can discover the catalogue. The 3D models take focus and are fully operable from the keyboard: **arrow keys** orbit (hold <kbd>Shift</kbd> for bigger steps), <kbd>+</kbd> / <kbd>−</kbd> zoom, and <kbd>0</kbd> restores the starting view.
-- **`prefers-reduced-motion`** is honoured across the whole site: the landing wall skips its intro stagger and disables idle drift, CSS animations are short-circuited via a media query in `styles.css`, and the 3D viewers start held still — a JS animation loop can't be reached by the media query, so `gl3d.js` checks the preference itself and the on-screen control reflects it, leaving the reader free to start the rotation.
+- **Keyboard reachable everywhere.** Every interactive element is a real `<a>`, `<button>`, or `<input>`. The landing wall is a canvas, so its page carries a list with anchor links to all 43 experiments right after the header: a screen reader and a crawler read it, tabbing through it turns the wall to each card, and with JavaScript off it is the page. The 3D models take focus and are fully operable from the keyboard: **arrow keys** orbit (hold <kbd>Shift</kbd> for bigger steps), <kbd>+</kbd> / <kbd>−</kbd> zoom, and <kbd>0</kbd> restores the starting view.
+- **`prefers-reduced-motion`** is honoured across the whole site: the landing wall appears in place and opens a card without the zoom, CSS animations are short-circuited via a media query in `styles.css`, and the 3D viewers start held still — a JS animation loop can't be reached by the media query, so `gl3d.js` checks the preference itself and the on-screen control reflects it, leaving the reader free to start the rotation.
 - **Focus rings** use `:focus-visible` so mouse users don't see them on click but keyboard users always do.
-- **Three languages.** Switching `EN / 한 / 中` re-walks the DOM and repaints the canvas cards on the index. The chosen language is persisted to `localStorage`.
+- **Three languages.** Switching language re-walks the DOM and repaints the canvas cards on the index. The chosen language is persisted to `localStorage`.
 
 ---
 
@@ -295,5 +296,5 @@ A few conventions:
 
 - **No build tooling.** Anything that requires `npm run build` is out of scope.
 - **No runtime dependencies** for the existing experiments. Three.js / GSAP are loaded from CDNs and only on pages that need them.
-- **Theming through tokens.** New experiments should use the existing CSS custom properties (`--accent`, `--surface`, `--muted`, etc.).
+- **Theming through tokens.** New experiments should use the existing CSS custom properties (`--accent`, `--panel`, `--muted`, etc.).
 - **i18n every user-visible string.** Add the key to all three of `i18n/en.js`, `i18n/ko.js`, `i18n/zh.js`, reference it with `data-i18n` on the element, and rerun `python3 tools/split-i18n.py` so it reaches the page's chunk. A key your code assembles at runtime rather than writing out needs a line in that script's `DYNAMIC_PREFIXES`.
