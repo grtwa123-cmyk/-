@@ -244,6 +244,14 @@ function hook() {
       if (rects.some((r) => r.right > box.right + 1.5 || r.left < box.left - 1.5)) bad.push(`"${words}" runs out of its button`);
       if (box.right > wide + 1) bad.push(`"${words}" runs off the page`);
     }
+    // And in the panel nothing stands against what is above it.
+    for (const panel of document.querySelectorAll(".panel")) {
+      const rows = [...panel.children].filter((e) => e.offsetParent && e.offsetHeight > 1);
+      rows.slice(1).forEach((e, i) => {
+        const gap = e.getBoundingClientRect().top - rows[i].getBoundingClientRect().bottom;
+        if (gap > -1 && gap < 4) bad.push(`"${e.textContent.trim().slice(0, 24)}" touches what is above it`);
+      });
+    }
     return bad;
   };
 }
@@ -390,7 +398,7 @@ chk("no two canvas labels are printed on top of each other",
     of("overlap").length === 0, brief(of("overlap")));
 chk(`and none is smaller than ${Math.ceil(FLOOR)} px`,
     of("small").length === 0, brief(of("small")));
-chk("every canvas is shown in the shape it was drawn, and every page and button fits its column",
+chk("every canvas keeps its shape, and every page, panel and button has room for what is in it",
     shapes.length === 0, brief(shapes));
 chk("and every canvas says what it shows, in the reader's own language",
     nameless.length === 0, nameless.slice(0, 5).join(" | "));

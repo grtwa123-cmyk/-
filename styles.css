@@ -640,6 +640,7 @@ button.secondary:hover { background: var(--sunken); }
 .buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
 .buttons button { flex: 1 1 auto; white-space: nowrap; }
 .buttons + .buttons { margin-top: 0.5rem; }
+.buttons + .control { margin-top: 1.1rem; }
 
 /* A choice of apparatus or preset: one of these is always on. */
 .molecule-list {
