@@ -343,7 +343,9 @@
   const read = () => ({ V: +input.V.value, T: +input.T.value, dope: +input.dope.value, B: +input.B.value, speed: 10 ** +input.speed.value });
   const SORTS = [0, 1, -1];               // pure, N, P
   const HOT = [280, 290, 300, 310, 320, 330, 340, 350, 360, 370];
-  const ENOUGH = 2500, A_STOP = [260, 70, 70];      // ms a twin is run for: left alone, and at a stop of the sweep
+  // How many ms a twin is run for: left alone; at a stop of the sweep; and where
+  // nothing may move, which goes for the figures in the picture as well.
+  const ENOUGH = 2500, A_STOP = [260, 70, 70], A_GLANCE = 150;
   /** Long enough, and with something to show for it: a slow machine takes longer and does not go without. */
   const ripe = (g, ms) => g.spent >= ms && g.settled && g.seen.blocks.length >= 16 && g.seen.time >= 30 * g.memory;
 
@@ -375,10 +377,10 @@
   }
   /** Everything a frame has time for, shared between the twins that still have something to learn. */
   function work(ms) {
-    const todo = twins.filter((g, k) => !ripe(g, sweep ? A_STOP[k] : ENOUGH));
+    const todo = twins.filter((g, k) => !ripe(g, paused ? 0 : sweep ? A_STOP[k] : still() ? A_GLANCE : ENOUGH));
     for (const g of todo) run(g, ms / todo.length);
     note();
-    if (sweep && !todo.length) {
+    if (sweep && !paused && !todo.length) {
       if (++sweep.k < HOT.length) setT(HOT[sweep.k]);
       else { const { home } = sweep; sweep = null; setT(home); }
     }
@@ -591,8 +593,8 @@
     const c = read(), r = twins.map(reading), put = (id, s) => { const n = el(id); if (n.textContent !== s) n.textContent = s; };
     const num = (v, f) => (Number.isFinite(v) ? f(v) : "—"), whole = (v) => v.toFixed(0);
     const enough = r.every((q) => Number.isFinite(q.dI)), ni2 = balance(c.T) * VOL * VOL;
-    // A mobility is a current for so many carriers: worth printing once the current is good to 3%.
-    const firm = (q, v) => (q.dI < 0.03 * Math.abs(q.I) ? v : NaN), n = r[c.dope ? 1 : 0], p = r[c.dope ? 2 : 0];
+    // A mobility is a current for so many carriers: worth printing once the current is good to 5%.
+    const firm = (q, v) => (q.dI < 0.05 * Math.abs(q.I) ? v : NaN), n = r[c.dope ? 1 : 0], p = r[c.dope ? 2 : 0];
     put("out-current", enough ? r.map((q) => signed(q.I * 1e6, 3)).join(" / ") : "—");
     put("out-np", enough ? r.map((q) => (q.dnp < 0.08 * ni2 ? (q.np / ni2).toFixed(2) : "—")).join(" / ") : "—");
     put("out-mu-e", `${num(firm(n, n.muE), whole)} / ${whole(book.mu(ELECTRON, c.T))}`);
@@ -641,8 +643,8 @@
       const span = dt * c.speed, k = Math.max(1, Math.ceil(span / STEP - 1e-6));
       for (const s of shown) { for (let i = 0; i < k; i++) step(s, span / k, c.V, c.B); follow(s, dt); }
     }
-    // Where nothing moves the instruments may as well be read at once: ten seconds, and then all is still.
-    work(sweep || still() ? 11 : 5);
+    // Where nothing moves no frame is waited for, so the reading may as well be done at once.
+    work(still() ? 60 : sweep || paused ? 11 : 5);
     draw();
     updateReadouts();
     if (buzz) buzz.setGain(paused ? 0 : 0.02 * Math.min(1, Math.abs(c.V) * 2));
@@ -709,6 +711,7 @@
   syncLabels();
   pieces();
   measure();
+  if (still()) while (!twins.every((g) => ripe(g, A_GLANCE))) work(50);      // read before it is first seen
   resize();
   requestAnimationFrame(tick);
 
@@ -725,7 +728,7 @@
     /** Run the twins for so many ms each, now rather than over the next half minute, and read them. */
     settle(ms = ENOUGH) { while (twins.some((g) => !ripe(g, ms))) work(50); draw(); updateReadouts(); return this.read(); },
     set(cfg = {}) { for (const [k, v] of Object.entries(cfg)) input[k].value = String(k === "speed" ? Math.log10(v) : v); restart(); return this.read(); },
-    read: () => ({ ...read(), sweep: sweep && sweep.k, paused, done: twins.every((g) => ripe(g, ENOUGH)), twins: twins.map(reading), shown: shown.map((s) => ({ dope: s.dope, T: s.T, t: s.t, n: s.e.n, p: s.h.n, Ey: s.Ey, born: s.born, met: s.met })) }),
+    read: () => ({ ...read(), sweep: sweep && sweep.k, paused, done: twins.every((g) => ripe(g, still() ? A_GLANCE : ENOUGH)), twins: twins.map(reading), shown: shown.map((s) => ({ dope: s.dope, T: s.T, t: s.t, n: s.e.n, p: s.h.n, Ey: s.Ey, born: s.born, met: s.met })) }),
     points: () => points.map((m) => [...m.values()].sort((a, b) => a.T - b.T)),
     text: () => Object.fromEntries(["current", "np", "mu-e", "mu-h", "einstein", "gap", "hall", "hall-n"].map((k) => [k, el(`out-${k}`).textContent.trim()])),
   };

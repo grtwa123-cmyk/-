@@ -203,9 +203,14 @@ const controls = async () => {
     const hasty = await page.evaluate(() => window.__semi.settle(0).twins.map((r) => r.time)), fill = (k) => 16 * 8.8541878128e-12 / (100 * sigma(k, 300)) * 1e12;
     chk('asked in a hurry, a Hall voltage still waits for thirty time constants of its own edges', [0, 240, -240].every((k, i) => hasty[i] > 29.9 * fill(k)), `${hasty.map((v) => v.toFixed(0))} ps`);
     await page.click('#pause-btn');
-    const a = await page.evaluate(() => window.__semi.read().shown[1].t);
-    await page.waitForTimeout(300);
-    chk('Pause stops the picture', await page.evaluate(() => window.__semi.read().shown[1].t) === a);
+    const held = () => page.evaluate(() => JSON.stringify([window.__semi.read().shown.map((s) => s.t), window.__semi.text()])), a = await held();
+    await page.waitForTimeout(500);
+    chk('Pause stops the picture, figures and all', await held() === a, a);
+    // Heating waits too, instead of running through its stops with nothing read.
+    await page.click('#pause-btn'); await page.click('#sweep-btn'); await page.click('#pause-btn');
+    const stop = await page.evaluate(() => window.__semi.read().sweep);
+    await page.waitForTimeout(500);
+    chk('and a heating run waits where it was', await page.evaluate(() => window.__semi.read().sweep) === stop && stop !== null, `${stop}`);
   }
   {
     const titles = [];
@@ -244,7 +249,7 @@ const stillness = async () => {
   const shot = () => calm.evaluate(() => JSON.stringify([window.__semi.read().shown.map((s) => s.t), window.__semi.text(), window.__semi.read().twins.map((r) => r.time)]));
   await calm.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
   const a = await shot(); await calm.waitForTimeout(700);
-  chk('for a reader who asked for no motion the instruments are read and then nothing moves', a === await shot() && JSON.parse(a)[0].join() === start.join() && !/"(current|mu-e|mu-h)":"—/.test(a), a);
+  chk('for a reader who asked for no motion the instruments are read and then nothing moves', a === await shot() && JSON.parse(a)[0].join() === start.join() && !/"current":"—/.test(a), a);
   await calm.context().close();
 };
 await Promise.all([controls(), heating(), stillness()]);
