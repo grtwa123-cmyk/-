@@ -43,7 +43,7 @@ window.i18nRegister("en", {
   "controls": "Controls",
   "formulas": "Formulas",
   "methodSolved": "Solved",
-  "methodSolvedWhy": "The governing equation is solved numerically every frame, rather than pieced together from special cases.",
+  "methodSolvedWhy": "The governing equation is solved numerically, rather than pieced together from special cases.",
   "methodVerified": "Verified",
   "methodVerifiedWhy": "An automated suite holds this page's physics against its closed form on every commit.",
   "mmRateAxis": "rate v (µM/s)",

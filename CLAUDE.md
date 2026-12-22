@@ -48,8 +48,8 @@ Each experiment carries exactly one, and the words mean what they say:
 | `measured` | The mechanism runs and the textbook result is read back out of it. Nothing on the page types the answer in. |
 | `model` ("Real data") | A three-dimensional structure built from measured constants — geometry rather than simulation. |
 | `integrated` | The equations of motion are stepped forward in time. What you see is where they go. |
-| `solved` | The governing equation is solved numerically every frame, rather than pieced together from special cases. |
-| `illustrated` ("Illustration") | An animation of the idea. There is no quantitative model behind it. |
+| `solved` | The governing equation is solved numerically, rather than pieced together from special cases. |
+| `illustrated` ("Illustration") | An animation of the idea. There is no quantitative model behind it. No page carries it since v1.68.0; a new one that did would have to say so. |
 | `verified` | An automated suite holds this page's physics against its closed form on every commit. |
 
 `verified` is an invariant, not a label: it is true iff
@@ -196,7 +196,7 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   mirroring the fixed canvas colours they explain, and five belong to the two
   3D scenes, whose ground is dark in both themes. Count before writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  1646 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  1720 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
   line for a long time, and so passed over the seven that share one; it runs
   them now.
 - **Every canvas says what it shows**, `role="img"` with a label in three
@@ -415,6 +415,30 @@ tunnel does not refuse, it hangs; then nothing rejects, and the eight-second
 timeout wins the race. `route(() => new Promise(() => {}))` reproduces it. If
 a defect only shows on real network trouble and not under `abort()`, this is
 why.
+
+**Finite steps give a random process an equilibrium of its own.** The
+germanium crowd ran 2% hot with nothing pushing it, because collisions came at
+the end of a step; pairs sat 3% too thick while two could leave one cell at
+once, and 1% too thin while both were born at one point. A smaller step hides
+all three. What cures them is a step whose forward and backward moves undo each
+other exactly at the equilibrium you claim. Run the crowd at rest first, for
+long enough: everything read off it in motion inherits the error.
+
+**Ask for nothing where there is least of it.** With no wire on the diode the
+current must be zero. Asked for at the end of the crystal, that was the
+difference of two streams a billion times its size, and at 260 K the rounding
+in them was larger than the leakage: 63 cold starts of 300 ended in NaN. The
+total current is the same all the way along, so ask where carriers are fewest.
+
+**A budget in milliseconds is a different amount of physics on every machine.**
+The semiconductor page gives each stop of its heating run so many milliseconds,
+and on a slow machine the crowded hot stops came out with too little in them to
+plot. Spend the time, but do not stop until there is enough. A suite sees this
+with `Emulation.setCPUThrottlingRate` over CDP.
+
+**Two counts can agree by chance.** "No two runs give the same number" was
+asked of a count near 1200 that scatters by 40, and one suite in twenty-five
+would have failed on it. Ask it of something with more digits.
 
 **Known flake, do not chase:** `kinetics` fails about 1.24% of runs by
 construction. Four hypotheses were tested and all four killed by

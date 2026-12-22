@@ -17,6 +17,8 @@
  *                 formula     a closed-form expression evaluated and drawn
  *                 model       a 3D structure built from measured constants
  *                 illustrated an animation of the idea, no quantitative model
+ *               The site has no `formula` and no `illustrated` page any more.
+ *               Both words stay, for a page that would have to own up to one.
  *   verified  – true when tests/experiments/<name>.test.mjs holds the page's
  *               numbers against their closed forms. Stored here rather than
  *               derived at runtime, because the surfaces that show it are
@@ -48,8 +50,8 @@ export const EXPERIMENTS = Object.freeze([
   { titleKey: "dnaTitle",         url: "experiments/dna.html",           cat: "Biology", method: "model", verified: true, motif: "dna" },
   { titleKey: "solarSystemTitle", url: "experiments/solarsystem.html",   cat: "Physics", method: "model", verified: true, motif: "solarsystem" },
   { titleKey: "bhTitle",          url: "experiments/blackhole.html",     cat: "Physics", method: "integrated", verified: true, motif: "blackhole" },
-  { titleKey: "semiTitle",        url: "experiments/semiconductor.html", cat: "Physics", method: "illustrated", verified: true, motif: "semi" },
-  { titleKey: "diodeTitle",       url: "experiments/diode.html",         cat: "Physics", method: "illustrated", verified: true, motif: "diode" },
+  { titleKey: "semiTitle",        url: "experiments/semiconductor.html", cat: "Physics", method: "measured", verified: true, motif: "semi" },
+  { titleKey: "diodeTitle",       url: "experiments/diode.html",         cat: "Physics", method: "solved", verified: true, motif: "diode" },
   { titleKey: "refractionTitle",  url: "experiments/refraction.html",    cat: "Physics", method: "measured", verified: true, motif: "refraction" },
   { titleKey: "generatorTitle",   url: "experiments/generator.html",     cat: "Physics", method: "measured", verified: true, motif: "generator" },
   { titleKey: "peTitle",          url: "experiments/photoelectric.html", cat: "Physics", method: "measured", verified: true, motif: "photoelectric" },

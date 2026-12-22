@@ -120,7 +120,12 @@ const COUNTED = [
   // And the table of badges, whose five counts still added up to thirty-six
   // when there were forty-three pages.
   const METHOD = { measured: "Measured", integrated: "Integrated", model: "Real data",
-    solved: "Solved", illustrated: "Illustration" };
+    solved: "Solved" };
+  const rowless = EXPERIMENTS.filter((e) => !METHOD[e.method]);
+  if (rowless.length) {
+    console.error(`${file}: ${rowless[0].url} is badged "${rowless[0].method}", which has no row in the table of badges`);
+    process.exit(1);
+  }
   for (const [method, label] of Object.entries(METHOD)) {
     const re = new RegExp(`(^\\| \\*\\*${label}\\*\\* \\|.*\\| )\\d+( \\|$)`, "m");
     if (!re.test(text)) {

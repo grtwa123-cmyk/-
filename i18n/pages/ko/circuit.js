@@ -43,7 +43,7 @@ window.i18nRegister("ko", {
   "controls": "조작",
   "formulas": "공식",
   "methodSolved": "수치해",
-  "methodSolvedWhy": "지배 방정식을 매 프레임 수치적으로 풉니다. 구간별 근사를 이어 붙이지 않습니다.",
+  "methodSolvedWhy": "지배 방정식을 수치적으로 풉니다. 구간별 근사를 이어 붙이지 않습니다.",
   "methodVerified": "검증됨",
   "methodVerifiedWhy": "자동화된 스위트가 커밋마다 이 페이지의 물리를 닫힌 해에 대고 확인합니다.",
   "mmRateAxis": "속도 v (µM/s)",

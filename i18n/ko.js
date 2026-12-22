@@ -1589,7 +1589,7 @@ window.i18nRegister("ko", {
   methodIntegrated: "적분됨",
   methodIntegratedWhy: "운동 방정식을 시간에 따라 한 걸음씩 전진시킵니다. 보이는 것은 방정식이 데려간 곳입니다.",
   methodSolved: "수치해",
-  methodSolvedWhy: "지배 방정식을 매 프레임 수치적으로 풉니다. 구간별 근사를 이어 붙이지 않습니다.",
+  methodSolvedWhy: "지배 방정식을 수치적으로 풉니다. 구간별 근사를 이어 붙이지 않습니다.",
   methodFormula: "해석해",
   methodFormulaWhy: "닫힌 형태의 식을 직접 계산해 그립니다. 정확하지만, 결과가 창발한 것이 아니라 진술된 것입니다.",
   methodModel: "실측 모형",

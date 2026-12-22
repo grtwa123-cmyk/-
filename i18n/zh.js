@@ -1589,7 +1589,7 @@ window.i18nRegister("zh", {
   methodIntegrated: "积分",
   methodIntegratedWhy: "运动方程随时间逐步推进。你看到的就是方程走到的地方。",
   methodSolved: "数值解",
-  methodSolvedWhy: "每一帧都对控制方程做数值求解，而不是把各个特例拼接起来。",
+  methodSolvedWhy: "对控制方程做数值求解，而不是把各个特例拼接起来。",
   methodFormula: "解析解",
   methodFormulaWhy: "直接计算并绘制闭式表达式。结果精确，但它是被陈述的，而非涌现的。",
   methodModel: "实测数据",

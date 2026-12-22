@@ -70,7 +70,7 @@ window.i18nRegister("en", {
   "methodModel": "Real data",
   "methodModelWhy": "A three-dimensional structure built from measured constants — geometry rather than simulation.",
   "methodSolved": "Solved",
-  "methodSolvedWhy": "The governing equation is solved numerically every frame, rather than pieced together from special cases.",
+  "methodSolvedWhy": "The governing equation is solved numerically, rather than pieced together from special cases.",
   "methodVerified": "Verified",
   "methodVerifiedWhy": "An automated suite holds this page's physics against its closed form on every commit.",
   "mmDesc": "Every enzyme molecule is its own state machine, jumping between free, bound and inhibited with the mechanism's rate constants. Count the products and the hyperbola draws itself — and each inhibitor moves exactly the constant it should.",

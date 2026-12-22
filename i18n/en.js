@@ -1589,7 +1589,7 @@ window.i18nRegister("en", {
   methodIntegrated: "Integrated",
   methodIntegratedWhy: "The equations of motion are stepped forward in time. What you see is where they go.",
   methodSolved: "Solved",
-  methodSolvedWhy: "The governing equation is solved numerically every frame, rather than pieced together from special cases.",
+  methodSolvedWhy: "The governing equation is solved numerically, rather than pieced together from special cases.",
   methodFormula: "Closed form",
   methodFormulaWhy: "A closed-form expression is evaluated and drawn directly. Exact, but the result is stated rather than emergent.",
   methodModel: "Real data",

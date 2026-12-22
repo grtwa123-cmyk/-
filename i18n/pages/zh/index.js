@@ -70,7 +70,7 @@ window.i18nRegister("zh", {
   "methodModel": "实测数据",
   "methodModelWhy": "由实测常数搭建的三维结构 —— 是几何而非模拟。",
   "methodSolved": "数值解",
-  "methodSolvedWhy": "每一帧都对控制方程做数值求解，而不是把各个特例拼接起来。",
+  "methodSolvedWhy": "对控制方程做数值求解，而不是把各个特例拼接起来。",
   "methodVerified": "已验证",
   "methodVerifiedWhy": "自动化测试套件在每次提交时，将本页的物理与其闭式解对照检验。",
   "mmDesc": "每一个酶分子都是自己的状态机，按机理的速率常数在自由、结合与被抑制之间跳转。数一数产物，双曲线就自己画了出来 — 而每种抑制剂恰好只动它该动的那个常数。",

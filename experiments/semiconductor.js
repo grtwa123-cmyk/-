@@ -224,9 +224,10 @@
   // ── Measuring ───────────────────────────────────────────────────────────
   /*
    * A running mean that knows how good it is. It keeps between 32 and 64 blocks
-   * and doubles their length as time goes on, so sooner or later the blocks are
-   * longer than anything in the crystal remembers, and their scatter is the
-   * mean's own error.
+   * and doubles their length as time goes on. The mean's error is the scatter of
+   * the blocks, stretched by how much each one takes after the one before: the
+   * charge on the edges remembers itself for 20 ps, and blocks of 8 taken for
+   * strangers put the error at 40% of what it was.
    */
   function tally(size) {
     const t = { time: 0, sum: new Float64Array(size), len: 2, blocks: [], cur: new Float64Array(size), curT: 0 };
@@ -245,7 +246,10 @@
       const n = t.blocks.length;
       if (n < 8) return Infinity;
       const m = t.blocks.reduce((s, b) => s + b[i], 0) / n;
-      return Math.sqrt(t.blocks.reduce((s, b) => s + (b[i] - m) ** 2, 0) / (n - 1) / n);
+      let own = 0, along = 0;
+      for (let k = 0; k < n; k++) { own += (t.blocks[k][i] - m) ** 2; if (k) along += (t.blocks[k][i] - m) * (t.blocks[k - 1][i] - m); }
+      const alike = own ? Math.max(0, Math.min(0.95, along / own + 1 / n)) : 0;
+      return Math.sqrt(own / (n - 1) / n * (1 + alike) / (1 - alike));
     };
     return t;
   }
@@ -270,7 +274,7 @@
   function run(g, ms) {
     const { s, V, B, race } = g, { wide } = s, row = new Float64Array(7), t0 = performance.now();
     do {
-      for (let k = 0; k < 32; k++) {
+      for (let k = 0; k < 8; k++) {
         step(s, STEP, V, B);
         if (s.t < g.wait) continue;
         // The edges charge like a condenser through the crystal's own resistance.
@@ -337,7 +341,7 @@
   const read = () => ({ V: +input.V.value, T: +input.T.value, dope: +input.dope.value, B: +input.B.value, speed: 10 ** +input.speed.value });
   const SORTS = [0, 1, -1];               // pure, N, P
   const HOT = [280, 290, 300, 310, 320, 330, 340, 350, 360, 370];
-  const ENOUGH = 2500, A_STOP = [260, 70, 70], A_GLANCE = 60;      // ms a twin is run for: to the end, at a stop of the sweep, where nothing may move
+  const ENOUGH = 2500, A_STOP = [260, 70, 70];      // ms a twin is run for: left alone, and at a stop of the sweep
   /** Long enough, and with something to show for it: a slow machine takes longer and does not go without. */
   const ripe = (g, ms) => g.spent >= ms && g.settled && g.seen.blocks.length >= 16;
 
@@ -359,7 +363,6 @@
   function measure() {
     const c = read();
     twins = SORTS.map((d) => gauge(d * c.dope, c.T, c.V, c.B));
-    if (still()) for (const g of twins) while (!ripe(g, A_GLANCE)) run(g, 10);
   }
   function note() {
     twins.forEach((g, k) => {
@@ -370,7 +373,7 @@
   }
   /** Everything a frame has time for, shared between the twins that still have something to learn. */
   function work(ms) {
-    const todo = twins.filter((g, k) => !ripe(g, sweep ? A_STOP[k] : still() ? A_GLANCE : ENOUGH));
+    const todo = twins.filter((g, k) => !ripe(g, sweep ? A_STOP[k] : ENOUGH));
     for (const g of todo) run(g, ms / todo.length);
     note();
     if (sweep && !todo.length) {
@@ -636,7 +639,8 @@
       const span = dt * c.speed, k = Math.max(1, Math.ceil(span / STEP - 1e-6));
       for (const s of shown) { for (let i = 0; i < k; i++) step(s, span / k, c.V, c.B); follow(s, dt); }
     }
-    work(sweep ? 11 : 5);
+    // Where nothing moves the instruments may as well be read at once: ten seconds, and then all is still.
+    work(sweep || still() ? 11 : 5);
     draw();
     updateReadouts();
     if (buzz) buzz.setGain(paused ? 0 : 0.02 * Math.min(1, Math.abs(c.V) * 2));

@@ -586,11 +586,11 @@
     demo = { kind: "sweep", at: 0, home: demo ? demo.home : +input.V.value };
   }
   function endDemo() {
-    const was1 = demo;
+    const ended = demo;
     demo = null;
-    if (!was1) return;
-    if (was1.kind === "join") rebuild();
-    else { input.V.value = String(was1.home); syncLabels(); turn(was1.home); }
+    if (!ended) return;
+    if (ended.kind === "join") rebuild();
+    else { input.V.value = String(ended.home); syncLabels(); turn(ended.home); }
   }
   function playSweep(dt) {
     demo.at += dt / SWEEP_S;
@@ -762,7 +762,7 @@
       ctx.globalAlpha = 1;
     }
 
-    // Names above, the emptied layer below.
+    // Names above, the depletion layer below.
     const name = (key, side, dopKey, dopant, N) => `${i18nText(key, side)} · ${L.narrow ? sci(N) : `${i18nText(dopKey, dopant)} ${sci(N)} /cm³`}`;
     text(name("pRegion", "P-region", "dopantBoron", "boron", d.Na), x0, y - 9, HOLE, 12, "left", 600);
     text(name("nRegion", "N-region", "dopantPhosphorus", "phosphorus", d.Nd), x1, y - 9, ELECTRON, 12, "right", 600);
@@ -932,8 +932,8 @@
     }
     stroke("#6f7774", 1.4, [5, 4], () => { ctx.moveTo(x0, Y(goal)); ctx.lineTo(x1, Y(goal)); });
     trace(demo.seen.map((s) => Xt(s[0])), demo.seen.map((s) => Y(s[1])), CURVE, 2.2);
-    const last1 = demo.seen[demo.seen.length - 1];
-    if (last1) { ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(Xt(last1[0]), Y(last1[1]), 5, 0, 7); ctx.fill(); }
+    const now = demo.seen[demo.seen.length - 1];
+    if (now) { ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(Xt(now[0]), Y(now[1]), 5, 0, 7); ctx.fill(); }
   }
 
   function draw() {
@@ -985,8 +985,9 @@
     if (dt > 0 && !paused) {
       if (joining()) playJoin(dt); else if (demo) playSweep(dt);
       const dSim = dt * read().speed;
-      if (!joining()) { moveCrowd(crowd, dev, field, dSim); movePairs(dt, dSim); }
-      else if (demo.over) moveCrowd(crowd, demo.d, fieldOf(demo.d), dSim);
+      const [device, slopes] = joining() ? [demo.d, fieldOf(demo.d)] : [dev, field];
+      if (!joining()) movePairs(dt, dSim);
+      if (!joining() || demo.over) for (let left = dSim; left > 0; left -= 2e-12) moveCrowd(crowd, device, slopes, Math.min(left, 2e-12));
       // Shown where each has been over the last tenth of a second, as an open shutter would.
       const f = 1 - Math.exp(-dt / 0.11);
       for (const list of [crowd.e, crowd.h, ...pairs.map((q) => [q.e, q.h].filter(Boolean))]) {
