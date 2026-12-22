@@ -302,7 +302,7 @@
   function bias(d, V) {
     const safe = copy(d);
     for (let most = 0.1, tries = 0; d.V !== V && tries < 300; tries++) {
-      const gap = V - d.V, stride = gap < 0 && d.V < 0.2 ? 4 * most : most;
+      const gap = V - d.V, stride = gap < 0 ? 4 * most : most;
       solve(d, Infinity, Math.abs(gap) <= stride ? V : d.V + Math.sign(gap) * stride);
       if (good(d)) { adopt(safe, d); safe.V = d.V; } else { adopt(d, safe); d.V = safe.V; most /= 2; }
     }
@@ -348,11 +348,11 @@
     vbi: (d) => d.VT * Math.log(d.p0 * d.n0 / (d.ni * d.ni)),
     width: (d, V) => Math.sqrt(2 * EPS / Q * Math.max(0, book.vbi(d) - V - 2 * d.VT) * (1 / d.Na + 1 / d.Nd)),
     slope: (d) => d.VT * Math.LN10,
-    /** Shockley 1949, for a crystal this thin. */
-    J0(d) {
-      const x = book.width(d, 0), wp = HALF - x * d.Nd / (d.Na + d.Nd), wn = HALF - x * d.Na / (d.Na + d.Nd);
+    /** Shockley 1949: what diffuses across the neutral part of each side, whose far end is metal. */
+    J(d, V) {
+      const x = book.width(d, V), wp = HALF - x * d.Nd / (d.Na + d.Nd), wn = HALF - x * d.Na / (d.Na + d.Nd);
       const Dn = d.Dn[0], Dp = d.Dp[M - 1], Ln = Math.sqrt(Dn * d.tau), Lp = Math.sqrt(Dp * d.tau);
-      return Q * d.ni * d.ni * (Dn / (d.Na * Ln * Math.tanh(wp / Ln)) + Dp / (d.Nd * Lp * Math.tanh(wn / Lp)));
+      return Q * d.ni * d.ni * (Dn / (d.Na * Ln * Math.tanh(wp / Ln)) + Dp / (d.Nd * Lp * Math.tanh(wn / Lp))) * Math.expm1(V / d.VT);
     },
   };
 
@@ -386,10 +386,11 @@
     return s;
   }
   const at = (s, V) => s.pts.find((q) => Math.abs(q.V - V) < 1e-6);
-  /** The straightest decade of the forward curve: how many volts ten times the current costs. */
+  /** The steepest decade of the forward curve: how many volts ten times the current costs.
+      Not counted below 5 kT/q, where part of the rise is only the current having started at nothing. */
   function steepest(s) {
     let best = null;
-    const f = s.pts.filter((q) => q.V > 0.05 && q.J > 0);
+    const f = s.pts.filter((q) => q.V > 5 * s.d.VT && q.J > 0);
     for (let i = 0; i < f.length; i++) {
       let j = i;
       while (j < f.length && f[j].J < 10 * f[i].J) j++;
@@ -863,7 +864,7 @@
   function drawIV(d) {
     const box = L.iv, { x0, x1, narrow } = L, log = input.log.checked, V = d.V;
     const vLo = V < LO ? FAR : LO, XV = (v) => x0 + (v - vLo) / (HI - vLo) * (x1 - x0);
-    const show = lit && lit.pts.length ? lit : dark, J0 = book.J0(d), ideal = (v) => J0 * Math.expm1(v / d.VT);
+    const show = lit && lit.pts.length ? lit : dark;
     let Y, rules;
     if (log) {
       const a = -10, b = 4.2;
@@ -896,7 +897,7 @@
     if (log) {
       const vs = [];
       for (let v = vLo; v <= HI; v += 0.01) if (Math.abs(v) > 0.004) vs.push(v);
-      trace(vs.map(XV), vs.map((v) => Y(ideal(v))), "#6f7774", 1.4, [5, 4]);
+      trace(vs.map(XV), vs.map((v) => Y(book.J(d, v))), "#6f7774", 1.4, [5, 4]);
     } else stroke(LINE, 1, [], () => { ctx.moveTo(x0, Y(0)); ctx.lineTo(x1, Y(0)); });
     for (const [s, colour] of [[dark, CURVE], [lit, SUNLIT]]) {
       if (!s) continue;
@@ -1073,7 +1074,7 @@
    */
   window.__diode = {
     constants: { Q, KB, EPS, HALF, SUN, nodes: M + 1 },
-    silicon, muN, muP, book, M,
+    muN, muP, build, join, fieldOf, stray,
     set({ cold = false, ...cfg } = {}) {
       const log = { Na: 1, Nd: 1, tau: 1 };
       for (const [k, v] of Object.entries(cfg)) input[k].value = String(log[k] ? Math.log10(v) : v);
@@ -1088,7 +1089,8 @@
         Dn: [dev.Dn[0], dev.Dn[M - 1]], Dp: [dev.Dp[0], dev.Dp[M - 1]] };
     },
     sweep: () => { sweepOn(dark); if (lit) sweepOn(lit); return { dark: dark.pts, slope: steepest(dark), lit: lit && lit.pts, voc: lit && lit.voc }; },
-    join() { const seen = []; const d = join(build(read()), (t, q) => seen.push([t, q.phi[M]])); return { vbi: d.vbi, seen }; },
+    /** Put two fresh halves together and write down the step as it grows. */
+    joining() { const seen = [], d = join(build(read()), (t, q) => seen.push([t, q.phi[M]])); return { end: d.phi[M], seen }; },
     /** Leave the wires off and wait: the drop across the lit or unlit device. */
     open: () => { const d = copy(dev); solve(d, Infinity, null); return d.vbi - d.phi[M]; },
     /** The time-dependent solver on its own: hold a voltage and record the current in the wire. */
