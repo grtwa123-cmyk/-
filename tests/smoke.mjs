@@ -26,6 +26,7 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import vm from "node:vm";
 
 const root = path.resolve(import.meta.dirname, "..");
 const results = [];
@@ -139,19 +140,26 @@ check("and no hub carries a card the catalogue does not",
 }
 
 // ── i18n parity ───────────────────────────────────────────────────────────
-// Each dictionary is a call to window.i18nRegister, so they are read as
-// source rather than imported. Parity is what lets the runtime drop
-// cross-language fallback: if this check goes, missing keys go silent.
+// Parity is what lets the runtime drop cross-language fallback: if this check
+// goes, missing keys go silent. Each dictionary is a call to
+// window.i18nRegister, so each is run with one of our own. They used to be
+// searched for keys at the start of a line, which passed over the seven that
+// share a line with another, and those were held to nothing.
 const LANGS = ["en", "ko", "zh"];
-const dict = {};
+const dict = {}, twice = [];
 const presentLangs = [];
 for (const lang of LANGS) {
   const file = path.join(root, "i18n", `${lang}.js`);
   if (!fs.existsSync(file)) continue;
   presentLangs.push(lang);
-  dict[lang] = new Set(
-    [...fs.readFileSync(file, "utf8")
-      .matchAll(/^\s{2}([A-Za-z_][A-Za-z0-9_]*):/gm)].map((m) => m[1]));
+  const src = fs.readFileSync(file, "utf8");
+  vm.runInNewContext(src, { window: { i18nRegister: (l, d) => { dict[l] = new Set(Object.keys(d)); } } });
+  // The later of two silently wins, and an edit to the other does nothing.
+  const seen = new Set();
+  for (const [, k] of src.matchAll(/^\s{2}([A-Za-z_][A-Za-z0-9_]*):/gm)) {
+    if (seen.has(k)) twice.push(`${lang}.${k}`);
+    seen.add(k);
+  }
 }
 
 check("all three language dictionaries are present", presentLangs.length === 3,
@@ -164,6 +172,7 @@ for (const lang of ["ko", "zh"]) {
 }
 check(`en/ko/zh key sets are identical (${dict.en?.size ?? 0} keys)`,
   drift.length === 0, drift.slice(0, 5).join("; "));
+check("and no key is written twice in the same one", twice.length === 0, twice.slice(0, 5).join(", "));
 
 const missingTitles = EXPERIMENTS.filter((e) => !dict.en.has(e.titleKey));
 check("every catalogue title key is defined",
@@ -222,6 +231,26 @@ check("every experiment is linked from its category hub",
       wrong.length === 0,
       `${wrong.join(", ")} — catalogue has ${EXPERIMENTS.length}`
       + " — run node tools/build-seo.mjs");
+  }
+
+  // The README's own tables. Its headings carried generated counts, so they
+  // said twenty-one, twelve and ten while the tables under them were seven
+  // experiments short. Each row links to its page, and under each subject the
+  // links have to be that subject's experiments: all of them and no others.
+  {
+    const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+    const wrong = [];
+    for (const cat of Object.keys(hubs)) {
+      const from = readme.indexOf(`### ${cat} (`);
+      const table = readme.slice(from, readme.indexOf("\n\n", readme.indexOf("| --- |", from)));
+      const there = [...table.matchAll(/^\| \[\*\*.+?\*\*\]\(\S+?\/(experiments\/\w+\.html)\)/gm)].map((m) => m[1]);
+      const want = EXPERIMENTS.filter((e) => e.cat === cat).map((e) => e.url);
+      for (const u of want) if (!there.includes(u)) wrong.push(`${cat} lacks ${u}`);
+      for (const u of there) if (!want.includes(u)) wrong.push(`${cat} has ${u}`);
+      if (there.length !== new Set(there).size) wrong.push(`${cat} lists one twice`);
+    }
+    check("the README's tables list every experiment, each under its own subject",
+      wrong.length === 0, wrong.slice(0, 6).join(", "));
   }
 
   // Second: the card image. That one is worse than the rest, because a number

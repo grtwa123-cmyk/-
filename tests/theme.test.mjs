@@ -423,6 +423,27 @@ const CONTRAST = `
       `${JSON.stringify(PLATE)} vs ${JSON.stringify(inCss)}`);
 }
 
+// ── The dark palette, written twice ──────────────────────────────────
+{
+  // Once for theme.js, which stamps the mode on <html>, and once inside a
+  // media query for a reader whose scripts never ran. CSS has no way to say
+  // the two are the same thing, so nothing but this says when they are not.
+  const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const media = css.slice(css.indexOf("@media (prefers-color-scheme: dark)"));
+  const tokens = (from, sel) => {
+    const at = from.indexOf(sel);
+    if (at < 0) return null;
+    const body = from.slice(at + sel.length).match(/\{([^}]*)\}/)[1];
+    return JSON.stringify([...body.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]).sort());
+  };
+  const differ = ["", ' body[data-theme="chemistry"]', ' body[data-theme="biology"]'].filter((sub) => {
+    const a = tokens(css, `:root[data-theme-mode="dark"]${sub} `), b = tokens(media, `:root:not([data-theme-mode])${sub} `);
+    return !a || a !== b;
+  });
+  chk("the dark palette is the same with scripts and without them",
+      differ.length === 0, differ.map((d) => d || "the base colours").join(", "));
+}
+
 // ── The toggle speaks the page's language ────────────────────────────
 {
   const ctx = await browser.newContext();

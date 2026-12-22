@@ -1,5 +1,5 @@
 /*
- * One stylesheet for the hubs, the experiments and the two error pages.
+ * One stylesheet for every page on the site.
  *
  * The page is quiet on purpose. Surfaces are flat, edges are hairlines, and
  * the only colour outside a simulation is the subject's own: blue for
@@ -8,9 +8,8 @@
  * blurs to compete with it.
  *
  * Every colour below is a token, and every token has a light and a dark
- * value. The landing page carries the same values in assets/index/index.css
- * because it loads nothing it does not need; tests/theme.test.mjs holds the
- * two files to each other.
+ * value. The landing page links this file like every other page;
+ * assets/index/index.css has only the wall and the table.
  */
 
 /*
