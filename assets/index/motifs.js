@@ -622,3 +622,14 @@ export function drawMotif(ctx, kind, cx, cy, s, ink = "#ffffff") {
   figure(pen(ctx), ctx);
   ctx.restore();
 }
+
+/** Fit a figure to a canvas already laid out on the page, at its own pixels. */
+export function drawPlate(canvas, kind) {
+  const box = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(box.width * dpr);
+  canvas.height = Math.round(box.height * dpr);
+  // Three units by two, with a margin of the figure's own around it.
+  drawMotif(canvas.getContext("2d"), kind, canvas.width / 2, canvas.height / 2,
+    Math.min(canvas.width / 3.7, canvas.height / 2.7));
+}

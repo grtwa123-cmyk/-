@@ -8,20 +8,9 @@
  * it never runs, the plate is a flat colour and nothing is missing.
  */
 import { EXPERIMENTS } from "./experiments.js";
-import { drawMotif } from "./motifs.js";
+import { drawPlate } from "./motifs.js";
 
 const byUrl = new Map(EXPERIMENTS.map((e) => [e.url, e]));
-
-function draw(canvas, motif) {
-  const box = canvas.getBoundingClientRect();
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = Math.round(box.width * dpr);
-  canvas.height = Math.round(box.height * dpr);
-  const ctx = canvas.getContext("2d");
-  // The figure spans three units by two, with a margin of its own around it.
-  const s = Math.min(canvas.width / 3.7, canvas.height / 2.7);
-  drawMotif(ctx, motif, canvas.width / 2, canvas.height / 2, s);
-}
 
 const plates = [];
 for (const card of document.querySelectorAll(".card[href]")) {
@@ -34,7 +23,7 @@ for (const card of document.querySelectorAll(".card[href]")) {
   plates.push([canvas, exp.motif]);
 }
 
-const paint = () => { for (const [canvas, motif] of plates) draw(canvas, motif); };
+const paint = () => { for (const [canvas, motif] of plates) drawPlate(canvas, motif); };
 paint();
 // The plate changes size at the phone breakpoint, and the pixel ratio changes
 // when a window moves between displays or the page is zoomed.

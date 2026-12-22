@@ -249,6 +249,10 @@
       "waveTitle"
     ],
     "index": [
+      "ariaExperiments",
+      "ariaLanguage",
+      "ariaSubjects",
+      "ariaView",
       "atomDesc",
       "atomTitle",
       "bhDesc",
@@ -365,13 +369,14 @@
       "tvAll",
       "tvColCategory",
       "tvColExperiment",
-      "tvColTopics",
+      "tvColMethod",
       "tvFilterLabel",
-      "tvIntro",
+      "tvHeading",
       "tvPrinciple",
       "uiTable",
       "uiWall",
       "uiWallUnavailable",
+      "wallLoading",
       "waveDesc",
       "waveTitle"
     ],

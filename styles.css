@@ -198,6 +198,8 @@ sub, sup { font-size: 0.74em; line-height: 0; }
 
 h1, h2, h3 { line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
 
+p { text-wrap: pretty; }
+
 ::selection { background: var(--accent-soft); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -317,6 +319,13 @@ h1, h2, h3 { line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
 .lang-btn:hover { color: var(--text); background: var(--sunken); }
 
 .lang-btn.active { color: var(--text); font-weight: 650; }
+
+/* The one Hangul label on an English or a Chinese page. In Pretendard its
+   three syllables would fetch the 400 KB half of the font that those readers
+   never otherwise need; every system has a face that can write them. */
+:root:not(:lang(ko)) .lang-btn[data-lang="ko"] {
+  font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
 
 .theme-icon { display: block; width: 1rem; height: 1rem; }
 .theme-icon svg { display: block; width: 100%; height: 100%; }

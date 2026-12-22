@@ -1,945 +1,240 @@
 /*
- * Curved-index page styles — Liquid Glass HUD.
+ * The landing page: the wall, and the table that is the other way in.
  *
- * Only what is unique to the wall lives here. Every interactive HUD
- * surface (clock, links, hint, language switcher, cursor badge, loader)
- * is a translucent pane that samples the WebGL scene through
- * backdrop-filter, gets an inset specular highlight, and floats on a
- * soft layered shadow — the same Liquid Glass language used on the
- * hub / experiment pages.
+ * Tokens, type, the bar at the top and the focus ring come from styles.css,
+ * which the next page a reader opens needs anyway. This file used to carry
+ * its own copy of all of them, in other colours.
  */
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ── The wall ────────────────────────────────────────────────────────
+   Three bands: the bar, the scene, one line of instruction. The scene has
+   the middle band to itself. It used to have the window, with the bar, the
+   hint and two sets of buttons floating over the cards. */
 
-/*
- * Pretendard (SIL Open Font License 1.1) — assets/fonts/OFL.txt.
- *
- * Self-hosted rather than pulled from a CDN, and subset by
- * tools/build-font.py to KS X 1001 plus the symbols the pages use. The old
- * stack resolved to a different Korean face on every platform, each with its
- * own advance widths; the wall wraps card titles by measuring them into a
- * canvas, so "different widths" meant a different number of lines depending
- * on the machine. Pinning the face pins the metrics.
- *
- * Pretendard carries no CJK ideographs, so Chinese still falls through to the
- * system faces further down --font-ui.
- *
- * Two files split along the Hangul blocks and declared by unicode-range, so a
- * reader who never renders a Hangul character never fetches the 400 KB half —
- * see the fuller note in styles.css. The wall is the one place that needs
- * care: canvas text does not count as usage, so card-texture.js primes both
- * faces with "가A" before its first paint.
- */
-@font-face {
-  font-family: "Pretendard Variable";
-  font-weight: 45 920;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/PretendardVariable.latin.woff2") format("woff2-variations");
-  unicode-range: U+0-10FF, U+1200-312F, U+3190-A95F, U+A980-ABFF, U+D800-10FFFF;
-}
-@font-face {
-  font-family: "Pretendard Variable";
-  font-weight: 45 920;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/PretendardVariable.hangul.woff2") format("woff2-variations");
-  unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;
-}
+html, body { height: 100%; }
 
-:root {
-  --font-ui: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans SC", "PingFang SC",
-    "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
-
-  /* The landing page carries its own two-colour palette rather than importing
-     styles.css. --page is also what the WebGL renderer clears and fogs to, so
-     the wall fades into the page instead of into a colour of its own — see the
-     themechange handler in main.js. */
-  --page: #08080d;
-  --page-deep: #04060d;
-  --ink: #f3f1ea;
-  --ink-dim: rgba(243, 241, 234, 0.62);
-  --ink-2: #d9d6cc;
-  --ink-3: #b9b8c0;
-  --ink-4: #86858f;
-  /* --ink-5 is the count badge on the legend and nothing else. It sits on
-     --fill-2, not on the page, and at #6f6e78 that came to 3.47:1 against
-     WCAG AA's 4.5 for text this size. #8a8994 is 5.06:1 on the same ground.
-     The light value below had the same problem — 3.53:1 — for the same
-     reason: both were picked against the page rather than against the pill
-     they are actually drawn in. */
-  --ink-5: #8a8994;
-  --on-ink: #0a0a0d;
-  --hair: rgba(255, 255, 255, 0.10);
-  --hair-strong: rgba(255, 255, 255, 0.18);
-  --fill-1: rgba(255, 255, 255, 0.04);
-  --fill-2: rgba(255, 255, 255, 0.07);
-  --fill-3: rgba(255, 255, 255, 0.09);
-  --pill-glow: 0 4px 12px rgba(255, 255, 255, 0.18);
-  --pill-spec: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  --vignette-0: rgba(8, 8, 13, 0);
-  --vignette-1: rgba(8, 8, 13, 0.5);
-  --vignette-2: rgba(8, 8, 13, 0.92);
-
-  /* One hue per category, used by both the filter buttons and the row chips.
-     The light theme keeps the hue and takes the lightness the other way —
-     these are text colours as well as fills, and a tint chosen against a
-     near-black page is unreadable on a near-white one. */
-  --cat-physics: #8cbaff;
-  --cat-chemistry: #c47bff;
-  --cat-biology: #e58fff;
-}
-
-:root[data-theme-mode="light"] {
-  --page: #eef1f8;
-  --page-deep: #e2e7f3;
-  --ink: #14182a;
-  --ink-dim: rgba(20, 24, 42, 0.62);
-  --ink-2: #2b3149;
-  --ink-3: #4a5270;
-  /* Deep enough to be read, not just seen: at #646d8c the table's row numbers
-     and filter counts came in at 4.2:1 against the page, under WCAG AA's 4.5
-     for body-sized text. tests/theme.test.mjs computes that ratio. */
-  --ink-4: #5b6480;
-  --ink-5: #545c78;
-  --on-ink: #f4f6fc;
-  --hair: rgba(18, 24, 46, 0.12);
-  --hair-strong: rgba(18, 24, 46, 0.20);
-  --fill-1: rgba(18, 24, 46, 0.035);
-  --fill-2: rgba(18, 24, 46, 0.06);
-  --fill-3: rgba(18, 24, 46, 0.085);
-  --pill-glow: 0 4px 12px rgba(24, 34, 66, 0.18);
-  --pill-spec: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  --vignette-0: rgba(238, 241, 248, 0);
-  --vignette-1: rgba(238, 241, 248, 0.55);
-  --vignette-2: rgba(238, 241, 248, 0.94);
-
-  --cat-physics: #1f56c4;
-  --cat-chemistry: #7b2fc4;
-  --cat-biology: #a3199f;
-}
-
-html, body {
-  height: 100%;
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
   overflow: hidden;
-  background: var(--page);
-  color: var(--ink);
-  font-family: var(--font-ui);
+  overscroll-behavior: none;
 }
 
-body { cursor: none; }
-@media (pointer: coarse) { body { cursor: auto; } }
+.site-bar { grid-row: 1; }
+h1.site-name { margin: 0; font-size: 1rem; line-height: inherit; }
 
-#scene { position: fixed; inset: 0; touch-action: none; }
-canvas { display: block; }
-
-.vignette {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  /* Darkens the edges of the wall on a dark page; on a light one it has to
-     lighten them instead, or the corners go muddy. Both are the page colour
-     at increasing opacity, so the wall always fades into the page. */
-  background: radial-gradient(
-    120% 120% at 50% 50%,
-    var(--vignette-0) 45%,
-    var(--vignette-1) 82%,
-    var(--vignette-2) 100%
-  );
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* ── Liquid Glass tokens (page-local copies, so the HUD doesn't need
-   to depend on styles.css being loaded) ──────────────────────────── */
-:root {
-  --glass-tint: rgba(255, 255, 255, 0.04);
-  --glass-tint-2: rgba(255, 255, 255, 0.08);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.12);
-  --glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.24),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.03);
-  --glass-spec-soft: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --glass-shadow-soft: 0 10px 26px rgba(0, 0, 0, 0.40);
-}
-
-:root[data-theme-mode="light"] {
-  --glass-tint: rgba(255, 255, 255, 0.58);
-  --glass-tint-2: rgba(255, 255, 255, 0.80);
-  --glass-border: 1px solid rgba(18, 24, 46, 0.12);
-  --glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.85),
-                inset 0 -1px 0 rgba(18, 24, 46, 0.04);
-  --glass-spec-soft: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  --glass-shadow-soft: 0 10px 24px rgba(24, 34, 66, 0.12);
-}
-
-/* ── Top bar ─────────────────────────────────────────────────────── */
-
-.topbar {
-  position: fixed;
-  z-index: 5;
-  inset: 0 0 auto 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 18px 24px;
-  pointer-events: none;
-  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
-}
-
-.topbar .col { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-
-/* The brand mark stays as plain editorial text (no chrome), so the
-   wall feels like the hero. */
-.mark { font-size: 13px; font-weight: 700; letter-spacing: 0.22em; color: var(--ink); }
-/* #8a8a93 here was a dark-theme grey nailed down on a ground that flips:
-   5.84:1 on the dark page and 3.03:1 on the light one. --ink-4 is 5.49 / 5.19. */
-.sub  { font-size: 9px; color: var(--ink-4); letter-spacing: 0.24em; text-transform: uppercase; }
-
-/* Tagline gets a faint glass strip — readable above busy parts of the
-   scene without competing with the brand. */
-.tagline {
-  max-width: 320px;
-  font-size: 10.5px;
-  line-height: 1.7;
-  color: var(--ink-2);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 9px 14px;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(20px) saturate(1.55);
-  backdrop-filter: blur(20px) saturate(1.55);
-  border: var(--glass-border);
-  border-radius: 14px;
-  box-shadow: var(--glass-spec-soft);
-  pointer-events: auto;
-}
-
-.topbar .right { align-items: flex-end; text-align: right; pointer-events: auto; gap: 10px; }
-
-.clock {
-  font-size: 9px;
-  color: var(--ink-3);
-  letter-spacing: 0.18em;
-  line-height: 1.8;
-  padding: 7px 12px;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(20px) saturate(1.55);
-  backdrop-filter: blur(20px) saturate(1.55);
-  border: var(--glass-border);
-  border-radius: 12px;
-  box-shadow: var(--glass-spec-soft);
-}
-
-.clock b { color: var(--ink); font-weight: 700; }
-
-.links {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(22px) saturate(1.55);
-  backdrop-filter: blur(22px) saturate(1.55);
-  border: var(--glass-border);
-  border-radius: 999px;
-  box-shadow: var(--glass-spec), var(--glass-shadow-soft);
-}
-
-.links a {
-  color: var(--ink-3);
-  text-decoration: none;
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  padding: 6px 11px;
-  border-radius: 999px;
-  transition: color 0.2s, background 0.2s;
-}
-
-.links a:hover,
-.links a:focus-visible {
-  color: var(--ink);
-  background: var(--glass-tint-2);
-  outline: none;
-}
-
-/* ── Bottom hint ─────────────────────────────────────────────────── */
+#scene { grid-row: 2; position: relative; touch-action: none; }
+/* Sized by the renderer, and out of the flow so that it never holds the band
+   open at its last size when the window gets smaller. */
+#scene canvas { position: absolute; inset: 0; height: auto; background: none; }
 
 .hint {
-  position: fixed;
-  z-index: 5;
-  left: 50%;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  font-family: ui-monospace, monospace;
-  font-size: 10px;
-  color: var(--ink-2);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  padding: 10px 18px;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(22px) saturate(1.55);
-  backdrop-filter: blur(22px) saturate(1.55);
-  border: var(--glass-border);
-  border-radius: 999px;
-  box-shadow: var(--glass-spec), var(--glass-shadow-soft);
-  transition: opacity 0.5s;
+  grid-row: 3;
+  margin: 0;
+  padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
   text-align: center;
-  pointer-events: none;
 }
 
-/* ── Language switcher ───────────────────────────────────────────── */
-
-/* assets/theme.js wraps the language group in .chrome-row and puts the theme
-   button beside it. On this page the group was fixed to the corner, so the row
-   takes the fixed position over and the group goes back to flowing inside it —
-   otherwise the button would land wherever the wrapper happened to sit, which
-   on a page whose body is all fixed HUD is the top-left corner. */
-.chrome-row {
-  position: fixed;
-  z-index: 5;
-  right: 24px;
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  gap: 10px;
+#loader {
+  grid-row: 2;
+  grid-column: 1;
+  place-self: center;
+  margin: 0;
+  color: var(--muted);
 }
-
-.chrome-row .lang-switch { position: static; right: auto; bottom: auto; }
-
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  color: var(--ink-3);
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(22px) saturate(1.55);
-  backdrop-filter: blur(22px) saturate(1.55);
-  border: var(--glass-border);
-  box-shadow: var(--glass-spec), var(--glass-shadow-soft);
-  transition: color 0.2s ease, background 0.2s ease;
-}
-
-.theme-btn:hover { color: var(--ink); background: var(--glass-tint-2); }
-.theme-btn:focus-visible { color: var(--ink); outline: 2px solid var(--ink); outline-offset: 2px; }
-.theme-icon { font-size: 13px; line-height: 1; }
-
-@media (max-width: 620px) {
-  .theme-label { display: none; }
-  .theme-btn { padding: 8px 11px; }
-}
-
-.lang-switch {
-  position: fixed;
-  z-index: 5;
-  right: 24px;
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(22px) saturate(1.55);
-  backdrop-filter: blur(22px) saturate(1.55);
-  border: var(--glass-border);
-  border-radius: 999px;
-  box-shadow: var(--glass-spec), var(--glass-shadow-soft);
-}
-
-.lang-btn {
-  background: transparent;
-  color: var(--ink-3);
-  border: none;
-  border-radius: 999px;
-  padding: 7px 13px;
-  font-family: ui-monospace, monospace;
-  font-size: 10px;
-  cursor: pointer;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  transition: background 0.2s, color 0.2s;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.lang-btn:hover { color: var(--ink); background: var(--glass-tint-2); }
-
-.lang-btn:focus-visible {
-  color: var(--ink);
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.lang-btn.active {
-  background: linear-gradient(180deg, #ffffff 0%, #e6e3d8 100%);
-  color: var(--on-ink);
-  box-shadow: var(--pill-spec), var(--pill-glow);
-}
-
-/* ── Custom cursor — glass disc when hot ──────────────────────────── */
-
-.cursor {
-  position: fixed;
-  z-index: 30;
-  top: 0; left: 0;
-  width: 30px; height: 30px;
-  border: 1px solid var(--hair-strong);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  mix-blend-mode: difference;
-  transition: width 0.25s, height 0.25s, background 0.25s, border-color 0.25s,
-              backdrop-filter 0.25s, box-shadow 0.25s, mix-blend-mode 0.25s;
-  will-change: transform;
-}
-
-.cursor.hot {
-  width: 78px; height: 78px;
-  background: var(--fill-3);
-  border-color: var(--hair-strong);
-  -webkit-backdrop-filter: blur(14px) saturate(1.6);
-  backdrop-filter: blur(14px) saturate(1.6);
-  box-shadow: var(--glass-spec), 0 12px 28px rgba(0, 0, 0, 0.40);
-  mix-blend-mode: normal;
-}
-
-.cursor .lbl {
-  position: absolute;
-  inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-family: ui-monospace, monospace;
-  font-size: 9.5px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--ink);
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-
-.cursor.hot .lbl { opacity: 1; }
-
-@media (pointer: coarse) { .cursor { display: none; } }
+#loader.gone { display: none; }
 
 .nav-fade {
   position: fixed;
   inset: 0;
-  z-index: 35;
-  background: var(--page-deep);
+  z-index: 10;
+  background: var(--bg);
   opacity: 0;
   pointer-events: none;
 }
 
-/* ── Loader — glass card centered ────────────────────────────────── */
-
-#loader {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  background: radial-gradient(60% 50% at 50% 50%, rgba(110, 168, 255, 0.08) 0%, transparent 70%), var(--page);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 18px;
-  transition: opacity 0.8s;
-}
-
-#loader.gone { opacity: 0; pointer-events: none; }
-
-#loader > * {
-  padding: 14px 28px;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(24px) saturate(1.55);
-  backdrop-filter: blur(24px) saturate(1.55);
-  border: var(--glass-border);
-  border-radius: 18px;
-  box-shadow: var(--glass-spec), var(--glass-shadow-soft);
-}
-
-#loader .num {
-  font-family: ui-monospace, monospace;
-  font-size: 42px;
-  font-weight: 300;
-  letter-spacing: 0.04em;
-}
-
-#loader .cap {
-  font-family: ui-monospace, monospace;
-  font-size: 10px;
-  color: var(--ink-3);
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-}
-
-/* ── Narrow viewport ─────────────────────────────────────────────── */
-
-@media (max-width: 720px) {
-  .topbar { padding: 14px 16px; gap: 10px; }
-  .tagline { display: none; }
-  .clock   { display: none; }
-  .mark { font-size: 12px; letter-spacing: 0.18em; }
-  .sub  { font-size: 8px; }
-  .links { margin-top: 0; }
-  .hint {
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    bottom: calc(64px + env(safe-area-inset-bottom));
-    white-space: nowrap;
-    padding: 8px 14px;
-  }
-  .lang-switch {
-    bottom: calc(18px + env(safe-area-inset-bottom));
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-  }
-  .lang-btn { padding: 8px 13px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #loader, .cursor, .hint, .lang-btn, .links a { transition: none; }
-}
-
-/* Fallback for browsers without backdrop-filter — bump background
-   opacity so chrome stays legible. */
-@supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
-  .tagline, .clock, .links, .hint, .lang-switch, .cursor.hot, #loader > * {
-    background: rgba(20, 20, 28, 0.85);
-  }
-}
-
-/* ── View switcher + plain view ───────────────────────────────────────
-   The wall is the front door; the table is the other way in. Everything
-   below is deliberately flat — no backdrop-filter, no glass, no custom
-   cursor — because the point of the plain view is that it costs nothing
-   to render and nothing to read. */
-
+/* Wall or table: one choice of two, joined at the edge. */
 .ui-switch {
-  position: fixed;
-  z-index: 6;
-  left: 24px;
-  bottom: calc(18px + env(safe-area-inset-bottom));
   display: flex;
-  gap: 4px;
-  padding: 4px;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(22px) saturate(1.55);
-  backdrop-filter: blur(22px) saturate(1.55);
-  border: var(--glass-border);
-  border-radius: 999px;
-  box-shadow: var(--glass-spec), var(--glass-shadow-soft);
+  margin-left: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
 }
+
+.ui-switch ~ .chrome-row,
+.ui-switch ~ .lang-switch { margin-left: 0; }
 
 .ui-btn {
-  background: transparent;
-  color: var(--ink-3);
-  border: none;
-  border-radius: 999px;
-  padding: 7px 13px;
-  font-family: ui-monospace, monospace;
-  font-size: 10px;
-  cursor: pointer;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-  transition: background 0.2s, color 0.2s;
-  -webkit-tap-highlight-color: transparent;
+  padding: 0.28rem 0.8rem;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+.ui-btn:hover { background: none; color: var(--text); }
+.ui-btn.active { background: var(--accent-soft); color: var(--text); font-weight: 650; }
+
+@media (max-width: 760px) {
+  .hub-tabs { width: auto; }
+  .ui-switch { order: 4; align-self: center; margin-bottom: 0.35rem; }
+  .ui-switch ~ .chrome-row { margin-left: auto; }
+  .ui-btn { min-height: 2.1rem; }
 }
 
-.ui-btn:hover { color: var(--ink); background: var(--glass-tint-2); }
-.ui-btn:focus-visible { color: var(--ink); outline: 2px solid var(--ink); outline-offset: 2px; }
-.ui-btn.active {
-  background: linear-gradient(180deg, #ffffff 0%, #e6e3d8 100%);
-  color: var(--on-ink);
-  box-shadow: var(--pill-spec), var(--pill-glow);
+/* ── The links behind the wall ───────────────────────────────────────── */
+
+.wall-links {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* The selected pill is a bright chip meant to stand out against a dark wall.
-   On a light page it was a white chip carrying --on-ink text, which in light
-   mode is also near-white: 1.05:1, a label that is simply not there. Light
-   mode inverts the pair — the ink becomes the chip, the page becomes the
-   label. Both switchers, because both had it. */
-:root[data-theme-mode="light"] .lang-btn.active,
-:root[data-theme-mode="light"] .ui-btn.active {
-  background: linear-gradient(180deg, #333a55 0%, #1b2036 100%);
-  color: #f4f6fc;
-}
+/* With no script the links are the page. */
+body.plain { display: block; overflow: auto; }
+.plain #scene,
+.plain #loader,
+.plain .hint,
+.plain .ui-switch,
+.plain .site-bar-in > .lang-switch { display: none; }
 
-/* In the plain view the page scrolls, the pointer is a pointer, and the
-   wall's decoration gets out of the way. */
-body.ui-table { cursor: auto; overflow: auto; }
-body.ui-table .vignette,
-body.ui-table .cursor,
-body.ui-table .hint,
-body.ui-table .nav-fade,
-body.ui-table .clock,
-body.ui-table .tagline { display: none !important; }
-/* The bar joins the flow instead of floating over the scene, so the page
-   below it no longer needs to leave room for a fixed header. */
-body.ui-table .topbar { position: static; background: none; }
-body.ui-table .table-view { padding-top: 28px; }
+.plain .wall-links {
+  position: static;
+  width: auto;
+  max-width: var(--max-width);
+  height: auto;
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 4rem;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+.plain .wall-links ul { columns: 18rem 3; column-gap: 2.5rem; margin: 0; padding: 0; list-style: none; }
+.plain .wall-links li { break-inside: avoid; padding: 0.4rem 0; }
+.plain .wall-links a { color: var(--accent); }
+
+/* ── The table ───────────────────────────────────────────────────────── */
+
+body.ui-table { display: block; overflow: visible; }
+.ui-table .hint,
+.ui-table #loader { display: none; }
 
 .ui-note {
-  position: fixed;
-  z-index: 6;
-  left: 50%;
-  bottom: calc(70px + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
+  max-width: calc(var(--max-width) - 2 * var(--gutter));
+  margin: 1.5rem auto 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.tv-head h2 {
   margin: 0;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: rgba(60, 30, 30, 0.9);
-  border: 1px solid rgba(255, 140, 160, 0.35);
-  color: #ffd7dd;
-  font-size: 12px;
-  white-space: nowrap;
-  max-width: 92vw;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: clamp(1.6rem, 1.25rem + 1.55vw, 2.2rem);
+  letter-spacing: -0.025em;
 }
+.tv-head p { max-width: 46rem; margin: 0.7rem 0 0; color: var(--muted); }
 
-.table-view {
-  position: relative;
-  z-index: 4;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 96px 24px calc(96px + env(safe-area-inset-bottom));
-}
-
-.tv-head h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.01em; }
-.tv-head p  { margin-top: 8px; color: var(--ink-3); font-size: 0.95rem; }
-/* The one paragraph that says what the badges are for. Held narrower than the
-   table so it reads as prose rather than as another row of data. */
-.tv-principle { max-width: 62ch; color: var(--ink-4); }
-
-/* ── Method legend ───────────────────────────────────────────────────
-   The badges used to explain themselves in a title tooltip, which is no
-   explanation at all on a touchscreen. Two columns on a wide page, stacked on
-   a narrow one; the term keeps its marker so the shape ties back to the row. */
-.tv-legend { margin: 28px 0 8px; padding-top: 20px; border-top: 1px solid var(--hair); }
-.tv-legend h2 {
-  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--ink-4);
-  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
-}
-.tv-legend dl {
-  margin-top: 14px;
-  display: grid; grid-template-columns: max-content 1fr;
-  gap: 10px 18px; align-items: baseline;
-}
-.tv-legend dt {
-  display: flex; align-items: center; gap: 0.4rem;
-  font-size: 0.82rem; font-weight: 600; color: var(--ink-2); white-space: nowrap;
-}
-.tv-legend dd { font-size: 0.85rem; line-height: 1.55; color: var(--ink-4); }
-/* The count comes from the catalogue, so it is data rather than label. */
-.tv-legend-n {
-  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
-  font-size: 0.7rem; font-variant-numeric: tabular-nums;
-  color: var(--ink-5); background: var(--fill-2);
-  border-radius: 999px; padding: 0.05rem 0.4rem;
-}
-/* Verified is a separate claim from the six methods, and reads as one. */
-.tv-legend-verified { color: var(--cat-biology); }
-@media (max-width: 640px) {
-  .tv-legend dl { grid-template-columns: 1fr; gap: 4px 0; }
-  .tv-legend dd { margin-bottom: 10px; }
-}
-
-.tv-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 18px; }
-
-/* Each filter takes the colour of the category it selects, so the button that
-   isolates a category and the chips in the rows it leaves behind are the same
-   colour. Matched case-insensitively with [i]: data-cat is capitalised
-   because tests/view-switcher.test.mjs clicks it by that exact value, and
-   lowercasing it here would be a stylesheet quietly deciding the markup. */
-.tv-filter[data-cat="physics" i]   { --cat: var(--cat-physics); }
-.tv-filter[data-cat="chemistry" i] { --cat: var(--cat-chemistry); }
-.tv-filter[data-cat="biology" i]   { --cat: var(--cat-biology); }
+.tv-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.6rem 0 0.9rem; }
 
 .tv-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--hair);
-  background: var(--fill-1);
-  color: var(--ink-3);
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  padding: 0.42rem 0.85rem;
+  border-color: var(--line-strong);
+  background: none;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
-.tv-filter small {
-  font-family: ui-monospace, monospace;
-  font-size: 0.72rem;
-  color: var(--ink-4);
-  font-variant-numeric: tabular-nums;
-}
-.tv-filter:hover {
-  background: color-mix(in srgb, var(--cat, var(--ink)) 14%, var(--fill-1));
-  border-color: color-mix(in srgb, var(--cat, var(--ink)) 34%, transparent);
-  color: var(--ink);
-}
-.tv-filter:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-/* "All" has no category, so it falls back to the plain ink pill it always was. */
-.tv-filter.active {
-  background: var(--cat, var(--ink));
-  border-color: var(--cat, var(--ink));
-  color: var(--page);
-}
-.tv-filter.active small { color: color-mix(in srgb, var(--page) 72%, transparent); }
+.tv-filter small { color: var(--muted); font-size: 0.86em; font-weight: 400; font-variant-numeric: tabular-nums; }
+.tv-filter:hover { background: var(--sunken); }
+.tv-filter.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 650; }
 
-.tv-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.tv-table { width: 100%; border-collapse: collapse; }
 
 .tv-table th {
+  padding: 0.5rem 1.5rem 0.5rem 0;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 500;
   text-align: left;
-  padding: 10px 12px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-4);
-  border-bottom: 1px solid var(--hair-strong);
-  white-space: nowrap;
 }
 
 .tv-table td {
-  padding: 14px 12px;
-  border-bottom: 1px solid var(--hair);
+  padding: 1rem 1.5rem 1.05rem 0;
+  border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 
-/* Each row carries its experiment's own two catalogue colours as --row-a (the
-   accent) and --row-b (the deep base), set in table-view.js. They are spent
-   three ways: a rail down the left edge, a wash under the row on hover, and
-   the title tinted toward the accent — but only mixed with the ink, never
-   replaced by it, or a row whose accent happens to be #ffe14a would hand the
-   reader yellow text on a white page. */
-.tv-table tbody tr { cursor: pointer; transition: background 0.16s ease; }
-.tv-table tbody tr:hover,
-.tv-table tbody tr:focus-within {
-  background: linear-gradient(90deg,
-    color-mix(in srgb, var(--row-a, var(--ink)) 15%, transparent),
-    color-mix(in srgb, var(--row-a, var(--ink)) 5%, transparent) 55%,
-    transparent);
-}
+.tv-table th:last-child,
+.tv-table td:last-child { padding-right: 0; }
 
-.tv-num {
-  position: relative;
-  width: 3.6rem;
-  padding-left: 20px;
-  font-family: ui-monospace, monospace;
-  font-size: 0.8rem;
-  color: var(--ink-4);
-  font-variant-numeric: tabular-nums;
-}
-.tv-num::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 13px;
-  bottom: 13px;
-  width: 3px;
-  border-radius: 2px;
-  background: linear-gradient(180deg,
-    var(--row-a, var(--hair-strong)),
-    color-mix(in srgb, var(--row-b, var(--hair)) 55%, var(--row-a, transparent)));
-  opacity: 0.72;
-  transition: width 0.16s ease, opacity 0.16s ease, top 0.16s ease, bottom 0.16s ease;
-}
-.tv-table thead .tv-num::before { content: none; }
-.tv-table tbody tr:hover .tv-num::before,
-.tv-table tbody tr:focus-within .tv-num::before {
-  width: 5px;
-  opacity: 1;
-  top: 7px;
-  bottom: 7px;
-}
-.tv-table tbody tr:hover .tv-num { color: var(--ink-3); }
+.tv-table tbody tr { cursor: pointer; }
 
-.tv-link {
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 1.02rem;
-  letter-spacing: -0.005em;
-}
+.tv-exp { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); column-gap: 1.15rem; }
+.tv-plate { width: 5.6rem; height: 4.3rem; border-radius: 4px; }
+
+.tv-link { color: var(--text); font-size: 1.04rem; font-weight: 650; text-decoration: none; }
 .tv-table tbody tr:hover .tv-link {
-  color: color-mix(in srgb, var(--row-a, var(--ink)) 45%, var(--ink));
+  color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.tv-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 3px; }
-
-.tv-desc {
-  margin-top: 6px;
-  color: var(--ink-3);
-  font-size: 0.85rem;
-  line-height: 1.55;
-  max-width: 58ch;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-.tv-cat {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--cat) 32%, transparent);
-  background: color-mix(in srgb, var(--cat) 15%, transparent);
-  color: var(--cat);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
+.tv-meta { display: none; }
+.tv-desc { max-width: 42rem; margin-top: 0.25rem; color: var(--muted); font-size: 0.89rem; line-height: 1.6; }
+
+.tv-table .tv-cat,
+.tv-table .tv-method { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+
+/* The marks are in the text here, not in styles.css's ::before, so that the
+   font check can read them off the page. See table-view.js. */
+.tv-table .method-tag,
+.tv-table .method-verified { display: block; }
+.tv-table .method-tag::before,
+.tv-table .method-verified::before { content: none; }
+.method-mark { display: inline-block; width: 1.25em; color: var(--accent); }
+
+.tv-legend { margin-top: 3rem; }
+.tv-legend h2 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+.tv-principle { max-width: 46rem; margin: 0.5rem 0 1.2rem; color: var(--muted); }
+
+.tv-legend dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.6rem 2rem;
+  margin: 0;
+  font-size: 0.92rem;
 }
-.tv-cat-physics   { --cat: var(--cat-physics); }
-.tv-cat-chemistry { --cat: var(--cat-chemistry); }
-.tv-cat-biology   { --cat: var(--cat-biology); }
+.tv-legend dt { font-weight: 600; white-space: nowrap; }
+.tv-legend dd { max-width: 42rem; margin: 0; color: var(--muted); line-height: 1.6; }
+.tv-legend-n { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 
-/* The method column: the landing table is where a reader compares the
-   catalogue, so it is where "measured" versus "closed form" is worth saying.
-   The landing page does not load styles.css, so the badge carries its own
-   rules here. Keep the two in step — `method-badges` checks the markup, not
-   the paint. */
-.tv-method { white-space: nowrap; }
-
-/* One --tone per method, so the pill's text, fill and border are three
-   strengths of a single colour rather than three numbers to keep in step. */
-.method-tag {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.34rem;
-  padding: 0.18rem 0.6rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  border-radius: 999px;
-  color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 15%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone) 34%, transparent);
-  letter-spacing: 0.02em;
-  cursor: help;
-}
-/* The shape marker. Six pills that differ only in hue are six pills a
-   colour-blind reader cannot tell apart, so the glyph is the distinction and
-   the colour is the reinforcement. It is a real <span> in the markup, not a
-   ::before here — see the note in table-view.js. */
-.method-mark { font-size: 0.86em; line-height: 1; opacity: 0.95; }
-
-.method-tag[data-method="measured"]    { --tone: #7ee0b0; }
-.method-tag[data-method="integrated"]  { --tone: #8fc0f5; }
-.method-tag[data-method="solved"]      { --tone: #b7a8f0; }
-.method-tag[data-method="formula"]     { --tone: #e8c07a; }
-.method-tag[data-method="model"]       { --tone: #9fd3d8; }
-.method-tag[data-method="illustrated"] { --tone: #a3adc6; }
-.method-verified { --tone: #7ee0b0; }
-
-/* These are text colours, not just fills. A mint chosen against a near-black
-   page is invisible on a near-white one, so the light theme keeps every hue
-   and takes the lightness the other way. Same for the CDN-failure notice. */
-:root[data-theme-mode="light"] .method-tag[data-method="measured"]    { --tone: #0a6340; }
-:root[data-theme-mode="light"] .method-tag[data-method="integrated"]  { --tone: #1a55ac; }
-:root[data-theme-mode="light"] .method-tag[data-method="solved"]      { --tone: #5236b8; }
-:root[data-theme-mode="light"] .method-tag[data-method="formula"]     { --tone: #7f4e05; }
-:root[data-theme-mode="light"] .method-tag[data-method="model"]       { --tone: #0f6570; }
-:root[data-theme-mode="light"] .method-tag[data-method="illustrated"] { --tone: #4f5872; }
-:root[data-theme-mode="light"] .method-verified { --tone: #0a6340; }
-:root[data-theme-mode="light"] .ui-note {
-  background: rgba(255, 232, 235, 0.96);
-  border-color: rgba(190, 60, 85, 0.35);
-  color: #8c1f36;
-}
-
-.method-verified {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3rem;
-  margin-left: 0.35rem;
-  padding: 0.18rem 0.55rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
-  border-radius: 999px;
-  letter-spacing: 0.02em;
-  cursor: help;
-}
-
-.tv-tags {
-  font-family: ui-monospace, monospace;
-  font-size: 0.72rem;
-  color: var(--ink-4);
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-@media (max-width: 720px) {
-  .ui-switch {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    bottom: calc(62px + env(safe-area-inset-bottom));
-  }
-  .table-view { padding: 78px 14px calc(120px + env(safe-area-inset-bottom)); }
-  .tv-head h1 { font-size: 1.5rem; }
-  /* Topics are the first thing to go when space is tight — the title, its
-     description and the category still carry the whole table. */
-  .tv-table .tv-tags { display: none; }
-  /* The verified mark goes next: on a phone the method is the more useful of
-     the two, so it is the one that stays. */
-  .tv-table .method-verified { display: none; }
-  .tv-table td { padding: 12px 8px; }
-  /* The row number goes too, but its cell stays, collapsed to just the rail.
-     Once the table is this narrow that rail is the only place the
-     experiment's own colour still appears. */
-  .tv-table .tv-num {
-    width: 13px;
-    padding: 12px 0;
-    font-size: 0;
-  }
-  .tv-table .tv-num::before { top: 10px; bottom: 10px; }
-  /* "How the numbers are produced" is a long heading held on one line, which
-     set a floor on the table's width that no amount of narrowing could get
-     under — at 390px the table stayed 488px wide and the heading was simply
-     sliced off at the right edge. The document could not overflow (html and
-     body are overflow:hidden so the wall can own the viewport), so nothing
-     noticed until tests/view-switcher.test.mjs started measuring the table
-     rather than the page. Let the headings wrap; keep each pill unbroken. */
-  .tv-table th, .tv-table .tv-method { white-space: normal; }
-  .tv-table .method-tag { white-space: nowrap; }
-}
-
-/* A phone. Four columns of unbreakable pills still set a floor the viewport
-   is under, so this is where the last of the slack comes from: tighter cells,
-   smaller chips, and titles allowed to break mid-word rather than hold the
-   column open. Nothing is dropped — the category is the one thing left that
-   the filter above does not already tell you about a given row. */
-@media (max-width: 480px) {
-  .tv-table td { padding: 11px 6px; }
-  .tv-table th { padding: 9px 6px; font-size: 0.62rem; letter-spacing: 0.06em; }
-  .tv-table .tv-cat, .tv-table .method-tag { font-size: 0.63rem; padding: 0.14rem 0.44rem; }
-  .tv-link { font-size: 0.95rem; }
-  /* And the description goes. Squeezed into what is left of a 320px row it
-     wraps at about nine characters a line and turns every row into a column
-     of fragments — worse to read than not having it. Title, category and
-     method still say what the row is, and dropping it also gives the title
-     back enough width to break between words rather than inside them. */
+@media (max-width: 760px) {
+  /* One column on a phone: the drawing, the title, and the subject and method
+     in a line under it. The descriptions are on the pages themselves. */
+  .tv-table thead,
+  .tv-table .tv-cat,
+  .tv-table .tv-method,
   .tv-desc { display: none; }
+  .tv-meta { display: block; margin-top: 0.1rem; color: var(--muted); font-size: 0.86rem; }
+  .tv-table td { padding: 0.75rem 0; }
+  .tv-exp { grid-template-columns: 4.4rem minmax(0, 1fr); column-gap: 0.95rem; align-items: center; }
+  .tv-plate { width: 4.4rem; height: 3.4rem; }
+  .tv-table tbody tr:first-child td { border-top: 1px solid var(--line); }
+  .tv-legend dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tv-legend dd { margin-bottom: 0.9rem; }
 }

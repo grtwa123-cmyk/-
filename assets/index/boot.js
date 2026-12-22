@@ -23,6 +23,7 @@ const scene = document.getElementById("scene");
 const tableRoot = document.getElementById("tableView");
 const loader = document.getElementById("loader");
 const switcher = document.getElementById("uiSwitch");
+const links = document.getElementById("wallLinks");
 
 const read = () => {
   try { return localStorage.getItem(KEY); } catch (_) { return null; }
@@ -48,6 +49,8 @@ function loadScript(src) {
 function showTable() {
   document.body.classList.add("ui-table");
   if (scene) scene.hidden = true;
+  // The table is made of the same links, so one of the two lists is enough.
+  if (links) links.hidden = true;
   tableRoot.hidden = false;
   if (loader) loader.classList.add("gone");
   if (!tableMounted) { mountTable(tableRoot); tableMounted = true; }
@@ -56,6 +59,7 @@ function showTable() {
 async function startWall() {
   document.body.classList.remove("ui-table");
   tableRoot.hidden = true;
+  if (links) links.hidden = false;
   if (scene) scene.hidden = false;
   if (wallStarted) return;
   wallStarted = true;
