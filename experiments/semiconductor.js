@@ -268,7 +268,11 @@
    */
   function gauge(dope, T, V, B) {
     const wide = Math.max(1, Math.min(WIDEST, Math.round(250 / Math.max(...book.count(dope, T)))));
-    return { s: crystal(dope, T, wide), V, B, seen: tally(7), wait: 6, settled: !B, race: [0, 0], start: -1, half: null, spent: 0 };
+    // With a magnet the edges charge like a condenser through the crystal's own
+    // resistance. This is its time constant in ps: how long they take to fill,
+    // and how long they remember being fuller than usual.
+    const memory = B ? EPS / (book.sigma(dope, T) * 100) * 1e12 : 0;
+    return { s: crystal(dope, T, wide), V, B, memory, seen: tally(7), settled: !B, race: [0, 0], start: -1, half: null, spent: 0 };
   }
   /** Run a twin for some milliseconds. */
   function run(g, ms) {
@@ -276,10 +280,8 @@
     do {
       for (let k = 0; k < 8; k++) {
         step(s, STEP, V, B);
-        if (s.t < g.wait) continue;
-        // The edges charge like a condenser through the crystal's own resistance.
-        // After four time constants they are full, and the reading starts afresh.
-        if (!g.settled && s.t > g.wait + 4 * EPS / (book.sigma(s.dope, s.T) * 100) * 1e12) { g.settled = true; g.seen = tally(7); }
+        if (s.t < 6) continue;                          // they set out from rest
+        if (!g.settled && s.t > 6 + 4 * g.memory) { g.settled = true; g.seen = tally(7); }      // full: begin afresh
         row[I] = flowing(s); row[NE] = s.e.n / wide; row[NH] = s.h.n / wide; row[NP] = row[NE] * row[NH];
         row[VE] = s.e.drift / wide; row[VH] = s.h.drift / wide; row[EY] = s.Ey;
         g.seen.add(row, STEP);
@@ -343,7 +345,7 @@
   const HOT = [280, 290, 300, 310, 320, 330, 340, 350, 360, 370];
   const ENOUGH = 2500, A_STOP = [260, 70, 70];      // ms a twin is run for: left alone, and at a stop of the sweep
   /** Long enough, and with something to show for it: a slow machine takes longer and does not go without. */
-  const ripe = (g, ms) => g.spent >= ms && g.settled && g.seen.blocks.length >= 16;
+  const ripe = (g, ms) => g.spent >= ms && g.settled && g.seen.blocks.length >= 16 && g.seen.time >= 30 * g.memory;
 
   let shown = [], twins = [], points = SORTS.map(() => new Map());
   let sweep = null;                       // { k, home } while the temperature is being climbed
@@ -720,8 +722,10 @@
       do run(g, 0); while (g.seen.time < ps);
       return { ...reading(g), born: g.s.born, met: g.s.met, t: g.s.t, crossed: [g.s.e.crossed, g.s.h.crossed] };
     },
+    /** Run the twins for so many ms each, now rather than over the next half minute, and read them. */
+    settle(ms = ENOUGH) { while (twins.some((g) => !ripe(g, ms))) work(50); draw(); updateReadouts(); return this.read(); },
     set(cfg = {}) { for (const [k, v] of Object.entries(cfg)) input[k].value = String(k === "speed" ? Math.log10(v) : v); restart(); return this.read(); },
-    read: () => ({ ...read(), sweep: sweep && sweep.k, paused, twins: twins.map(reading), shown: shown.map((s) => ({ dope: s.dope, T: s.T, t: s.t, n: s.e.n, p: s.h.n, Ey: s.Ey, born: s.born, met: s.met })) }),
+    read: () => ({ ...read(), sweep: sweep && sweep.k, paused, done: twins.every((g) => ripe(g, ENOUGH)), twins: twins.map(reading), shown: shown.map((s) => ({ dope: s.dope, T: s.T, t: s.t, n: s.e.n, p: s.h.n, Ey: s.Ey, born: s.born, met: s.met })) }),
     points: () => points.map((m) => [...m.values()].sort((a, b) => a.T - b.T)),
     text: () => Object.fromEntries(["current", "np", "mu-e", "mu-h", "einstein", "gap", "hall", "hall-n"].map((k) => [k, el(`out-${k}`).textContent.trim()])),
   };

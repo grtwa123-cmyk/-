@@ -82,7 +82,7 @@ const still = page.evaluate(() => {
 const [heat, [pure, low, high, back], [n300, p300, n360, hot, n270], [hallN, hallP]] = await Promise.all([
   still,
   (async () => { const o = []; for (const [T, V, t] of [[300, 0.2, 3000], [280, 0.2, 3000], [370, 0.2, 1200], [330, 0.2, 2000]]) o.push(await measure(b, { T, V }, t)); return o; })(),
-  (async () => { const o = []; for (const [cfg, t] of [[{ dope: 240, V: 0.2 }, 5000], [{ dope: -240, V: -0.3 }, 6000], [{ dope: 240, V: 0.4, T: 360 }, 1200], [{ dope: 240, V: 1 }, 1000], [{ dope: 240, V: 0.2, T: 270 }, 3000]]) o.push(await measure(c, cfg, t)); return o; })(),
+  (async () => { const o = []; for (const [cfg, t] of [[{ dope: 240, V: 0.2 }, 5000], [{ dope: -240, V: -0.3 }, 6000], [{ dope: 240, V: 0.4, T: 360 }, 1200], [{ dope: 240, V: 1 }, 1000], [{ dope: 240, V: 0.2, T: 270 }, 5000]]) o.push(await measure(c, cfg, t)); return o; })(),
   (async () => { const o = []; for (const [cfg, t] of [[{ dope: 240, V: 0.2, B: 0.5 }, 12000], [{ dope: -240, V: 0.4, B: 0.5 }, 16000]]) o.push(await measure(d, cfg, t)); return o; })(),
 ]);
 const spent = ((Date.now() - t0) / 1000).toFixed(0);
@@ -109,7 +109,7 @@ const spent = ((Date.now() - t0) / 1000).toFixed(0);
   const r = [n300.muE / mu(E, 300), p300.muH / mu(H, 300)];
   chk('electrons and holes drift at 4ql/3√(2πmkT), less 2% for being warmed, to 4%', r.every((v) => near(v, 0.98, 0.04)), r.map((v) => v.toFixed(3)).join(' '));
   chk('so 60 degrees hotter they are three quarters as mobile', near(n360.muE / n300.muE, (300 / 360) ** 1.5, 0.07), `${(n360.muE / n300.muE).toFixed(3)} for ${((300 / 360) ** 1.5).toFixed(3)}`);
-  chk('and warming doped germanium from 270 K at first makes it conduct worse: more collisions, no more carriers', near(n270.sigma / n300.sigma, (300 / 270) ** 1.5, 0.06) && n270.sigma > n300.sigma,
+  chk('and warming doped germanium from 270 K at first makes it conduct worse: more collisions, no more carriers', near(n270.sigma / n300.sigma, sigma(240, 270) / sigma(240, 300), 0.055) && n270.sigma > 1.05 * n300.sigma,
       `${n270.sigma.toFixed(4)} then ${n300.sigma.toFixed(4)} S/cm`);
   // Mean 1.016, sd 0.013: the warmed crowd wanders a little further.
   const kT = n300.D / n300.muE / (kB * 300 / q);
@@ -162,9 +162,8 @@ const controls = async () => {
     chk('it opens at room temperature with 0.2 V across three pieces', s.T === 300 && s.V === 0.2 && s.B === 0 && s.shown.map((x) => x.dope).join() === '0,240,-240', JSON.stringify([s.T, s.V, s.B]));
   }
   {
-    // Wait for the instruments to have firmed up, then hold the panel to the model.
-    await page.waitForFunction(() => !Object.entries(window.__semi.text()).some(([k, v]) => !['gap', 'hall', 'hall-n'].includes(k) && v.includes('—')), null, { timeout: 150000 });
-    const r = await page.evaluate(() => { const m = window.__semi.read().twins; return new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok({ m, t: window.__semi.text() })))); });
+    // Give the twins their time at once, and hold the panel to what they found.
+    const r = await page.evaluate(() => ({ m: window.__semi.settle(900).twins, t: window.__semi.text() }));
     const I = nums(r.t.current), mE = nums(r.t['mu-e']), mH = nums(r.t['mu-h']), np = nums(r.t.np), kT = nums(r.t.einstein), bad = [];
     if (!I.every((v, k) => Math.abs(v - r.m[k].I * 1e6) < 0.02 * Math.abs(v) + 0.002)) bad.push(`current ${r.t.current}`);
     if (Math.abs(mE[0] - r.m[1].muE) > 0.02 * mE[0] || Math.abs(mE[1] - mu(E, 300)) > 1) bad.push(`electrons ${r.t['mu-e']}`);
@@ -190,8 +189,7 @@ const controls = async () => {
     await page.click('#reverse-btn');
     chk('Reverse turns the battery round', await page.evaluate(() => window.__semi.read().V) === -0.2 && (await page.textContent('#voltage-value')) === '−0.20');
     await drag(page, 'voltage', 0.4); await drag(page, 'doping', 240); await drag(page, 'magnet', 0.5);
-    await page.waitForFunction(() => { const v = window.__semi.text()['hall-n'].match(/[\d.]+/g) || []; return v.length === 4 && v[1] < 0.12 && v[3] < 0.3; }, null, { timeout: 150000 });
-    const t = await page.evaluate(() => window.__semi.text()), h = nums(t.hall), [n, dn, p, dp] = nums(t['hall-n']);
+    const t = await page.evaluate(() => { window.__semi.settle(900); return window.__semi.text(); }), h = nums(t.hall), [n, dn, p, dp] = nums(t['hall-n']);
     // 2.03 of each were put in. The formula it uses has one kind of carrier and
     // a weak magnet, which reads the electrons 8% high here and the holes 15%.
     chk('with the magnet on it names the carriers by sign and counts them', h[1] < 0 && h[2] > 0 && Math.abs(-n - 2.19) < 4 * dn + 0.1 && Math.abs(p - 2.33) < 4 * dp + 0.1, `${t.hall} | ${t['hall-n']}`);
@@ -233,12 +231,11 @@ const heating = async () => {
 };
 const stillness = async () => {
   const calm = await open({ reducedMotion: 'reduce' }), start = await calm.evaluate(() => window.__semi.read().shown.map((s) => s.t));
-  await calm.waitForFunction(() => !/—/.test(window.__semi.text().current + window.__semi.text()['mu-e'] + window.__semi.text()['mu-h']), null, { timeout: 150000 });
+  await calm.waitForFunction(() => window.__semi.read().done, null, { timeout: 150000 });
   const shot = () => calm.evaluate(() => JSON.stringify([window.__semi.read().shown.map((s) => s.t), window.__semi.text(), window.__semi.read().twins.map((r) => r.time)]));
-  let a = '';
-  for (let k = 0; k < 200 && a !== (a = await shot()); k++) await calm.waitForTimeout(500);       // until the twins have done
-  await calm.waitForTimeout(700);
-  chk('for a reader who asked for no motion the instruments are read and then nothing moves', a === await shot() && JSON.parse(a)[0].join() === start.join(), a);
+  await calm.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+  const a = await shot(); await calm.waitForTimeout(700);
+  chk('for a reader who asked for no motion the instruments are read and then nothing moves', a === await shot() && JSON.parse(a)[0].join() === start.join() && !/"(current|mu-e|mu-h)":"—/.test(a), a);
   await calm.context().close();
 };
 await Promise.all([controls(), heating(), stillness()]);
