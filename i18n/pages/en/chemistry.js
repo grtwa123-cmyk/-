@@ -81,7 +81,7 @@ window.i18nRegister("en", {
   "resTitle": "Driven Oscillation & Resonance",
   "rxDesc": "Two metals and a salt bridge. The Nernst equation is not used to compute the voltage — it is where the electrode kinetics settle, and the 59.2 mV moves with the temperature.",
   "rxTitle": "Galvanic Cell",
-  "semiDesc": "Compare intrinsic, n-type, and p-type semiconductors under the same battery and flip the polarity.",
+  "semiDesc": "Follow every electron and hole in pure, N-type and P-type germanium across one battery. Heat them and turn on a magnet, and the band gap and the sign of the carriers come off the ammeters.",
   "semiTitle": "Semiconductors & Battery",
   "sfxLabel": "Sound",
   "sfxOff": "Sound off",

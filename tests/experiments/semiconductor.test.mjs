@@ -1,191 +1,237 @@
 /*
- * Doping and drift — holding an illustration to being the right illustration.
+ * Semiconductors.
  *
- * This page is badged "Illustration": an animation of the idea, with no
- * quantitative model behind it. That is an honest badge and this suite does
- * not try to talk it up. There is no closed form here, no mobility, no
- * carrier concentration in cm⁻³ — inventing one to check against would be
- * claiming more than the page does, which is the one thing this site is not
- * supposed to do.
+ * The page follows every electron and hole in three pieces of germanium. What
+ * it is told about them is how heavy they are, how far they go between
+ * collisions and how often heat makes a pair; what it prints is read off the
+ * crowd. So each check runs a crystal, counts, and holds the count against a
+ * closed form written out here from its own constants:
  *
- * What an illustration can still get wrong is the idea. n-type doped
- * electron-poor, holes drifting the same way as electrons, a battery whose
- * polarity does nothing — each would be a real defect, and "no quantitative
- * model" is no defence against any of them. So the checks hold the direction
- * of every arrow and the sign of every majority, and nothing else.
+ *   heat        with no battery the crowd's energy is 3/2 kT a head. It is what
+ *               goes wrong first when a time step is taken carelessly.
+ *   balance     np = ni², pure or doped, at two temperatures.
+ *   mobility    4ql/3√(2πmkT), and so T to the −3/2.
+ *   Einstein    how far they wander over how fast they drift is kT/q.
+ *   Ohm         twice the voltage, twice the current, until the field heats
+ *               them and it is not.
+ *   the gap     from the slope of the current against temperature.
+ *   Hall        the charge on the edges, by an integral over the Maxwellian
+ *               that knows how strong the magnet is.
+ *
+ * Bounds are four of the check's own standard deviations and more, from two
+ * dozen trials of each, on top of what the field's warming is known to take
+ * off (2% at 0.2 V). The trials' numbers are at the checks.
  */
-import { browser, chk, url, finish, lang } from '../lib/harness.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { browser, chk, url, finish, lang, ROOT } from '../lib/harness.mjs';
 
-const B = url('experiments/semiconductor.html');
-const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
+const PAGE = url('experiments/semiconductor.html');
 const errs = [];
-page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
-page.on('pageerror', (e) => errs.push('PE: ' + e.message));
-await page.goto(B, { waitUntil: 'networkidle' });
-await page.waitForTimeout(700);
-chk('page loads without console errors', errs.length === 0, errs.slice(0, 2).join(' | '));
+const open = async (opts = {}) => {
+  const ctx = await browser.newContext({ viewport: { width: 1200, height: 1000 }, ...opts });
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => errs.push(e.message));
+  p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.goto(PAGE, { waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => window.__semi);
+  return p;
+};
+const near = (a, b, f) => Math.abs(a / b - 1) < f;
+const pct = (a, b) => `${(100 * (a / b - 1)).toFixed(1)}%`;
 
-const types = await page.evaluate(() => window.__semi.types);
-const state = await page.evaluate(() => window.__semi.state());
-chk('three samples are on the bench — intrinsic, n-type and p-type',
-    state.length === 3 && state.map((r) => r.key).join() === 'intrinsic,ntype,ptype',
-    state.map((r) => r.key).join(', '));
+// ── The books, from their own constants ─────────────────────────────────
+const q = 1.602176634e-19, kB = 1.380649e-23, m0 = 9.1093837e-31;
+const E = { m: 0.12, l: 0.0974e-6, s: -1 }, H = { m: 0.21, l: 0.0628e-6, s: 1 };        // masses; mean free paths at 300 K, m
+const VOL = 4 * 0.8 * 0.375 * 1e-12, DEEP = 0.375e-6, TALL = 0.8e-6;                    // cm³; m
+const ni2 = (T) => 3.10e32 * T ** 3 * Math.exp(-0.785 * q / (kB * T)) * VOL * VOL;      // pairs squared, in a piece
+const mu = (c, T) => 1e4 * 4 * q * c.l * (300 / T) / (3 * Math.sqrt(2 * Math.PI * c.m * m0 * kB * T));
+const count = (dope, T) => { const r = Math.hypot(dope / 2, Math.sqrt(ni2(T))); return [r + dope / 2, r - dope / 2]; };
+const sigma = (dope, T) => { const [n, p] = count(dope, T); return q * (n * mu(E, T) + p * mu(H, T)) / VOL; };
+/** Along the battery and across it, a magnet of B tesla on carriers of constant mean free path: ⟨τ/(1+ω²τ²)⟩ and ⟨ωτ²/(1+ω²τ²)⟩. */
+const bent = (c, T, B) => {
+  const v0 = Math.sqrt(kB * T / (c.m * m0)), l = c.l * 300 / T, b = q * B / (c.m * m0) * l / v0;
+  let n = 0, xx = 0, xy = 0;
+  for (let x = 0.001; x < 9; x += 0.002) { const f = Math.exp(-x * x / 2); n += x * x * f; xx += x ** 5 / (x * x + b * b) * f; xy += b * x ** 4 / (x * x + b * b) * f; }
+  const k = q / (c.m * m0) * l / v0 / 3 / n;
+  return [k * xx, k * xy];                               // m²/Vs
+};
+/** The voltage across the piece, lower edge against upper, for n electrons and p holes carrying I amperes. */
+const hall = (n, p, T, B, I) => {
+  const [ex, ey] = bent(E, T, B), [hx, hy] = bent(H, T, B), xx = q * (n * ex + p * hx) / (VOL * 1e-6), xy = q * (p * hy - n * ey) / (VOL * 1e-6);
+  return xy / (xx * xx + xy * xy) * I / (TALL * DEEP) * TALL;
+};
 
-// ── The doping is the right way round ────────────────────────────────
-{
-  const by = Object.fromEntries(types.map((t) => [t.key, t]));
-  chk('intrinsic silicon carries as many holes as electrons, and no dopant at all',
-      by.intrinsic.electrons === by.intrinsic.holes
-      && by.intrinsic.donors === 0 && by.intrinsic.acceptors === 0,
-      `${by.intrinsic.electrons}e / ${by.intrinsic.holes}h, `
-      + `${by.intrinsic.donors} donors, ${by.intrinsic.acceptors} acceptors`);
-
-  chk('n-type is electron-rich and doped with donors, not acceptors',
-      by.ntype.electrons > 4 * by.ntype.holes
-      && by.ntype.donors > 0 && by.ntype.acceptors === 0,
-      `${by.ntype.electrons}e / ${by.ntype.holes}h, ${by.ntype.donors} donors`);
-
-  chk('and p-type is its mirror — hole-rich, doped with acceptors',
-      by.ptype.holes > 4 * by.ptype.electrons
-      && by.ptype.acceptors > 0 && by.ptype.donors === 0,
-      `${by.ptype.electrons}e / ${by.ptype.holes}h, ${by.ptype.acceptors} acceptors`);
-
-  // The drawn carriers are the declared ones, not a separate handful.
-  const wrong = state.filter((r) => {
-    const t = by[r.key];
-    return r.electrons.length !== t.electrons || r.holes.length !== t.holes;
-  });
-  chk('and the carriers on screen are the ones the doping calls for',
-      wrong.length === 0,
-      wrong.map((r) => `${r.key} drew ${r.electrons.length}e/${r.holes.length}h`).join(', ')
-      || state.map((r) => `${r.key} ${r.electrons.length}e/${r.holes.length}h`).join(', '));
-}
-
-/**
- * Mean horizontal drift of each species, after running the carriers a while.
- *
- * Thermal motion is a random walk with no preferred direction, so it averages
- * away and what is left is the drift the field caused. Averaged over the
- * whole bench — all three samples — because the question is about the field,
- * which every sample shares.
- */
-const drift = (polarity, { battery = true, volts = 3, temp = 1 } = {}) =>
-  page.evaluate(([p, on, v, t]) => {
-    const S = window.__semi;
-    S.setBattery(on); S.setPolarity(p); S.setVoltage(v); S.setTemperature(t);
-    // Settle first, and generously. The carriers are damped with a time
-    // constant of about 0.8 s, so they coast: measured after only 0.6 s the
-    // battery-off case still carried most of the drift the *previous* call's
-    // field had given it, and read 17 px of travel where the answer is none.
-    // Three seconds is nearly four damping times, so every measurement below
-    // is of the steady drift rather than of the transient into it.
-    S.advance(3, 300);
-    const before = S.state();
-    S.advance(0.6);
-    const after = S.state();
-    const mean = (kind) => {
-      let sum = 0, n = 0;
-      before.forEach((row, i) => {
-        row[kind].forEach((c, j) => {
-          // Wrap-around teleports a carrier across the sample; those steps
-          // are not drift and would swamp the average, so they are dropped.
-          const d = after[i][kind][j].x - c.x;
-          const w = row.bounds.right - row.bounds.left;
-          if (Math.abs(d) < w / 2) { sum += d; n++; }
-        });
-      });
-      return n ? sum / n : NaN;
-    };
-    return { electrons: mean('electrons'), holes: mean('holes'), current: S.current() };
-  }, [polarity, battery, volts, temp]);
-
-// ── The two carriers go opposite ways ────────────────────────────────
-{
-  const plus = await drift(1);
-  chk('electrons and holes drift in opposite directions under the same field',
-      Math.sign(plus.electrons) === -Math.sign(plus.holes)
-      && Math.abs(plus.electrons) > 1 && Math.abs(plus.holes) > 1,
-      `electrons ${plus.electrons.toFixed(2)} px, holes ${plus.holes.toFixed(2)} px`);
-
-  const minus = await drift(-1);
-  chk('and reversing the battery reverses both of them',
-      Math.sign(minus.electrons) === -Math.sign(plus.electrons)
-      && Math.sign(minus.holes) === -Math.sign(plus.holes),
-      `+: ${plus.electrons.toFixed(2)}/${plus.holes.toFixed(2)}, `
-      + `−: ${minus.electrons.toFixed(2)}/${minus.holes.toFixed(2)}`);
-
-  chk('the current the panel reports turns round with it',
-      plus.current !== minus.current && plus.current.length > 0,
-      `"${plus.current}" then "${minus.current}"`);
-}
-
-// ── Switch it off and the drift stops ────────────────────────────────
-{
-  const off = await drift(1, { battery: false });
-  const on = await drift(1, { battery: true });
-  chk('with the battery off the carriers jitter but go nowhere',
-      Math.abs(off.electrons) < Math.abs(on.electrons) / 10
-      && Math.abs(off.holes) < Math.abs(on.holes) / 10,
-      `off ${off.electrons.toFixed(3)}/${off.holes.toFixed(3)} px vs `
-      + `on ${on.electrons.toFixed(2)}/${on.holes.toFixed(2)} px`);
-  chk('and the panel says so rather than naming a direction',
-      /off|없|关/i.test(off.current), `"${off.current}"`);
-}
-
-// ── More volts, more drift; more heat, more jitter ───────────────────
-{
-  const lo = await drift(1, { volts: 1 });
-  const hi = await drift(1, { volts: 5 });
-  chk('a bigger voltage drives a bigger drift',
-      Math.abs(hi.electrons) > Math.abs(lo.electrons) * 1.5,
-      `1 V → ${Math.abs(lo.electrons).toFixed(2)} px, 5 V → ${Math.abs(hi.electrons).toFixed(2)} px`);
-
-  // Temperature is thermal agitation, so it widens the spread of velocities
-  // without steering them anywhere.
-  const spread = (t) => page.evaluate((temp) => {
-    const S = window.__semi;
-    S.setBattery(false); S.setTemperature(temp);
-    S.advance(1.2);
-    const v = S.state().flatMap((r) => [...r.electrons, ...r.holes]).map((c) => c.vy);
-    const m = v.reduce((s, x) => s + x, 0) / v.length;
-    return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length);
-  }, t);
-  const cold = await spread(0.4), hot = await spread(2);
-  chk('and a hotter sample shakes harder, without drifting anywhere',
-      hot > cold * 1.5, `σ(v) ${cold.toFixed(1)} cold, ${hot.toFixed(1)} hot`);
-}
-
-// ── Chrome ───────────────────────────────────────────────────────────
-{
-  await page.evaluate(() => { window.__semi.setBattery(true); window.__semi.setPolarity(1); });
-  const h1 = () => page.evaluate(() => document.querySelector('h1').textContent.trim());
-  const en = await h1();
-  await lang(page, 'ko');
-  const ko = await h1();
-  await lang(page, 'zh');
-  const zh = await h1();
-  await lang(page, 'en');
-  chk('title translates en/ko/zh and returns', en !== ko && ko !== zh && (await h1()) === en,
-      `${en} / ${ko} / ${zh}`);
-
-  const unresolved = await page.evaluate(() => [...document.querySelectorAll('[data-i18n]')]
-    .filter((el) => el.textContent.trim() === el.dataset.i18n).map((el) => el.dataset.i18n));
-  chk('every data-i18n key resolves', unresolved.length === 0, unresolved.slice(0, 4).join(', '));
-
-  chk('the page badges itself an illustration, and claims nothing more',
-      await page.$('.method-tag[data-method="illustrated"]') !== null
-      && await page.$('.method-tag[data-method="measured"]') === null
-      && await page.$('.method-tag[data-method="model"]') === null);
-
-  chk('no console errors after the whole run', errs.length === 0, errs.slice(0, 3).join(' | '));
-
-  for (const w of [320, 390, 768]) {
-    await page.setViewportSize({ width: w, height: 900 });
-    await page.waitForTimeout(400);
-    const over = await page.evaluate(() =>
-      document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    chk(`no horizontal overflow at ${w}px`, over <= 1, `${over}px`);
+const measure = (p, cfg, ps) => p.evaluate(([c, t]) => window.__semi.measure(c, t), [cfg, ps]);
+const t0 = Date.now();
+const [page, b, c, d] = await Promise.all([open(), open(), open(), open()]);
+// Four pages at once, each with its own share of crystals to run.
+const still = page.evaluate(() => {
+  const S = window.__semi, out = {};
+  for (const [k, dope] of [['e', 480], ['h', -480]]) {
+    const s = S.crystal(dope, 300);
+    let sum = 0, n = 0;
+    for (let i = 0; i < 6000; i++) {
+      S.step(s, S.constants.STEP, 0, 0);
+      if (i > 100 && i % 3 === 0) { const a = s[k]; n += a.n; for (let j = 0; j < a.n; j++) sum += a.vx[j] ** 2 + a.vy[j] ** 2 + a.vz[j] ** 2; }
+    }
+    out[k] = { v2: sum / n * 1e12, odd: s.e.n - s.h.n - dope };
   }
+  return out;
+});
+const [heat, [pure, low, high, back], [n300, p300, n340, hot], [hallN, hallP]] = await Promise.all([
+  still,
+  (async () => { const o = []; for (const [T, V, t] of [[300, 0.2, 3000], [280, 0.2, 3000], [370, 0.2, 1200], [330, 0.2, 2000]]) o.push(await measure(b, { T, V }, t)); return o; })(),
+  (async () => { const o = []; for (const [cfg, t] of [[{ dope: 240, V: 0.2 }, 5000], [{ dope: -240, V: -0.3 }, 6000], [{ dope: 240, V: 0.4, T: 360 }, 1200], [{ dope: 240, V: 1 }, 1000]]) o.push(await measure(c, cfg, t)); return o; })(),
+  (async () => { const o = []; for (const [cfg, t] of [[{ dope: 240, V: 0.2, B: 0.5 }, 12000], [{ dope: -240, V: 0.4, B: 0.5 }, 16000]]) o.push(await measure(d, cfg, t)); return o; })(),
+]);
+const spent = ((Date.now() - t0) / 1000).toFixed(0);
+
+// ── The crowd at rest ───────────────────────────────────────────────────
+{
+  // 60 trials a quarter as long: 1.0003 ± 0.0046 and 1.0004 ± 0.0036, so ± 0.0023 here.
+  const r = ['e', 'h'].map((k, i) => heat[k].v2 * [E, H][i].m * m0 / (3 * kB * 300));
+  chk('with no battery the carriers hold 3/2 kT each, to 1.2%', r.every((v) => near(v, 1, 0.012)), r.map((v) => v.toFixed(4)).join(' '));
+  chk('and there are as many more electrons than holes as there are donors, exactly', heat.e.odd === 0 && heat.h.odd === 0, `${heat.e.odd} ${heat.h.odd}`);
+}
+// ── The balance ─────────────────────────────────────────────────────────
+{
+  // sd 0.014 pure, 0.016 doped.
+  const all = [[pure, 300], [low, 280], [high, 370], [n300, 300], [p300, 300], [n340, 360]].map(([r, T]) => r.np / ni2(T));
+  chk('n·p = ni² in pure and in doped germanium, from 280 to 370 K, to 8%', all.every((v) => near(v, 1, 0.08)), all.map((v) => v.toFixed(3)).join(' '));
+  chk('which is why N-type has a tenth of the holes a pure piece has', n300.p < 0.16 * pure.p && near(n300.n, count(240, 300)[0], 0.01), `${n300.p.toFixed(1)} against ${pure.p.toFixed(1)}`);
+  chk('pairs come as often in the doped pieces as they go, and no oftener than in the pure one',
+      near(n300.born / n300.t, n300.met / n300.t, 0.03) && near(n300.born / n300.t, pure.born / pure.t / 9, 0.06), `${(n300.born / n300.t).toFixed(2)} and ${(pure.born / pure.t / 9).toFixed(2)} a picosecond`);
+}
+// ── Drifting ────────────────────────────────────────────────────────────
+{
+  // The field's warming takes 2% off at 0.2 V, for holes at 0.3. sd 0.007 for the electrons, 0.010 for the holes.
+  const r = [n300.muE / mu(E, 300), p300.muH / mu(H, 300)];
+  chk('electrons and holes drift at 4ql/3√(2πmkT), less 2% for being warmed, to 4%', r.every((v) => near(v, 0.98, 0.04)), r.map((v) => v.toFixed(3)).join(' '));
+  chk('so 60 degrees hotter they are three quarters as mobile', near(n340.muE / n300.muE, (300 / 360) ** 1.5, 0.07), `${(n340.muE / n300.muE).toFixed(3)} for ${((300 / 360) ** 1.5).toFixed(3)}`);
+  // Mean 1.016, sd 0.013: the warmed crowd wanders a little further.
+  const kT = n300.D / n300.muE / (kB * 300 / q);
+  chk('they wander as they drift: D/μ = kT/q, to 7%', near(kT, 1, 0.07), `${kT.toFixed(3)} of kT/q over ${n300.races} races`);
+  chk('the crowd carries the same current across the end of the piece as it induces on the way', near(-q * hot.crossed[0] / hot.t * 1e12, hot.I, 0.02), pct(-q * hot.crossed[0] / hot.t * 1e12, hot.I));
+}
+// ── Conducting ──────────────────────────────────────────────────────────
+{
+  chk('pure germanium has its 47 Ω·cm at 300 K, to 8%', near(1 / pure.sigma, 47, 0.08), `${(1 / pure.sigma).toFixed(1)} Ω·cm`);
+  const all = [[pure, 0, 300], [n300, 240, 300], [p300, -240, 300], [high, 0, 370]].map(([r, k, T]) => r.sigma / sigma(k, T));
+  chk('and pure or doped, cold or hot, σ = q(nμ + pμ)', all.every((v) => near(v, 0.98, 0.06)), all.map((v) => v.toFixed(3)).join(' '));
+  chk('the current turns round with the battery', n300.I > 0 && p300.I < 0, `${n300.I} ${p300.I}`);
+  // 14 trials: 8.63 ± 0.12 times the current at a tenth of the voltage, that is 4.38 ± 0.05 at a fifth.
+  chk("five times the voltage is not five times the current: past half a volt the field heats them and Ohm's law fails", hot.I / n300.I > 4 && hot.I / n300.I < 4.75, `${(hot.I / n300.I).toFixed(2)} times`);
+  // 28 trials: 0.7881 ± 0.0022, high by what the warming does to the cold end.
+  const g = await page.evaluate((p) => window.__semi.gapFrom(p), [low, pure, back, high]);
+  chk('the slope of ln σ against 1/T gives the gap back, 0.785 eV to 0.013', Math.abs(g.gap - 0.785) < 0.013 && g.error < 0.004, `${g.gap.toFixed(4)} ± ${g.error.toFixed(4)}`);
+  const few = await page.evaluate((p) => window.__semi.gapFrom(p), [pure, back, high]);
+  chk('and three temperatures are not enough to say', few === null, JSON.stringify(few));
+  const other = await page.evaluate(([k, Q]) => window.__semi.gapFrom([280, 300, 330, 370].map((T) => ({ T, sigma: 7 * Math.exp(-0.4 * Q / (2 * k * T)), dsigma: 1e-6 }))), [kB, q]);
+  chk('a material with another gap would give another: 0.4 eV read as 0.4', Math.abs(other.gap - 0.4) < 1e-6, `${other.gap}`);
+}
+// ── The magnet ──────────────────────────────────────────────────────────
+{
+  const want = [hallN, hallP].map((r) => hall(r.n, r.p, 300, 0.5, r.I));
+  chk('N-type charges its lower edge negative and P-type positive, with the current the same way', hallN.hall < 0 && hallP.hall > 0 && hallN.I > 0 && hallP.I > 0,
+      `${(hallN.hall * 1000).toFixed(2)} and ${(hallP.hall * 1000).toFixed(2)} mV`);
+  chk("the electrons' Hall voltage is the one the integral gives, to 9%", near(hallN.hall, want[0], 0.09), `${pct(hallN.hall, want[0])} of ${(want[0] * 1000).toFixed(2)} mV`);
+  chk("and the holes', to 15%", near(hallP.hall, want[1], 0.15), `${pct(hallP.hall, want[1])} of ${(want[1] * 1000).toFixed(2)} mV`);
+  chk('with no magnet there is none', n300.hall === 0, `${n300.hall}`);
+}
+{
+  const src = fs.readFileSync(path.join(ROOT, 'experiments/semiconductor.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/ .*$/gm, '');
+  const engine = src.slice(src.indexOf('const FIELDS ='), src.indexOf('function tally('));
+  chk('nothing that moves, makes or loses a carrier asks the books', /function fly\(/.test(engine) && /function pairs\(/.test(engine) && /function step\(/.test(engine) && !/\b(book|ideal)\b/.test(engine),
+      `${engine.length} characters; ${(engine.match(/.*\b(?:book|ideal)\b.*/) || ['none'])[0].trim()}`);
+  const again = await measure(b, { dope: 240, V: 0.2 }, 300), once = await measure(b, { dope: 240, V: 0.2 }, 300);
+  chk('and two runs of one setting differ in all they report, because they are runs', ['I', 'np', 'muE', 'muH', 'D', 'sigma'].every((k) => again[k] !== once[k]) && Math.abs(again.I / once.I - 1) < 0.2,
+      ['I', 'np', 'muE', 'muH', 'D', 'sigma'].map((k) => `${k} ${again[k].toPrecision(3)} ${once[k].toPrecision(3)}`).join(', '));
 }
 
-await finish('semiconductor');
+// ── The page ────────────────────────────────────────────────────────────
+const drag = (p, id, v) => p.$eval(`#${id}`, (e, x) => { e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, String(v));
+const nums = (s) => (s.replace(/−/g, '-').match(/-?\d+(\.\d+)?/g) || []).map(Number);
+{
+  const s = await page.evaluate(() => window.__semi.read());
+  chk('it opens at room temperature with 0.2 V across three pieces', s.T === 300 && s.V === 0.2 && s.B === 0 && s.shown.map((x) => x.dope).join() === '0,240,-240', JSON.stringify([s.T, s.V, s.B]));
+}
+{
+  // Wait for the instruments to have firmed up, then hold the panel to the model.
+  await page.waitForFunction(() => !Object.entries(window.__semi.text()).some(([k, v]) => !['gap', 'hall', 'hall-n'].includes(k) && v.includes('—')), null, { timeout: 90000 });
+  const r = await page.evaluate(() => { const m = window.__semi.read().twins; return new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok({ m, t: window.__semi.text() })))); });
+  const I = nums(r.t.current), mE = nums(r.t['mu-e']), mH = nums(r.t['mu-h']), np = nums(r.t.np), kT = nums(r.t.einstein), bad = [];
+  if (!I.every((v, k) => Math.abs(v - r.m[k].I * 1e6) < 0.02 * Math.abs(v) + 0.002)) bad.push(`current ${r.t.current}`);
+  if (Math.abs(mE[0] - r.m[1].muE) > 0.02 * mE[0] || Math.abs(mE[1] - mu(E, 300)) > 1) bad.push(`electrons ${r.t['mu-e']}`);
+  if (Math.abs(mH[0] - r.m[2].muH) > 0.03 * mH[0] || Math.abs(mH[1] - mu(H, 300)) > 1) bad.push(`holes ${r.t['mu-h']}`);
+  if (!np.every((v, k) => Math.abs(v - r.m[k].np / ni2(300)) < 0.04)) bad.push(`np ${r.t.np}`);
+  if (Math.abs(kT[1] - 25.9) > 0.05 || Math.abs(kT[0] / (1000 * r.m[1].D / r.m[1].muE * 1) - 1) > 0.05) bad.push(`kT/q ${r.t.einstein}`);
+  chk('the panel says what the twins hold', bad.length === 0, bad.join(' | '));
+  chk('and shows a gap only once there is a slope, a Hall voltage only with a magnet', /^—/.test(r.t.gap) && r.t.hall === '—' && r.t['hall-n'] === '—', `${r.t.gap} ${r.t.hall} ${r.t['hall-n']}`);
+}
+{
+  // The one the reader watches: hotter, and pairs fill it.
+  const was = await page.evaluate(() => window.__semi.read().shown);
+  await drag(page, 'speed', 1.7);
+  await drag(page, 'temperature', 350);
+  await page.waitForFunction(() => window.__semi.read().shown[0].n > 180, null, { timeout: 30000 });
+  const now = await page.evaluate(() => window.__semi.read().shown);
+  chk('heat fills the visible pure piece with pairs, and every piece keeps its count of dopants', now[0].n > 180 && was[0].n < 60 && now.every((s) => s.n - s.p === s.dope), `${was[0].n} then ${now[0].n}`);
+  await page.click('#reset-btn');
+  const s = await page.evaluate(() => window.__semi.read());
+  chk('Reset cools them down again', s.T === 300 && s.speed < 5.1 && s.shown[0].n < 60, `${s.T} K, ${s.shown[0].n}`);
+  await drag(page, 'doping', 40);
+  chk('the dopants slider sets both doped pieces', await page.evaluate(() => window.__semi.read().shown.map((x) => x.dope).join()) === '0,40,-40');
+  await page.click('#reverse-btn');
+  chk('Reverse turns the battery round', await page.evaluate(() => window.__semi.read().V) === -0.2 && (await page.textContent('#voltage-value')) === '−0.20');
+  await drag(page, 'voltage', 0.4); await drag(page, 'doping', 240); await drag(page, 'magnet', 0.5);
+  await page.waitForFunction(() => /^−.* \/ \+/.test(window.__semi.text()['hall-n']) && !window.__semi.text().hall.includes('—'), null, { timeout: 90000 });
+  const t = await page.evaluate(() => window.__semi.text()), h = nums(t.hall), [n, dn, p, dp] = nums(t['hall-n']);
+  // 2.03 of each were put in. The formula it uses has one kind of carrier and
+  // a weak magnet, which reads the electrons 8% high here and the holes 15%.
+  chk('with the magnet on it names the carriers by sign and counts them', h[1] < 0 && h[2] > 0 && Math.abs(-n - 2.19) < 4 * dn + 0.1 && Math.abs(p - 2.33) < 4 * dp + 0.1, `${t.hall} | ${t['hall-n']}`);
+  await page.click('#pause-btn');
+  const a = await page.evaluate(() => window.__semi.read().shown[1].t);
+  await page.waitForTimeout(300);
+  chk('Pause stops the picture', await page.evaluate(() => window.__semi.read().shown[1].t) === a);
+}
+{
+  // On a machine four times slower. The twins are given milliseconds, and what
+  // came out of the hot doped ones in theirs used to be too little to plot.
+  await page.click('#reset-btn');
+  chk('Reset clears the chart', await page.evaluate(() => window.__semi.points().every((p) => p.length <= 1)));
+  await drag(page, 'temperature', 320);
+  const slow = await page.context().newCDPSession(page);
+  await slow.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+  await page.click('#sweep-btn');
+  await page.waitForFunction(() => window.__semi.read().sweep === null && window.__semi.points()[0].length >= 10, null, { timeout: 110000 });
+  await slow.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  const r = await page.evaluate(() => ({ T: window.__semi.read().T, p: window.__semi.points(), t: window.__semi.text().gap }));
+  const stops = '280,290,300,310,320,330,340,350,360,370', all = r.p.every((k) => k.map((s) => s.T).join() === stops);
+  chk('heating stops at ten temperatures, measures all three pieces at each and comes back to the one it left', r.T === 320 && all, `${r.T} K, ${r.p.map((k) => k.length)}`);
+  // One sweep is good to 0.006, and to twice that on a machine this slow.
+  chk('and the panel reads the gap off it, with its error', Math.abs(nums(r.t)[0] - 0.789) < 5 * nums(r.t)[1] + 0.004 && nums(r.t)[1] < 0.02 && nums(r.t)[2] === 0.785, r.t);
+  const at = (k, T) => (r.p[k].find((s) => s.T === T) || { sigma: NaN }).sigma;
+  chk('cold, the doped pieces conduct ten times better than the pure one; hot, all three are alike', at(1, 280) > 12 * at(0, 280) && at(2, 280) > 6 * at(0, 280) && at(1, 370) < 1.35 * at(0, 370),
+      `${(at(1, 280) / at(0, 280)).toFixed(1)} and ${(at(1, 370) / at(0, 370)).toFixed(2)} times`);
+  chk('the doped ones lose a little before they gain: the collisions come first', at(1, 310) < at(1, 280) && at(1, 370) > 2 * at(1, 310), `${at(1, 280).toFixed(3)} ${at(1, 310).toFixed(3)} ${at(1, 370).toFixed(3)}`);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#csv-btn')]);
+  const text = fs.readFileSync(await dl.path(), 'utf8').replace(/^﻿/, ''), rows = text.trim().split(/\r?\n/).filter((l) => !l.startsWith('#'));
+  chk('the file has all ten and the gap', rows.length === 11 && rows[1].startsWith('280,') && rows[1].split(',').length === 7 && /band_gap_eV/.test(text), `${rows.length} rows: ${rows[1]}`);
+  await drag(page, 'doping', 120);
+  chk('new doped pieces start new curves, and the pure one keeps its own', await page.evaluate(() => { const [a, b, c] = window.__semi.points(); return a.length === 10 && b.length <= 1 && c.length <= 1; }));
+}
+{
+  const titles = [];
+  for (const l of ['ko', 'zh', 'en']) { await lang(page, l); titles.push((await page.textContent('h1')).trim()); }
+  chk('the title reads in three languages', new Set(titles).size === 3 && /반도체/.test(titles[0]) && /半导体/.test(titles[1]), titles.join(' | '));
+  const calm = await open({ reducedMotion: 'reduce' });
+  await calm.waitForTimeout(500);
+  const shot = () => calm.evaluate(() => JSON.stringify([window.__semi.read().shown.map((s) => s.t), window.__semi.text()]));
+  const a = await shot(); await calm.waitForTimeout(700);
+  chk('for a reader who asked for no motion nothing moves, and the instruments have been read', a === await shot() && !/"current":"—"/.test(a), a);
+  await calm.context().close();
+}
+chk('nothing was thrown on the way', errs.length === 0, errs.slice(0, 2).join(' | '));
+
+await finish(`Semiconductors (${spent} s of crystals)`);

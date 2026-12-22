@@ -764,8 +764,8 @@
 
     // Names above, the emptied layer below.
     const name = (key, side, dopKey, dopant, N) => `${i18nText(key, side)} · ${L.narrow ? sci(N) : `${i18nText(dopKey, dopant)} ${sci(N)} /cm³`}`;
-    text(name("pRegion", "P-region", "dioBoron", "boron", d.Na), x0, y - 9, HOLE, 12, "left", 600);
-    text(name("nRegion", "N-region", "dioPhosphorus", "phosphorus", d.Nd), x1, y - 9, ELECTRON, 12, "right", 600);
+    text(name("pRegion", "P-region", "dopantBoron", "boron", d.Na), x0, y - 9, HOLE, 12, "left", 600);
+    text(name("nRegion", "N-region", "dopantPhosphorus", "phosphorus", d.Nd), x1, y - 9, ELECTRON, 12, "right", 600);
     const b = bare(d), a = px(-b.xp), z = px(b.xn), by = y + h + 9;
     stroke(ACCEPTOR, 1.5, [], () => { ctx.moveTo(a, by - 4); ctx.lineTo(a, by + 4); ctx.moveTo(a, by); ctx.lineTo(z, by); ctx.moveTo(z, by - 4); ctx.lineTo(z, by + 4); });
     text(`${i18nText("dioEmptied", "depletion layer")} ${(b.W * 1e4).toFixed(b.W < 1e-5 ? 3 : 2)} µm`, (a + z) / 2, by + 18, ACCEPTOR, 12, "center", 600);
@@ -853,7 +853,7 @@
   }
   function drawDensity(d) {
     const box = L.mid, lo = 0, hi = 18.5, Y = (v) => box.y + box.h - (Math.log10(Math.max(v, 1)) - lo) / (hi - lo) * box.h, xs = PX();
-    frame(box, i18nText("dioDensity", "Carriers per cm³"), [[ELECTRON, i18nText("dioElectrons", "electrons")], [HOLE, i18nText("dioHoles", "holes")], [MUTED, "nᵢ", true]],
+    frame(box, i18nText("dioDensity", "Carriers per cm³"), [[ELECTRON, i18nText("carrierElectrons", "electrons")], [HOLE, i18nText("carrierHoles", "holes")], [MUTED, "nᵢ", true]],
       [3, 6, 9, 12, 15, 18].map((k) => [Y(10 ** k), power(k)]));
     stroke(MUTED, 1.2, [4, 3], () => { ctx.moveTo(L.x0, Y(d.ni)); ctx.lineTo(L.x1, Y(d.ni)); });
     trace(xs, Array.from(d.n, Y), ELECTRON, 2.2);
