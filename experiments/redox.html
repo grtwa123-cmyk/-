@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Build a galvanic cell from two metals and watch the Nernst equation appear — the voltage is not calculated from it, it is where Butler-Volmer kinetics settle when the two directions of the reaction run at the same rate." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Galvanic Cell · Chemistry" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;path d='M10 28 v22 h16 V28' fill='none' stroke='%236effc6' stroke-width='3'/&gt;&lt;path d='M38 28 v22 h16 V28' fill='none' stroke='%23e08a5a' stroke-width='3'/&gt;&lt;path d='M18 24 V14 h28 v10' fill='none' stroke='%236ea8ff' stroke-width='3'/&gt;&lt;circle cx='32' cy='14' r='4' fill='%236ea8ff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%238a5a1c'/&gt;&lt;path d='M10 28 v22 h16 V28' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;path d='M38 28 v22 h16 V28' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;path d='M18 24 V14 h28 v10' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='14' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="rxPageTitle">Galvanic Cell · Chemistry</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="chemistry">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab active" aria-current="true" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../chemistry.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount32">Chemistry · Galvanic cell</span><span class="version-tag">v1.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="rxTitle">Galvanic Cell</h1>
       <p data-i18n="rxIntro">Two metals, each in a solution of its own ions, joined by a wire and a salt bridge. The one that gives up electrons more readily dissolves; the other plates out. Nothing here computes the voltage from the Nernst equation — each electrode is given the rate of its forward and reverse reaction, and the voltmeter reads whatever potential makes the two run at the same speed. That turns out to be Nernst's.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="version-tag">v1.0.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -115,30 +126,9 @@
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
           <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="rxFormulaCell">Cell</span>: <code>A(s) + Bᶻ⁺ → Aᶻ⁺ + B(s)</code></li>
-            <li><span data-i18n="rxFormulaKinetics">Electrode kinetics</span>: <code>i/i₀ = e^(u/2) − c·e^(−u/2), u = zF(E−E°)/RT</code></li>
-            <li><span data-i18n="rxFormulaNernst">At i = 0</span>: <code>E = E° + (RT/zF)·ln c</code></li>
-            <li><span data-i18n="rxFormulaCellNernst">Whole cell</span>: <code>E = E°cell − (RT/nF)·ln Q</code></li>
-            <li><span data-i18n="rxFormulaFaraday">Faraday</span>: <code>n = Q/(zF)</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="rxNotes">Notes</summary>
-          <ul>
-            <li data-i18n="rxNote1">The 59.2 mV is not a constant of nature and it is not typed in anywhere. It is 2.303RT/F at 25 °C, and it comes out of the electrode kinetics — move the temperature slider and watch the slope move with it.</li>
-            <li data-i18n="rxNote2">Pick the same metal on both sides and the standard potentials cancel exactly. The cell still has a voltage, made only of the difference in concentration, and it runs until the two beakers agree.</li>
-            <li data-i18n="rxNote3">A heavier load pulls the voltage down. Part of that is the solution's resistance and part is the electrodes themselves needing an overpotential to run fast — the same expression that gives Nernst at rest gives Tafel's slope here.</li>
-            <li data-i18n="rxNote4">Wire it backwards — the noble metal as the anode — and nothing happens. The reaction is uphill, and a cell cannot be persuaded by wiring. That is what the electrolysis page is for.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
         <canvas id="stage" width="800" height="510" aria-label="A galvanic cell: two beakers with metal electrodes, joined by a salt bridge and by a wire carrying electrons through a voltmeter"></canvas>
 
         <div class="readouts">
@@ -179,6 +169,29 @@
             <div class="num" id="out-state">—</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="rxNotes">Notes</summary>
+          <ul>
+            <li data-i18n="rxNote1">The 59.2 mV is not a constant of nature and it is not typed in anywhere. It is 2.303RT/F at 25 °C, and it comes out of the electrode kinetics — move the temperature slider and watch the slope move with it.</li>
+            <li data-i18n="rxNote2">Pick the same metal on both sides and the standard potentials cancel exactly. The cell still has a voltage, made only of the difference in concentration, and it runs until the two beakers agree.</li>
+            <li data-i18n="rxNote3">A heavier load pulls the voltage down. Part of that is the solution's resistance and part is the electrodes themselves needing an overpotential to run fast — the same expression that gives Nernst at rest gives Tafel's slope here.</li>
+            <li data-i18n="rxNote4">Wire it backwards — the noble metal as the anode — and nothing happens. The reaction is uphill, and a cell cannot be persuaded by wiring. That is what the electrolysis page is for.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="rxFormulaCell">Cell</span> <code>A(s) + Bᶻ⁺ → Aᶻ⁺ + B(s)</code></li>
+            <li><span data-i18n="rxFormulaKinetics">Electrode kinetics</span> <code>i/i₀ = e^(u/2) − c·e^(−u/2), u = zF(E−E°)/RT</code></li>
+            <li><span data-i18n="rxFormulaNernst">At i = 0</span> <code>E = E° + (RT/zF)·ln c</code></li>
+            <li><span data-i18n="rxFormulaCellNernst">Whole cell</span> <code>E = E°cell − (RT/nF)·ln Q</code></li>
+            <li><span data-i18n="rxFormulaFaraday">Faraday</span> <code>n = Q/(zF)</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

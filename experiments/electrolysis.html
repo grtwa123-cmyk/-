@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Electrolyse water above 1.23 V and collect H₂ and O₂ in exactly the 2:1 ratio dictated by Faraday's laws — every mole on screen comes from Q = nzF." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Electrolysis of Water · Chemistry" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;path d='M12 26 v24 h40 V26' fill='none' stroke='%23c47bff' stroke-width='3'/&gt;&lt;path d='M24 30 v14 M40 30 v14' stroke='%238cdcff' stroke-width='4'/&gt;&lt;circle cx='24' cy='22' r='2.5' fill='%238cdcff'/&gt;&lt;circle cx='40' cy='24' r='2' fill='%23ffc88c'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%238a5a1c'/&gt;&lt;path d='M12 26 v24 h40 V26' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;path d='M24 30 v14 M40 30 v14' stroke='%23ffffff' stroke-width='4'/&gt;&lt;circle cx='24' cy='22' r='2.5' fill='%23ffffff'/&gt;&lt;circle cx='40' cy='24' r='2' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="elPageTitle">Electrolysis of Water · Chemistry</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="chemistry">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab active" aria-current="true" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../chemistry.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount16">Chemistry · Electrolysis</span><span class="version-tag">v2.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="elTitle">Electrolysis of Water</h1>
       <p data-i18n="elIntro">Push current through water and it splits: hydrogen bubbles off the cathode, oxygen off the anode, in exactly a 2:1 volume ratio. Below the decomposition voltage of 1.23 V nothing happens at all — raise the voltage and watch Faraday's laws fill the tubes.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="version-tag">v2.0.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -62,28 +73,9 @@
           <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="elFormulaOverall">Overall</span>: <code>2 H₂O → 2 H₂ + O₂</code></li>
-            <li><span data-i18n="elFormulaCathode">Cathode (−)</span>: <code>2 H₂O + 2 e⁻ → H₂ + 2 OH⁻</code></li>
-            <li><span data-i18n="elFormulaAnode">Anode (+)</span>: <code>2 H₂O → O₂ + 4 H⁺ + 4 e⁻</code></li>
-            <li><span data-i18n="elFormulaFaraday">Faraday</span>: <code>n(H₂) = Q/2F, n(O₂) = Q/4F</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="elNotes">Notes</summary>
-          <ul>
-            <li data-i18n="elNote1">Water only decomposes above E° = 1.23 V — below that the cell passes no current, no matter how long you wait. (Real cells need extra overpotential on top.)</li>
-            <li data-i18n="elNote2">The 2:1 volume ratio is pure stoichiometry: every four electrons make two H₂ at the cathode but only one O₂ at the anode. The gas columns here are computed from Q = ∫I dt, not animated by hand.</li>
-            <li data-i18n="elNote3">Pure water is a poor conductor — real demonstrations dissolve a little electrolyte (e.g. Na₂SO₄) so ions can carry the current between the electrodes.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
         <canvas id="stage" width="800" height="470" aria-label="An electrolysis cell with two electrodes collecting hydrogen and oxygen in inverted tubes"></canvas>
 
         <div class="readouts">
@@ -116,6 +108,27 @@
             <div class="num" id="out-state">—</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="elNotes">Notes</summary>
+          <ul>
+            <li data-i18n="elNote1">Water only decomposes above E° = 1.23 V — below that the cell passes no current, no matter how long you wait. (Real cells need extra overpotential on top.)</li>
+            <li data-i18n="elNote2">The 2:1 volume ratio is pure stoichiometry: every four electrons make two H₂ at the cathode but only one O₂ at the anode. The gas columns here are computed from Q = ∫I dt, not animated by hand.</li>
+            <li data-i18n="elNote3">Pure water is a poor conductor — real demonstrations dissolve a little electrolyte (e.g. Na₂SO₄) so ions can carry the current between the electrodes.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="elFormulaOverall">Overall</span> <code>2 H₂O → 2 H₂ + O₂</code></li>
+            <li><span data-i18n="elFormulaCathode">Cathode (−)</span> <code>2 H₂O + 2 e⁻ → H₂ + 2 OH⁻</code></li>
+            <li><span data-i18n="elFormulaAnode">Anode (+)</span> <code>2 H₂O → O₂ + 4 H⁺ + 4 e⁻</code></li>
+            <li><span data-i18n="elFormulaFaraday">Faraday</span> <code>n(H₂) = Q/2F, n(O₂) = Q/4F</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

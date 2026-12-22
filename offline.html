@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="offline">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Offline — Science Lab." />
   <!-- Nothing should reach this from a search result. -->
   <meta name="robots" content="noindex, nofollow" />
-  <title>Offline · Science Lab</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;text x='32' y='44' font-size='30' text-anchor='middle' fill='%236ea8ff' font-family='monospace'&gt;··&lt;/text&gt;&lt;/svg&gt;" />
+  <title data-i18n="offPageTitle">Offline · Science Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%23141817'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3' stroke-dasharray='6 6'/&gt;&lt;/svg&gt;" />
   <!--
     Anchored to the site root for the same reason 404.html is: the service
     worker serves this page in place of whatever path was asked for, including
@@ -25,42 +25,58 @@
       document.head.appendChild(base);
     })();
   </script>
+  <!-- Blocking on purpose: this stamps the theme on <html> before the
+       first paint, so navigating never flashes the wrong one. -->
   <script src="assets/theme.js"></script>
   <script src="assets/offline.js" defer></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <header class="site-header">
-      <h1>Offline</h1>
-      <p>
-        There is no network, and this page was never loaded while there was
-        one, so there is no copy of it stored here. Anything you have already
-        opened still works — the simulations run entirely in your browser.
-      </p>
+      <h1 data-i18n="offTitle">No network, and no copy of this page</h1>
+      <p data-i18n="offBody">This page was never opened while there was a connection, so there is nothing stored to show. Anything you have already opened still works: the simulations run entirely in your browser.</p>
     </header>
-    <main class="card-grid" aria-label="Where to go next">
+
+    <main class="card-grid plain">
       <a class="card" href="index.html">
-        <h2>Index</h2>
-        <p>Every experiment. Falls back to the plain table without a network.</p>
-        <span class="tag">Home</span>
+        <h2 data-i18n="goIndexTitle">All experiments</h2>
+        <p data-i18n="goIndexBody">The whole catalogue. Without a network it opens as a plain table.</p>
       </a>
+
       <a class="card" href="physics.html">
-        <h2>Physics</h2>
-        <p>Motion, waves, gravity, optics, electricity, quanta.</p>
-        <span class="tag">Hub</span>
+        <h2 data-i18n="physicsHubTitle">Physics</h2>
+        <p data-i18n="physicsHubSubtitle">Motion, waves, light, electricity and gravity, down to the nucleus.</p>
       </a>
+
       <a class="card" href="chemistry.html">
-        <h2>Chemistry</h2>
-        <p>Reactions, structure, spectra, phases.</p>
-        <span class="tag">Hub</span>
+        <h2 data-i18n="chemistryHubTitle">Chemistry</h2>
+        <p data-i18n="chemistryHubSubtitle">Reactions, gases, crystals and spectra, and what an atom is made of.</p>
       </a>
+
       <a class="card" href="biology.html">
-        <h2>Biology</h2>
-        <p>Populations, enzymes, neurons, selection.</p>
-        <span class="tag">Hub</span>
+        <h2 data-i18n="biologyHubTitle">Biology</h2>
+        <p data-i18n="biologyHubSubtitle">Populations, genes, enzymes and nerves, and the cells that carry them.</p>
       </a>
     </main>
   </div>
+
+  <script src="i18n.js" defer></script>
 </body>
 </html>

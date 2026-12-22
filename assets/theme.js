@@ -16,12 +16,10 @@
  * also carry a prefers-color-scheme fallback for the case where this script
  * fails to load at all.
  *
- * The simulation canvases stay dark in both themes, on purpose: they are
- * instruments, and their colours are data — a spectral line, a pole of a
- * magnet, a species in a population — chosen against a dark field. In light
- * mode they get a frame instead, so they read as a screen set into the page
- * rather than a hole in it. `themechange` is dispatched for anything that
- * later wants to follow the theme into a canvas.
+ * The simulation canvases stay dark in both themes, on purpose: their colours
+ * are data — a spectral line, a pole of a magnet, a species in a population —
+ * chosen against a dark field. `themechange` is dispatched for anything that
+ * does want to follow the theme, which today is the landing page's wall.
  */
 
 (() => {
@@ -67,6 +65,7 @@
   const Theme = {
     get: () => mode,
     resolved: () => resolve(mode),
+    icon: (paths) => svg(paths),
     isLight: () => resolve(mode) === "light",
     set: (m) => apply(m),
     /** auto → light → dark → auto. */
@@ -75,27 +74,28 @@
   window.Theme = Theme;
 
   // ── The toggle ───────────────────────────────────────────────────────────
-  // Injected next to the language switcher rather than written into all forty
-  // pages by hand, so there is one definition of what the control is and no
-  // page can drift from it.
+  // Injected next to the language switcher rather than written into every page
+  // by hand, so there is one definition of what the control is and no page can
+  // drift from it.
   const LABEL = { auto: "Auto", light: "Light", dark: "Dark" };
   /*
    * The icon shows what the theme currently *is*, and the word shows what was
-   * asked for — so in auto you can see which way it resolved, which the mode
-   * name alone cannot tell you.
+   * asked for, so in auto you can see which way it resolved.
    *
-   * Both glyphs are in the shipped Pretendard subset. The first attempt used
-   * \u25D0, \u2600 and \u263E for the three modes; Pretendard has no \u25D0 or
-   * \u263E at all, so two of the three silently rendered in whatever face the
-   * OS substituted. tests/fonts.test.mjs now checks the glyphs the chrome
-   * actually renders, not only the ones in the dictionaries.
+   * Drawn rather than typed. A glyph is only as good as the font it lands in:
+   * the first version used three characters, Pretendard had one of them, and
+   * the other two came out in whatever face the machine substituted.
    */
-  // Written as literal glyphs, not \u escapes: tools/build-font.py decides
-  // what goes in the subset by scanning this source, and an escape is six
-  // ASCII characters to a scanner. The escapes in the comment above are
-  // deliberately left escaped — those glyphs are absent and must not be
-  // requested.
-  const ICON = { light: "☀", dark: "●" };
+  const ICON = {
+    light: '<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6'
+      + 'M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/>',
+    dark: '<path d="M13.4 9.6A5.8 5.8 0 0 1 6.4 2.6a5.8 5.8 0 1 0 7 7z"/>',
+  };
+
+  /** A 16px line icon in the button's own colour. sfx.js and quality.js use it too. */
+  const svg = (paths) => '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"'
+    + ' stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
+    + `${paths}</svg>`;
 
   function label(m) {
     const t = window.i18n && window.i18n.t;
@@ -125,7 +125,7 @@
     btn.append(icon, text);
 
     const paint = () => {
-      icon.textContent = ICON[resolve(mode)];
+      icon.innerHTML = svg(ICON[resolve(mode)]);
       text.textContent = label(mode);
       const t = window.i18n && window.i18n.t;
       const name = (t && t("themeLabel")) || "Theme";

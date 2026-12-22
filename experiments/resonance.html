@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Drive a damped oscillator and sweep the frequency. The response is integrated from the equation of motion, and the amplitude it settles at is measured back out and checked against the closed form." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Driven Oscillation &amp; Resonance · Physics" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;path d='M6 52c8 0 8-4 12-4s6 4 14 4 10-40 14-40 6 40 12 40' fill='none' stroke='%23ff8aa3' stroke-width='3' stroke-linecap='round'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;path d='M6 52c8 0 8-4 12-4s6 4 14 4 10-40 14-40 6 40 12 40' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/&gt;&lt;/svg&gt;" />
   <title data-i18n="resPageTitle">Driven Oscillation &amp; Resonance · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,37 +25,48 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="physics">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab active" aria-current="true" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../physics.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount26">Physics · Resonance</span><span class="version-tag">v1.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="resTitle">Driven Oscillation &amp; Resonance</h1>
       <p data-i18n="resIntro">Push a spring at the wrong rate and almost nothing happens. Push it at its own rate and the swing builds until damping alone holds it back &mdash; by a factor of Q, which for a lightly damped system is a large number. The mass here is integrated straight from its equation of motion; the amplitude it settles at is then measured back out of the motion and compared with the textbook curve, so the two are never assumed to agree.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="version-tag">v1.0.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control" style="margin-bottom: 0.4rem;">
+        <div class="control solo">
           <label data-i18n="resPreset">Damping</label>
         </div>
-        <div class="molecule-list" id="preset-list" style="grid-template-columns: 1fr 1fr; margin-bottom: 0.9rem;">
+        <div class="molecule-list two" id="preset-list">
           <button type="button" class="mol-btn" data-key="light" aria-pressed="false"><span data-i18n="resPresetLight">Very light</span><small>&zeta; = 0.03</small></button>
           <button type="button" class="mol-btn active" data-key="moderate" aria-pressed="true"><span data-i18n="resPresetModerate">Moderate</span><small>&zeta; = 0.15</small></button>
           <button type="button" class="mol-btn" data-key="heavy" aria-pressed="false"><span data-i18n="resPresetHeavy">Heavy</span><small>&zeta; = 0.60</small></button>
@@ -91,30 +102,9 @@
           <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="resFormulaEom">Equation of motion</span>: <code>x&#776; + 2&zeta;&omega;&#8320;x&#775; + &omega;&#8320;&sup2;x = X&#8320;&omega;&#8320;&sup2;cos &omega;t</code></li>
-            <li><span data-i18n="resFormulaAmp">Amplitude</span>: <code>A = X&#8320; / &radic;((1&minus;r&sup2;)&sup2; + (2&zeta;r)&sup2;)</code>, <code>r = &omega;/&omega;&#8320;</code></li>
-            <li><span data-i18n="resFormulaPhase">Phase lag</span>: <code>tan &phi; = 2&zeta;r / (1&minus;r&sup2;)</code></li>
-            <li><span data-i18n="resFormulaPeak">Amplitude resonance</span>: <code>r = &radic;(1&minus;2&zeta;&sup2;)</code></li>
-            <li><span data-i18n="resFormulaQ">Quality factor</span>: <code>Q = 1/2&zeta; = &omega;&#8320;/&Delta;&omega;</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="resNotes">What to look for</summary>
-          <ul>
-            <li data-i18n="resNote1">At resonance the amplitude is Q times what the same force produces pushed slowly. Nothing amplifies the force &mdash; each push simply arrives while the mass is already moving the right way, and the energy accumulates until damping carries it off as fast as it arrives.</li>
-            <li data-i18n="resNote2">Watch the phase, not just the size. Well below resonance the mass moves with the force; well above it moves against it; and at f&#8320; exactly it lags by a quarter cycle, for every damping value there is. That 90&deg; crossing is the sharpest way to find a resonance in a real measurement.</li>
-            <li data-i18n="resNote3">The peak is not quite at f&#8320;. Amplitude peaks at &radic;(1&minus;2&zeta;&sup2;) &mdash; slightly below &mdash; and past &zeta; = 1/&radic;2 there is no peak at all, just a curve sliding downhill. Velocity and absorbed power, by contrast, always peak exactly at f&#8320;.</li>
-            <li data-i18n="resNote4">Press Reset and watch the start. The mass does not jump to its final swing: the transient beats against the drive and dies away as e<sup>&minus;&zeta;&omega;&#8320;t</sup>, which is why a high-Q system is both the most dramatic at resonance and the slowest to get there.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
         <canvas id="stage" width="800" height="560" style="touch-action: none;" aria-label="A driven mass on a spring, its displacement over time, and the resonance curve of amplitude against drive frequency"></canvas>
 
         <div class="readouts">
@@ -143,6 +133,29 @@
             <div class="num" id="out-error">&mdash;</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="resNotes">What to look for</summary>
+          <ul>
+            <li data-i18n="resNote1">At resonance the amplitude is Q times what the same force produces pushed slowly. Nothing amplifies the force &mdash; each push simply arrives while the mass is already moving the right way, and the energy accumulates until damping carries it off as fast as it arrives.</li>
+            <li data-i18n="resNote2">Watch the phase, not just the size. Well below resonance the mass moves with the force; well above it moves against it; and at f&#8320; exactly it lags by a quarter cycle, for every damping value there is. That 90&deg; crossing is the sharpest way to find a resonance in a real measurement.</li>
+            <li data-i18n="resNote3">The peak is not quite at f&#8320;. Amplitude peaks at &radic;(1&minus;2&zeta;&sup2;) &mdash; slightly below &mdash; and past &zeta; = 1/&radic;2 there is no peak at all, just a curve sliding downhill. Velocity and absorbed power, by contrast, always peak exactly at f&#8320;.</li>
+            <li data-i18n="resNote4">Press Reset and watch the start. The mass does not jump to its final swing: the transient beats against the drive and dies away as e<sup>&minus;&zeta;&omega;&#8320;t</sup>, which is why a high-Q system is both the most dramatic at resonance and the slowest to get there.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="resFormulaEom">Equation of motion</span> <code>x&#776; + 2&zeta;&omega;&#8320;x&#775; + &omega;&#8320;&sup2;x = X&#8320;&omega;&#8320;&sup2;cos &omega;t</code></li>
+            <li><span data-i18n="resFormulaAmp">Amplitude</span> <code>A = X&#8320; / &radic;((1&minus;r&sup2;)&sup2; + (2&zeta;r)&sup2;)</code>, <code>r = &omega;/&omega;&#8320;</code></li>
+            <li><span data-i18n="resFormulaPhase">Phase lag</span> <code>tan &phi; = 2&zeta;r / (1&minus;r&sup2;)</code></li>
+            <li><span data-i18n="resFormulaPeak">Amplitude resonance</span> <code>r = &radic;(1&minus;2&zeta;&sup2;)</code></li>
+            <li><span data-i18n="resFormulaQ">Quality factor</span> <code>Q = 1/2&zeta; = &omega;&#8320;/&Delta;&omega;</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

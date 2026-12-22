@@ -4,8 +4,8 @@
  * Every experiment page includes this script. It:
  *   • lazily creates one AudioContext and unlocks it on the first user
  *     gesture (browsers block audio until then),
- *   • injects a floating 🔊 / 🔇 mute toggle whose state persists in
- *     localStorage, so a muted visitor stays muted across pages,
+ *   • adds a mute toggle to the settings row at the top of the page, whose
+ *     state persists in localStorage, so a muted visitor stays muted,
  *   • exposes a tiny synth API on window.SFX that the simulations call at
  *     their own event points (a launch, a collision, a decay, …).
  *
@@ -227,29 +227,58 @@
     updateButton();
   }
 
-  // ── Floating mute toggle ──────────────────────────────────────────────
-  function injectButton() {
+  // ── The toggle ────────────────────────────────────────────────────────
+  /*
+   * It sits with the other settings. It used to float over the bottom right
+   * corner of every page as a 46px disc, which on a phone is where a checkbox
+   * or a slider's thumb is: on the semiconductor page it covered the battery
+   * switch outright.
+   */
+  const ICON_BODY = '<path d="M2.5 6v4h2.6L8.6 13V3L5.1 6z"/>';
+  const ICON = {
+    on: `${ICON_BODY}<path d="M10.8 6a2.8 2.8 0 0 1 0 4M12.6 4.2a5.4 5.4 0 0 1 0 7.6"/>`,
+    off: `${ICON_BODY}<path d="M11 6.2l3.4 3.6M14.4 6.2L11 9.8"/>`,
+  };
+
+  function mountButton() {
+    const row = document.querySelector(".chrome-row") ||
+                document.querySelector(".lang-switch")?.parentNode;
+    if (!row || document.querySelector(".sfx-toggle")) return;
+
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "sfx-toggle";
-    b.title = "Sound on / off";
-    b.setAttribute("aria-label", "Toggle sound");
-    b.addEventListener("click", (e) => {
-      e.preventDefault();
+    b.className = "theme-btn sfx-toggle";
+    const icon = document.createElement("span");
+    icon.className = "theme-icon";
+    icon.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.className = "theme-label";
+    b.append(icon, text);
+
+    const t = (k, fb) => (window.i18n && window.i18n.t(k)) || fb;
+    updateButton = () => {
+      icon.innerHTML = window.Theme ? window.Theme.icon(muted ? ICON.off : ICON.on) : "";
+      text.textContent = muted ? t("sfxOff", "Sound off") : t("sfxOn", "Sound on");
+      b.setAttribute("aria-label", t("sfxLabel", "Sound"));
+      b.title = text.textContent;
+      b.setAttribute("aria-pressed", String(!muted));
+    };
+    b.addEventListener("click", () => {
       ensure();
       setMuted(!muted);
     });
-    updateButton = () => {
-      b.textContent = muted ? "🔇" : "🔊";
-      b.setAttribute("aria-pressed", String(!muted));
-      b.classList.toggle("is-muted", muted);
-    };
+    document.addEventListener("langchange", () => updateButton());
     updateButton();
-    const attach = () => { if (document.body) document.body.appendChild(b); };
-    if (document.body) attach();
-    else document.addEventListener("DOMContentLoaded", attach);
+
+    const lang = row.querySelector(".lang-switch");
+    row.insertBefore(b, lang && lang.parentNode === row ? lang : null);
   }
-  injectButton();
+
+  // theme.js builds the row on DOMContentLoaded and registered first, so by
+  // the time this listener runs the row is there — see the same note in
+  // assets/quality.js.
+  if (document.readyState === "complete") mountButton();
+  else document.addEventListener("DOMContentLoaded", mountButton);
 
   window.SFX = {
     tone, sweep, noise, click, Drone,

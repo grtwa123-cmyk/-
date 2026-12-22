@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Hands-on chemistry simulations — 3D molecules and crystal lattices, acid-base titration, kinetic theory, radioactive decay, electrolysis, reaction rates, and atom building." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Chemistry · Science Lab" />
@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <title data-i18n="chemistryHubPageTitle">Chemistry · Science Lab</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23c47bff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23c47bff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%238a5a1c'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
   <script src="assets/theme.js"></script>
@@ -25,102 +25,92 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-theme="chemistry">
-  <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="subnav">
-      <a class="back-home" href="index.html" data-i18n="backHome">← Home</a>
-      <nav class="hub-tabs" aria-label="Category">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
         <a href="physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
         <a href="chemistry.html" class="hub-tab active" aria-current="page" data-i18n="categoryChemistry">Chemistry</a>
         <a href="biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
     </div>
+  </div>
 
+  <div class="container">
     <header class="site-header">
       <h1 data-i18n="chemistryHubTitle">Chemistry</h1>
-      <p data-i18n="chemistryHubSubtitle">Visualize structure and discover patterns in matter.</p>
+      <p data-i18n="chemistryHubSubtitle">Reactions, gases, crystals and spectra, and what an atom is made of.</p>
     </header>
 
     <main class="card-grid">
       <a class="card" href="experiments/molecule.html">
         <h2 data-i18n="moleculeTitle">Molecule Viewer</h2>
         <p data-i18n="moleculeDesc">Browse common molecules — atoms, bonds, geometry, and the patterns they reveal across matter.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/crystal.html">
         <h2 data-i18n="crystalTitle">Crystal Lattice</h2>
         <p data-i18n="crystalDesc">Browse common crystal structures — simple cubic, BCC, FCC, NaCl, CsCl, diamond — and compare their atoms, coordination, and packing.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/titration.html">
         <h2 data-i18n="titrationTitle">Acid&ndash;Base Titration</h2>
         <p data-i18n="titrationDesc">Drip NaOH into a strong or weak acid and watch the pH curve draw itself — buffer region, sharp equivalence jump, and the indicator's colour snap.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/gas.html">
         <h2 data-i18n="gasTitle">Ideal Gas &amp; Kinetic Theory</h2>
         <p data-i18n="gasDesc">Bounce particles in a piston chamber: pressure measured from real wall impacts tracks PV = NkT, and compressing the piston rides the isotherm.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/decay.html">
         <h2 data-i18n="decayTitle">Radioactive Decay</h2>
         <p data-i18n="decayDesc">Watch a population of nuclei decay one by one — pure chance per nucleus builds the exact exponential half-life curve.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/electrolysis.html">
         <h2 data-i18n="elTitle">Electrolysis of Water</h2>
         <p data-i18n="elDesc">Split water above 1.23 V and collect H₂ and O₂ in the exact 2:1 ratio dictated by Faraday's laws — every mole on screen comes from Q = nzF.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/redox.html">
         <h2 data-i18n="rxTitle">Galvanic Cell</h2>
         <p data-i18n="rxDesc">Two metals and a salt bridge. The Nernst equation is not used to compute the voltage — it is where the electrode kinetics settle, and the 59.2 mV moves with the temperature.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/kinetics.html">
         <h2 data-i18n="kinTitle">Reaction Rates &amp; Collision Theory</h2>
         <p data-i18n="kinDesc">A and B react only when a collision beats the activation barrier — the measured success rate converges to the Boltzmann factor e^(−Ea/kT).</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/atom.html">
         <h2 data-i18n="atomTitle">Build an Atom</h2>
         <p data-i18n="atomDesc">Drag protons, neutrons, and electrons together: the proton count names the element, electrons set the charge, neutrons make isotopes — with a live stable/unstable readout.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/spectra.html">
         <h2 data-i18n="spectraTitle">Hydrogen Spectrum</h2>
         <p data-i18n="spectraDesc">Lift the electron and let it fall: every jump between shells throws out one photon, and the Balmer lines land exactly where a spectroscope sees them.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/equilibrium.html">
         <h2 data-i18n="eqTitle">Chemical Equilibrium &amp; Le Chatelier</h2>
         <p data-i18n="eqDesc">A + B &#8652; C, one molecule at a time. The equilibrium constant is never entered &mdash; it is measured from the counts and comes out as k&#8320;/k&#8331;. Disturb the mixture and the shift is a result, not a rule.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/phases.html">
         <h2 data-i18n="mdTitle">States of Matter &mdash; One Potential, Three Phases</h2>
         <p data-i18n="mdDesc">One Lennard-Jones curve and Newton&rsquo;s second law. Nothing codes for solid, liquid or gas &mdash; change the temperature and the same particles freeze, flow and fly apart, with g(r) and the Maxwell&ndash;Boltzmann speeds coming out as measurements.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
     </main>
   </div>
 
   <script src="i18n.js" defer></script>
+  <script type="module" src="assets/index/plates.js"></script>
 </body>
 </html>

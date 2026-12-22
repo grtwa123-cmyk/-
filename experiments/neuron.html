@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="The Hodgkin-Huxley equations integrated as written — four coupled ODEs and two ion channels. Nothing tests for a threshold, yet one appears: a hair under it nothing happens, a hair over it and a full action potential fires." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nerve Impulse · Biology" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;path d='M6 46 L20 46 L26 18 L34 52 L40 34 L46 34 L58 34' fill='none' stroke='%23ffd166' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%233a6847'/&gt;&lt;path d='M6 46 L20 46 L26 18 L34 52 L40 34 L46 34 L58 34' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/&gt;&lt;/svg&gt;" />
   <title data-i18n="hhPageTitle">Nerve Impulse · Biology</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,37 +25,48 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="biology">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab active" aria-current="true" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../biology.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount28">Biology · Nerve impulse</span><span class="version-tag">v1.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="hhTitle">Nerve Impulse &mdash; Hodgkin&ndash;Huxley</h1>
       <p data-i18n="hhIntro">Four coupled differential equations, integrated exactly as Hodgkin and Huxley wrote them in 1952. Two kinds of gate open and close, each at its own speed, and that is the whole model. No line of code asks whether the voltage has crossed a threshold &mdash; yet a threshold is there, and it is sharp: a hair below it the membrane just sags back, a hair above it and the axon fires a full spike of the same size every time.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="version-tag">v1.0.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control" style="margin-bottom: 0.4rem;">
+        <div class="control solo">
           <label data-i18n="hhStimulus">Stimulus</label>
         </div>
-        <div class="molecule-list" id="mode-list" data-reset="keep" style="grid-template-columns: 1fr 1fr; margin-bottom: 0.9rem;">
+        <div class="molecule-list two" id="mode-list" data-reset="keep">
           <button type="button" class="mol-btn active" data-key="pulse" aria-pressed="true"><span data-i18n="hhModePulse">Single pulse</span><small data-i18n="hhModePulseSub">find the threshold</small></button>
           <button type="button" class="mol-btn" data-key="pair" aria-pressed="false"><span data-i18n="hhModePair">Pulse pair</span><small data-i18n="hhModePairSub">refractory period</small></button>
           <button type="button" class="mol-btn" data-key="steady" aria-pressed="false"><span data-i18n="hhModeSteady">Sustained current</span><small data-i18n="hhModeSteadySub">repetitive firing</small></button>
@@ -103,29 +114,9 @@
           <button id="threshold-btn" type="button" class="secondary" data-i18n="hhThresholdBtn">Find threshold</button>
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="hhFormulaCable">Membrane</span>: <code>C&#8344; dV/dt = I &minus; g&#773;&#8344;&#8336;m&sup3;h(V&minus;E&#8344;&#8336;) &minus; g&#773;&#8342;n&#8308;(V&minus;E&#8342;) &minus; g&#8343;(V&minus;E&#8343;)</code></li>
-            <li><span data-i18n="hhFormulaGate">Gates</span>: <code>dx/dt = &alpha;&#8339;(V)(1&minus;x) &minus; &beta;&#8339;(V)x</code>, <code>x = m, h, n</code></li>
-            <li><span data-i18n="hhFormulaConst">Constants</span>: <code>g&#773;&#8344;&#8336;=120, g&#773;&#8342;=36, g&#8343;=0.3 mS/cm&sup2;</code></li>
-            <li><span data-i18n="hhFormulaRev">Reversal</span>: <code>E&#8344;&#8336;=+50, E&#8342;=&minus;77, E&#8343;=&minus;54.4 mV</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="hhNotes">What to look for</summary>
-          <ul>
-            <li data-i18n="hhNote1">Nothing in the model tests the voltage against a threshold. The four equations are integrated as written and the spike is what they do. Press <em>Find threshold</em> and the search will bracket it to three decimals: one part in a thousand below, the membrane sags back and nothing happens; one part above, a full action potential. That cliff is the whole point &mdash; it is a property of the gate kinetics, not a rule that was imposed.</li>
-            <li data-i18n="hhNote2">Once over the line, the spike is the same size however hard you push. Its height comes from E&#8344;&#8336;, not from the stimulus, which is why a nerve carries information as a rate of firing rather than an amplitude.</li>
-            <li data-i18n="hhNote3">Watch the gates rather than the voltage. m opens in a fraction of a millisecond and drags V up towards E&#8344;&#8336;; h closes more slowly and shuts the sodium off; n opens later still and pulls V down past rest. The refractory period is just h needing time to reopen &mdash; try the pulse pair and shorten the gap until the second spike disappears.</li>
-            <li data-i18n="hhNote4">Sustained current does something odd twice over. Firing does not ease in from zero &mdash; below about 6 &micro;A/cm&sup2; there is nothing, and above it the axon starts straight in at roughly 50 Hz. Then push past about 80 and firing <em>stops</em>: so much current holds V high enough that h never recovers. Too much stimulus is as silent as too little.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
         <canvas id="stage" width="800" height="620" style="touch-action: none;" aria-label="Membrane voltage, gate variables and ionic currents plotted against time while the axon is stimulated"></canvas>
 
         <div class="readouts">
@@ -154,6 +145,28 @@
             <div class="num" id="out-state">&mdash;</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="hhNotes">What to look for</summary>
+          <ul>
+            <li data-i18n="hhNote1">Nothing in the model tests the voltage against a threshold. The four equations are integrated as written and the spike is what they do. Press <em>Find threshold</em> and the search will bracket it to three decimals: one part in a thousand below, the membrane sags back and nothing happens; one part above, a full action potential. That cliff is the whole point &mdash; it is a property of the gate kinetics, not a rule that was imposed.</li>
+            <li data-i18n="hhNote2">Once over the line, the spike is the same size however hard you push. Its height comes from E&#8344;&#8336;, not from the stimulus, which is why a nerve carries information as a rate of firing rather than an amplitude.</li>
+            <li data-i18n="hhNote3">Watch the gates rather than the voltage. m opens in a fraction of a millisecond and drags V up towards E&#8344;&#8336;; h closes more slowly and shuts the sodium off; n opens later still and pulls V down past rest. The refractory period is just h needing time to reopen &mdash; try the pulse pair and shorten the gap until the second spike disappears.</li>
+            <li data-i18n="hhNote4">Sustained current does something odd twice over. Firing does not ease in from zero &mdash; below about 6 &micro;A/cm&sup2; there is nothing, and above it the axon starts straight in at roughly 50 Hz. Then push past about 80 and firing <em>stops</em>: so much current holds V high enough that h never recovers. Too much stimulus is as silent as too little.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="hhFormulaCable">Membrane</span> <code>C&#8344; dV/dt = I &minus; g&#773;&#8344;&#8336;m&sup3;h(V&minus;E&#8344;&#8336;) &minus; g&#773;&#8342;n&#8308;(V&minus;E&#8342;) &minus; g&#8343;(V&minus;E&#8343;)</code></li>
+            <li><span data-i18n="hhFormulaGate">Gates</span> <code>dx/dt = &alpha;&#8339;(V)(1&minus;x) &minus; &beta;&#8339;(V)x</code>, <code>x = m, h, n</code></li>
+            <li><span data-i18n="hhFormulaConst">Constants</span> <code>g&#773;&#8344;&#8336;=120, g&#773;&#8342;=36, g&#8343;=0.3 mS/cm&sup2;</code></li>
+            <li><span data-i18n="hhFormulaRev">Reversal</span> <code>E&#8344;&#8336;=+50, E&#8342;=&minus;77, E&#8343;=&minus;54.4 mV</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

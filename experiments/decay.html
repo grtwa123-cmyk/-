@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Watch a population of radioactive nuclei decay one by one — the random survival of each nucleus builds the exact exponential half-life curve N = N₀·2^(−t/T½)." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Radioactive Decay · Chemistry" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;path d='M10 50 Q26 14 54 12' fill='none' stroke='%236effc6' stroke-width='3' stroke-linecap='round'/&gt;&lt;circle cx='18' cy='40' r='3' fill='%236effc6'/&gt;&lt;circle cx='34' cy='24' r='3' fill='%236effc6'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%238a5a1c'/&gt;&lt;path d='M10 50 Q26 14 54 12' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/&gt;&lt;circle cx='18' cy='40' r='3' fill='%23ffffff'/&gt;&lt;circle cx='34' cy='24' r='3' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="decayPageTitle">Radioactive Decay · Chemistry</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="chemistry">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab active" aria-current="true" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../chemistry.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount14">Chemistry · Radioactive decay</span><span class="version-tag">v1.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="decayTitle">Radioactive Decay</h1>
       <p data-i18n="decayIntro">Every nucleus decays at random, with no memory and no schedule — yet a whole population halves on a fixed clock. Press Start and watch thousands of independent coin-flips trace out the exact exponential half-life curve.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="version-tag">v1.0.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -74,28 +85,9 @@
           <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="decayFormulaLaw">Decay law</span>: <code>N(t) = N₀·2^(−t/T½) = N₀·e^(−λt)</code></li>
-            <li><span data-i18n="decayFormulaLambda">Decay constant</span>: <code>λ = ln2 / T½</code></li>
-            <li><span data-i18n="decayFormulaActivity">Activity</span>: <code>A = λ·N</code></li>
-            <li><span data-i18n="decayFormulaTau">Mean lifetime</span>: <code>τ = 1/λ = T½ / ln2</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="decayNotes">Notes</summary>
-          <ul>
-            <li data-i18n="decayNote1">Each nucleus decays independently with a fixed probability per unit time — it has no age and no memory. The single-nucleus rule is pure chance.</li>
-            <li data-i18n="decayNote2">Averaged over many nuclei that randomness becomes the smooth exponential: every half-life T½ the count halves, N₀ → N₀/2 → N₀/4 → …, regardless of how many you start with.</li>
-            <li data-i18n="decayNote3">The live curve wanders around the theoretical one by roughly √N — shrink N₀ and the statistical scatter becomes obvious; raise it and the law tightens.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
         <canvas id="stage" width="800" height="460" aria-label="A grid of nuclei decaying over time beside a live count-versus-time curve"></canvas>
 
         <div class="readouts">
@@ -124,6 +116,27 @@
             <div class="num" id="out-halves">0.00</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="decayNotes">Notes</summary>
+          <ul>
+            <li data-i18n="decayNote1">Each nucleus decays independently with a fixed probability per unit time — it has no age and no memory. The single-nucleus rule is pure chance.</li>
+            <li data-i18n="decayNote2">Averaged over many nuclei that randomness becomes the smooth exponential: every half-life T½ the count halves, N₀ → N₀/2 → N₀/4 → …, regardless of how many you start with.</li>
+            <li data-i18n="decayNote3">The live curve wanders around the theoretical one by roughly √N — shrink N₀ and the statistical scatter becomes obvious; raise it and the law tightens.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="decayFormulaLaw">Decay law</span> <code>N(t) = N₀·2^(−t/T½) = N₀·e^(−λt)</code></li>
+            <li><span data-i18n="decayFormulaLambda">Decay constant</span> <code>λ = ln2 / T½</code></li>
+            <li><span data-i18n="decayFormulaActivity">Activity</span> <code>A = λ·N</code></li>
+            <li><span data-i18n="decayFormulaTau">Mean lifetime</span> <code>τ = 1/λ = T½ / ln2</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

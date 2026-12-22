@@ -48,6 +48,10 @@
    * site, so the directory does not need to be part of it.
    */
   const PAGE = (() => {
+    // 404.html and offline.html are served in place of whatever was asked
+    // for, so the address is some other page's. They say which they are.
+    const own = document.documentElement.dataset.page;
+    if (own) return own;
     const last = location.pathname.split("/").pop();
     return last && last.endsWith(".html") ? last.slice(0, -5) : "index";
   })();

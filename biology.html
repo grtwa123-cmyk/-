@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Hands-on biology simulations — a real 3D B-form DNA double helix, Lotka-Volterra predator-prey dynamics, natural selection with genetic drift in a Wright-Fisher population, and Michaelis-Menten enzyme kinetics simulated one molecule at a time." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Biology · Science Lab" />
@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <title data-i18n="biologyHubPageTitle">Biology · Science Lab</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;path d='M20 8 Q44 32 20 56 M44 8 Q20 32 44 56' stroke='%23e58fff' stroke-width='3' fill='none' stroke-linecap='round'/&gt;&lt;circle cx='32' cy='20' r='3' fill='%23e58fff'/&gt;&lt;circle cx='32' cy='32' r='3' fill='%23e58fff'/&gt;&lt;circle cx='32' cy='44' r='3' fill='%23e58fff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%233a6847'/&gt;&lt;path d='M20 8 Q44 32 20 56 M44 8 Q20 32 44 56' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round'/&gt;&lt;circle cx='32' cy='20' r='3' fill='%23ffffff'/&gt;&lt;circle cx='32' cy='32' r='3' fill='%23ffffff'/&gt;&lt;circle cx='32' cy='44' r='3' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
   <script src="assets/theme.js"></script>
@@ -25,90 +25,82 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-theme="biology">
-  <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="subnav">
-      <a class="back-home" href="index.html" data-i18n="backHome">← Home</a>
-      <nav class="hub-tabs" aria-label="Category">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
         <a href="physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
         <a href="chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
         <a href="biology.html" class="hub-tab active" aria-current="page" data-i18n="categoryBiology">Biology</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
     </div>
+  </div>
 
+  <div class="container">
     <header class="site-header">
       <h1 data-i18n="biologyHubTitle">Biology</h1>
-      <p data-i18n="biologyHubSubtitle">Visualise the molecular machines that make life work.</p>
+      <p data-i18n="biologyHubSubtitle">Populations, genes, enzymes and nerves, and the cells that carry them.</p>
     </header>
 
     <main class="card-grid">
       <a class="card" href="experiments/dna.html">
         <h2 data-i18n="dnaTitle">DNA Double Helix</h2>
         <p data-i18n="dnaDesc">Type a 5'→3' sequence and watch the antiparallel complement, hydrogen bonds, and B-form rotation snap into place. GC content, melting temperature, and an mRNA transcript update live.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/lotka.html">
         <h2 data-i18n="lotkaTitle">Predator &amp; Prey</h2>
         <p data-i18n="lotkaDesc">Predator and prey populations chase each other in endless cycles — the Lotka–Volterra equations with a live phase portrait.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/epidemic.html">
         <h2 data-i18n="epidemicTitle">Epidemic &mdash; R₀ Counted</h2>
         <p data-i18n="epidemicDesc">Individuals meet, transmit and recover; R₀ is counted out of the run, and the final size then lands on r = 1 − e^(−R₀r), an equation with no closed form.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/expression.html">
         <h2 data-i18n="expressionTitle">Gene Expression Noise</h2>
         <p data-i18n="expressionDesc">Identical cells transcribing one gene end up holding different amounts. Leave the gene on and the variance equals the mean exactly; let it switch off and the extra width measures the bursts.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/diffusion.html">
         <h2 data-i18n="dfTitle">Diffusion Across a Membrane</h2>
         <p data-i18n="dfDesc">A few hundred walkers that know nothing about concentration, and a wall with holes in it. Fick's law comes out of counting — the traffic is heavy both ways, and the flow is only the difference.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/chemotaxis.html">
         <h2 data-i18n="ctTitle">Chemotaxis &mdash; Run and Tumble</h2>
         <p data-i18n="ctDesc">A bacterium is too small to tell which way the food is. It swims, tumbles, and only remembers what things were like a moment ago — and that one comparison is enough to climb the gradient.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/coalescent.html">
         <h2 data-i18n="clTitle">The Coalescent &mdash; Where a Family Tree Comes From</h2>
         <p data-i18n="clDesc">Everyone picks a parent at random. Follow a handful of people back and their lines merge — not because anything drew them together, but because there are only so many parents to pick from.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/selection.html">
         <h2 data-i18n="nsTitle">Natural Selection &amp; Genetic Drift</h2>
         <p data-i18n="nsDesc">Give three genotypes different survival odds and watch an allele sweep, vanish, or settle at a balanced frequency — with a real finite population running against the infinite-population curve.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/enzyme.html">
         <h2 data-i18n="mmTitle">Enzyme Kinetics &mdash; Michaelis&ndash;Menten</h2>
         <p data-i18n="mmDesc">Every enzyme molecule is its own state machine, jumping between free, bound and inhibited with the mechanism&rsquo;s rate constants. Count the products and the hyperbola draws itself &mdash; and each inhibitor moves exactly the constant it should.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/neuron.html">
         <h2 data-i18n="hhTitle">Nerve Impulse &mdash; Hodgkin&ndash;Huxley</h2>
         <p data-i18n="hhDesc">Four coupled equations and two kinds of ion gate. Nothing checks for a threshold, yet one appears &mdash; and it is sharp enough that a thousandth more current turns silence into a full spike.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
     </main>
   </div>
 
   <script src="i18n.js" defer></script>
+  <script type="module" src="assets/index/plates.js"></script>
 </body>
 </html>

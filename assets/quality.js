@@ -58,7 +58,11 @@
   // reads literals, and a concatenated key would need another declared rule.
   const LEVEL_KEY = { standard: "qualityStandard", fine: "qualityFine" };
   const FALLBACK = { standard: "Standard", fine: "Fine" };
-  const ICON = { standard: "◇", fine: "◆" };   // ◇ / ◆
+  // The same span cut into three steps, or into six.
+  const ICON = {
+    standard: '<path d="M2 11.5h12M2 8v3.5M6 8v3.5M10 8v3.5M14 8v3.5"/>',
+    fine: '<path d="M2 11.5h12M2 6v5.5M4 9v2.5M6 9v2.5M8 6v5.5M10 9v2.5M12 9v2.5M14 6v5.5"/>',
+  };
 
   function mount() {
     const row = document.querySelector(".chrome-row") ||
@@ -78,7 +82,7 @@
 
     const t = (k, fb) => (window.i18n && window.i18n.t(k)) || fb;
     const paint = () => {
-      icon.textContent = ICON[level];
+      icon.innerHTML = window.Theme ? window.Theme.icon(ICON[level]) : "";
       text.textContent = t(LEVEL_KEY[level], FALLBACK[level]);
       const name = t("qualityLabel", "Simulation quality");
       btn.setAttribute("aria-label", `${name}: ${text.textContent}`);

@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Two coherent point sources add; the fringes are then located as peaks in the measured intensity, and the measured spacing is printed against the exact hyperbola and against the small-angle &#955;L/d." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Wave Interference · Science Experiments" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%236ea8ff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%236ea8ff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="wavePageTitle">Wave Interference · Science Experiments</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="physics">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab active" aria-current="true" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../physics.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="waveExperimentCount">Physics · Wave interference</span><span class="version-tag">v2.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="waveTitle">Wave Interference</h1>
       <p data-i18n="waveIntro">Two coherent point sources radiate circular waves, and nothing beyond their adding together is put in. A screen stands at the right; the intensity is averaged over a whole cycle, scanned down it, and the fringes are located as peaks in that scan. So the fringe spacing beside the picture is a measurement, and it is printed against two predictions: the exact crossing of the hyperbola r₁ − r₂ = qλ, which it sits within a percent of, and the textbook Δy = λL/d, which is 7.6% low here and low everywhere.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="version-tag">v2.0.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -97,31 +108,9 @@
           <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="waveFormulaSuperposition">Put in — superposition</span>: <code>ψ = A₁·att₁·cos(k·r₁ − ωt) + A₂·att₂·cos(k·r₂ − ωt + Δφ)</code>, <code>att = 1/√r</code></li>
-            <li><span data-i18n="waveFormulaIntensity">Sampled — intensity</span>: <code>I = ⟨ψ²⟩ over one cycle</code></li>
-            <li><span data-i18n="waveFormulaFind">Searched for — the fringes</span>: <code>local extrema of I down the screen</code></li>
-            <li><span data-i18n="waveFormulaPath">Comes out — the condition</span>: <code>r₁ − r₂ = n·λ</code> bright, <code>(n + ½)·λ</code> dark</li>
-            <li><span data-i18n="waveFormulaExact">Compared against — the exact crossing</span>: <code>y(q) = (qλ/2)·√(1 + L² / ((d/2)² − (qλ/2)²))</code></li>
-            <li><span data-i18n="waveFormulaFringe">Approximation — narrow and far</span>: <code>Δy ≈ λ·L / d</code>, low by <code>√(1 − (λ/d)²) / √(1 + (d² − λ²)/(4L²))</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="waveNotes">Notes</summary>
-          <ul>
-            <li data-i18n="waveNote1">The bright and dark ticks on the screen are not drawn where a formula says they should be. The intensity is scanned down the screen, its peaks and troughs are found, and each one is refined by fitting a parabola through its three samples — the ticks mark what that search returned, next to the profile it searched.</li>
-            <li data-i18n="waveNote2">Δy = λL/d is not the law. It is what the law collapses to when the geometry is narrow and the screen is far, and the readout shows the bill: it runs low by exactly √(1 − (λ/d)²) ⁄ √(1 + (d² − λ²)/(4L²)), which is two debts at once. The first is obliquity — λ/d is the sine of the fringe direction while the screen measures its tangent — and no amount of moving the screen back repays it: 0.3% at λ/d = 0.075, 6.1% at 0.343, 18% at 0.571. The second is the near screen, and that one does fade with distance, but here L is only 303 px, so it can be the larger of the two: at λ = 24 px and d = 320 px it swells a 0.3% floor into an 11.8% error.</li>
-            <li data-i18n="waveNote3">The exact statement is about path difference. Switch the 1/√r spreading off and every located fringe sits where r₁ − r₂ is a whole number of wavelengths to better than one part in a million — and even that is the resolution of the search rather than a property of the field: raise the scan from 1400 samples to 5600 and it falls to a few parts in a hundred million. Leave the spreading on and the envelope tilts each peak slightly toward the axis, so the bright fringes drift a few parts in a thousand, which is the whole of the gap between the measurement and the exact crossing — while the dark ones, pinned by phase rather than amplitude, hold ten to seventy times tighter. Both numbers are in the readout.</li>
-            <li data-i18n="waveNote4">Turning one source down does not move the fringes, it fades them: the measured visibility follows 2A₁A₂/(A₁²+A₂²) to seven decimal places, reaching 1 only when the two arms are equal. And Δφ slides the whole pattern rigidly — every fringe moves to the crossing for order n + Δφ/2π, so a full turn walks the pattern along by exactly one fringe and leaves it where it started. The spacing at the axis shifts a few percent along the way, which is the screen’s geometry and not the phase: fringes are wider further out.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
         <canvas id="stage" width="800" height="400" aria-label="Wave amplitude field with two point sources"></canvas>
 
         <div class="readouts">
@@ -154,6 +143,30 @@
             <div class="num" id="out-visibility">&mdash;</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="waveNotes">Notes</summary>
+          <ul>
+            <li data-i18n="waveNote1">The bright and dark ticks on the screen are not drawn where a formula says they should be. The intensity is scanned down the screen, its peaks and troughs are found, and each one is refined by fitting a parabola through its three samples — the ticks mark what that search returned, next to the profile it searched.</li>
+            <li data-i18n="waveNote2">Δy = λL/d is not the law. It is what the law collapses to when the geometry is narrow and the screen is far, and the readout shows the bill: it runs low by exactly √(1 − (λ/d)²) ⁄ √(1 + (d² − λ²)/(4L²)), which is two debts at once. The first is obliquity — λ/d is the sine of the fringe direction while the screen measures its tangent — and no amount of moving the screen back repays it: 0.3% at λ/d = 0.075, 6.1% at 0.343, 18% at 0.571. The second is the near screen, and that one does fade with distance, but here L is only 303 px, so it can be the larger of the two: at λ = 24 px and d = 320 px it swells a 0.3% floor into an 11.8% error.</li>
+            <li data-i18n="waveNote3">The exact statement is about path difference. Switch the 1/√r spreading off and every located fringe sits where r₁ − r₂ is a whole number of wavelengths to better than one part in a million — and even that is the resolution of the search rather than a property of the field: raise the scan from 1400 samples to 5600 and it falls to a few parts in a hundred million. Leave the spreading on and the envelope tilts each peak slightly toward the axis, so the bright fringes drift a few parts in a thousand, which is the whole of the gap between the measurement and the exact crossing — while the dark ones, pinned by phase rather than amplitude, hold ten to seventy times tighter. Both numbers are in the readout.</li>
+            <li data-i18n="waveNote4">Turning one source down does not move the fringes, it fades them: the measured visibility follows 2A₁A₂/(A₁²+A₂²) to seven decimal places, reaching 1 only when the two arms are equal. And Δφ slides the whole pattern rigidly — every fringe moves to the crossing for order n + Δφ/2π, so a full turn walks the pattern along by exactly one fringe and leaves it where it started. The spacing at the axis shifts a few percent along the way, which is the screen’s geometry and not the phase: fringes are wider further out.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="waveFormulaSuperposition">Put in — superposition</span> <code>ψ = A₁·att₁·cos(k·r₁ − ωt) + A₂·att₂·cos(k·r₂ − ωt + Δφ)</code>, <code>att = 1/√r</code></li>
+            <li><span data-i18n="waveFormulaIntensity">Sampled — intensity</span> <code>I = ⟨ψ²⟩ over one cycle</code></li>
+            <li><span data-i18n="waveFormulaFind">Searched for — the fringes</span> <code>local extrema of I down the screen</code></li>
+            <li><span data-i18n="waveFormulaPath">Comes out — the condition</span> <code>r₁ − r₂ = n·λ</code> bright, <code>(n + ½)·λ</code> dark</li>
+            <li><span data-i18n="waveFormulaExact">Compared against — the exact crossing</span> <code>y(q) = (qλ/2)·√(1 + L² / ((d/2)² − (qλ/2)²))</code></li>
+            <li><span data-i18n="waveFormulaFringe">Approximation — narrow and far</span> <code>Δy ≈ λ·L / d</code>, low by <code>√(1 − (λ/d)²) / √(1 + (d² − λ²)/(4L²))</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

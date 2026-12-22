@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Give three genotypes different survival odds and watch an allele sweep, vanish, or settle into a balanced polymorphism — a finite Wright-Fisher population running against the infinite-population curve." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Natural Selection · Biology" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;circle cx='16' cy='44' r='7' fill='%235fe0c8'/&gt;&lt;circle cx='32' cy='30' r='7' fill='%23b98cff'/&gt;&lt;circle cx='48' cy='16' r='7' fill='%23ff7aa8'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%233a6847'/&gt;&lt;circle cx='16' cy='44' r='7' fill='%23ffffff'/&gt;&lt;circle cx='32' cy='30' r='7' fill='%23ffffff'/&gt;&lt;circle cx='48' cy='16' r='7' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="nsPageTitle">Natural Selection · Biology</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,37 +25,48 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="biology">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab active" aria-current="true" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../biology.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount23">Biology · Natural selection</span><span class="version-tag">v1.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="nsTitle">Natural Selection &amp; Genetic Drift</h1>
       <p data-i18n="nsIntro">One gene, two alleles, and three genotypes that survive at different rates. Give them equal odds and the allele frequencies never move &mdash; that is Hardy&ndash;Weinberg. Tilt the odds and an allele sweeps to fixation, or vanishes, or, if the heterozygote is the fittest, settles at a balanced frequency and stays there. A real population of finite size runs alongside the infinite-population curve, so you can see selection as the trend and drift as the wobble around it.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="version-tag">v1.0.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control" style="margin-bottom: 0.4rem;">
+        <div class="control solo">
           <label data-i18n="nsPreset">Scenario</label>
         </div>
-        <div class="molecule-list" id="preset-list" style="grid-template-columns: 1fr 1fr; margin-bottom: 0.9rem;">
+        <div class="molecule-list two" id="preset-list">
           <button type="button" class="mol-btn active" data-key="neutral" aria-pressed="true"><span data-i18n="nsPresetNeutral">No selection</span><small>1 · 1 · 1</small></button>
           <button type="button" class="mol-btn" data-key="directional" aria-pressed="false"><span data-i18n="nsPresetDirectional">Directional</span><small>1 · 0.95 · 0.90</small></button>
           <button type="button" class="mol-btn" data-key="recessive" aria-pressed="false"><span data-i18n="nsPresetRecessive">Recessive lethal</span><small>1 · 1 · 0</small></button>
@@ -104,30 +115,9 @@
           <button id="step-btn" type="button" class="secondary" data-i18n="nsStepBtn">Step</button>
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="nsFormulaHW">Hardy&ndash;Weinberg</span>: <code>p&sup2; : 2pq : q&sup2;</code></li>
-            <li><span data-i18n="nsFormulaMean">Mean fitness</span>: <code>w&#772; = p&sup2;w&#8329;&#8329; + 2pq&middot;w&#8329;&#8330; + q&sup2;w&#8330;&#8330;</code></li>
-            <li><span data-i18n="nsFormulaRecur">Next generation</span>: <code>p&prime; = (p&sup2;w&#8329;&#8329; + pq&middot;w&#8329;&#8330;) / w&#772;</code></li>
-            <li><span data-i18n="nsFormulaDelta">Change</span>: <code>&Delta;p = pq[p(w&#8329;&#8329;&minus;w&#8329;&#8330;) + q(w&#8329;&#8330;&minus;w&#8330;&#8330;)] / w&#772;</code></li>
-            <li><span data-i18n="nsFormulaEq">Equilibrium</span>: <code>p* = (w&#8329;&#8330;&minus;w&#8330;&#8330;) / (2w&#8329;&#8330;&minus;w&#8329;&#8329;&minus;w&#8330;&#8330;)</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="nsNotes">What to look for</summary>
-          <ul>
-            <li data-i18n="nsNote1">With equal fitnesses the smooth curve is a flat line &mdash; Hardy&ndash;Weinberg. The real population still wanders off it, and in a small enough population it wanders all the way to fixation. That wandering is genetic drift, and it is the only thing happening here.</li>
-            <li data-i18n="nsNote2">Set aa lethal and A still never quite finishes the job: the recessive allele hides inside heterozygotes, so its frequency falls as q&#8340; = q&#8320;/(1 + tq&#8320;) &mdash; hyperbolic, not exponential. Removing the last copies takes longer than removing the first ones.</li>
-            <li data-i18n="nsNote3">Make the heterozygote fittest and neither allele can win. Both are dragged to p* and held there, which is how a harmful allele stays common &mdash; the sickle-cell case. Make the heterozygote the worst instead and p* flips into a watershed: start either side of it and the population runs away from it.</li>
-            <li data-i18n="nsNote4">Mean fitness never falls while the fitnesses are held constant, so the population climbs its own fitness landscape. The readout tracks it live, and the faint lines are five more populations under identical rules &mdash; same selection, different luck.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
         <canvas id="stage" width="800" height="560" style="touch-action: none;" aria-label="A population of individuals coloured by genotype, with observed and Hardy-Weinberg genotype proportions, above a graph of allele frequency against generation"></canvas>
 
         <div class="readouts">
@@ -156,6 +146,29 @@
             <div class="num" id="out-wbar">&mdash;</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="nsNotes">What to look for</summary>
+          <ul>
+            <li data-i18n="nsNote1">With equal fitnesses the smooth curve is a flat line &mdash; Hardy&ndash;Weinberg. The real population still wanders off it, and in a small enough population it wanders all the way to fixation. That wandering is genetic drift, and it is the only thing happening here.</li>
+            <li data-i18n="nsNote2">Set aa lethal and A still never quite finishes the job: the recessive allele hides inside heterozygotes, so its frequency falls as q&#8340; = q&#8320;/(1 + tq&#8320;) &mdash; hyperbolic, not exponential. Removing the last copies takes longer than removing the first ones.</li>
+            <li data-i18n="nsNote3">Make the heterozygote fittest and neither allele can win. Both are dragged to p* and held there, which is how a harmful allele stays common &mdash; the sickle-cell case. Make the heterozygote the worst instead and p* flips into a watershed: start either side of it and the population runs away from it.</li>
+            <li data-i18n="nsNote4">Mean fitness never falls while the fitnesses are held constant, so the population climbs its own fitness landscape. The readout tracks it live, and the faint lines are five more populations under identical rules &mdash; same selection, different luck.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="nsFormulaHW">Hardy&ndash;Weinberg</span> <code>p&sup2; : 2pq : q&sup2;</code></li>
+            <li><span data-i18n="nsFormulaMean">Mean fitness</span> <code>w&#772; = p&sup2;w&#8329;&#8329; + 2pq&middot;w&#8329;&#8330; + q&sup2;w&#8330;&#8330;</code></li>
+            <li><span data-i18n="nsFormulaRecur">Next generation</span> <code>p&prime; = (p&sup2;w&#8329;&#8329; + pq&middot;w&#8329;&#8330;) / w&#772;</code></li>
+            <li><span data-i18n="nsFormulaDelta">Change</span> <code>&Delta;p = pq[p(w&#8329;&#8329;&minus;w&#8329;&#8330;) + q(w&#8329;&#8330;&minus;w&#8330;&#8330;)] / w&#772;</code></li>
+            <li><span data-i18n="nsFormulaEq">Equilibrium</span> <code>p* = (w&#8329;&#8330;&minus;w&#8330;&#8330;) / (2w&#8329;&#8330;&minus;w&#8329;&#8329;&minus;w&#8330;&#8330;)</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

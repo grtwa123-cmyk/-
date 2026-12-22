@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Excite a hydrogen atom and watch it fall back down, emitting a photon at every jump. Each transition's wavelength comes straight from the Rydberg formula, and the Balmer lines land exactly where a real spectrometer sees them." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Hydrogen Spectrum · Chemistry" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;rect x='12' y='14' width='4' height='36' fill='%23ff4d4d'/&gt;&lt;rect x='24' y='14' width='4' height='36' fill='%2367e8f9'/&gt;&lt;rect x='36' y='14' width='4' height='36' fill='%235b8cff'/&gt;&lt;rect x='48' y='14' width='4' height='36' fill='%23a855f7'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%238a5a1c'/&gt;&lt;rect x='12' y='14' width='4' height='36' fill='%23ffffff'/&gt;&lt;rect x='24' y='14' width='4' height='36' fill='%23ffffff'/&gt;&lt;rect x='36' y='14' width='4' height='36' fill='%23ffffff'/&gt;&lt;rect x='48' y='14' width='4' height='36' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="spectraPageTitle">Hydrogen Spectrum · Chemistry</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="chemistry">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab active" aria-current="true" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../chemistry.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount20">Chemistry · Hydrogen spectrum</span><span class="version-tag">v2.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="spectraTitle">Hydrogen Spectrum</h1>
       <p data-i18n="spectraIntro">Lift the electron to a higher shell and let go. It falls back down one jump at a time, and every jump throws out a photon whose colour is fixed by the energy it lost. Collect enough of them and the bright lines of the Balmer series appear — the same four colours you see through a real spectroscope.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="version-tag">v2.0.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -64,7 +75,7 @@
           <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
         </div>
 
-        <div class="control" style="margin-top: 0.9rem;">
+        <div class="control">
           <label for="auto-toggle" data-i18n="spectraAutoLabel">Keep exciting</label>
           <span class="value"><input type="checkbox" id="auto-toggle" checked /></span>
         </div>
@@ -75,10 +86,10 @@
           <input type="range" id="speed" min="0.2" max="3" step="0.1" value="1" />
         </div>
 
-        <div class="control" style="margin: 0.8rem 0 0.4rem;">
+        <div class="control solo">
           <label data-i18n="spectraSeries">Highlight series</label>
         </div>
-        <div class="molecule-list" id="series-list" style="grid-template-columns: 1fr 1fr; margin-bottom: 0.7rem;">
+        <div class="molecule-list two" id="series-list">
           <button type="button" class="mol-btn active" data-key="all"><span data-i18n="spectraSeriesAll">All</span></button>
           <button type="button" class="mol-btn" data-key="lyman"><span data-i18n="spectraSeriesLyman">Lyman</span></button>
           <button type="button" class="mol-btn" data-key="balmer"><span data-i18n="spectraSeriesBalmer">Balmer</span></button>
@@ -86,31 +97,12 @@
         </div>
 
         <div class="buttons">
-          <button id="measure-btn" type="button" data-i18n="spectraMeasureBtn">Measure R</button>
+          <button id="measure-btn" type="button" class="secondary" data-i18n="spectraMeasureBtn">Measure R</button>
           <button id="clear-btn" type="button" class="secondary" data-i18n="spectraClearBtn">Clear spectrum</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="spectraFormulaEnergy">Energy level</span>: <code>E&#8345; = &minus;13.6 eV / n&sup2;</code></li>
-            <li><span data-i18n="spectraFormulaPhoton">Photon</span>: <code>&Delta;E = E&#8345;&#8322; &minus; E&#8345;&#8321; = hc / &lambda;</code></li>
-            <li><span data-i18n="spectraFormulaRydberg">Rydberg</span>: <code>1/&lambda; = R&#8341;(1/n&#8321;&sup2; &minus; 1/n&#8322;&sup2;)</code></li>
-            <li><span data-i18n="spectraFormulaSeries">Series</span>: <code>n&#8321; = 1 Lyman, 2 Balmer, 3 Paschen</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="spectraNotes">Notes</summary>
-          <ul>
-            <li data-i18n="spectraNote1">The electron can only sit on the rungs, never between them, so only certain energies can ever be released — that is why the spectrum is sharp lines instead of a smooth rainbow.</li>
-            <li data-i18n="spectraNote2">Only the Balmer series (landing on n = 2) falls in visible light. Lyman jumps land on n = 1 and are far into the ultraviolet; Paschen jumps land on n = 3, out in the infrared.</li>
-            <li data-i18n="spectraNote3">The rungs crowd together as n grows because the energy goes as 1/n². Above the n = ∞ limit the electron is free and the atom is ionised, which takes 13.6 eV from the ground state.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
         <canvas id="stage" width="800" height="520" style="touch-action: none;" aria-label="Hydrogen energy-level diagram with an electron dropping between shells, emitting photons that build up an emission spectrum"></canvas>
 
         <div class="readouts">
@@ -143,6 +135,27 @@
             <div class="num"><span id="out-rydberg">&mdash;</span> m&#8315;&sup1;</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="spectraNotes">Notes</summary>
+          <ul>
+            <li data-i18n="spectraNote1">The electron can only sit on the rungs, never between them, so only certain energies can ever be released — that is why the spectrum is sharp lines instead of a smooth rainbow.</li>
+            <li data-i18n="spectraNote2">Only the Balmer series (landing on n = 2) falls in visible light. Lyman jumps land on n = 1 and are far into the ultraviolet; Paschen jumps land on n = 3, out in the infrared.</li>
+            <li data-i18n="spectraNote3">The rungs crowd together as n grows because the energy goes as 1/n². Above the n = ∞ limit the electron is free and the atom is ionised, which takes 13.6 eV from the ground state.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="spectraFormulaEnergy">Energy level</span> <code>E&#8345; = &minus;13.6 eV / n&sup2;</code></li>
+            <li><span data-i18n="spectraFormulaPhoton">Photon</span> <code>&Delta;E = E&#8345;&#8322; &minus; E&#8345;&#8321; = hc / &lambda;</code></li>
+            <li><span data-i18n="spectraFormulaRydberg">Rydberg</span> <code>1/&lambda; = R&#8341;(1/n&#8321;&sup2; &minus; 1/n&#8322;&sup2;)</code></li>
+            <li><span data-i18n="spectraFormulaSeries">Series</span> <code>n&#8321; = 1 Lyman, 2 Balmer, 3 Paschen</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

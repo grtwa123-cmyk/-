@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="A water wheel spins a bar magnet inside a pickup coil. The flux is a surface integral over the coil, the EMF is its numerical time derivative, and the sine wave is what comes out — nobody writes sin down." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Generator · Physics" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;rect x='14' y='26' width='20' height='12' rx='2' fill='%23ff6b8a'/&gt;&lt;rect x='34' y='26' width='16' height='12' rx='2' fill='%236ea8ff'/&gt;&lt;ellipse cx='32' cy='32' rx='30' ry='16' fill='none' stroke='%23ffe14a' stroke-width='2.5'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;rect x='14' y='26' width='20' height='12' rx='2' fill='%23ffffff'/&gt;&lt;rect x='34' y='26' width='16' height='12' rx='2' fill='%23ffffff'/&gt;&lt;ellipse cx='32' cy='32' rx='30' ry='16' fill='none' stroke='%23ffffff' stroke-width='2.5'/&gt;&lt;/svg&gt;" />
   <title data-i18n="generatorPageTitle">Generator · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="physics">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab active" aria-current="true" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../physics.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount19">Physics · Generator</span><span class="version-tag">v2.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="generatorTitle">Electromagnetic Generator</h1>
       <p data-i18n="generatorIntro">Water from the faucet turns a wheel, spinning a bar magnet inside a coil. Nothing here writes down a sine. The flux the coil links is integrated over its face, cell by cell; the EMF is that flux differentiated in time, with Faraday's minus sign and nothing else. The sine wave, its quarter-turn lag behind the flux, and the way the peak scales are all things the machine produces — and the trace under the picture shows both curves at once.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="version-tag">v2.0.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -81,10 +92,10 @@
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
 
-        <div class="control" style="margin: 0.8rem 0 0.4rem;">
+        <div class="control solo">
           <label data-i18n="genMeter">Meter</label>
         </div>
-        <div class="molecule-list" id="meter-list" style="grid-template-columns: 1fr 1fr; margin-bottom: 0.7rem;">
+        <div class="molecule-list two" id="meter-list">
           <button type="button" class="mol-btn active" data-key="bulb"><span data-i18n="genMeterBulb">Light bulb</span></button>
           <button type="button" class="mol-btn" data-key="volt"><span data-i18n="genMeterVoltmeter">Voltmeter</span></button>
         </div>
@@ -93,30 +104,9 @@
           <label for="field-toggle" data-i18n="genShowField">Show magnetic field</label>
           <span class="value"><input type="checkbox" id="field-toggle" checked /></span>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="genFormulaField">Put in — the bore field</span>: <code>B(ρ,θ) = B₀·g(ρ)·(cos θ, sin θ)</code></li>
-            <li><span data-i18n="genFormulaFlux">Summed — flux through a turn</span>: <code>Φ₁ = ∬ B·n̂ dA</code>, on a 32×64 polar grid</li>
-            <li><span data-i18n="genFormulaEmf">Differenced — Faraday's law</span>: <code>ε = −(Φ(θ+ωh) − Φ(θ−ωh)) / 2h</code></li>
-            <li><span data-i18n="genFormulaOut">Comes out</span>: <code>a sine, peak ∝ N·B·ω, lagging Φ by a quarter turn</code></li>
-            <li><span data-i18n="genFormulaWheel">Integrated — the wheel</span>: <code>I·dω/dt = τ(flow) − b·ω</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="genNotes">Notes</summary>
-          <ul>
-            <li data-i18n="genNote1">Only a changing flux induces a voltage. Close the faucet and the EMF is exactly zero however strong the magnet is and whatever angle it stopped at — the difference that Faraday's law takes is a difference of nothing.</li>
-            <li data-i18n="genNote2">Watch the two curves under the picture. The EMF crosses zero exactly where the flux is at its peak, and peaks where the flux is crossing zero — a quarter turn apart, measured at 90.000°. That offset is not drawn in; it is what differentiating produces.</li>
-            <li data-i18n="genNote3">Double the loops, the magnet or the spin and the peak doubles: the measured exponents are 1.000 in all three. Area is the exception. The textbook Φ = N·B·A·cos θ assumes the field is the same everywhere across the coil, and then the peak would be linear in A too. It is not — a wider loop reaches into weaker field, so the measured exponent is about 0.57 and ten times the area buys under four times the EMF.</li>
-            <li data-i18n="genNote4">The peak in the readout is not predicted: it is the largest EMF the machine has actually produced within the last complete turn, so it stays blank until the wheel has managed one. Beside the live EMF sits the same law taken off the recorded trace — the logged flux, differentiated across real frames.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
         <canvas id="stage" width="800" height="500" style="touch-action: none;" aria-label="A water wheel spinning a bar magnet inside a pickup coil connected to a light bulb, with the bore field that gets integrated and a live trace of both the flux and the induced EMF"></canvas>
 
         <div class="readouts">
@@ -149,6 +139,29 @@
             <div class="num"><span id="out-power">0</span> %</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="genNotes">Notes</summary>
+          <ul>
+            <li data-i18n="genNote1">Only a changing flux induces a voltage. Close the faucet and the EMF is exactly zero however strong the magnet is and whatever angle it stopped at — the difference that Faraday's law takes is a difference of nothing.</li>
+            <li data-i18n="genNote2">Watch the two curves under the picture. The EMF crosses zero exactly where the flux is at its peak, and peaks where the flux is crossing zero — a quarter turn apart, measured at 90.000°. That offset is not drawn in; it is what differentiating produces.</li>
+            <li data-i18n="genNote3">Double the loops, the magnet or the spin and the peak doubles: the measured exponents are 1.000 in all three. Area is the exception. The textbook Φ = N·B·A·cos θ assumes the field is the same everywhere across the coil, and then the peak would be linear in A too. It is not — a wider loop reaches into weaker field, so the measured exponent is about 0.57 and ten times the area buys under four times the EMF.</li>
+            <li data-i18n="genNote4">The peak in the readout is not predicted: it is the largest EMF the machine has actually produced within the last complete turn, so it stays blank until the wheel has managed one. Beside the live EMF sits the same law taken off the recorded trace — the logged flux, differentiated across real frames.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="genFormulaField">Put in — the bore field</span> <code>B(ρ,θ) = B₀·g(ρ)·(cos θ, sin θ)</code></li>
+            <li><span data-i18n="genFormulaFlux">Summed — flux through a turn</span> <code>Φ₁ = ∬ B·n̂ dA</code>, on a 32×64 polar grid</li>
+            <li><span data-i18n="genFormulaEmf">Differenced — Faraday's law</span> <code>ε = −(Φ(θ+ωh) − Φ(θ−ωh)) / 2h</code></li>
+            <li><span data-i18n="genFormulaOut">Comes out</span> <code>a sine, peak ∝ N·B·ω, lagging Φ by a quarter turn</code></li>
+            <li><span data-i18n="genFormulaWheel">Integrated — the wheel</span> <code>I·dω/dt = τ(flow) − b·ω</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>
