@@ -227,8 +227,8 @@
       collX: W - 62,
       midY: 132,
       tubeTop: 52,
-      tubeBot: 212,
-      gx0: 66, gx1: W - 26, gy0: H - 188, gy1: H - 44,
+      tubeBot: 226,
+      gx0: 48, gx1: W - 18, gy0: H - 196, gy1: H - 48,
     };
   }
 
@@ -330,10 +330,13 @@
     ctx.fillRect(L.collX - 2, L.midY - 46, 8, 92);
     ctx.fillStyle = "rgba(237, 241, 239,0.8)";
     ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    // Inside the tube, starting at the plate: centred on it the label hung
+    // over the glass and the wall ran through the text.
+    ctx.textAlign = "left";
+    ctx.fillText(`${metal}  φ = ${p.phi.toFixed(2)} eV`, L.plateX - 6, L.midY + 80);
     ctx.textAlign = "center";
-    ctx.fillText(metal + "  φ=" + p.phi.toFixed(2) + " eV", L.plateX + 6, L.midY + 78);
-    ctx.fillText(i18nText("peCollector", "collector"), L.collX, L.midY + 62);
-    ctx.fillText((p.V >= 0 ? "+" : "") + p.V.toFixed(1) + " V", L.collX, L.midY + 76);
+    ctx.fillText(i18nText("peCollector", "collector"), L.collX, L.midY + 64);
+    ctx.fillText((p.V >= 0 ? "+" : "") + p.V.toFixed(1) + " V", L.collX, L.midY + 80);
 
     // Electrons in flight
     for (const e of electrons) {
@@ -362,17 +365,18 @@
     ctx.stroke();
     ctx.fillStyle = "rgba(237, 241, 239,0.75)";
     ctx.font = "600 11px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.textAlign = "center";
     ctx.fillText("A", ax, ay + 19);
 
     // The headline result, stated on the canvas.
-    ctx.font = "700 14px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     if (!emitting && p.I > 0.01) {
       ctx.fillStyle = "rgba(238, 138, 120,0.95)";
-      ctx.fillText(i18nText("peNoEmission", "no emission — photon below φ"), L.plateX + 16, L.tubeTop - 14);
+      ctx.fillText(i18nText("peNoEmission", "no emission — photon below φ"), L.plateX - 26, L.tubeTop - 12);
     } else if (emitting) {
       ctx.fillStyle = "rgba(155, 216, 175,0.9)";
-      ctx.fillText(i18nText("peEmitting", "emitting"), L.plateX + 16, L.tubeTop - 14);
+      ctx.fillText(i18nText("peEmitting", "emitting"), L.plateX - 26, L.tubeTop - 12);
     }
   }
 
@@ -405,7 +409,7 @@
     }
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(237, 241, 239,0.62)";
-    ctx.fillText("KE" + "ₘₐₓ" + " (eV)", gx0 - 44, gy0 - 8);
+    ctx.fillText("KE" + "ₘₐₓ" + " (eV)", 14, gy0 - 12);
     ctx.textAlign = "right";
     ctx.fillText("f  (10¹⁴ Hz)", gx1, gy1 + 28);
 
@@ -424,8 +428,10 @@
       ctx.beginPath(); ctx.moveTo(X(f0), gy0); ctx.lineTo(X(f0), gy1); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = "rgba(246, 185, 118,0.9)";
-      ctx.textAlign = "center";
-      ctx.fillText("f₀", X(f0), gy0 - 4);
+      // To the left of its line and at the foot of it: nothing is ever
+      // emitted there, so nothing is ever drawn there.
+      ctx.textAlign = "right";
+      ctx.fillText("f₀", X(f0) - 5, gy1 - 7);
     }
 
     // Points actually measured by sweeping the wavelength.
@@ -462,10 +468,10 @@
     }
 
     ctx.fillStyle = "rgba(237, 241, 239,0.55)";
-    ctx.textAlign = "left";
+    ctx.textAlign = "right";
     ctx.fillText(planck
       ? i18nText("peFittedNote", "fitted slope h =") + " " + planck.h.toExponential(4)
-      : i18nText("peSlopeNote", "slope = h = 4.14×10⁻¹⁵ eV·s"), gx0 + 8, gy0 + 14);
+      : i18nText("peSlopeNote", "slope = h = 4.14×10⁻¹⁵ eV·s"), gx1, gy0 - 12);
   }
 
   function render() {
@@ -483,7 +489,7 @@
     out.photon.textContent = E.toFixed(3);
     out.work.textContent = p.phi.toFixed(2);
     out.ke.textContent = km > 0 ? km.toFixed(3) : "0";
-    out.ke.style.color = km > 0 ? "#9bd8af" : "#e88573";
+    out.ke.dataset.tone = km > 0 ? "good" : "bad";
     // The stopping voltage is measured — bisected on the counted current —
     // and cached per metal/wavelength so it is not re-fired every frame.
     out.stopping.textContent = km > 0 ? measuredVs(p).toFixed(3) : "0";
@@ -492,7 +498,7 @@
     out.current.textContent = km > 0
       ? Math.round(I * 100) + " %"
       : i18nText("peNone", "none");
-    out.current.style.color = km > 0 && I > 0 ? "" : "#e88573";
+    out.current.dataset.tone = km > 0 && I > 0 ? "" : "bad";
   }
 
   function updateLabels() {
@@ -594,7 +600,7 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = 540;
+    H = 560;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";

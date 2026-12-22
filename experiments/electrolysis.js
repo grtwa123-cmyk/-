@@ -103,6 +103,25 @@
   // Electrode positions are PROPORTIONAL to the beaker width so a narrow
   // canvas never collapses the two electrodes onto each other.
   const CELL = { x0: 60, y0: 130, x1: 460, y1: 430 };
+  const chart = { x0: 440, x1: 628, y0: 140, y1: 420 };
+
+  /*
+   * The bars stand beside the beaker, or under it on a phone. The canvas used
+   * to be held at 520 pixels wide, which put the anode at the edge of the
+   * screen and the 2 : 1 comparison off it.
+   */
+  function place(width) {
+    if (width >= 560) {
+      Object.assign(CELL, { x0: 60, x1: Math.max(320, Math.min(460, width * 0.58)) });
+      Object.assign(chart, { x0: CELL.x1 + 58, x1: width - 30, y0: 140, y1: 420 });
+      return 470;
+    }
+    Object.assign(CELL, { x0: 20, x1: width - 20 });
+    Object.assign(chart, { x0: 56, x1: width - 56, y0: 506, y1: 646 });
+    return 680;
+  }
+  /** Where the source sits on the top wire: halfway between the electrodes. */
+  const sourceX = () => (CELL.x0 + CELL.x1) / 2;
   const waterY = () => CELL.y0 + 26;
   const elec = (side) => {
     const f = side === "cath" ? 0.27 : 0.73;
@@ -191,7 +210,7 @@
   }
 
   function drawWater(ph) {
-    // Water body under a gently waving surface, with a depth gradient.
+    // Water body under a gently waving surface.
     ctx.save();
     ctx.beginPath();
     ctx.moveTo(CELL.x0 + 2, surfaceAt(CELL.x0 + 2, ph));
@@ -201,43 +220,11 @@
     ctx.lineTo(CELL.x1 - 2, CELL.y1 - 2);
     ctx.lineTo(CELL.x0 + 2, CELL.y1 - 2);
     ctx.closePath();
-    const wg = ctx.createLinearGradient(0, waterY(), 0, CELL.y1);
-    wg.addColorStop(0,   "rgba(123, 180, 231, 0.16)");
-    wg.addColorStop(0.4, "rgba(88, 144, 193, 0.20)");
-    wg.addColorStop(1,   "rgba(46, 103, 149, 0.30)");
-    ctx.fillStyle = wg;
+    ctx.fillStyle = "rgba(92, 146, 192, 0.24)";
     ctx.fill();
-
-    // Light shaft slanting through the water.
-    ctx.clip();
-    const shaftX = CELL.x0 + (CELL.x1 - CELL.x0) * 0.42;
-    const sh = ctx.createLinearGradient(shaftX, waterY(), shaftX + 70, CELL.y1);
-    sh.addColorStop(0, "rgba(223, 227, 225, 0.10)");
-    sh.addColorStop(1, "rgba(223, 227, 225, 0.0)");
-    ctx.fillStyle = sh;
-    ctx.beginPath();
-    ctx.moveTo(shaftX - 26, waterY() - 4);
-    ctx.lineTo(shaftX + 30, waterY() - 4);
-    ctx.lineTo(shaftX + 92, CELL.y1);
-    ctx.lineTo(shaftX + 6, CELL.y1);
-    ctx.closePath();
-    ctx.fill();
-
-    // Faint caustic shimmer lines drifting in the body.
-    ctx.strokeStyle = "rgba(217, 221, 219, 0.06)";
-    ctx.lineWidth = 1.4;
-    for (let k = 0; k < 3; k++) {
-      const yy = waterY() + 46 + k * 64;
-      ctx.beginPath();
-      for (let x = CELL.x0 + 6; x <= CELL.x1 - 6; x += 8) {
-        const y = yy + Math.sin(x * 0.05 + ph * (1.1 + k * 0.35) + k * 2.2) * 5;
-        x === CELL.x0 + 6 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
     ctx.restore();
 
-    // Surface line — brighter, with sparkle where the wave crests.
+    // Surface line.
     ctx.strokeStyle = "rgba(215, 219, 217, 0.55)";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
@@ -277,7 +264,7 @@
 
     drawWater(ph);
 
-    // Beaker glass: outline + inner-wall highlight.
+    // Beaker glass.
     ctx.strokeStyle = "rgba(255, 255, 255,0.5)";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -290,11 +277,6 @@
     ctx.lineTo(CELL.x1, CELL.y0);
     ctx.lineTo(CELL.x1 + 6, CELL.y0 - 8);
     ctx.stroke();
-    const glassHl = ctx.createLinearGradient(CELL.x0, 0, CELL.x0 + 26, 0);
-    glassHl.addColorStop(0, "rgba(255, 255, 255,0.10)");
-    glassHl.addColorStop(1, "rgba(255, 255, 255,0)");
-    ctx.fillStyle = glassHl;
-    ctx.fillRect(CELL.x0 + 2, CELL.y0 + 6, 24, CELL.y1 - CELL.y0 - 10);
 
     // Electrodes + collected gas tubes
     for (const side of ["cath", "anode"]) {
@@ -318,10 +300,7 @@
       const mol = isC ? molH2() : molO2();
       const frac = Math.min(mol / TUBE_FULL_MOL, 1);
       const gasH = t.h * frac;
-      const tw = ctx.createLinearGradient(0, t.y, 0, t.y + t.h);
-      tw.addColorStop(0, "rgba(99, 156, 205, 0.16)");
-      tw.addColorStop(1, "rgba(61, 118, 165, 0.24)");
-      ctx.fillStyle = tw;
+      ctx.fillStyle = "rgba(99, 156, 205, 0.20)";
       ctx.fillRect(t.x + 1.5, t.y + gasH, t.w - 3, t.h - gasH);
       ctx.fillStyle = isC ? "rgba(152, 219, 243, 0.28)" : "rgba(254, 200, 143, 0.25)";
       ctx.fillRect(t.x + 1.5, t.y + 1.5, t.w - 3, Math.max(gasH - 1.5, 0));
@@ -335,14 +314,8 @@
         ctx.stroke();
       }
 
-      // Electrode plate with a subtle metallic gradient.
-      const eg = ctx.createLinearGradient(e.x - 4, 0, e.x + 4, 0);
-      if (isC) {
-        eg.addColorStop(0, "#c1c5c3"); eg.addColorStop(0.5, "#999c9b"); eg.addColorStop(1, "#7a7d7c");
-      } else {
-        eg.addColorStop(0, "#e9caaa"); eg.addColorStop(0.5, "#c5a27e"); eg.addColorStop(1, "#a6845f");
-      }
-      ctx.fillStyle = eg;
+      // Electrode plate.
+      ctx.fillStyle = isC ? "#a3a7a5" : "#c5a27e";
       ctx.fillRect(e.x - 4, e.top, 8, e.bot - e.top);
 
       // Wire up and out to the source
@@ -351,7 +324,7 @@
       ctx.beginPath();
       ctx.moveTo(e.x, e.top);
       ctx.lineTo(e.x, 70);
-      ctx.lineTo(W * 0.325, 70);
+      ctx.lineTo(sourceX(), 70);
       ctx.stroke();
 
       // Electron flow: bright dashes streaming along the wire while
@@ -369,7 +342,7 @@
         // Draw the path battery → electrode so a NEGATIVE offset moves
         // dashes toward the electrode (cathode) and a positive one
         // moves them toward the battery (anode).
-        ctx.moveTo(W * 0.325, 70);
+        ctx.moveTo(sourceX(), 70);
         ctx.lineTo(e.x, 70);
         ctx.lineTo(e.x, e.top);
         ctx.stroke();
@@ -381,11 +354,15 @@
       ctx.font = "600 14px Pretendard Variable, Pretendard, system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(isC ? "− " + i18nText("elCathode", "cathode") + " · H₂" : "+ " + i18nText("elAnode", "anode") + " · O₂", e.x, CELL.y1 + 22);
-      ctx.fillText((mol * 1000).toFixed(3) + " mmol", e.x, t.y - 8);
+      // Beside the wire and away from the other tube: centred over its own the
+      // figure had the wire running down through the middle of it.
+      ctx.textAlign = isC ? "right" : "left";
+      ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
+      ctx.fillText((mol * 1000).toFixed(3) + " mmol", e.x + (isC ? -8 : 8), t.y - 9);
     }
 
     // Battery box between the wires
-    const bx = W * 0.325 - 40, by = 48;
+    const bx = sourceX() - 40, by = 48;
     ctx.fillStyle = "rgba(24, 28, 27, 0.9)";
     ctx.strokeStyle = "rgba(255, 255, 255,0.4)";
     ctx.lineWidth = 1.5;
@@ -415,24 +392,20 @@
       ctx.fill();
     }
 
-    // Volume-ratio bar chart on the right
+    // The two volumes as bars
     drawRatioChart();
   }
 
   function drawRatioChart() {
-    const gx = CELL.x1 + 58, gw = W - gx - 30;
-    if (gw < 80) return;
-    const gy0 = 140, gy1 = 420;
+    const gx = chart.x0, gw = chart.x1 - chart.x0;
+    const gy0 = chart.y0, gy1 = chart.y1;
     const h2 = molH2(), o2 = molO2();
     const maxMol = Math.max(h2, 1e-9);
     const bar = (i, mol, color, label) => {
       const bw = gw / 2 - 18;
       const x = gx + i * (bw + 30);
       const bh = (mol / (maxMol * 1.08)) * (gy1 - gy0);
-      const bgr = ctx.createLinearGradient(0, gy1 - bh, 0, gy1);
-      bgr.addColorStop(0, color.replace("0.55", "0.75"));
-      bgr.addColorStop(1, color);
-      ctx.fillStyle = bgr;
+      ctx.fillStyle = color;
       ctx.fillRect(x, gy1 - bh, bw, bh);
       ctx.strokeStyle = "rgba(255, 255, 255,0.25)";
       ctx.strokeRect(x, gy0, bw, gy1 - gy0);
@@ -441,12 +414,12 @@
       ctx.textAlign = "center";
       ctx.fillText(label, x + bw / 2, gy1 + 18);
     };
-    bar(0, h2, "rgba(152, 219, 243, 0.55)", "H₂");
-    bar(1, o2, "rgba(254, 200, 143, 0.55)", "O₂");
+    bar(0, h2, "rgba(152, 219, 243, 0.65)", "H₂");
+    bar(1, o2, "rgba(254, 200, 143, 0.65)", "O₂");
     ctx.fillStyle = "rgba(237, 241, 239,0.6)";
     ctx.textAlign = "center";
     ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
-    ctx.fillText(i18nText("elChartTitle", "collected gas (mol)"), gx + gw / 2, 126);
+    ctx.fillText(i18nText("elChartTitle", "collected gas (mol)"), gx + gw / 2, gy0 - 14);
     // 2:1 guide on the O₂ bar
     if (h2 > 1e-9) {
       const guideY = gy1 - (h2 / 2 / (maxMol * 1.08)) * (gy1 - gy0);
@@ -475,7 +448,7 @@
     out.state.textContent = I > 0
       ? i18nText("elStateOn", "Electrolysing")
       : i18nText("elStateOff", "Below 1.23 V — no current");
-    out.state.style.color = I > 0 ? "#9bd8af" : "";
+    out.state.dataset.tone = I > 0 ? "good" : "";
   }
 
   function updateLabels() {
@@ -535,12 +508,11 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = 470;
+    H = place(W);
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    CELL.x1 = Math.max(CELL.x0 + 260, Math.min(460, W * 0.58));
   }
   window.addEventListener("resize", resizeCanvas);
 

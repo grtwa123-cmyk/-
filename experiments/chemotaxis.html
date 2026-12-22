@@ -125,11 +125,11 @@
             <div class="num" id="out-d">0</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="ctOutDrift">Drift v_d, px/s</div>
+            <div class="label" data-i18n="ctOutDrift">Drift speed, px/s</div>
             <div class="num" id="out-drift">0.00</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="ctOutL">D/v_d says ℓ =</div>
+            <div class="label" data-i18n="ctOutL">ℓ from D ÷ drift</div>
             <div class="num" id="out-l">∞</div>
           </div>
           <div class="readout">
@@ -157,7 +157,7 @@
           <ul>
             <li data-i18n="ctNote1">Nothing in the code asks which way the attractant lies. Each cell subtracts the concentration it felt one sub-step ago from the one it feels now, and lets that number lengthen or shorten its run. Sort the sub-steps afterwards by the angle between heading and gradient and a clean straight line appears — a direction the cell never measured, recovered from a cell that only compared two numbers in time.</li>
             <li data-i18n="ctNote2">Turn the memory off and watch the lower graph. On the left the population spreads along the steep line: over less than one run the cells are simply moving, and the distance grows with the time, so its square grows with the square of the time. On the right that bends into the shallower line of a random walk. The single curve through both is the only honest description, and the diffusive limit alone is twenty times wrong at a tenth of a run.</li>
-            <li data-i18n="ctNote3">The pile-up stops growing. Drift carries cells up the gradient, spreading carries them back down, and where the two balance the population is an exponential with a length of ℓ = D/v_d. That is not a wall the cells are pressed against — the traffic through every line in the dish is heavy, and only the difference has gone to zero.</li>
+            <li data-i18n="ctNote3">The pile-up stops growing. Drift carries cells up the gradient, spreading carries them back down, and where the two balance the population is an exponential with a length ℓ, which is D divided by the drift speed. That is not a wall the cells are pressed against — the traffic through every line in the dish is heavy, and only the difference has gone to zero.</li>
             <li data-i18n="ctNote4">Push the swimming speed from 40 to 120 and the cluster does not tighten. A cell that swims three times as fast drifts nine times as fast, because it also perceives the gradient three times as steeply — and it spreads nine times as fast too. ℓ = τW/β has no v in it at all.</li>
             <li data-i18n="ctNote5">The dish has walls, and a walk that keeps bouncing off them stops getting further away, which would make the spreading measurement read low by four fifths. A reflection is a mirror, so each cell also carries the path it would have taken had the wall not been there. That unfolded path is what the graph plots — exact, as long as the tumble rate is blind to direction, which is why the curve is only claimed with the memory set to zero. The graph is the one place the gradient does not show: unfolding mirrors the dish, and it mirrors the attractant ramp with it, so the unfolded cell climbs a zigzag that drifts nowhere. The drift is real, and it is in the histogram.</li>
           </ul>

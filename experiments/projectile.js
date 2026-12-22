@@ -371,8 +371,11 @@
       text('0°', SX(0), sy1 + 13, 'rgba(231, 235, 233,0.4)', L.fs, 'left');
       text('90°', SX(90), sy1 + 13, 'rgba(231, 235, 233,0.4)', L.fs, 'right');
     } else {
-      text(i18nText('projSweepHint', 'press "Find best angle" — nothing here assumes it is 45°'),
-        (sx0 + sx1) / 2, (sy0 + sy1) / 2 + 4, 'rgba(231, 235, 233,0.35)', L.fs, 'center');
+      const hint = i18nText('projSweepHint', 'press "Find best angle" — nothing here assumes it is 45°');
+      ctx.font = `${L.fs + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
+      const lines = window.i18n ? window.i18n.wrap(ctx, hint, sx1 - sx0 - 16) : [hint];
+      lines.forEach((line, i) => text(line, (sx0 + sx1) / 2,
+        (sy0 + sy1) / 2 + 4 + (i - (lines.length - 1) / 2) * 18, 'rgba(231, 235, 233,0.6)', L.fs, 'center'));
     }
   }
 

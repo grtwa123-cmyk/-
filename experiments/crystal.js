@@ -32,10 +32,10 @@
   // Smaller than realistic radii so the lattice geometry stays visible.
   const ELEMENTS = {
     A:  { color: '#74aee0', text: '#0f1311', radius: 0.14 }, // generic metal
-    C:  { color: '#8391bb', text: '#0f1311', radius: 0.10 },
-    Na: { color: '#ab5cf2', text: '#ffffff', radius: 0.13 },
-    Cl: { color: '#5fe04f', text: '#0f1311', radius: 0.17 },
-    Cs: { color: '#7d3eb3', text: '#ffffff', radius: 0.20 },
+    C:  { color: '#8f9693', text: '#0f1311', radius: 0.10 },
+    Na: { color: '#a583d4', text: '#0f1311', radius: 0.13 },
+    Cl: { color: '#79c06e', text: '#0f1311', radius: 0.17 },
+    Cs: { color: '#7f5aa6', text: '#ffffff', radius: 0.20 },
   };
 
   function cubeCorners(el) {
@@ -361,7 +361,6 @@
     overlay,
     height: 600,
     minWidth: 260,
-    background: [0.035, 0.05, 0.115],
     fov: 40,
     yaw: -0.6,
     pitch: 0.42,

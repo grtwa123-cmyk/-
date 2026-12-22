@@ -115,12 +115,14 @@
   const RAMP_SIZE = 512;
   const ramp = new Uint8ClampedArray(RAMP_SIZE * 4);
   (function buildRamp() {
-    const NEG = [0.20, 0.55, 1.00];  // sky blue
-    const MID = [0.05, 0.07, 0.13];  // page-coloured
-    const POS = [1.00, 0.62, 0.18];  // amber
+    const NEG = [0.42, 0.70, 0.93];  // trough: blue
+    const MID = [0.071, 0.090, 0.086];  // still water: the stage's own #121716
+    const POS = [0.98, 0.76, 0.42];  // crest: amber
     for (let i = 0; i < RAMP_SIZE; i++) {
       const s = (i / (RAMP_SIZE - 1)) * 2 - 1;
-      const u = Math.abs(s);
+      // Away from the sources the field is a tenth of its height at them, so
+      // a linear ramp spends most of itself on two dots.
+      const u = Math.pow(Math.abs(s), 0.7);
       const to = s < 0 ? NEG : POS;
       const o = i * 4;
       for (let c = 0; c < 3; c++) ramp[o + c] = (MID[c] + (to[c] - MID[c]) * u) * 255;
@@ -429,19 +431,17 @@
     sctx.fillStyle = "rgba(237, 241, 239, 0.55)";
     sctx.font = "600 11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     sctx.textAlign = "right";
-    sctx.fillText(i18nText("waveScreenLabel", "screen"), sx - 6, 16);
+    // Left of the widest the profile gets, which is where the curve is not.
+    sctx.fillText(i18nText("waveScreenLabel", "screen"), sx - Math.min(58, W * 0.10) - 8, 18);
     sctx.restore();
   }
 
   function drawSource(x, y, label) {
     sctx.save();
-    sctx.shadowColor = "rgba(0, 0, 0,0.6)";
-    sctx.shadowBlur = 8;
     sctx.fillStyle = "rgba(255, 255, 255,0.95)";
     sctx.beginPath();
     sctx.arc(x, y, 6, 0, Math.PI * 2);
     sctx.fill();
-    sctx.shadowBlur = 0;
     sctx.font = "600 14px Pretendard Variable, Pretendard, system-ui, sans-serif";
     sctx.textBaseline = "middle";
     sctx.textAlign = "left";

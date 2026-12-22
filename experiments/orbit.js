@@ -462,8 +462,6 @@
     ctx.arc(cx, cy, R * 2.8, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.shadowColor = 'rgba(249, 210, 123, 0.85)';
-    ctx.shadowBlur = 24;
     ctx.fillStyle = '#fee0a0';
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -542,8 +540,6 @@
       }
 
       ctx.globalAlpha = alpha;
-      ctx.shadowColor = c.color;
-      ctx.shadowBlur = 6;
       ctx.fillStyle = c.color;
       for (const part of c.particles) {
         ctx.beginPath();
@@ -571,8 +567,6 @@
       ctx.globalAlpha = 1;
     }
     if (p.alive) {
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = 10;
       ctx.fillStyle = p.color;
       ctx.beginPath();
       ctx.arc(cx + p.s.x, cy + p.s.y, isSelected ? 7 : 6, 0, Math.PI * 2);
@@ -610,8 +604,6 @@
       ctx.fill();
     }
 
-    ctx.shadowColor = 'rgba(116, 174, 224, 0.5)';
-    ctx.shadowBlur = 8;
     ctx.fillStyle = 'rgba(116, 174, 224, 0.85)';
     ctx.beginPath();
     ctx.arc(drag.startX, drag.startY, 5, 0, Math.PI * 2);
@@ -626,7 +618,9 @@
     ctx.fillStyle = 'rgba(233, 237, 235, 0.45)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(i18nText('addPlanetHint', 'Drag on the canvas to launch a planet.'), CW / 2, CH - 40);
+    const hint = i18nText('addPlanetHint', 'Drag on the canvas to launch a planet.');
+    const lines = window.i18n ? window.i18n.wrap(ctx, hint, CW - 32) : [hint];
+    lines.forEach((line, i) => ctx.fillText(line, CW / 2, CH - 40 - (lines.length - 1 - i) * 21));
     ctx.restore();
   }
 

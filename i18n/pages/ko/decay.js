@@ -29,7 +29,7 @@ window.i18nRegister("ko", {
   "decayOutRemaining": "남은 핵",
   "decayPageTitle": "방사성 붕괴 · 화학",
   "decayRateLabel": "재생 속도",
-  "decayTheory": "N₀·2^(−t/T½)",
+  "decayTheory": "T½마다 절반",
   "decayTitle": "방사성 붕괴",
   "formulas": "공식",
   "methodMeasured": "측정됨",

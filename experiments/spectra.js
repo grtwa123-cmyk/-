@@ -304,19 +304,16 @@
       ? yOfN(n) + (yOfN(target) - yOfN(n)) * Math.min(anim, 1)
       : yOfN(n);
     const xE = x0 + L.ladderW * 0.5;
-    ctx.save();
-    ctx.shadowColor = "rgba(116, 174, 224, 0.9)";
-    ctx.shadowBlur = 12;
     ctx.fillStyle = "#74aee0";
     ctx.beginPath(); ctx.arc(xE, yE, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = "rgba(255, 255, 255,0.9)";
-    ctx.font = "700 10px Pretendard Variable, Pretendard, system-ui, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("e⁻", xE, yE + 3);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("e⁻", xE - 9, yE - 5);
 
     // The huge n=1 → n=2 gap is the single most important number on the
-    // diagram, and it is otherwise just empty canvas — label it.
+    // diagram, and it is otherwise just empty canvas — label it. Beside the
+    // line, not on it: every jump to the ground state is drawn down that line.
     const yGapMid = (yOfN(1) + yOfN(2)) / 2;
     const gapEV = energyOf(2) - energyOf(1);
     ctx.strokeStyle = "rgba(149, 204, 252, 0.20)";
@@ -324,17 +321,16 @@
     ctx.setLineDash([3, 5]);
     const xg = x0 + L.ladderW * 0.5;
     ctx.beginPath();
-    ctx.moveTo(xg, yOfN(2) + 8); ctx.lineTo(xg, yGapMid - 20);
-    ctx.moveTo(xg, yGapMid + 20); ctx.lineTo(xg, yOfN(1) - 8);
+    ctx.moveTo(xg, yOfN(2) + 8); ctx.lineTo(xg, yOfN(1) - 8);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = "rgba(216, 220, 218, 0.75)";
-    ctx.font = "700 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText(gapEV.toFixed(2) + " eV", xg, yGapMid - 4);
-    ctx.fillStyle = "rgba(216, 220, 218, 0.45)";
+    ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(gapEV.toFixed(2) + " eV", xg + 12, yGapMid - 4);
+    ctx.fillStyle = "rgba(216, 220, 218, 0.6)";
     ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
-    ctx.fillText(i18nText("spectraGapNote", "ground-state gap"), xg, yGapMid + 12);
+    ctx.fillText(i18nText("spectraGapNote", "ground-state gap"), xg + 12, yGapMid + 12);
 
     ctx.fillStyle = "rgba(237, 241, 239, 0.55)";
     ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
@@ -447,8 +443,10 @@
       out.wavelength.textContent = nm.toFixed(1);
       out.frequency.textContent = (C_LIGHT / (nm * 1e-9) / 1e12).toFixed(0);
       out.series.textContent = seriesName(n1);
-      out.wavelength.style.color =
-        nm >= 380 && nm <= 780 ? rgbCss(nm, 1) : "";
+      // The line's own colour, as a chip beside the figure rather than as
+      // the figure: 580 nm yellow on a white page cannot be read.
+      out.wavelength.toggleAttribute("data-swatch", nm >= 380 && nm <= 780);
+      out.wavelength.style.setProperty("--swatch", rgbCss(nm, 1));
     }
     let total = 0;
     for (const r of lines.values()) total += r.count;

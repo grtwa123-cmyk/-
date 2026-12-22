@@ -443,25 +443,12 @@
   function drawEarth() {
     const cx = centerX();
     const cy = centerY();
-    const grad = ctx.createRadialGradient(
-      cx - EARTH_R * 0.35, cy - EARTH_R * 0.35, EARTH_R * 0.1,
-      cx, cy, EARTH_R
-    );
-    grad.addColorStop(0, '#6fa8da');
-    grad.addColorStop(0.6, '#265f8d');
-    grad.addColorStop(1, '#2c302f');
-
     ctx.save();
-    ctx.shadowColor = 'rgba(116, 174, 224, 0.45)';
-    ctx.shadowBlur = 24;
-    ctx.fillStyle = grad;
+    ctx.fillStyle = '#2c5f8a';
     ctx.beginPath();
     ctx.arc(cx, cy, EARTH_R, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
-
-    ctx.save();
-    ctx.fillStyle = 'rgba(132, 193, 153, 0.55)';
+    ctx.fillStyle = '#6fa384';
     drawContinent(cx, cy, EARTH_R, [
       [-0.5, -0.35, 0.18, 0.12],
       [0.3, -0.15, 0.22, 0.18],
@@ -534,8 +521,6 @@
 
     if (trail.shot.alive) {
       ctx.globalAlpha = 1;
-      ctx.shadowColor = trail.color;
-      ctx.shadowBlur = 10;
       ctx.fillStyle = trail.color;
       ctx.beginPath();
       ctx.arc(cx + trail.shot.s.x, cy + trail.shot.s.y, 5, 0, Math.PI * 2);
@@ -557,7 +542,7 @@
     ctx.fillStyle = 'rgba(170, 150, 215, 0.85)';
     ctx.fillText(`${i18nText('escapeSpeedRef', 'Escape velocity')}: ${r.vEsc.toFixed(2)}`, 24, top + 22);
 
-    ctx.font = `700 18px ${FONT}`;
+    ctx.font = `600 16px ${FONT}`;
     ctx.fillStyle = v < r.vCirc ? '#e88573' : v < r.vEsc ? '#9bd8af' : '#aa96d7';
     ctx.textAlign = 'right';
     ctx.fillText(`v₀ = ${v.toFixed(2)}`, CW - 24, top + 4);

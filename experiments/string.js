@@ -260,14 +260,16 @@
     const narrow = W < 560;
     const padL = narrow ? 40 : 54;
     const padR = narrow ? 14 : 20;
-    const top = 14;
+    const top = 32;
     const strH = narrow ? 190 : 230;
-    const gap = narrow ? 34 : 40;
-    const specH = H - top - strH - gap - (narrow ? 34 : 38);
+    // Room under the string for its length, and above the bars for the
+    // caption and, on the line below it, the tallest bar's own frequency.
+    const gap = 58;
+    const specH = H - top - strH - gap - 44;
     L2 = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       x0: padL, x1: W - padR,
       sTop: top, sBot: top + strH,
       spTop: top + strH + gap, spBot: top + strH + gap + specH,
@@ -335,7 +337,7 @@
       ctx.setLineDash([]);
       text(`${p.num}/${p.den}`, px, top + 12, "rgba(249, 210, 123,0.8)", L2.fsv, "center");
 
-      text(i18nText("swAxisString", "the string"), L2.x0, top - 4,
+      text(i18nText("swAxisString", "the string"), L2.x0, top - 12,
         "rgba(231, 235, 233,0.6)", L2.fsv, "left");
       text(`L = ${p.L.toFixed(2)} m`, L2.x1, bot + 15, "rgba(231, 235, 233,0.5)", L2.fsv, "right");
     }
@@ -370,25 +372,18 @@
           ctx.strokeRect(x + 0.5, bot - 10.5, w - 1, 10);
           ctx.setLineDash([]);
         } else {
-          const g = ctx.createLinearGradient(0, bot - h, 0, bot);
-          g.addColorStop(0, "rgba(146, 216, 211,0.95)");
-          g.addColorStop(1, "rgba(146, 216, 211,0.35)");
-          ctx.fillStyle = g;
+          ctx.fillStyle = "rgba(146, 216, 211,0.75)";
           ctx.fillRect(x, bot - h, w, h);
         }
         const cx = x + w / 2;
         text(String(n), cx, bot + 14, "rgba(231, 235, 233,0.5)", L2.fsv, "center");
         if (rel > 0.06) {
-          // A tall bar's label goes inside it — above the tallest bar there is
-          // no room, and it landed on the panel caption.
-          const inside = h > (bot - top) * 0.86;
-          text(`${Math.round(n * p.f1)}`, cx, inside ? bot - h + 13 : bot - h - 5,
-            inside ? "rgba(12, 16, 15,0.85)" : "rgba(231, 235, 233,0.55)", L2.fsv, "center");
+          text(`${Math.round(n * p.f1)}`, cx, bot - h - 5, "rgba(231, 235, 233,0.7)", L2.fsv, "center");
         }
       }
       text(i18nText("swAxisSpectrum", "harmonic content (Hz above each bar)"),
-        L2.x0, top - 6, "rgba(231, 235, 233,0.6)", L2.fsv, "left");
-      text(i18nText("swAxisN", "harmonic n"), L2.x1, bot + (L2.narrow ? 26 : 28),
+        L2.x0, top - 23, "rgba(231, 235, 233,0.6)", L2.fsv, "left");
+      text(i18nText("swAxisN", "harmonic n"), L2.x1, bot + 31,
         "rgba(231, 235, 233,0.5)", L2.fsv, "right");
     }
   }
@@ -510,7 +505,7 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = W < 560 ? 540 : 600;
+    H = W < 560 ? 576 : 632;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";

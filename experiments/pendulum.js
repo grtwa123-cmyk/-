@@ -241,18 +241,29 @@
   let animId = null;
   let lastTs = 0;
 
-  function pivotForIndex(i, N) {
-    const padding = 40;
-    const y = CH * 0.12;
-    if (N <= 1) return { x: CW / 2, y };
-    const totalW = CW - 2 * padding;
-    return { x: padding + (totalW * i) / (N - 1), y };
-  }
-
-  function pixelsPerMeter(Lmax) {
-    const yTop = CH * 0.12;
-    const available = CH - yTop - 30;
-    return available / Math.max(Lmax, 0.0001);
+  /*
+   * Where the row hangs and how many pixels a metre is.
+   *
+   * The swing needs room at the sides as well as under the bar: a bob pulled
+   * back to 30 degrees hangs half its string's length away from its pivot, so
+   * a row pivoted from edge to edge sent the bobs at the end of it off the
+   * canvas. The scale is whichever of the two runs out first, and the end
+   * pivots stand one swing in from the edges.
+   */
+  function hang(N, Lbase, theta0) {
+    const y = CH * 0.12, bob = 14;
+    const swing = Math.sin(Math.min(Math.abs(theta0), Math.PI / 2));
+    const first = Math.max(Lbase, 0.0001);
+    const last = Math.max(lengthForIndex(N - 1, N, Lbase), 0.0001);
+    const down = (CH - y - 30) / first;
+    const across = (CW - 2 * bob - 10 * (N - 1)) / Math.max((first + last) * swing, 0.0001);
+    const ppm = Math.min(down, across);
+    const x0 = Math.max(40, first * ppm * swing + bob);
+    const x1 = CW - Math.max(40, last * ppm * swing + bob);
+    return {
+      ppm,
+      pivot: (i) => ({ x: N <= 1 ? CW / 2 : x0 + ((x1 - x0) * i) / (N - 1), y }),
+    };
   }
 
   function colorForIndex(i, N) {
@@ -261,14 +272,14 @@
     return `hsl(${hue}, 46%, 66%)`;
   }
 
-  function drawScene(N, Lbase) {
+  function drawScene(N, Lbase, theta0) {
     ctx.clearRect(0, 0, CW, CH);
 
-    const ppm = pixelsPerMeter(Lbase);
+    const { ppm, pivot } = hang(N, Lbase, theta0);
 
     if (N > 1) {
-      const left = pivotForIndex(0, N);
-      const right = pivotForIndex(N - 1, N);
+      const left = pivot(0);
+      const right = pivot(N - 1);
       ctx.save();
       ctx.strokeStyle = 'rgba(116, 174, 224, 0.45)';
       ctx.lineWidth = 2;
@@ -281,7 +292,7 @@
 
     for (let i = 0; i < N; i++) {
       const p = pendulums[i];
-      const piv = pivotForIndex(i, N);
+      const piv = pivot(i);
       const lengthPx = p.L * ppm;
       const bobX = piv.x + lengthPx * Math.sin(p.theta);
       const bobY = piv.y + lengthPx * Math.cos(p.theta);
@@ -301,8 +312,6 @@
 
       const bobR = N > 12 ? 7 : N > 6 ? 9 : 12;
       ctx.fillStyle = colorForIndex(i, N);
-      ctx.shadowColor = 'rgba(248, 187, 120, 0.4)';
-      ctx.shadowBlur = N > 10 ? 6 : 10;
       ctx.beginPath();
       ctx.arc(bobX, bobY, bobR, 0, Math.PI * 2);
       ctx.fill();
@@ -378,12 +387,9 @@
     if (!blurred) {
       const pos = foucault.position(fouT);
       ctx.fillStyle = '#f8bb78';
-      ctx.shadowColor = 'rgba(248, 187, 120,0.5)';
-      ctx.shadowBlur = 12;
       ctx.beginPath();
       ctx.arc(cx + pos.x * ppm, cy - pos.y * ppm, 8, 0, Math.PI * 2);
       ctx.fill();
-      ctx.shadowBlur = 0;
     }
     ctx.fillStyle = 'rgba(231, 235, 233,0.7)';
     ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
@@ -431,16 +437,15 @@
       ctx.fillStyle = '#464947';
       ctx.beginPath(); ctx.arc(px, yTop, 3, 0, Math.PI * 2); ctx.fill();
 
-      // Moving balls glow; the resting middle of the row stays cool.
+      // Moving balls warm from steel to orange; the resting middle stays grey.
       const speed = Math.abs(b.omega) * p.L;
       const hot = Math.min(speed / 1.4, 1);
-      const grd = ctx.createRadialGradient(bx - rPx * 0.3, by - rPx * 0.4, rPx * 0.1, bx, by, rPx);
-      grd.addColorStop(0, `rgb(${230 + 20 * hot}, ${216 - 30 * hot}, ${190 - 80 * hot})`);
-      grd.addColorStop(1, `rgb(${120 + 90 * hot}, ${118 - 10 * hot}, ${126 - 40 * hot})`);
-      ctx.fillStyle = grd;
-      if (hot > 0.02) { ctx.shadowColor = 'rgba(248, 187, 120,0.55)'; ctx.shadowBlur = 14 * hot; }
+      ctx.fillStyle = `rgb(${174 + 74 * hot}, ${180 + 7 * hot}, ${178 - 58 * hot})`;
       ctx.beginPath(); ctx.arc(bx, by, rPx, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0;
+      // Neighbours touch, so each needs an edge or the row reads as a bar.
+      ctx.strokeStyle = '#121716';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
     }
     ctx.fillStyle = 'rgba(231, 235, 233,0.55)';
     ctx.font = '12px Pretendard Variable, Pretendard, system-ui, sans-serif';
@@ -541,7 +546,7 @@
   function draw(p) {
     if (mode === 'foucault') drawFoucault(p);
     else if (mode === 'newton') drawCradle(p);
-    else drawScene(pendulums.length || p.N, p.L);
+    else drawScene(pendulums.length || p.N, p.L, p.theta0);
   }
 
   /** One RK4 step of θ̈ = −(g/L)·sin θ − b·θ̇ for a list of {theta, omega, L}. */

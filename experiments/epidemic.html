@@ -129,7 +129,7 @@
             <div class="num" id="out-r0">—</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="epiOutFinal">Ever infected / r = 1 − e^(−R₀r)</div>
+            <div class="label" data-i18n="epiOutFinal">Ever infected / r = 1 − exp(−R₀r)</div>
             <div class="num"><span id="out-final">—</span> / <span id="out-final-theory">—</span></div>
           </div>
           <div class="readout">
@@ -152,7 +152,7 @@
           <summary data-i18n="epiNotes">Notes</summary>
           <ul>
             <li data-i18n="epiNote1">Nothing in the simulation knows R₀. It is counted: every transmission that happened, divided by the infectious time that was available to cause one, times the average length of an infection. Both halves are tallied as the run goes.</li>
-            <li data-i18n="epiNote2">The final size is the interesting one. It solves r = 1 − e^(−R₀r), which has no closed form at all — you cannot write the answer down, only find it. The page bisects for it and puts it beside what the population actually did.</li>
+            <li data-i18n="epiNote2">The final size is the interesting one. It solves r = 1 − exp(−R₀r), which has no closed form at all — you cannot write the answer down, only find it. The page bisects for it and puts it beside what the population actually did.</li>
             <li data-i18n="epiNote3">Contacts are drawn from the whole population, not from a neighbourhood. That is what "well mixed" means, and it is the assumption both formulas rest on — a disease that spreads through a map moves as a wave and ends somewhere else entirely. The moving dots are a picture, not the contact network.</li>
             <li data-i18n="epiNote4">Near R₀ = 1 the threshold is a tendency, not a promise. A few seeds can die out by luck in a population that would otherwise burn through, so the verdict reports what this run did rather than what the theory expects.</li>
           </ul>

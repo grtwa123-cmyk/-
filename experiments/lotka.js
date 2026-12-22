@@ -264,8 +264,8 @@
 
   function drawTimeSeries(p) {
     const g = narrow()
-      ? { x0: 40, y0: 28, x1: W - 16, y1: 270 }
-      : { x0: 52, y0: 26, x1: W * 0.62, y1: H - 42 };
+      ? { x0: 40, y0: 34, x1: W - 16, y1: 274 }
+      : { x0: 52, y0: 34, x1: W * 0.62, y1: H - 42 };
     const yMax = seriesMax();
     const tToX = (tt) => g.x1 - ((t - tt) / WINDOW) * (g.x1 - g.x0);
     const nToY = (n) => g.y1 - (n / yMax) * (g.y1 - g.y0);
@@ -284,7 +284,7 @@
     }
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(237, 241, 239,0.6)";
-    ctx.fillText(i18nText("lotkaAxisPop", "population"), g.x0 - 44, g.y0 - 8);
+    ctx.fillText(i18nText("lotkaAxisPop", "population"), Math.max(g.x0 - 44, 12), g.y0 - 12);
     ctx.textAlign = "right";
     ctx.fillText(i18nText("lotkaAxisTime", "time →"), g.x1, g.y1 + 22);
 
@@ -328,15 +328,11 @@
           if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
         }
         ctx.stroke();
-        // Glowing marker on the newest sample
-        ctx.save();
-        ctx.shadowColor = color;
-        ctx.shadowBlur = 8;
+        // A dot on the newest sample
         ctx.fillStyle = color;
         ctx.beginPath();
         ctx.arc(lastPt.px, lastPt.py, 3.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
     };
     plot("x", PREY_COLOR, "rgba(149, 218, 213, 0.08)");
@@ -391,15 +387,11 @@
     ctx.beginPath(); ctx.moveTo(fxx - 5, fyy); ctx.lineTo(fxx + 5, fyy);
     ctx.moveTo(fxx, fyy - 5); ctx.lineTo(fxx, fyy + 5); ctx.stroke();
 
-    // Current state — glowing
-    ctx.save();
-    ctx.shadowColor = "#aa96d7";
-    ctx.shadowBlur = 10;
+    // Current state
     ctx.fillStyle = "#f2f6f4";
     ctx.beginPath();
     ctx.arc(xToPx(x), yToPy(y), 4, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
   }
 
   function render(p) {

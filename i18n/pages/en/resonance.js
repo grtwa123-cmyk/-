@@ -34,7 +34,7 @@ window.i18nRegister("en", {
   "resNote1": "At resonance the amplitude is Q times what the same force produces pushed slowly. Nothing amplifies the force — each push simply arrives while the mass is already moving the right way, and the energy accumulates until damping carries it off as fast as it arrives.",
   "resNote2": "Watch the phase, not just the size. Well below resonance the mass moves with the force; well above it moves against it; and at f₀ exactly it lags by a quarter cycle, for every damping value there is. That 90° crossing is the sharpest way to find a resonance in a real measurement.",
   "resNote3": "The peak is not quite at f₀. Amplitude peaks at √(1−2ζ²) — slightly below — and past ζ = 1/√2 there is no peak at all, just a curve sliding downhill. Velocity and absorbed power, by contrast, always peak exactly at f₀.",
-  "resNote4": "Press Reset and watch the start. The mass does not jump to its final swing: the transient beats against the drive and dies away as e^(−ζω₀t), which is why a high-Q system is both the most dramatic at resonance and the slowest to get there.",
+  "resNote4": "Press Reset and watch the start. The mass does not jump to its final swing: the transient beats against the drive and dies away as exp(−ζω₀t), which is why a high-Q system is both the most dramatic at resonance and the slowest to get there.",
   "resNotes": "What to look for",
   "resOutAmp": "Amplitude A / X₀",
   "resOutError": "Measured vs theory",

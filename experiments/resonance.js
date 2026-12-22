@@ -144,17 +144,17 @@
   function computeLayout() {
     const narrow = W < 560;
     const oscBot = narrow ? 96 : 112;
-    const traceBot = narrow ? 240 : 300;
+    const traceBot = narrow ? 268 : 326;
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       padL: narrow ? 34 : 46,
       padR: narrow ? 40 : 52,
       oscTop: 12, oscBot,
-      traceTop: oscBot + 16, traceBot,
-      curveTop: traceBot + (narrow ? 26 : 30),
-      curveBot: H - (narrow ? 26 : 30),
+      traceTop: oscBot + 42, traceBot,
+      curveTop: traceBot + 34,
+      curveBot: H - 42,
     };
   }
 
@@ -373,10 +373,15 @@
       text(i18nText("resPhaseLabel", "phase lag"), W - padR - 34, top - 4,
         "rgba(184, 164, 230,0.7)", fsv, "right");
 
-      text(i18nText("resRatioLabel", "f / f₀"), (padL + W - padR) / 2, bot + (narrow ? 25 : 27),
+      text(i18nText("resRatioLabel", "f / f₀"), (padL + W - padR) / 2, bot + 31,
         "rgba(231, 235, 233,0.5)", fsv, "center");
-      text(`φ = ${((phi * 180) / Math.PI).toFixed(1)}°`, gx + 6, top + 12,
-        "rgba(249, 210, 123,0.9)", fsv, "left");
+      // The lag, on a plate at the foot of its line. At the top of it the
+      // figure was printed across the resonance peak it was next to.
+      const lag = `φ = ${((phi * 180) / Math.PI).toFixed(1)}°`;
+      const lagW = ctx.measureText(lag).width, flip = gx + lagW + 14 > W - padR;
+      ctx.fillStyle = "rgba(18, 23, 22, 0.9)";
+      ctx.fillRect(flip ? gx - lagW - 11 : gx + 3, bot - 21, lagW + 8, 16);
+      text(lag, flip ? gx - 7 : gx + 7, bot - 9, "rgba(249, 210, 123,0.95)", fsv, flip ? "right" : "left");
     }
   }
 
@@ -497,7 +502,7 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = W < 560 ? 470 : 560;
+    H = W < 560 ? 528 : 612;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";

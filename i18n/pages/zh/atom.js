@@ -12,6 +12,7 @@ window.i18nRegister("zh", {
   "atomFormulaElement": "元素",
   "atomFormulaIsotope": "同位素",
   "atomFormulaMass": "质量数",
+  "atomHint": "把下面的粒子拖到这里",
   "atomIntro": "把质子、中子、电子拖到原子上。质子数单独决定你得到哪种元素；电子决定总电荷；中子只改变质量和核的稳定性。把粒子拖回料桶即可移除。",
   "atomModelCloud": "电子云",
   "atomModelShells": "轨道（玻尔）",

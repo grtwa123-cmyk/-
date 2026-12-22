@@ -333,10 +333,7 @@
     drawRowBackground(row, idx);
     drawAtoms(row);
     ctx.save();
-    ctx.shadowColor = 'rgba(116, 174, 224, 0.45)';
-    ctx.shadowBlur = 6;
     for (const e of row.electrons) drawCarrier(e, COLOR.electron);
-    ctx.shadowColor = 'rgba(232, 133, 115, 0.45)';
     for (const h of row.holes) drawCarrier(h, COLOR.hole);
     ctx.restore();
   }

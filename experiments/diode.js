@@ -196,7 +196,7 @@
     ctx.strokeStyle = 'rgba(116, 174, 224, 0.4)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(bx, by, bW, bH, 14);
+    ctx.roundRect(bx, by, bW, bH, 4);
     ctx.fill();
     ctx.stroke();
 
@@ -338,7 +338,7 @@
 
     // Region labels
     ctx.save();
-    ctx.font = `700 22px ${FONT}`;
+    ctx.font = `600 15px ${FONT}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillStyle = 'rgba(116, 174, 224, 0.95)';
@@ -381,10 +381,13 @@
       ctx.lineTo(arrowEnd - 6, arrowY + 5);
       ctx.closePath();
       ctx.fill();
-      ctx.font = `600 15px ${FONT}`;
+      // Below the crystal, under the region it names. Beside the arrow it
+      // was printed across the carriers, which crowd exactly there.
+      ctx.font = `600 13px ${FONT}`;
       ctx.fillStyle = COLOR.builtIn;
       ctx.textAlign = 'center';
-      ctx.fillText(i18nText('builtInField', 'E_built-in'), (depL + depR) / 2, arrowY - 12);
+      ctx.textBaseline = 'top';
+      ctx.fillText(i18nText('builtInField', 'built-in field'), (depL + depR) / 2, bottom + 9);
       ctx.restore();
     }
   }
@@ -461,15 +464,12 @@
 
   function drawCarriers() {
     ctx.save();
-    ctx.shadowColor = 'rgba(116, 174, 224, 0.4)';
-    ctx.shadowBlur = 6;
     ctx.fillStyle = COLOR.electron;
     for (const e of electrons) {
       ctx.beginPath();
       ctx.arc(e.x, e.y, 4, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.shadowColor = 'rgba(232, 133, 115, 0.4)';
     ctx.fillStyle = COLOR.hole;
     for (const h of holes) {
       ctx.beginPath();

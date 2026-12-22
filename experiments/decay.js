@@ -135,10 +135,27 @@
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────
-  const GRID = { x: 20, y: 20, w: 300, h: H - 40 };
+  const GRID = { x: 20, y: 20, w: 300, h: 420 };
+  const graph = { x0: 360, y0: 30, x1: 640, y1: 414 };
+
+  /*
+   * The sample beside its curve, or above it where there is no room for both.
+   * The canvas used to be held at 520 pixels wide, so a phone showed the
+   * nuclei and the first third of the curve they are supposed to follow.
+   */
+  function place(width) {
+    if (width >= 560) {
+      Object.assign(GRID, { x: 20, y: 20, w: Math.min(300, width * 0.4), h: 420 });
+      Object.assign(graph, { x0: 366, y0: 44, x1: width - 24, y1: 408 });
+      return 460;
+    }
+    Object.assign(GRID, { x: 12, y: 12, w: width - 24, h: Math.round((width - 24) * 0.6) });
+    const top = GRID.y + GRID.h + 46;
+    Object.assign(graph, { x0: 48, y0: top, x1: width - 18, y1: top + 220 });
+    return top + 262;
+  }
 
   function layout() {
-    GRID.h = H - 40;
     const n = nuclei.length;
     const cols = Math.ceil(Math.sqrt(n * GRID.w / GRID.h));
     const rows = Math.ceil(n / cols);
@@ -154,17 +171,13 @@
       const cy = GRID.y + row * ch + ch / 2;
       if (nuclei[i].alive) {
         ctx.fillStyle = "#9bd8af";
-        ctx.shadowColor = "rgba(155, 216, 175, 0.6)";
-        ctx.shadowBlur = 4;
       } else {
         ctx.fillStyle = "rgba(149, 120, 90, 0.55)";  // stable daughter
-        ctx.shadowBlur = 0;
       }
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.shadowBlur = 0;
 
     // Decay flashes: a brief amber burst where a nucleus just popped.
     const nowS = performance.now() / 1000;
@@ -185,8 +198,7 @@
   }
 
   function drawGraph() {
-    const g = { x0: 360, y0: 30, x1: W - 24, y1: H - 46 };
-    if (g.x1 <= g.x0) return;
+    const g = graph;
     const tMax = Math.max(halfLife * 7, t * 1.05);
     const vToX = (tt) => g.x0 + (tt / tMax) * (g.x1 - g.x0);
     const nToY = (n) => g.y1 - (n / N0) * (g.y1 - g.y0);
@@ -209,13 +221,11 @@
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();
       ctx.fillStyle = "rgba(248, 187, 120,0.7)";
       ctx.textAlign = "center";
-      if (k > 0) ctx.fillText(k + "·T½", x, g.y1 + 14);
+      if (k > 0 && x < g.x1 - 12) ctx.fillText(k + "·T½", x, g.y1 + 14);
     }
     ctx.fillStyle = "rgba(237, 241, 239,0.6)";
-    ctx.textAlign = "left";
-    ctx.fillText("N", g.x0 - 20, g.y0 - 6);
     ctx.textAlign = "right";
-    ctx.fillText(i18nText("decayAxisTime", "time"), g.x1, g.y1 + 26);
+    ctx.fillText(i18nText("decayAxisTime", "time"), g.x1, g.y1 + 31);
 
     // Theoretical exponential
     ctx.strokeStyle = "rgba(255, 255, 255,0.30)";
@@ -248,13 +258,18 @@
       ctx.fill();
     }
 
-    // Legend
+    // The key stands over the graph. Inside it, both curves start in the
+    // corner it was printed in.
     ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(255, 255, 255,0.5)";
-    ctx.fillText(i18nText("decayTheory", "N₀·2^(−t/T½)"), g.x0 + 8, g.y0 + 12);
-    ctx.fillStyle = "#9bd8af";
-    ctx.fillText(i18nText("decayMeasured", "measured"), g.x0 + 8, g.y0 + 28);
+    let kx = g.x0;
+    for (const [label, colour] of [[i18nText("decayMeasured", "measured"), "#9bd8af"],
+                                   [i18nText("decayTheory", "half every T½"), "#9ea2a0"]]) {
+      ctx.fillStyle = colour;
+      ctx.fillRect(kx, g.y0 - 20, 14, 2);
+      ctx.fillText(label, kx + 20, g.y0 - 15);
+      kx += 20 + ctx.measureText(label).width + 18;
+    }
   }
 
   function drawBackground() {
@@ -338,12 +353,11 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = 460;
+    H = place(W);
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    GRID.w = Math.min(300, W * 0.4);
   }
   window.addEventListener("resize", resizeCanvas);
 

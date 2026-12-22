@@ -15,6 +15,8 @@ window.i18nRegister("en", {
   "circuitIntro": "Three resistors, one cell, and a choice of how to wire them. In series there is a single path, so the same current is forced through every resistor and the voltages add up. In parallel each resistor bridges the same two nodes, so each gets the full cell voltage and the currents add up instead. The charge carriers move at a speed set by the real current in each wire, so you can see the rail slow down as every branch takes its share.",
   "circuitLabelParallel": "parallel — one node pair, voltage shared",
   "circuitLabelSeries": "series — one path, current shared",
+  "circuitLoopSum": "voltages around the loop sum to",
+  "circuitNodeSum": "currents at the node sum to",
   "circuitNote1": "In series there is only one path, so every resistor carries the same current and the voltage divides between them in proportion to resistance. Adding a resistor always raises the total.",
   "circuitNote2": "In parallel every resistor sees the full cell voltage and draws its own current. Adding a resistor always lowers the total — the combined resistance is smaller than the smallest branch on its own.",
   "circuitNote3": "Watch the top rail in parallel: each segment carries only the current that has not yet been tapped off, so the carriers visibly slow down from left to right. The bodies warm with the power they dissipate, on an absolute scale.",

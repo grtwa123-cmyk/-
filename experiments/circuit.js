@@ -115,7 +115,7 @@
       yBot: H - (narrow ? 118 : 132),
       narrow,
       fs: narrow ? 10 : 11,      // label font size
-      fsv: narrow ? 9 : 10,      // value font size
+      fsv: 10,                   // value font size
       rw: narrow ? 34 : 54,      // resistor body length
       rh: narrow ? 15 : 18,      // resistor body thickness
     };
@@ -126,7 +126,7 @@
   let phase = 0;
   const DOT_SPACING = 32;
   const WIRE = "rgba(167, 171, 169, 0.85)";
-  const BG = "#0f1312";
+  const BG = "#121716";
 
   function drawWire(pts, width) {
     ctx.strokeStyle = WIRE;
@@ -189,15 +189,8 @@
     ctx.fillStyle = BG;
     ctx.fillRect(x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6);
 
-    if (t > 0.02) {
-      const glow = ctx.createRadialGradient(x, y, 0, x, y, Math.max(w, h) * 0.9);
-      glow.addColorStop(0, `rgba(230, 146, 106, ${0.45 * t})`);
-      glow.addColorStop(1, "rgba(230, 146, 106, 0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(x - w, y - h, w * 2, h * 2);
-    }
-
-    ctx.fillStyle = `rgb(${Math.round(58 + 190 * t)}, ${Math.round(72 + 58 * t)}, ${Math.round(102 - 46 * t)})`;
+    // From cold grey to hot orange: the body is as warm as the power it burns.
+    ctx.fillStyle = `rgb(${Math.round(70 + 162 * t)}, ${Math.round(78 + 52 * t)}, ${Math.round(75 - 5 * t)})`;
     ctx.strokeStyle = "rgba(255, 255, 255,0.55)";
     ctx.lineWidth = 1.4;
     ctx.beginPath();
@@ -352,8 +345,9 @@
       : i18nText("circuitLabelParallel", "parallel — one node pair, voltage shared"),
       x0 - 4, 34, "rgba(237, 241, 239,0.62)", fsv, "left");
 
-    text(`ΣV loop ${s.loop.toFixed(9)} V   ΣI node ${(s.node * 1000).toFixed(9)} mA`,
-      x1 + 4, H - 14, "rgba(148, 209, 168, 0.8)", fsv, "right");
+    [`${i18nText("circuitLoopSum", "voltages around the loop sum to")} ${s.loop.toFixed(9)} V`,
+     `${i18nText("circuitNodeSum", "currents at the node sum to")} ${(s.node * 1000).toFixed(9)} mA`,
+    ].forEach((line, i) => text(line, x0 - 4, H - 34 + i * 17, "rgba(148, 209, 168, 0.8)", fsv, "left"));
   }
 
   // ── Readouts ───────────────────────────────────────────────────────────
@@ -438,7 +432,7 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = W < 560 ? 420 : 480;
+    H = W < 560 ? 436 : 492;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";

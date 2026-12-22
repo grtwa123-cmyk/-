@@ -29,7 +29,7 @@ window.i18nRegister("en", {
   "decayOutRemaining": "Remaining",
   "decayPageTitle": "Radioactive Decay · Chemistry",
   "decayRateLabel": "Playback rate",
-  "decayTheory": "N₀·2^(−t/T½)",
+  "decayTheory": "half every T½",
   "decayTitle": "Radioactive Decay",
   "formulas": "Formulas",
   "methodMeasured": "Measured",

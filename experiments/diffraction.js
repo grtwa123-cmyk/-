@@ -506,15 +506,15 @@
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
-      maskTop: 10,
-      maskBot: narrow ? 74 : 88,
-      bandTop: narrow ? 88 : 104,
-      bandBot: narrow ? 132 : 156,
-      plotL: narrow ? 34 : 46,
+      fsv: 10,
+      maskTop: 12,
+      maskBot: narrow ? 76 : 90,
+      bandTop: narrow ? 106 : 120,
+      bandBot: narrow ? 150 : 172,
+      plotL: narrow ? 38 : 46,
       plotR: W - (narrow ? 12 : 18),
-      plotT: narrow ? 158 : 190,
-      plotB: H - (narrow ? 26 : 30),
+      plotT: narrow ? 202 : 208,
+      plotB: H - 42,
     };
   }
 
@@ -564,14 +564,18 @@
       for (const t of [-1, 0, 1]) {
         ctx.beginPath();
         ctx.moveTo(mx + 3, y0);
-        ctx.lineTo(plotR - 6, mcy + t * (maskH * 0.42));
+        ctx.lineTo(plotR - 88, mcy + t * (maskH * 0.42));
         ctx.stroke();
       }
     }
-    text(`N = ${p.N}   a = ${(p.a / UM).toFixed(0)} µm   d = ${(p.d / UM).toFixed(0)} µm`,
-      plotR, L.maskTop + 12, "rgba(231, 235, 233,0.6)", fsv, "right");
+    // The dimensions stand in a column the rays stop short of, and the note
+    // under the whole picture: both used to be printed across the beam.
+    const dims = [`N = ${p.N}`, `a = ${(p.a / UM).toFixed(0)} µm`, `d = ${(p.d / UM).toFixed(0)} µm`];
+    dims.slice(0, p.N > 1 ? 3 : 2).forEach((line, i) => {
+      text(line, plotR - 74, mcy - 12 + i * 17, "rgba(231, 235, 233,0.75)", fsv, "left");
+    });
     text(i18nText("diffMaskNote", "mask to scale across the slits"),
-      plotR, L.maskBot - 2, "rgba(231, 235, 233,0.38)", fsv, "right");
+      plotL, L.maskBot + 15, "rgba(231, 235, 233,0.55)", fsv, "left");
 
     // ── The screen: brightness is the intensity, hue is the wavelength.
     //    Every value below comes out of the one scan, so the band, the curve,
@@ -660,15 +664,15 @@
           gone ? "rgba(238, 138, 120,0.85)" : "rgba(231, 235, 233,0.45)", fsv, "center");
       }
     }
-    text(i18nText("diffScreenAxis", "position on screen (mm)"), plotR, plotB + (narrow ? 25 : 27),
+    text(i18nText("diffScreenAxis", "position on screen (mm)"), plotR, plotB + 31,
       "rgba(231, 235, 233,0.45)", fsv, "right");
     text(`${i18nText("diffHalfWidth", "screen half-width")} ±${(half * 1000).toFixed(0)} mm`,
-      plotL, plotB + (narrow ? 25 : 27), "rgba(231, 235, 233,0.45)", fsv, "left");
-    text(i18nText("diffIntensityAxis", "relative intensity"), plotL - 6, plotT - 10,
+      plotL, plotB + 31, "rgba(231, 235, 233,0.45)", fsv, "left");
+    text(i18nText("diffIntensityAxis", "relative intensity"), narrow ? 12 : plotL - 6, plotT - 14,
       "rgba(231, 235, 233,0.6)", fsv, "left");
     if (missing.length) {
       text(i18nText("diffMissingNote", "dashed = order missing, envelope is zero there"),
-        plotR, plotT - 10, "rgba(238, 138, 120,0.8)", fsv, "right");
+        plotR, plotT - (narrow ? 31 : 14), "rgba(238, 138, 120,0.8)", fsv, "right");
     }
   }
 
@@ -801,7 +805,7 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = W < 560 ? 470 : 560;
+    H = W < 560 ? 530 : 596;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";

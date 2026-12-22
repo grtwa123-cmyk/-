@@ -12,6 +12,7 @@ window.i18nRegister("ko", {
   "atomFormulaElement": "원소",
   "atomFormulaIsotope": "동위원소",
   "atomFormulaMass": "질량수",
+  "atomHint": "아래 입자를 여기로 끌어 오세요",
   "atomIntro": "양성자·중성자·전자를 원자로 끌어다 놓으세요. 오직 양성자 수만이 어떤 원소인지 결정합니다. 전자는 전체 전하를 정하고, 중성자는 질량과 핵의 안정성만 바꿉니다. 입자를 바구니로 다시 끌면 제거됩니다.",
   "atomModelCloud": "전자구름",
   "atomModelShells": "궤도 (보어)",

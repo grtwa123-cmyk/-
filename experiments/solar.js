@@ -402,8 +402,6 @@
     ctx.beginPath();
     ctx.arc(x, y, R * 2.4, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowColor = 'rgba(249, 210, 123, 0.9)';
-    ctx.shadowBlur = 24;
     ctx.fillStyle = '#fee0a0';
     ctx.beginPath();
     ctx.arc(x, y, R, 0, Math.PI * 2);
@@ -477,8 +475,6 @@
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
-    ctx.shadowColor = p.color;
-    ctx.shadowBlur = Math.min(12, 4 + p.r);
     ctx.fillStyle = p.color;
     const stretch = tidalStretch(p);
     if (stretch) {
@@ -495,7 +491,6 @@
       ctx.fill();
     }
     if (p.ring && !stretch) {
-      ctx.shadowBlur = 0;
       ctx.strokeStyle = 'rgba(255, 230, 175, 0.8)';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -579,8 +574,6 @@
       ctx.fill();
     }
     ctx.globalAlpha = alpha;
-    ctx.shadowColor = e.color;
-    ctx.shadowBlur = 6;
     ctx.fillStyle = e.color;
     for (const p of e.parts) {
       ctx.beginPath();
@@ -616,7 +609,9 @@
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const key = spawnMode === 'planet' ? 'solarHintPlanet' : 'solarHintBlackHole';
-    ctx.fillText(i18nText(key, ''), CW / 2, CH - 28);
+    const text = i18nText(key, '');
+    const lines = window.i18n ? window.i18n.wrap(ctx, text, CW - 32) : [text];
+    lines.forEach((line, i) => ctx.fillText(line, CW / 2, CH - 28 - (lines.length - 1 - i) * 20));
     ctx.restore();
   }
 

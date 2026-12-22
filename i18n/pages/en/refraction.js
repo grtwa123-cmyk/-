@@ -41,7 +41,7 @@ window.i18nRegister("en", {
   "refractionNote3": "Brightness is the one thing still taken from a formula: the Fresnel equations for unpolarised light come from matching fields at the boundary, not from this geometry. They are evaluated at the measured θ₂.",
   "refractionNote4": "Fermat’s principle is the same law by another route — the path of least time bends by exactly this much. The checks drive both and confirm they pick out the same geometry to one part in 10⁷.",
   "refractionNotes": "Notes",
-  "refractionOutCritical": "Critical angle θ_c, measured",
+  "refractionOutCritical": "Critical angle, measured",
   "refractionOutReflect": "Reflected",
   "refractionOutRegime": "Regime",
   "refractionOutSnell": "n₁·sin θ₁ vs n₂·sin θ₂",

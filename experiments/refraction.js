@@ -316,8 +316,6 @@
     ctx.stroke();
     if (dashDir) {
       ctx.globalAlpha = alpha;
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 9;
       ctx.setLineDash([13, 11]);
       ctx.lineDashOffset = dashDir * phase * 85;
       ctx.beginPath();
@@ -325,7 +323,6 @@
       ctx.lineTo(ex, ey);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.shadowBlur = 0;
     }
     ctx.globalAlpha = alpha;
     ctx.lineWidth = width;
@@ -379,13 +376,10 @@
       ctx.globalAlpha = tAlpha * 0.45;
       ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
       ctx.globalAlpha = tAlpha;
-      ctx.shadowColor = "#92d8d3";
-      ctx.shadowBlur = 9;
       ctx.setLineDash([13, 11]);
       ctx.lineDashOffset = -phase * 85;
       ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.shadowBlur = 0;
       const fwd = m.theta2;
       ctx.beginPath();
       ctx.moveTo(ex, ey);

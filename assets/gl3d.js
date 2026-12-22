@@ -239,7 +239,9 @@
     gl.enable(gl.CULL_FACE);
     gl.cullFace(gl.BACK);
 
-    const bg = opts.background || [0.04, 0.06, 0.13];
+    // The stage's own ground, #121716, the same as every 2D canvas. The three
+    // pages used to pass a navy or a purple each.
+    const bg = [0x12 / 255, 0x17 / 255, 0x16 / 255];
 
     const view = {
       gl,

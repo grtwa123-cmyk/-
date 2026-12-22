@@ -41,7 +41,7 @@ window.i18nRegister("ko", {
   "refractionNote3": "밝기만은 여전히 공식에서 가져옵니다. 비편광 프레넬 방정식은 이 기하 구성이 아니라 경계에서의 장 정합 조건에서 나오며, 측정된 θ₂ 에서 계산됩니다.",
   "refractionNote4": "페르마 원리는 같은 법칙으로 가는 또 다른 길입니다 — 시간이 최소인 경로가 정확히 이만큼 꺾입니다. 검증 코드는 둘 다 구동해 두 방법이 같은 기하를 집어낸다는 것을 10⁷ 분의 1 수준에서 확인합니다.",
   "refractionNotes": "설명",
-  "refractionOutCritical": "측정된 임계각 θ_c",
+  "refractionOutCritical": "측정된 임계각",
   "refractionOutReflect": "반사",
   "refractionOutRegime": "상태",
   "refractionOutSnell": "n₁·sin θ₁ 대 n₂·sin θ₂",

@@ -223,19 +223,15 @@
   function drawParticle(p, kind, r) {
     const col = COLOR[kind];
     ctx.fillStyle = col;
-    ctx.shadowColor = col;
-    ctx.shadowBlur = 6;
     ctx.beginPath();
     ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowBlur = 0;
-    // Highlight + sign
-    ctx.fillStyle = "rgba(255, 255, 255,0.55)";
-    ctx.beginPath();
-    ctx.arc(p.x - r * 0.32, p.y - r * 0.34, r * 0.3, 0, Math.PI * 2);
-    ctx.fill();
+    // Nucleons are packed closer than they are wide, so each needs an edge.
+    ctx.strokeStyle = "#121716";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
     if (kind !== "n") {
-      ctx.fillStyle = "rgba(255, 255, 255,0.95)";
+      ctx.fillStyle = "#121716";
       ctx.font = `700 ${Math.round(r * 1.05)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -327,32 +323,22 @@
   // clear of the nucleus — the symbol used to sit on top of the nucleons,
   // where the packed particles made it unreadable.
   function drawSymbolTile() {
-    if (!showSymbol) return;
     const p = protons.length;
     const el = ELEMENTS[p];
+    if (!showSymbol || !el) return;
     const size = narrow ? 74 : 90;
     const x = 14, y = 14;
     ctx.save();
-    roundRectPath(x, y, size, size, 12);
-    ctx.fillStyle = el ? "rgba(22, 26, 25, 0.82)" : "rgba(22, 26, 25, 0.4)";
+    roundRectPath(x, y, size, size, 3);
+    ctx.fillStyle = "#1b2120";
     ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = el ? "rgba(137, 195, 247, 0.55)" : "rgba(255, 255, 255, 0.12)";
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.35)";
     ctx.stroke();
-
-    if (!el) {
-      ctx.fillStyle = "rgba(237, 241, 239, 0.28)";
-      ctx.font = `700 ${Math.round(size * 0.42)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("?", x + size / 2, y + size / 2);
-      ctx.restore();
-      return;
-    }
 
     // Atomic number (top-left) and mass number (top-right).
     ctx.fillStyle = "rgba(237, 241, 239, 0.7)";
-    ctx.font = `700 ${narrow ? 12 : 13}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
+    ctx.font = `600 ${narrow ? 12 : 13}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textBaseline = "top";
     ctx.textAlign = "left";
     ctx.fillText(String(p), x + 8, y + 7);
@@ -361,22 +347,44 @@
 
     // Symbol, large and centred.
     ctx.fillStyle = "#edf1ef";
-    ctx.font = `800 ${narrow ? 30 : 38}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
+    ctx.font = `600 ${narrow ? 30 : 38}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(el.sym, x + size / 2, y + size / 2 + 2);
 
     // Element name across the foot of the tile.
-    ctx.fillStyle = "rgba(137, 195, 247, 0.9)";
-    ctx.font = `600 ${narrow ? 10 : 11}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
+    ctx.fillStyle = "rgba(237, 241, 239, 0.7)";
+    ctx.font = `500 ${narrow ? 11 : 12}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textBaseline = "bottom";
     ctx.textAlign = "center";
     ctx.fillText(i18nText(el.key, el.sym), x + size / 2, y + size - 6);
     ctx.restore();
   }
 
+  /*
+   * Until something has been put there the stage is empty, and an empty black
+   * rectangle with three trays under it does not say what it is for.
+   */
+  function drawInvitation() {
+    if (protons.length || neutrons.length || electrons.length || drag) return;
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.35)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 5]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(237, 241, 239, 0.75)";
+    ctx.font = "500 14px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    const hint = i18nText("atomHint", "Drag particles up here to build an atom");
+    const lines = window.i18n ? window.i18n.wrap(ctx, hint, W - 40) : [hint];
+    lines.forEach((line, i) => ctx.fillText(line, cx, cy + 60 + i * 20));
+  }
+
   function render() {
     drawBackground();
+    drawInvitation();
     drawShellsOrCloud();
 
     // Nucleons (behind the symbol badge)
@@ -447,7 +455,7 @@
 
     const q = p - e;
     out.charge.textContent = q === 0 ? "0" : (q > 0 ? "+" : "−") + Math.abs(q);
-    out.charge.style.color = q === 0 ? "" : (q > 0 ? "#f8a37a" : "#74aee0");
+    out.charge.dataset.tone = q === 0 ? "" : (q > 0 ? "warm" : "cool");
     out.mass.textContent = String(p + n);
 
     out.state.textContent = p + n + e === 0 ? "—"
@@ -457,13 +465,13 @@
 
     if (p === 0) {
       out.stability.textContent = "—";
-      out.stability.style.color = "";
+      out.stability.dataset.tone = "";
     } else if (isStable(p, n)) {
       out.stability.textContent = i18nText("atomStable", "Stable");
-      out.stability.style.color = "#9bd8af";
+      out.stability.dataset.tone = "good";
     } else {
       out.stability.textContent = i18nText("atomUnstable", "Unstable");
-      out.stability.style.color = "#e88573";
+      out.stability.dataset.tone = "bad";
     }
   }
 

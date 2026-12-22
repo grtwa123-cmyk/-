@@ -38,7 +38,7 @@ window.i18nRegister("en", {
   "projNote1": "Leave the drag at zero and compare the two range readouts. One is measured off the flight — where y actually crosses zero, found by bisection on the last step — and the other is v₀²sin2θ/g. They agree to about one part in 10¹³, which is the integrator proving itself on the one case where the answer is known exactly.",
   "projNote2": "Now turn the drag up. The dashed line is the same launch without it, so you can watch the shortfall open up. The arc also stops being symmetric: fired at 45° the ball comes down at 56°, then 67°, because drag takes horizontal speed away and never gives it back.",
   "projNote3": "Press Find best angle. Nothing in this page contains the number 45 — the sweep flies 91 launches and reports where the range peaks. In vacuum it comes back 45.00°. With drag the peak slides down the axis: about 39.5° at b = 0.01, about 37° at b = 0.02, and the 45° marker is left behind on the plot.",
-  "projNote4": "The drag coefficient here is b = C_D·ρA/2m, in units of inverse metres, so terminal speed is √(g/b) — about 31 m/s at b = 0.01. Push the launch speed well past that and almost all of it is gone before the apex.",
+  "projNote4": "The drag constant here is b = CρA/2m, where C is the drag coefficient of the shape, in units of inverse metres, so terminal speed is √(g/b) — about 31 m/s at b = 0.01. Push the launch speed well past that and almost all of it is gone before the apex.",
   "projNotes": "What to look for",
   "projOutBest": "Best angle, measured",
   "projOutLandAngle": "Landing angle",

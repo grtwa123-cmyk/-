@@ -285,14 +285,14 @@
     const top = 8;
     const memH = narrow ? 74 : 92;
     const gap = narrow ? 26 : 30;
-    const rest = H - top - memH - gap * 3 - (narrow ? 34 : 38);
+    const rest = H - top - memH - gap * 3 - 44;
     const vH = Math.round(rest * 0.5);
     const gH = Math.round(rest * 0.25);
     const cH = rest - vH - gH;
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       x0: padL, x1: W - padR,
       memTop: top, memBot: top + memH,
       vTop: top + memH + gap, vBot: top + memH + gap + vH,
@@ -421,7 +421,7 @@
     ctx.strokeStyle = "rgba(249, 210, 123,0.25)";
     ctx.beginPath(); ctx.moveTo(L.x0, vY(E_NA)); ctx.lineTo(L.x1, vY(E_NA)); ctx.stroke();
     ctx.setLineDash([]);
-    text("E_Na", L.x1 - 4, vY(E_NA) + 12, "rgba(249, 210, 123,0.6)", L.fsv, "right");
+    text(i18nText("hhRevNa", "Na⁺ reversal"), L.x1 - 4, vY(E_NA) + 14, "rgba(249, 210, 123,0.75)", L.fsv, "right");
     text(i18nText("hhRest", "rest"), L.x1 - 4, vY(REST[0]) - 5, "rgba(231, 235, 233,0.5)", L.fsv, "right");
 
     // The stimulus itself, as a band along the bottom of the voltage panel.
@@ -456,7 +456,7 @@
       const tt = viewT0 + (viewSpan * k) / 5;
       text(tt.toFixed(0), tX(tt), L.cBot + 14, "rgba(231, 235, 233,0.45)", L.fsv, "center");
     }
-    text(i18nText("hhAxisT", "time (ms)"), L.x1, L.cBot + (L.narrow ? 24 : 26),
+    text(i18nText("hhAxisT", "time (ms)"), L.x1, L.cBot + 31,
       "rgba(231, 235, 233,0.5)", L.fsv, "right");
 
     if (!running && trace.length === 0) {
@@ -585,7 +585,7 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = W < 560 ? 560 : 620;
+    H = W < 560 ? 576 : 632;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";

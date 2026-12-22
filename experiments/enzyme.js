@@ -260,13 +260,13 @@
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       boxTop: 10, boxBot,
       plotL: narrow ? 40 : 54,
       plotR: W - (narrow ? 14 : 20),
       // The gap has to clear both the legend row and the axis label under it.
       plotT: boxBot + (narrow ? 44 : 48),
-      plotB: H - (narrow ? 26 : 32),
+      plotB: H - 42,
     };
   }
 
@@ -417,7 +417,7 @@
       ctx.beginPath(); ctx.moveTo(plotL, Y(a.Vmax / 2)); ctx.lineTo(X(a.Km), Y(a.Vmax / 2)); ctx.stroke();
       ctx.setLineDash([]);
       text("Vₘₐₓ", plotR - 4, Y(a.Vmax) - 5, "rgba(249, 210, 123,0.8)", fsv, "right");
-      text("Kₘ", X(a.Km), plotB - 4, "rgba(249, 210, 123,0.8)", fsv, "center");
+      text("Kₘ", X(a.Km) + 5, plotB - 7, "rgba(249, 210, 123,0.8)", fsv, "left");
 
       clipped(() => {
         // The curve with no inhibitor, for comparison, then the current one.
@@ -457,7 +457,7 @@
       });
       text(i18nText("mmRateAxis", "rate v (µM/s)"), plotL - 6, plotT - 10,
         "rgba(149, 218, 213,0.75)", fsv, "left");
-      text(i18nText("mmConcAxis", "[S] (µM)"), plotR, plotB + (narrow ? 25 : 27),
+      text(i18nText("mmConcAxis", "[S] (µM)"), plotR, plotB + 31,
         "rgba(231, 235, 233,0.5)", fsv, "right");
     } else {
       // Double reciprocal: a straight line whose intercepts are the constants.
@@ -524,7 +524,7 @@
       text("−1/Kₘ", X(-1 / a.Km), plotB - 14, "rgba(249, 210, 123,0.9)", fsv, "center");
 
       text(i18nText("mmLbY", "1/v"), plotL - 6, plotT - 10, "rgba(149, 218, 213,0.75)", fsv, "left");
-      text(i18nText("mmLbX", "1/[S]"), plotR, plotB + (narrow ? 25 : 27),
+      text(i18nText("mmLbX", "1/[S]"), plotR, plotB + 31,
         "rgba(231, 235, 233,0.5)", fsv, "right");
     }
 
@@ -669,7 +669,7 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = W < 560 ? 480 : 560;
+    H = W < 560 ? 500 : 576;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";

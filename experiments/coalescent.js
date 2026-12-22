@@ -110,7 +110,7 @@
       Object.assign(SPEC, { x: M, y: 340, w: width - 2 * M, h: 150 });
       Object.assign(HIST, { x: M, y: 548, w: width - 2 * M, h: 84 });
     }
-    view.h = HIST.y + HIST.h + 16;
+    view.h = HIST.y + HIST.h + 34;
   }
   const NBIN = 28;
 
@@ -443,10 +443,26 @@
     });
     ctx.textAlign = 'left';
     ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
-    ctx.fillStyle = PRED;
-    ctx.fillText(i18nText('clSpecExact', '1/(1−q_k)'), SPEC.x, SPEC.y + SPEC.h + 14);
-    ctx.fillStyle = MUT;
-    ctx.fillText(i18nText('clSpecLimit', '2N/k(k−1)'), SPEC.x + 72, SPEC.y + SPEC.h + 14);
+    key(SPEC.x, SPEC.y + SPEC.h + 15, [
+      [PRED, i18nText('clSpecExact', 'this population')],
+      [MUT, i18nText('clSpecLimit', '2N/k(k−1)')],
+    ]);
+  }
+
+  /** A row of labelled swatches under a panel. */
+  function key(x, y, entries) {
+    ctx.textAlign = 'left';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
+    for (const [colour, label, dash] of entries) {
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = 2;
+      ctx.setLineDash(dash || []);
+      ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x + 14, y - 4); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = colour;
+      ctx.fillText(label, x + 19, y);
+      x += 19 + ctx.measureText(label).width + 16;
+    }
   }
 
   function drawHist(st) {
@@ -477,22 +493,23 @@
     }
     ctx.globalAlpha = 1;
 
-    const mark = (gen, col, label, dash, row) => {
+    const mark = (gen, col, dash) => {
       const x = HIST.x + Math.min(gen / top, 1) * HIST.w;
       ctx.strokeStyle = col;
       ctx.lineWidth = 1.5;
       ctx.setLineDash(dash);
       ctx.beginPath(); ctx.moveTo(x, HIST.y); ctx.lineTo(x, y1); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = col;
-      ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
-      ctx.textAlign = x > HIST.x + HIST.w - 70 ? 'right' : 'left';
-      // The two marks sit almost on top of each other when the measurement
-      // has converged, which is the good case, so they get their own lines.
-      ctx.fillText(label, x + (x > HIST.x + HIST.w - 70 ? -4 : 4), HIST.y + row);
     };
-    mark(exactChain(st.N, st.n).T, PRED, i18nText('clHistExact', 'exact mean'), [4, 3], 11);
-    mark(t.T / t.trees, INK, i18nText('clHistMeasured', 'measured mean'), [], 25);
+    mark(exactChain(st.N, st.n).T, PRED, [4, 3]);
+    mark(t.T / t.trees, INK, []);
+    // Named below the axis: the two lines land almost on top of each other
+    // when the measurement has converged, which is the good case, and labels
+    // beside them were printed over each other and over the bars.
+    key(HIST.x, y1 + 19, [
+      [INK, i18nText('clHistMeasured', 'measured mean')],
+      [PRED, i18nText('clHistExact', 'exact mean'), [4, 3]],
+    ]);
   }
 
   // ── readouts ────────────────────────────────────────────────────────────

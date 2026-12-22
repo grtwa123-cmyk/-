@@ -256,17 +256,20 @@
     const padR = narrow ? 14 : 20;
     const top = 10;
     const vesselH = narrow ? 190 : 240;
-    const gap = narrow ? 30 : 34;
+    // Under the vessel there are two lines of text, the key and the axis
+    // title; under the plot only one. One gap for both set the axis title on
+    // top of the key.
+    const gap = 52, gap2 = 36;
     const barH = narrow ? 52 : 60;
-    const plotH = H - top - vesselH - gap * 2 - barH - (narrow ? 30 : 34);
+    const plotH = H - top - vesselH - gap - gap2 - barH - (narrow ? 30 : 34);
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       x0: padL, x1: W - padR,
       vTop: top, vBot: top + vesselH,
       pTop: top + vesselH + gap, pBot: top + vesselH + gap + plotH,
-      bTop: top + vesselH + gap * 2 + plotH, bBot: top + vesselH + gap * 2 + plotH + barH,
+      bTop: top + vesselH + gap + gap2 + plotH, bBot: top + vesselH + gap + gap2 + plotH + barH,
     };
   }
 
@@ -338,10 +341,7 @@
         text(`${kind} ${n}`, lx + 12, bot + 17.5, "rgba(231, 235, 233,0.75)", L.fsv, "left");
         lx += 62;
       }
-      const vLbl = `${p.V} L`;
-      plate(vLbl, bx + w - 6, top + 16, L.fsv, "right");
-      text(vLbl, bx + w - 6, top + 16, "rgba(231, 235, 233,0.6)", L.fsv, "right");
-      text(`${p.T} K`, L.x1, bot + 17.5, "rgba(246, 146, 128,0.8)", L.fsv, "right");
+      text(`${p.V} L · ${p.T} K`, L.x1, bot + 17.5, "rgba(231, 235, 233,0.75)", L.fsv, "right");
     }
 
     // ── Concentrations against time.
@@ -389,7 +389,7 @@
       }
       ctx.restore();
 
-      text(i18nText("eqAxisConc", "concentration (mol/L)"), L.x0, top - 6,
+      text(i18nText("eqAxisConc", "concentration (mol/L)"), L.x0, top - 9,
         "rgba(231, 235, 233,0.6)", L.fsv, "left");
       const eqLbl = i18nText("eqPredicted", "predicted [C] at equilibrium");
       plate(eqLbl, L.x1 - 4, Y(cEq) - 5, L.fsv, "right");
@@ -413,7 +413,8 @@
       for (let e = lo; e <= hi; e++) {
         const x = X(Math.pow(10, e));
         ctx.beginPath(); ctx.moveTo(x, mid - 4); ctx.lineTo(x, mid + 4); ctx.stroke();
-        text(`1e${e}`, x, bot + 10, "rgba(231, 235, 233,0.4)", L.fsv, "center");
+        text("10" + (e < 0 ? "⁻" : "") + "⁰¹²³⁴"[Math.abs(e)], x, bot + 10,
+          "rgba(231, 235, 233,0.5)", L.fsv, "center");
       }
       // K
       ctx.strokeStyle = "rgba(249, 210, 123,0.95)";
@@ -581,7 +582,7 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = W < 560 ? 560 : 620;
+    H = W < 560 ? 588 : 640;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";

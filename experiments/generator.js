@@ -172,13 +172,23 @@
   }
 
   // ── Layout (logical px) ────────────────────────────────────────────────
-  let wheel, magnet, bulb, coilR;
+  /*
+   * The machine is one long row — tap, wheel, shaft, coil, lamp — and it needs
+   * about 560 pixels to be laid out in. Anything narrower gets the same row
+   * drawn smaller, with the traces under it still at their own size. It used
+   * to be held at 520 pixels instead, and a phone cut off the lamp.
+   */
+  const MACHINE_W = 560, MACHINE_H = 372;
+  let wheel, magnet, bulb, coilR, k = 1;
   function computeLayout() {
+    const w = Math.max(W, MACHINE_W);
+    k = W / w;
     const cyc = 208;
     wheel  = { x: 118, y: cyc, r: 62 };
-    magnet = { x: W * 0.52, y: cyc, len: 96, w: 34 };
+    magnet = { x: w * 0.52, y: cyc, len: 96, w: 34 };
     coilR  = { rx: 30, ry: 62 };
-    bulb   = { x: W - 78, y: cyc };
+    bulb   = { x: w - 78, y: cyc };
+    return k < 1 ? Math.round(MACHINE_H * k) + 142 : 500;
   }
 
   // ── Step ───────────────────────────────────────────────────────────────
@@ -431,7 +441,8 @@
    * fastest, and vanishes where the flux is at a standstill.
    */
   function drawTrace(p) {
-    const gbox = { x0: 24, y0: H - 96, x1: W - 24, y1: H - 20 };
+    const side = k < 1 ? 14 : 24;
+    const gbox = { x0: side, y0: H - 98, x1: W - side, y1: H - 18 };
     const midY = (gbox.y0 + gbox.y1) / 2;
     ctx.strokeStyle = "rgba(255, 255, 255,0.08)";
     ctx.lineWidth = 1;
@@ -465,20 +476,26 @@
 
     ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(146, 216, 211, 0.9)";
-    ctx.fillText(i18nText("genTraceFlux", "flux Φ"), gbox.x0 + 6, gbox.y0 + 12);
-    ctx.fillStyle = "rgba(248, 163, 122, 0.95)";
-    ctx.fillText(i18nText("genTraceEmf", "EMF = −dΦ/dt"), gbox.x0 + 58, gbox.y0 + 12);
+    // Above the box, not in it: the curves fill the box from edge to edge.
+    const flux = i18nText("genTraceFlux", "flux Φ");
+    ctx.fillStyle = "#92d8d3";
+    ctx.fillText(flux, gbox.x0, gbox.y0 - 8);
+    const w = ctx.measureText(flux).width;
+    ctx.fillStyle = "#f8a37a";
+    ctx.fillText(i18nText("genTraceEmf", "EMF = −dΦ/dt"), gbox.x0 + w + 16, gbox.y0 - 8);
   }
 
   function render(p) {
     drawBackground();
+    ctx.save();
+    ctx.scale(k, k);
     drawField(p);
     drawFaucet(p);
     drawWheel();
     drawCoil(p);
     drawMagnet();
     if (meter === "bulb") drawBulb(p); else drawVoltmeter(p);
+    ctx.restore();
     drawTrace(p);
   }
 
@@ -486,7 +503,7 @@
   function updateReadouts(p) {
     const e = emf(p);
     out.emf.textContent = e.toFixed(2);
-    out.emf.style.color = Math.abs(e) < 0.005 ? "" : (e > 0 ? "#f8a37a" : "#74aee0");
+    out.emf.dataset.tone = Math.abs(e) < 0.005 ? "" : (e > 0 ? "warm" : "cool");
     const fromTrace = faradayFromTrace();
     out.faraday.textContent = fromTrace === null ? "—" : fromTrace.toFixed(2);
     out.rpm.textContent = String(Math.round((omega * 60) / (2 * Math.PI)));
@@ -576,12 +593,11 @@
   function resizeCanvas() {
     const dpr = window.devicePixelRatio || 1;
     W = stage.clientWidth || 640;
-    H = 500;
+    H = computeLayout();
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    computeLayout();
   }
   window.addEventListener("resize", resizeCanvas);
 

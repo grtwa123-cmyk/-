@@ -29,7 +29,7 @@ window.i18nRegister("zh", {
   "decayOutRemaining": "剩余",
   "decayPageTitle": "放射性衰变 · 化学",
   "decayRateLabel": "播放速度",
-  "decayTheory": "N₀·2^(−t/T½)",
+  "decayTheory": "每 T½ 减半",
   "decayTitle": "放射性衰变",
   "formulas": "公式",
   "methodMeasured": "实测",

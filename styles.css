@@ -76,6 +76,12 @@
   --line-strong: #b4bcb7;
   --danger: #a93a2c;
 
+  /* A readout that takes a side: passed, failed, warm, cool. A canvas's own
+     inks are chosen against a dark ground and are not readable on this one. */
+  --good: #2e6b42;
+  --warm: #9a4a1f;
+  --cool: #28608f;
+
   /* The accent is link text as well as a fill, so it has to read on paper and
      carry a white label. Both are measured in tests/theme.test.mjs. */
   --accent: #28608f;
@@ -117,6 +123,9 @@ body[data-theme="biology"] {
   --line: #2e3533;
   --line-strong: #4b5552;
   --danger: #e58b7b;
+  --good: #93c69d;
+  --warm: #f0a67f;
+  --cool: #8bb8dc;
 
   --accent: #8bb8dc;
   --on-accent: #121716;
@@ -144,6 +153,9 @@ body[data-theme="biology"] {
     --line: #2e3533;
     --line-strong: #4b5552;
     --danger: #e58b7b;
+    --good: #93c69d;
+    --warm: #f0a67f;
+    --cool: #8bb8dc;
     --accent: #8bb8dc;
     --on-accent: #121716;
     --accent-soft: rgba(139, 184, 220, 0.14);
@@ -180,6 +192,9 @@ body {
    this rule: "용융까" on one line and "지" on the next. A single word longer
    than its box may still break, so nothing overflows. */
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+
+/* Raised and lowered figures without pushing the lines apart. */
+sub, sup { font-size: 0.74em; line-height: 0; }
 
 h1, h2, h3 { line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
 
@@ -695,6 +710,22 @@ button.secondary:hover { background: var(--sunken); }
   letter-spacing: -0.01em;
 }
 
+[data-tone="good"] { color: var(--good); }
+[data-tone="bad"]  { color: var(--danger); }
+[data-tone="warm"] { color: var(--warm); }
+[data-tone="cool"] { color: var(--cool); }
+
+/* A value that is a colour carries a chip of it; the figures stay in ink. */
+[data-swatch]::before {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.4em;
+  border-radius: 2px;
+  background: var(--swatch);
+}
+
 .readout .num.sequence { letter-spacing: 0.14em; font-size: 1rem; overflow-wrap: anywhere; }
 
 /* ── Stage ───────────────────────────────────────────────────────────── */
@@ -801,8 +832,6 @@ details.formulas code {
   overflow-wrap: anywhere;
 }
 
-.legend { margin-top: 1.1rem; }
-
 .legend-list {
   display: grid;
   gap: 0.3rem;
@@ -813,18 +842,20 @@ details.formulas code {
   font-size: 0.88rem;
 }
 
-.legend-list li { display: flex; align-items: center; gap: 0.6rem; }
+.stage .legend-list { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; margin-top: 0.8rem; }
+
+.legend-list li { display: flex; align-items: center; gap: 0.5rem; }
 
 .legend-dot { flex: 0 0 11px; width: 11px; height: 11px; border-radius: 50%; }
 
 /* The same fixed inks the canvas uses: a key has to match the picture, not
    the theme. */
-.legend-dot.el-electron { background: #7fb2de; }
-.legend-dot.el-hole     { background: #e07f6e; }
-.legend-dot.el-si       { background: #7c8783; }
-.legend-dot.el-donor    { background: #8cc79a; }
-.legend-dot.el-acceptor { background: #dfa062; }
-.legend-dot.el-depletion { background: #7a5f42; }
+.legend-dot.el-electron { background: #74aee0; }
+.legend-dot.el-hole     { background: #e88573; }
+.legend-dot.el-si       { background: #727674; }
+.legend-dot.el-donor    { background: #9bd8af; }
+.legend-dot.el-acceptor { background: #f8bb78; }
+.legend-dot.el-depletion { background: #6b5a43; }
 
 /* ── Reduced-motion notice ───────────────────────────────────────────
    Only ever inserted when the reader's system asks for reduced motion, by

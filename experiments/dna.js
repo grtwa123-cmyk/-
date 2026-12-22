@@ -360,7 +360,6 @@
     overlay,
     height: 520,
     minWidth: 260,
-    background: [0.055, 0.03, 0.10],
     fov: 40,
     yaw: 0.5,
     pitch: 0.12,

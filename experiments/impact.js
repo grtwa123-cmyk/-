@@ -67,9 +67,9 @@
     hard:   { key: 'hard',   labelKey: 'materialHard',   k: 26000, a: 0.30,
               color: '#646766', cushionHeight: 0,  graphColor: '#e88573' },
     medium: { key: 'medium', labelKey: 'materialMedium', k: 900,   a: 0.30,
-              color: '#d97d6d', cushionHeight: 30, graphColor: '#f8bb78' },
+              color: '#a67c4e', cushionHeight: 30, graphColor: '#f8bb78' },
     soft:   { key: 'soft',   labelKey: 'materialSoft',   k: 80,    a: 0.30,
-              color: '#75afe1', cushionHeight: 60, graphColor: '#9bd8af' },
+              color: '#5f8f70', cushionHeight: 60, graphColor: '#9bd8af' },
   };
   const PALETTE_FALLBACK = '#aa96d7';
 
@@ -347,7 +347,7 @@
     if (!d) {
       for (const el of Object.values(prop)) el.textContent = dash;
       prop.verdict.textContent = i18nText('verdictWaiting', '—');
-      prop.verdict.style.color = '';
+      prop.verdict.dataset.tone = '';
       return;
     }
     prop.impactV.textContent =
@@ -360,7 +360,7 @@
     prop.verdict.textContent = d.broken
       ? i18nText('verdictBroken', 'Egg broke')
       : i18nText('verdictSurvived', 'Egg survived');
-    prop.verdict.style.color = d.broken ? '#e88573' : '#9bd8af';
+    prop.verdict.dataset.tone = d.broken ? 'bad' : 'good';
   }
 
   function updateReadoutsForLatest() {
@@ -387,10 +387,7 @@
 
     if (mat.cushionHeight > 0) {
       const top = cushionTop + sink;
-      const grad = ctx.createLinearGradient(0, top, 0, floorTop);
-      grad.addColorStop(0, mat.color);
-      grad.addColorStop(1, '#313534');
-      ctx.fillStyle = grad;
+      ctx.fillStyle = mat.color;
       ctx.fillRect(0, top, CW, floorTop - top);
       ctx.fillStyle = 'rgba(255, 255, 255,0.07)';
       ctx.fillRect(0, top, CW, 3);
@@ -450,16 +447,9 @@
         ctx.restore();
       }
     } else {
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-      ctx.shadowBlur = 10;
       ctx.fillStyle = '#f3f7f5';
       ctx.beginPath();
       ctx.ellipse(x, y - 14, 13, 18, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-      ctx.beginPath();
-      ctx.ellipse(x - 4, y - 22, 3.5, 6, -0.25, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = 'rgba(0, 0, 0, 0.18)';
       ctx.lineWidth = 1;
@@ -472,24 +462,24 @@
 
   // ── The force–time graph ────────────────────────────────────────────
 
+  /*
+   * Title, then the key, then the axes, each on lines of its own. They used to
+   * share one: the title sat on "F (N)", and "t (ms)" was drawn half off the
+   * bottom edge.
+   */
   function graphRect() {
-    return { left: 70, right: CW - 30, top: sceneBottom() + 50, bottom: CH - 30 };
+    const top = sceneBottom() + (CW < 560 ? 100 : 86);
+    return { left: 48, right: CW - 18, top, bottom: CH - 42 };
   }
 
   function drawGraph() {
     const { left, right, top, bottom } = graphRect();
 
-    ctx.fillStyle = 'rgba(25, 30, 28, 0.6)';
-    ctx.fillRect(left - 50, top - 40, right - left + 80, bottom - top + 60);
-    ctx.strokeStyle = 'rgba(116, 174, 224, 0.18)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(left - 50, top - 40, right - left + 80, bottom - top + 60);
-
     ctx.fillStyle = '#e9edeb';
-    ctx.font = `700 15px ${FONT}`;
+    ctx.font = `600 13px ${FONT}`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText(i18nText('forceVsTime', 'Force vs time'), left - 40, top - 14);
+    ctx.fillText(i18nText('forceVsTime', 'Force vs time'), 16, sceneBottom() + 28);
 
     const live = phase === 'contact' ? record : null;
     const allDrops = drops.concat(live ? [live] : []);
@@ -521,7 +511,8 @@
       ctx.fillText(`${F.toFixed(0)}`, left - 8, y);
     }
     ctx.fillStyle = 'rgba(233, 237, 235, 0.85)';
-    ctx.fillText('F (N)', left - 8, top - 12);
+    ctx.textAlign = 'left';
+    ctx.fillText('F (N)', 16, top - 14);
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -537,7 +528,8 @@
       ctx.fillText(`${tms.toFixed(0)}`, x, bottom + 8);
     }
     ctx.fillStyle = 'rgba(233, 237, 235, 0.85)';
-    ctx.fillText('t (ms)', right - 8, bottom + 22);
+    ctx.textAlign = 'right';
+    ctx.fillText('t (ms)', right, bottom + 24);
 
     ctx.strokeStyle = 'rgba(233, 237, 235, 0.5)';
     ctx.lineWidth = 1.2;
@@ -574,7 +566,7 @@
                 Math.min(1, clock / COLLISION_VISUAL_DURATION));
     }
 
-    drawLegend(left, top - 36, allDrops);
+    drawLegend(16, sceneBottom() + 42, right, allDrops);
   }
 
   function drawCurve(d, left, bottom, xScale, yScale, active, upTo) {
@@ -594,25 +586,27 @@
     ctx.restore();
   }
 
-  function drawLegend(x, y, allDrops) {
+  function drawLegend(x, y, right, allDrops) {
     if (allDrops.length === 0) return;
     ctx.save();
     ctx.font = `600 12px ${FONT}`;
     ctx.textBaseline = 'middle';
-    let cursor = x + 80;
+    let cursor = x;
     const seen = new Set();
     for (const d of allDrops) {
       if (seen.has(d.materialKey)) continue;
       seen.add(d.materialKey);
       const label = i18nText(MATERIALS[d.materialKey].labelKey, d.materialKey);
+      const w = 12 + ctx.measureText(label).width;
+      if (cursor > x && cursor + w > right) { cursor = x; y += 17; }
       ctx.fillStyle = d.color;
       ctx.beginPath();
-      ctx.arc(cursor, y + 6, 5, 0, Math.PI * 2);
+      ctx.arc(cursor + 4, y + 6, 4, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = 'rgba(233, 237, 235, 0.9)';
       ctx.textAlign = 'left';
-      ctx.fillText(label, cursor + 10, y + 6);
-      cursor += 12 + ctx.measureText(label).width + 20;
+      ctx.fillText(label, cursor + 13, y + 6);
+      cursor += w + 18;
     }
     ctx.restore();
   }

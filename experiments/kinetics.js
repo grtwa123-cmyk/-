@@ -323,13 +323,6 @@
       ctx.beginPath();
       ctx.arc(flashes[i].x, flashes[i].y, R + 2 + k * 26, 0, Math.PI * 2);
       ctx.stroke();
-      const g = ctx.createRadialGradient(flashes[i].x, flashes[i].y, 0, flashes[i].x, flashes[i].y, R + 10);
-      g.addColorStop(0, `rgba(219, 205, 254, ${0.5 * (1 - k)})`);
-      g.addColorStop(1, "rgba(219, 205, 254, 0)");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(flashes[i].x, flashes[i].y, R + 10, 0, Math.PI * 2);
-      ctx.fill();
     }
 
     // Legend
@@ -367,7 +360,7 @@
         ctx.fillText((v * 100).toFixed(1) + "%", x + bw / 2, gy1 - bh - 6);
       };
       bar(0, meas, "rgba(246, 146, 128, 0.6)", i18nText("kinMeasured", "measured"));
-      bar(1, theo, "rgba(170, 150, 215, 0.6)", "e^(−Ea/kT)");
+      bar(1, theo, "rgba(170, 150, 215, 0.6)", "exp(−Eₐ/kT)");
       ctx.fillStyle = "rgba(237, 241, 239,0.6)";
       ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
       ctx.textAlign = "center";

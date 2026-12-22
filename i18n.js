@@ -208,8 +208,33 @@
     loadLang(lang, () => { paint(lang); if (done) done(); });
   }
 
+  /**
+   * Break a line of canvas text to a width, returning the lines.
+   *
+   * The browser wraps markup and does not wrap fillText, so a hint that fits
+   * a desktop canvas ran off both sides of a phone's. English and Korean
+   * break at their spaces. Chinese has none, so there any two characters may
+   * part, except that closing punctuation never starts a line.
+   */
+  function wrap(ctx, text, width) {
+    const glue = current === "zh" ? "" : " ";
+    const lines = [];
+    let line = "";
+    for (const word of glue ? text.split(glue) : Array.from(text)) {
+      const next = line ? line + glue + word : word;
+      const stuck = !glue && "，。、；：！？）》”".includes(word);
+      if (line && !stuck && ctx.measureText(next).width > width) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
   window.i18n = {
     t,
+    wrap,
     applyLang,
     getLang: () => current,
     /** Languages that have a dictionary — useful for building UI. */

@@ -234,10 +234,15 @@
    */
   function layout() {
     const w = CW(), h = CH();
-    const bw = Math.max(120, Math.min(230, (w - 150) / 2.3));
+    // On a phone the margins go to the beakers, or the meter would cover the
+    // whole wire and the electrons moving along it with it.
+    const phone = w < 560;
+    const side = phone ? 14 : 56;
+    const bw = phone ? (w - 2 * side - 38) / 2 : Math.min(230, (w - 150) / 2.3);
     return {
       w, h, bw,
-      leftX: 56, rightX: w - 56 - bw,
+      leftX: side, rightX: w - side - bw,
+      meterW: phone ? 104 : 132,
       wireY: 40,                 // the wire across the top
       postTop: 66,               // where the electrodes leave the solution
       nameY: 132,                // metal name, above its beaker
@@ -251,10 +256,7 @@
   function draw() {
     const st = state;
     const L = layout();
-    const bg = ctx.createLinearGradient(0, 0, 0, L.h);
-    bg.addColorStop(0, '#0e1311');
-    bg.addColorStop(1, '#151918');
-    ctx.fillStyle = bg;
+    ctx.fillStyle = '#121716';
     ctx.fillRect(0, 0, L.w, L.h);
     const a = METALS[st.A], b = METALS[st.B];
     const ink = INK, muted = DIM, line = LINE;
@@ -286,7 +288,7 @@
     ctx.fillStyle = 'rgba(15, 19, 18, 0.95)';
     ctx.strokeStyle = line;
     ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.roundRect(mx - 66, L.wireY - 25, 132, 50, 12);
+    ctx.beginPath(); ctx.roundRect(mx - L.meterW / 2, L.wireY - 25, L.meterW, 50, 4);
     ctx.fill(); ctx.stroke();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = ink;
@@ -374,7 +376,7 @@
     ctx.fillText(`${metal.ion}  ${C < 0.001 ? C.toExponential(1) : C.toFixed(4)} M`, ex, L.ionY);
     ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(isAnode ? i18nText('rxAnodeCap', 'oxidation \u2014 loses electrons')
-                         : i18nText('rxCathodeCap', 'reduction \u2014 gains electrons'), ex, L.capY);
+                         : i18nText('rxCathodeCap', 'reduction \u2014 gains electrons'), ex, L.capY, L.bw + 24);
   }
 
   function drawTrace(L, st, muted) {
@@ -400,7 +402,7 @@
     ctx.stroke();
     ctx.textAlign = 'right';
     ctx.fillStyle = muted;
-    ctx.fillText(vmax.toFixed(2) + ' V', x1, L.traceTop + 8);
+    ctx.fillText(vmax.toFixed(2) + ' V', x1, L.traceTop - 4);
   }
 
   // ── readouts ────────────────────────────────────────────────────────────
@@ -490,8 +492,7 @@
 
   function resize() {
     const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    const w = Math.max(320, Math.round(rect.width));
+    const w = canvas.clientWidth || 640;
     const h = 510;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);

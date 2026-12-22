@@ -12,6 +12,7 @@ window.i18nRegister("en", {
   "atomFormulaElement": "Element",
   "atomFormulaIsotope": "Isotope",
   "atomFormulaMass": "Mass number",
+  "atomHint": "Drag particles up here to build an atom",
   "atomIntro": "Drag protons, neutrons, and electrons onto the atom. The number of protons alone decides which element you have; electrons set the overall charge; neutrons change only the mass and nuclear stability. Drag a particle back to its bucket to remove it.",
   "atomModelCloud": "Cloud",
   "atomModelShells": "Orbits (Bohr)",

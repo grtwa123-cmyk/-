@@ -41,7 +41,7 @@ window.i18nRegister("zh", {
   "refractionNote3": "亮度是唯一仍然取自公式的量：非偏振菲涅耳方程来自界面上的场匹配条件，而不是这里的几何构造，它在测得的 θ₂ 处求值。",
   "refractionNote4": "费马原理是通向同一定律的另一条路——用时最短的路径恰好弯这么多。检查代码同时驱动两者，确认它们在 10⁷ 分之一的水平上选出了相同的几何。",
   "refractionNotes": "说明",
-  "refractionOutCritical": "测得的临界角 θ_c",
+  "refractionOutCritical": "测得的临界角",
   "refractionOutReflect": "反射",
   "refractionOutRegime": "状态",
   "refractionOutSnell": "n₁·sin θ₁ 对 n₂·sin θ₂",

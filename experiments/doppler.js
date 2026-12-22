@@ -274,14 +274,10 @@
     }
 
     // Source
-    ctx.save();
-    ctx.shadowColor = "rgba(116, 174, 224, 0.7)";
-    ctx.shadowBlur = 14;
     ctx.fillStyle = "#edf1ef";
     ctx.beginPath();
-    ctx.arc(sourceX, SY, 7, 0, Math.PI * 2);
+    ctx.arc(sourceX, SY, 6, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
 
     // Direction arrow on the source
     ctx.strokeStyle = "rgba(238, 242, 240, 0.95)";
