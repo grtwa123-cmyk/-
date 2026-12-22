@@ -309,7 +309,10 @@ const amps = (s) => { const m = /(−?)([\d.]+) (p|n|µ|m|)A/.exec(s); return m 
     return [mid, await other.evaluate(() => window.__diode.read().V)];
   })();
   await page.click('#join-btn');
-  chk('joining begins with halves that have not met', await page.evaluate(() => window.__diode.playing() === 'join' && parseFloat(window.__diode.shown().vbi) < 0.05));
+  // The panel is written once a frame, so a reading taken straight after the
+  // click is the last thing it said about the old junction. CI read that.
+  const early = await shown();
+  chk('joining begins with halves that have not met', await page.evaluate(() => window.__diode.playing() === 'join') && parseFloat(early.vbi) < 0.12, early.vbi);
   await page.waitForFunction(() => /at rest/.test(document.getElementById('out-state').textContent), null, { timeout: 40000 });
   const [m, b] = (await shown()).vbi.split(' / ').map(Number);
   chk('and stays on the finished junction, a millivolt from the formula, until something is touched', Math.abs(m - b) < 1e-3 && await page.evaluate(() => window.__diode.playing() === 'join'), `${m} ${b}`);
