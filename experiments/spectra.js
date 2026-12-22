@@ -379,8 +379,9 @@
       ctx.fillRect(px, y + h, 1, 4);
       ctx.fillText(nm + "", px, y + h + 16);
     }
-    ctx.textAlign = "left";
-    ctx.fillText(i18nText("spectraLabelSpectrum", "emission spectrum"), x, y - 8);
+    // Named underneath. Above the strip is where each line's wavelength goes,
+    // and the violet end of the Balmer series landed on the title.
+    ctx.fillText(i18nText("spectraLabelSpectrum", "emission spectrum"), x + w / 2, y + h + 32);
     ctx.textAlign = "right";
     ctx.fillText("nm", x + w, y + h + 16);
 
@@ -412,12 +413,12 @@
     if (uv) {
       ctx.fillStyle = "rgba(179, 159, 224, 0.9)";
       ctx.textAlign = "left";
-      ctx.fillText("← UV " + uv, x + 3, y + h + 30);
+      ctx.fillText("← UV " + uv, x, y + h + 32);
     }
     if (ir) {
       ctx.fillStyle = "rgba(243, 159, 118, 0.9)";
       ctx.textAlign = "right";
-      ctx.fillText("IR " + ir + " →", x + w - 3, y + h + 30);
+      ctx.fillText("IR " + ir + " →", x + w, y + h + 32);
     }
   }
 

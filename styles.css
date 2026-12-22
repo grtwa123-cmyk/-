@@ -548,7 +548,10 @@ input[type="range"] {
   cursor: pointer;
 }
 
-.control input[type="range"] { grid-column: 1 / 3; }
+.control input[type="range"],
+.control input[type="text"] { grid-column: 1 / 3; }
+/* A label over a box, where the others sit over the track of a slider. */
+.control input[type="text"] { margin-top: 0.35rem; }
 
 input[type="range"]::-webkit-slider-runnable-track {
   height: 3px;

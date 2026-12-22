@@ -1463,6 +1463,10 @@
       dataset: csvDataset,
     },
     state: () => st,
+    /** Where the charts are on the canvas, and which ink draws what. */
+    charts: () => ({ ...view.charts, dpr: view.dpr,
+      ink: { fission: [0, C_FIS], decay: [0, C_DEC], fuel: [1, C_TF], clad: [1, C_TL],
+             coolant: [1, C_TC], total: [2, C_RHO], xenon: [2, C_XE] } }),
     reset,
     scram: () => { if (st) { st.scram = true; if (st.tScram < 0) st.tScram = st.t; } },
     setRunning: (v) => { running = v; if (v) lastTs = 0; syncStart(); },

@@ -358,12 +358,13 @@ function open(mesh) {
 
 // ── Main loop ─────────────────────────────────────────────────────────────
 const shown = { a: 0 };          // the fade the wall arrives with
+const still = () => !dragging && Math.abs(st.vs) <= 1e-4 && Math.abs(st.ts - st.s) <= 1e-4
+  && Math.abs(st.ty - st.y) <= 1e-4 && performance.now() > awakeUntil;
+window.__wall = { still };       // the tests wait on this rather than on a clock
 
-function tick(now) {
+function tick() {
   requestAnimationFrame(tick);
-  const moving = dragging || Math.abs(st.vs) > 1e-4 || Math.abs(st.ts - st.s) > 1e-4
-    || Math.abs(st.ty - st.y) > 1e-4;
-  if (!moving && now > awakeUntil) return;
+  if (still()) return;
 
   if (!locked) {
     const room = yRoom();

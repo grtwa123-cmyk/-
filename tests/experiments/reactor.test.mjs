@@ -934,6 +934,54 @@ async function grab(pg) {
              cols: R.historian.columns };
   });
 
+  /*
+   * The charts are the same record, drawn. They used to show the last 460
+   * frames, whatever that came to, so this run would have been drawn as its
+   * last cold hours with the accident gone. The file says when the cladding
+   * peaked, one part in thirty of the way along; the picture has to have the
+   * peak there. And each trace keeps to its own box: the fission one ran
+   * along the top of the chart below for the whole of a shutdown.
+   */
+  const drawn = await pg.evaluate(async () => {
+    await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+    const V = window.__reactor.charts(), k = V.dpr;
+    const c = document.getElementById('stage');
+    const img = c.getContext('2d').getImageData(0, 0, c.width, c.height);
+    const out = {}, stray = [];
+    for (const [name, [i, hex]] of Object.entries(V.ink)) {
+      const ink = [1, 3, 5].map((j) => parseInt(hex.slice(j, j + 2), 16));
+      const box = V.box[i];
+      let left = Infinity, right = -Infinity, top = Infinity, topX = 0, n = 0;
+      for (let y = 0; y < c.height; y++) for (let x = Math.ceil(V.x * k); x < c.width; x++) {
+        const o = 4 * (y * c.width + x);
+        if ([0, 1, 2].some((j) => Math.abs(img.data[o + j] - ink[j]) > 6)) continue;
+        const X = x / k - V.x, Y = y / k;
+        if (Y >= box.y - 1 && Y <= box.y + box.h + 1) {
+          n++; left = Math.min(left, X); right = Math.max(right, X);
+          if (Y < top) { top = Y; topX = X; }
+        } else if (!(Y > box.y - 20 && Y < box.y - 6)) {      // the key, on the title's line
+          stray.push(`${name} at ${X.toFixed(0)}, ${Y.toFixed(0)}`);
+        }
+      }
+      out[name] = { left, right, topX, n };
+    }
+    return { out, stray, w: V.w };
+  });
+  // One from each chart that nothing is drawn over. The fuel and the cladding
+  // end this run at the coolant's temperature, which is to say under its line,
+  // and the fission trace falls off the bottom of its scale.
+  const short = ['decay', 'coolant', 'total'].filter((name) => {
+    const d = drawn.out[name];
+    return !(d.n > 0 && d.left < 4 && d.right > drawn.w - 4);
+  });
+  const peakAt = drawn.w * Number(csv.meta.peak_T_clad_at_s) / model.t;
+  chk('the charts draw the whole run, with the cladding peak where the file has it',
+      short.length === 0 && Math.abs(drawn.out.clad.topX - peakAt) < 3,
+      `peak drawn ${drawn.out.clad.topX.toFixed(1)} px along, the log has it at ${peakAt.toFixed(1)} of ${drawn.w.toFixed(0)}`
+      + (short.length ? `; not end to end: ${short.join(', ')}` : ''));
+  chk('and every trace stays in its own chart',
+      drawn.stray.length === 0, `${drawn.stray.length} px outside: ${drawn.stray.slice(0, 4).join(', ')}`);
+
   const t = csv.rows.map((r) => Number(r.t_s));
   const first = csv.rows[0], last = csv.rows[csv.rows.length - 1];
   chk('the export is the whole run since Reset, not the last 460 frames',

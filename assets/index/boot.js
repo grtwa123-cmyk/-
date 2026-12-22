@@ -117,8 +117,10 @@ if (switcher) {
        * not claim the reader asked for it.
        */
       if (ev.isTrusted) write(mode);
+      // A reader who pressed the button knows why the table is here. One who
+      // was moved to it by the timer has to be told.
       const note = document.getElementById("uiFallbackNote");
-      if (note) note.hidden = true;
+      if (note) note.hidden = ev.isTrusted;
       // The wall builds a scene graph and installs global listeners at import
       // time and has no teardown, so switching back to it after it has been
       // hidden is a reload rather than a re-mount.

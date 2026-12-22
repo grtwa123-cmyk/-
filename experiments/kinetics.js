@@ -357,7 +357,10 @@
         ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(label, x + bw / 2, gy1 + 16);
-        ctx.fillText((v * 100).toFixed(1) + "%", x + bw / 2, gy1 - bh - 6);
+        // Over the bar while there is room in the frame, and in it when the bar
+        // is nearly full: the number used to end up on the chart's title.
+        const top = gy1 - bh;
+        ctx.fillText((v * 100).toFixed(1) + "%", x + bw / 2, top - 18 < gy0 ? top + 16 : top - 6);
       };
       bar(0, meas, "rgba(246, 146, 128, 0.6)", i18nText("kinMeasured", "measured"));
       bar(1, theo, "rgba(170, 150, 215, 0.6)", "exp(−Eₐ/kT)");

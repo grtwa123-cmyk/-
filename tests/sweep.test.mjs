@@ -16,10 +16,7 @@
  * out of a site-wide behaviour entirely — is visible from one question.
  *
  * What is NOT claimed here. The theme pass asserts the page repaints, not that
- * its contrast is sound: the site's plates are translucent glass over a
- * painted ground, so a computed colour reads rgba(255,255,255,0.58) in dark
- * mode as readily as in light and a contrast ratio built from it would be
- * fiction. Real contrast stays with tests/theme.test.mjs on its samples.
+ * its contrast is sound; tests/theme.test.mjs measures that, on every page.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,6 +24,22 @@ import { browser, chk, url, serveCdn, finish, ROOT } from './lib/harness.mjs';
 
 const PAGES = fs.readdirSync(path.join(ROOT, 'experiments'))
   .filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)).sort();
+
+/**
+ * Take the catalogue three pages at a time, each worker in a context of its
+ * own. Nothing here depends on the order the pages are visited in, and one
+ * page at a time the passes below spent six minutes mostly waiting.
+ */
+async function eachPage(options, visit, setup) {
+  const queue = PAGES.slice();
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    const ctx = await browser.newContext(options);
+    if (setup) await setup(ctx);
+    const page = await ctx.newPage();
+    while (queue.length) await visit(page, queue.shift());
+    await ctx.close();
+  }));
+}
 
 /**
  * A legal, non-default value for the first range control on a page, read out
@@ -52,11 +65,10 @@ function urlProbe(name) {
 
 // ── Pass A: two loads per page — clean, then with a control in the URL ──
 {
-  const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
   // Before any page script runs: record whether an AudioContext is ever
   // constructed. A page that opens one on load rather than on a gesture is
   // blocked by every browser's autoplay policy and silent thereafter.
-  await ctx.addInitScript(() => {
+  const countAudio = (ctx) => ctx.addInitScript(() => {
     window.__audioOpened = 0;
     for (const k of ['AudioContext', 'webkitAudioContext']) {
       const Real = window[k];
@@ -65,7 +77,6 @@ function urlProbe(name) {
       window[k].prototype = Real.prototype;
     }
   });
-  const page = await ctx.newPage();
 
   const noRestore = [], audio = [], fonts = [], flat = [], drifted = [], errs = [];
   const kept = [], notClimbing = [], nameless = [];
@@ -103,19 +114,19 @@ function urlProbe(name) {
     kinetics: ['out-c', 'out-collisions'],
     titration: ['out-pct'],
   };
-  const tallies = (ids) => page.evaluate((keys) => Object.fromEntries(keys.map((id) => {
+  const tallies = (page, ids) => page.evaluate((keys) => Object.fromEntries(keys.map((id) => {
     const n = parseFloat((document.getElementById(id)?.textContent || '')
       .replace(/[^0-9.eE+-]/g, ''));
     return [id, Number.isFinite(n) ? n : null];
   })), ids);
 
   /** Every addressable control's value, as the page currently has it. */
-  const controlState = () => page.evaluate(() => Object.fromEntries(
+  const controlState = (page) => page.evaluate(() => Object.fromEntries(
     [...document.querySelectorAll('input[id], select[id]')]
       .filter((e) => !['button', 'submit', 'reset', 'file', 'hidden'].includes(e.type))
       .map((e) => [e.id, e.type === 'checkbox' ? String(e.checked) : e.value])));
 
-  for (const name of PAGES) {
+  await eachPage({ viewport: { width: 1100, height: 900 } }, async (page, name) => {
     // Reset means "the state this page opened in" — not the raw markup. A
     // page that adjusts its own controls at start-up (phases picks a preset)
     // must come back to what the reader first saw, or Reset is a control that
@@ -124,7 +135,7 @@ function urlProbe(name) {
       await page.goto(url(`experiments/${name}.html`),
                       { waitUntil: 'domcontentloaded', timeout: 25000 });
       await page.waitForTimeout(450);
-      const opened = await controlState();
+      const opened = await controlState(page);
       const btn = page.locator('#reset-btn, #reset').first();
       if (await btn.count() === 1 && await btn.isEnabled()) {
         resettable++;
@@ -146,18 +157,18 @@ function urlProbe(name) {
           return Number.isFinite(n) && n > (was ? was[id] : 0);
         }), [ids, before], { timeout: 30000 }).catch(() => {});
         if (ids.length) await climbed(null);
-        const mid = await tallies(ids);
+        const mid = await tallies(page, ids);
         if (ids.length) await climbed(mid);
-        const filled = await tallies(ids);
+        const filled = await tallies(page, ids);
         await btn.click();
         await page.waitForTimeout(300);
-        const after = await controlState();
+        const after = await controlState(page);
         const moved = Object.keys(opened).filter((k) => opened[k] !== after[k]);
         if (moved.length) {
           drifted.push(`${name} ${moved.slice(0, 2)
             .map((k) => `#${k} ${opened[k]}→${after[k]}`).join(', ')}`);
         }
-        const back = await tallies(ids);
+        const back = await tallies(page, ids);
         for (const id of ids) {
           const a = mid[id], b = filled[id], c = back[id];
           if (!(a > 0) || !(b > a)) { notClimbing.push(`${name} #${id} ${a} → ${b}`); continue; }
@@ -165,7 +176,7 @@ function urlProbe(name) {
           if (!(c < b)) kept.push(`${name} #${id} ${a} → ${b} → ${c}`);
         }
       }
-    } catch (e) { errs.push(`${name}: ${e.message.slice(0, 50)}`); continue; }
+    } catch (e) { errs.push(`${name}: ${e.message.slice(0, 50)}`); return; }
 
     const probe = urlProbe(name);
     const q = probe ? `?${probe.id}=${probe.want}` : '';
@@ -173,7 +184,7 @@ function urlProbe(name) {
       await page.goto(url(`experiments/${name}.html${q}`),
                       { waitUntil: 'domcontentloaded', timeout: 25000 });
       await page.waitForTimeout(500);
-    } catch (e) { errs.push(`${name}: ${e.message.slice(0, 50)}`); continue; }
+    } catch (e) { errs.push(`${name}: ${e.message.slice(0, 50)}`); return; }
 
     if (probe) {
       probed++;
@@ -203,12 +214,11 @@ function urlProbe(name) {
     /*
      * Everything a reader can operate has to have a name they can hear.
      *
-     * Two did not, both on the pages that carry their own chrome: the quality
-     * select on blackhole and the time-rate slider on solarsystem, which a
-     * screen reader announced as an unnamed combo box and an unnamed slider.
-     * ssSpeedAria and ssPauseAria were in all three dictionaries already and
-     * wired to nothing — the strings were written and the attributes never
-     * added — so this is the check that would have said so.
+     * Two did not, both on the pages that then carried their own chrome: the
+     * quality select on blackhole and the time-rate slider on solarsystem,
+     * which a screen reader announced as an unnamed combo box and an unnamed
+     * slider. The slider's name was in all three dictionaries already and
+     * wired to nothing, so this is the check that would have said so.
      */
     const unnamed = await page.evaluate(() => {
       const seen = (el) => (el.getAttribute('aria-label') || '').trim()
@@ -232,7 +242,7 @@ function urlProbe(name) {
       return bad;
     });
     for (const u of unnamed) nameless.push(`${name} ${u}`);
-  }
+  }, countAudio);
 
   chk(`every page loads (${PAGES.length} experiments)`, errs.length === 0, errs.slice(0, 3).join(' | '));
   chk(`a control set from the query string is restored — ${probed} pages with a slider`,
@@ -251,7 +261,6 @@ function urlProbe(name) {
       notClimbing.length === 0, notClimbing.slice(0, 4).join(' | '));
   chk(`Reset returns a page to the state it opened in — ${resettable} pages with the button`,
       drifted.length === 0, drifted.slice(0, 4).join(' | '));
-  await ctx.close();
 }
 
 // ── The sliders are big enough to hit ────────────────────────────────────
@@ -267,11 +276,9 @@ function urlProbe(name) {
  * that ties it to the real target is in the note beside the rule.
  */
 {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const page = await ctx.newPage();
   const thin = [];
   let sliders = 0;
-  for (const name of PAGES) {
+  await eachPage({ viewport: { width: 390, height: 844 } }, async (page, name) => {
     await page.goto(url(`experiments/${name}.html`),
                     { waitUntil: 'domcontentloaded', timeout: 25000 });
     await page.waitForTimeout(250);
@@ -280,28 +287,28 @@ function urlProbe(name) {
       .filter((x) => x.h > 0));
     sliders += r.length;
     for (const x of r) if (x.h < 24) thin.push(`${name} #${x.id} ${x.h}px`);
-  }
+  });
   chk(`every slider is at least 24px tall — ${sliders} of them`,
       thin.length === 0 && sliders > 140, thin.slice(0, 5).join(', ') || `only ${sliders} found`);
-  await ctx.close();
 }
 
 // ── Every keyboard stop is visible ───────────────────────────────────────
 /*
  * `:focus { outline: none }` with a list of selectors that get a ring back
- * leaves anything off the list invisible, and three kinds were: the
- * checkboxes, redox's two metal selects, and the .stage itself, which
- * Chromium puts in the tab order because it is a scroll container.
+ * leaves anything off the list invisible, and the checkboxes and redox's two
+ * metal selects both were.
  *
- * Four pages rather than all forty-six — the rule is now universal, so this
+ * Four pages rather than all forty-seven — the rule is now universal, so this
  * is here to prove the ring renders rather than to enumerate the site, and
  * `tests/lint.mjs` refuses the blanket removal that caused it. redox carries
- * the selects, atom and circuit the checkboxes, and all three the stage.
+ * the selects, atom and circuit the checkboxes, and the landing page the links
+ * nobody sees, whose ring is drawn round the card instead. What was reached is
+ * asserted by kind: a walk that stopped at the header would find no fault.
  */
 {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
   const page = await ctx.newPage();
-  const dark = [];
+  const dark = [], kinds = new Set();
   let stops = 0;
   for (const name of ['index.html', 'experiments/redox.html',
                       'experiments/atom.html', 'experiments/circuit.html']) {
@@ -314,9 +321,9 @@ function urlProbe(name) {
         const el = document.activeElement;
         if (!el || el === document.body) return null;
         const cs = getComputedStyle(el);
+        const kind = el.tagName.toLowerCase() + (el.type ? `[${el.type}]` : '');
         return {
-          key: `${el.tagName.toLowerCase()}${el.type ? '[' + el.type + ']' : ''}`
-            + `${el.id ? '#' + el.id : ''}`,
+          kind, key: `${kind} ${el.id || el.getAttribute('href') || el.textContent.trim().slice(0, 20)}`,
           visible: el.matches(':focus-visible'),
           ring: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0,
         };
@@ -324,30 +331,33 @@ function urlProbe(name) {
       if (!r) break;
       if (seen.has(r.key) || !r.visible) continue;
       seen.add(r.key);
+      kinds.add(r.kind);
       stops++;
       if (!r.ring) dark.push(`${name} ${r.key}`);
     }
   }
+  const missed = ['a', 'button[button]', 'select[select-one]', 'input[checkbox]', 'input[range]']
+    .filter((k) => !kinds.has(k));
   chk(`every keyboard stop draws a focus ring — ${stops} distinct stops over four pages`,
-      dark.length === 0 && stops > 30, dark.slice(0, 5).join(', ') || `only ${stops} stops`);
+      dark.length === 0 && missed.length === 0,
+      dark.slice(0, 5).join(', ') || `never reached ${missed.join(', ')}`);
   await ctx.close();
 }
 
 // ── Pass B: the same catalogue under prefers-reduced-motion ──────────────
 {
-  const ctx = await browser.newContext({
-    reducedMotion: 'reduce', viewport: { width: 1100, height: 900 },
-  });
-  const page = await ctx.newPage();
   const atRest = [], afterStart = [], noNotice = [], broke = [];
   let started = 0;
 
-  for (const name of PAGES) {
+  // With the CDN served from disk, or the two 3D pages are photographed
+  // showing their "could not load" notice, which holds still very well.
+  await eachPage({ reducedMotion: 'reduce', viewport: { width: 1100, height: 900 } },
+  async (page, name) => {
     try {
       await page.goto(url(`experiments/${name}.html`),
                       { waitUntil: 'domcontentloaded', timeout: 25000 });
       await page.waitForTimeout(700);
-    } catch { continue; }
+    } catch (e) { broke.push(`${name}: ${String(e.message || e).split('\n')[0]}`); return; }
 
     /*
      * Everything from here is inside a catch that records the page, because
@@ -363,34 +373,24 @@ function urlProbe(name) {
      */
     try {
       const stage = page.locator('#stage, canvas').first();
-      if (await stage.count() === 0) continue;
+      if (await stage.count() === 0) return;
       /*
        * A viewport screenshot clipped to the stage, rather than an element
-       * screenshot of it. The element path additionally waits for the element
-       * to be stable and to be scrollable into view, and on blackhole that
-       * wait never ended: the bar this gate injects was pushing a canvas the
-       * exact height of the viewport down a page with overflow:hidden, so it
-       * could never be brought fully into view. That is fixed in
-       * reduced-motion.js; the clipped capture skips the wait regardless.
+       * screenshot of it. The element path also waits for the element to be
+       * stable and scrollable into view, and on blackhole that wait once never
+       * ended.
        *
        * The deadline is twenty-five seconds because blackhole needs it. Its
        * shader integrates a photon geodesic per pixel, and under the software
-       * GL that both CI and this container use, one frame — and so one
-       * screenshot — takes eight to ten seconds. Measured four in a row:
-       * 9872, 8288, 8524, 8705 ms. Five seconds is not a strict deadline for
-       * that page, it is a guaranteed failure.
-       *
-       * The clip takes in whatever the page floats above the stage, which
-       * under this preference is all static.
+       * GL that both CI and this container use one frame, and so one
+       * screenshot, takes several seconds.
        */
       // Bring it into view before measuring — on orbit the stage sits below
-      // the fold, and a clip taken from where it was is empty. The two
-      // full-bleed pages cannot scroll at all and do not need to; the catch
-      // lets them past.
+      // the fold, and a clip taken from where it was is empty.
       await stage.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
       const box = await stage.boundingBox();
       const vp = page.viewportSize();
-      if (!box) continue;
+      if (!box) return;
       const x = Math.max(0, Math.min(box.x, vp.width));
       const y = Math.max(0, Math.min(box.y, vp.height));
       const clip = {
@@ -398,7 +398,7 @@ function urlProbe(name) {
         width: Math.min(box.width, vp.width - x),
         height: Math.min(box.height, vp.height - y),
       };
-      if (clip.width < 1 || clip.height < 1) continue;
+      if (clip.width < 1 || clip.height < 1) return;
       const shot = async () =>
         (await page.screenshot({ clip, timeout: 25000 })).toString('base64');
 
@@ -423,7 +423,7 @@ function urlProbe(name) {
     } catch (e) {
       broke.push(`${name}: ${String(e.message || e).split('\n')[0]}`);
     }
-  }
+  }, serveCdn);
 
   chk('under reduced motion no page animates at rest',
       atRest.length === 0, atRest.slice(0, 5).join(', '));
@@ -433,7 +433,6 @@ function urlProbe(name) {
       noNotice.length === 0, noNotice.slice(0, 5).join(', '));
   chk('and every page could be photographed at all',
       broke.length === 0, broke.slice(0, 3).join(' | '));
-  await ctx.close();
 }
 
 /*
@@ -452,16 +451,14 @@ function urlProbe(name) {
  * motion. A bug was holding a check up.
  */
 {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
-  const page = await ctx.newPage();
   const moving = [], broke = [];
   let checked = 0;
-  for (const name of PAGES) {
+  await eachPage({ viewport: { width: 1280, height: 1000 } }, async (page, name) => {
     try {
       await page.goto(url(`experiments/${name}.html`), { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(700);
       const btn = page.locator('#pause-btn');
-      if (await btn.count() !== 1) continue;
+      if (await btn.count() !== 1) return;
       // Some pages sit idle until their own Start.
       const start = page.locator('#start-btn, #launch-btn, #excite-btn').first();
       if (await start.count() === 1 && await start.isEnabled()) {
@@ -469,16 +466,16 @@ function urlProbe(name) {
         await page.waitForTimeout(500);
       }
       const stage = page.locator('#stage, canvas').first();
-      if (await stage.count() === 0) continue;
+      if (await stage.count() === 0) return;
       await stage.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
       const box = await stage.boundingBox();
       const vp = page.viewportSize();
-      if (!box) continue;
+      if (!box) return;
       const x = Math.max(0, Math.min(box.x, vp.width));
       const y = Math.max(0, Math.min(box.y, vp.height));
       const clip = { x, y, width: Math.min(box.width, vp.width - x),
                      height: Math.min(box.height, vp.height - y) };
-      if (clip.width < 1 || clip.height < 1) continue;
+      if (clip.width < 1 || clip.height < 1) return;
       const shot = async () =>
         (await page.screenshot({ clip, timeout: 25000 })).toString('base64');
 
@@ -491,12 +488,11 @@ function urlProbe(name) {
     } catch (e) {
       broke.push(`${name}: ${String(e.message || e).split('\n')[0]}`);
     }
-  }
+  });
   chk(`Pause stops the picture, not only the clock — ${checked} pages with the button`,
       moving.length === 0, moving.slice(0, 5).join(', '));
   chk('and every one of them could be photographed paused',
       broke.length === 0, broke.slice(0, 3).join(' | '));
-  await ctx.close();
 }
 
 /*
@@ -513,8 +509,6 @@ function urlProbe(name) {
  * from a correct one.
  */
 {
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 },
-                                         deviceScaleFactor: 2 });
   /*
    * The two 3D pages fetch three.js from a CDN, which this container's browser
    * cannot reach and CI can — so without this the sweep measured 40 canvases
@@ -522,8 +516,7 @@ function urlProbe(name) {
    * whose backing store is not simply width × dpr. The check went green here
    * three times and red on CI on a page that had never been looked at locally.
    */
-  await serveCdn(ctx);
-  const page = await ctx.newPage();
+  const retina = { viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 2 };
   const soft = [], broke = [], exceptions = [];
   let measured = 0;
   /*
@@ -535,7 +528,7 @@ function urlProbe(name) {
    * from forgetting devicePixelRatio, and the check below proves which it is.
    */
   const BELOW_ON_PURPOSE = { blackhole: 0.8 };
-  for (const name of PAGES) {
+  await eachPage(retina, async (page, name) => {
     try {
       await page.goto(url(`experiments/${name}.html`),
                       { waitUntil: 'domcontentloaded', timeout: 25000 });
@@ -559,7 +552,7 @@ function urlProbe(name) {
         return { store: c.width, css: Math.round(box.width),
                  dpr: window.devicePixelRatio, ratio: c.width / box.width };
       });
-      if (!r) continue;
+      if (!r) return;
       measured++;
       const want = (BELOW_ON_PURPOSE[name] ?? 1) * r.dpr;
       // Allow a little slack for rounding, not for a halved store.
@@ -571,7 +564,7 @@ function urlProbe(name) {
     } catch (e) {
       broke.push(`${name}: ${String(e.message || e).split('\n')[0]}`);
     }
-  }
+  }, serveCdn);
   chk(`no stage is upscaled on a 2× display — ${measured} canvases measured`,
       soft.length === 0 && measured >= 35, soft.slice(0, 4).join(' | ') || `only ${measured} measured`);
   chk('and every one of them could be measured', broke.length === 0, broke.slice(0, 3).join(' | '));
@@ -587,6 +580,9 @@ function urlProbe(name) {
    * would not move.
    */
   if (exceptions.some((e) => e.name === 'blackhole')) {
+    const ctx = await browser.newContext(retina);
+    await serveCdn(ctx);
+    const page = await ctx.newPage();
     await page.goto(url('experiments/blackhole.html'), { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.__bh && document.querySelector('canvas')?.width > 2,
                                null, { timeout: 30000 }).catch(() => {});
@@ -604,8 +600,8 @@ function urlProbe(name) {
       && seen.ultra > seen.high * 1.1;
     chk('and the one stage below 2× is the quality preset saying so, not a lost ratio',
         ok, Object.entries(seen).map(([q, v]) => `${q} ${v.toFixed(2)}×`).join(', '));
+    await ctx.close();
   }
-  await ctx.close();
 }
 
 await finish('sweep');
