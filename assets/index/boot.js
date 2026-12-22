@@ -23,6 +23,7 @@ const scene = document.getElementById("scene");
 const tableRoot = document.getElementById("tableView");
 const loader = document.getElementById("loader");
 const switcher = document.getElementById("uiSwitch");
+const links = document.getElementById("wallLinks");
 
 const read = () => {
   try { return localStorage.getItem(KEY); } catch (_) { return null; }
@@ -48,6 +49,8 @@ function loadScript(src) {
 function showTable() {
   document.body.classList.add("ui-table");
   if (scene) scene.hidden = true;
+  // The table is made of the same links, so one of the two lists is enough.
+  if (links) links.hidden = true;
   tableRoot.hidden = false;
   if (loader) loader.classList.add("gone");
   if (!tableMounted) { mountTable(tableRoot); tableMounted = true; }
@@ -56,6 +59,7 @@ function showTable() {
 async function startWall() {
   document.body.classList.remove("ui-table");
   tableRoot.hidden = true;
+  if (links) links.hidden = false;
   if (scene) scene.hidden = false;
   if (wallStarted) return;
   wallStarted = true;
@@ -113,8 +117,10 @@ if (switcher) {
        * not claim the reader asked for it.
        */
       if (ev.isTrusted) write(mode);
+      // A reader who pressed the button knows why the table is here. One who
+      // was moved to it by the timer has to be told.
       const note = document.getElementById("uiFallbackNote");
-      if (note) note.hidden = true;
+      if (note) note.hidden = ev.isTrusted;
       // The wall builds a scene graph and installs global listeners at import
       // time and has no teardown, so switching back to it after it has been
       // hidden is a reload rather than a re-mount.

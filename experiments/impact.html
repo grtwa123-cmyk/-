@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Drop an egg onto cushions and compare peak force, average force, and impulse on a live F-t graph." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Egg Drop · Physics" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%236ea8ff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%236ea8ff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="impactPageTitle">Egg Drop · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="physics">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab active" aria-current="true" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../physics.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount9">Physics · Egg drop</span><span class="version-tag">v2.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="impactTitle">Impulse &amp; Force (Egg Drop)</h1>
-      <p data-i18n="impactIntro">Pick a drop height and a floor material, then drop the egg. The collision delivers the same impulse, but the peak force depends on how long the floor takes to stop the egg.</p>
+      <p data-i18n="impactIntro">Pick a drop height and a floor, then drop the egg. The cushion is a real contact — it pushes back with F = k·u·(1 + a·u̇) and that is integrated with RK4 — so the force–time curve is produced rather than drawn, and every number beside it is read off the curve. The area under it is the impulse, and it comes out equal to the momentum the egg lost. Change the floor and that area barely moves; the peak force moves by seventeen times, because what changed was the time.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v2.1.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -58,11 +69,11 @@
           <input type="range" id="drop-height" min="0.02" max="12" step="0.02" value="0.50" />
         </div>
 
-        <div class="control" style="margin-bottom: 0.4rem;">
+        <div class="control solo">
           <label data-i18n="floorMaterialLabel">Floor material</label>
         </div>
 
-        <div class="molecule-list" id="material-list" style="display: flex; gap: 0.35rem; margin-bottom: 0.9rem;">
+        <div class="molecule-list row" id="material-list">
           <button type="button" class="mol-btn" data-key="hard"><span data-i18n="materialHard">Hard floor</span></button>
           <button type="button" class="mol-btn active" data-key="medium"><span data-i18n="materialMedium">Soft cushion</span></button>
           <button type="button" class="mol-btn" data-key="soft"><span data-i18n="materialSoft">Very soft cushion</span></button>
@@ -83,24 +94,26 @@
           <div class="property"><span class="property-label" data-i18n="propCollisionTime">Collision time</span><span class="property-value" id="prop-collision-t">—</span></div>
         </div>
 
-        <div class="buttons" style="margin-top: 0.6rem;">
+        <div class="buttons">
           <button id="clear-graph-btn" type="button" class="secondary" data-i18n="clearGraphBtn">Clear graph</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="impactNotes">Notes</summary>
-          <ul>
-            <li data-i18n="impactNote1">The impulse is the area under the curve, not m·Δv typed in.</li>
-            <li data-i18n="impactNote2">Average force F̄ = J / Δt. Longer collisions give smaller forces.</li>
-            <li data-i18n="impactNote3">Stiffness and collision time are one dial, not two.</li>
-            <li data-i18n="impactNote4">Hunt–Crossley, so the force starts at zero and never pulls.</li>
-            <li data-i18n="impactNote5">Where each floor starts breaking the egg is bisected, not written down.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
-        <canvas id="stage" width="800" height="780" aria-label="Egg drop simulation"></canvas>
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+        <canvas role="img" id="stage" width="800" height="780" aria-label="An egg falling onto a floor or a cushion, above a graph of the force on it during the landing" data-i18n-aria="altImpact"></canvas>
+      </section>
+
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="impactNotes">Notes</summary>
+          <ul>
+            <li data-i18n="impactNote1">The impulse is not m·Δv typed in — it is the trapezoidal area under the force curve, accumulated as the collision is integrated. What it is held against is the momentum actually removed, and there are two parts to that: the egg's change in momentum, and the weight the cushion had to work against for the whole of the contact. The two agree to under a part per million on every setting the sliders reach.</li>
+            <li data-i18n="impactNote2">Drop the same egg the same distance onto all three floors and compare. From 50 cm the impulse is 0.305, 0.314 and 0.345 N·s — barely different, because the momentum to be removed is nearly the same. The peak force is 121 N, 22.9 N and 7.2 N. A factor of seventeen, from nothing but the collision lasting 4.9 ms instead of 95 ms.</li>
+            <li data-i18n="impactNote3">Stiffness and collision time are not two dials, they are one. An elastic contact lasts (2/ω₀)·(π − arctan(v₀ω₀/g)) with ω₀ = √(k/m), so asking for a harder floor is asking for a shorter collision, and the peak force mg + √((mg)² + k·m·v₀²) follows from it. Switch the damping off and the integrator reproduces both to under a part per million — which is the only real check an integrator can be given.</li>
+            <li data-i18n="impactNote4">The contact law is Hunt–Crossley rather than a spring and dashpot, and the difference matters. A plain dashpot force c·u̇ jumps from zero to c·v the instant the egg touches, which is a discontinuity no real contact has, and it goes negative near the end — the cushion pulling the egg back down as it leaves. Multiplying the damping by the compression fixes both: the force starts at zero and never pulls.</li>
+            <li data-i18n="impactNote5">Peak force is what breaks the egg, and the threshold here is 30 N. On the hard floor that is exceeded from 3 cm; on the medium cushion from 82 cm; on the soft one not until 6 m. None of those numbers is written down anywhere — each is bisected out of the simulation. The shape of the pulse is not fixed either: peak over average is 1.60 from 2 cm, close to the π/2 of the half-sine the old version of this page drew, and 4.53 from 12 m, with the peak arriving 11% into the contact instead of 43%.</li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

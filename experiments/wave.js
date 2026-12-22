@@ -60,10 +60,9 @@
   let imageData, px;
 
   function resizeCanvas() {
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 300);
-    H = Math.max(Math.round(rect.height), 240);
+    W = stage.clientWidth || 640;
+    H = stage.clientHeight || 400;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -116,12 +115,14 @@
   const RAMP_SIZE = 512;
   const ramp = new Uint8ClampedArray(RAMP_SIZE * 4);
   (function buildRamp() {
-    const NEG = [0.20, 0.55, 1.00];  // sky blue
-    const MID = [0.05, 0.07, 0.13];  // page-coloured
-    const POS = [1.00, 0.62, 0.18];  // amber
+    const NEG = [0.42, 0.70, 0.93];  // trough: blue
+    const MID = [0.071, 0.090, 0.086];  // still water: the stage's own #121716
+    const POS = [0.98, 0.76, 0.42];  // crest: amber
     for (let i = 0; i < RAMP_SIZE; i++) {
       const s = (i / (RAMP_SIZE - 1)) * 2 - 1;
-      const u = Math.abs(s);
+      // Away from the sources the field is a tenth of its height at them, so
+      // a linear ramp spends most of itself on two dots.
+      const u = Math.pow(Math.abs(s), 0.7);
       const to = s < 0 ? NEG : POS;
       const o = i * 4;
       for (let c = 0; c < 3; c++) ramp[o + c] = (MID[c] + (to[c] - MID[c]) * u) * 255;
@@ -387,7 +388,7 @@
     const sx = cx + m.L;
 
     sctx.save();
-    sctx.strokeStyle = "rgba(236, 240, 251, 0.35)";
+    sctx.strokeStyle = "rgba(237, 241, 239, 0.35)";
     sctx.lineWidth = 1;
     sctx.beginPath();
     sctx.moveTo(sx, 6); sctx.lineTo(sx, H - 6);
@@ -398,7 +399,7 @@
     for (let i = 0; i < SAMPLES; i++) if (m.scan.is[i] > Imax) Imax = m.scan.is[i];
     if (Imax > 0) {
       const span = Math.min(58, W * 0.10);
-      sctx.strokeStyle = "rgba(255, 210, 122, 0.85)";
+      sctx.strokeStyle = "rgba(249, 210, 123, 0.85)";
       sctx.lineWidth = 1.4;
       sctx.beginPath();
       for (let i = 0; i < SAMPLES; i++) {
@@ -414,36 +415,34 @@
     for (const b of m.bright) {
       const y = cy + b.y;
       if (y < 4 || y > H - 4) continue;
-      sctx.fillStyle = "rgba(255, 226, 168, 0.95)";
+      sctx.fillStyle = "rgba(254, 227, 168, 0.95)";
       sctx.fillRect(sx + 2, y - 1, 11, 2);
     }
     for (const dk of m.dark) {
       const y = cy + dk.y;
       if (y < 4 || y > H - 4) continue;
-      sctx.strokeStyle = "rgba(140, 190, 255, 0.7)";
+      sctx.strokeStyle = "rgba(135, 193, 245, 0.7)";
       sctx.lineWidth = 1;
       sctx.beginPath();
       sctx.moveTo(sx + 3, y); sctx.lineTo(sx + 10, y);
       sctx.stroke();
     }
 
-    sctx.fillStyle = "rgba(236, 240, 251, 0.55)";
-    sctx.font = "600 10px ui-monospace, monospace";
+    sctx.fillStyle = "rgba(237, 241, 239, 0.55)";
+    sctx.font = "600 11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     sctx.textAlign = "right";
-    sctx.fillText(i18nText("waveScreenLabel", "screen"), sx - 6, 16);
+    // Left of the widest the profile gets, which is where the curve is not.
+    sctx.fillText(i18nText("waveScreenLabel", "screen"), sx - Math.min(58, W * 0.10) - 8, 18);
     sctx.restore();
   }
 
   function drawSource(x, y, label) {
     sctx.save();
-    sctx.shadowColor = "rgba(0,0,0,0.6)";
-    sctx.shadowBlur = 8;
-    sctx.fillStyle = "rgba(255,255,255,0.95)";
+    sctx.fillStyle = "rgba(255, 255, 255,0.95)";
     sctx.beginPath();
     sctx.arc(x, y, 6, 0, Math.PI * 2);
     sctx.fill();
-    sctx.shadowBlur = 0;
-    sctx.font = "600 13px ui-monospace, monospace";
+    sctx.font = "600 14px Pretendard Variable, Pretendard, system-ui, sans-serif";
     sctx.textBaseline = "middle";
     sctx.textAlign = "left";
     sctx.fillText(label, x + 11, y - 2);
@@ -458,7 +457,7 @@
   }
 
   function frame(ts) {
-    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    const dt = Math.max(0, Math.min((ts - lastTs) / 1000, 0.05));
     lastTs = ts;
     const p = readParams();
     if (!paused) t += dt * p.sp;

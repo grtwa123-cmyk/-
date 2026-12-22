@@ -31,11 +31,11 @@
   // CPK-ish colors + sizes (fractional radius relative to a cell edge of 1).
   // Smaller than realistic radii so the lattice geometry stays visible.
   const ELEMENTS = {
-    A:  { color: '#6ea8ff', text: '#0b1024', radius: 0.14 }, // generic metal
-    C:  { color: '#8391bb', text: '#0b1024', radius: 0.10 },
-    Na: { color: '#ab5cf2', text: '#ffffff', radius: 0.13 },
-    Cl: { color: '#5fe04f', text: '#0b1024', radius: 0.17 },
-    Cs: { color: '#7d3eb3', text: '#ffffff', radius: 0.20 },
+    A:  { color: '#74aee0', text: '#0f1311', radius: 0.14 }, // generic metal
+    C:  { color: '#8f9693', text: '#0f1311', radius: 0.10 },
+    Na: { color: '#a583d4', text: '#0f1311', radius: 0.13 },
+    Cl: { color: '#79c06e', text: '#0f1311', radius: 0.17 },
+    Cs: { color: '#7f5aa6', text: '#ffffff', radius: 0.20 },
   };
 
   function cubeCorners(el) {
@@ -249,7 +249,7 @@
       placed.push(it);
       if (it.rad < 9) continue;
       const info = elementInfo(it.el);
-      ctx2d.font = `700 ${Math.max(9, Math.min(16, it.rad * 0.8))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx2d.font = `700 ${Math.max(9, Math.min(16, it.rad * 0.8))}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
       ctx2d.fillStyle = info.text;
       ctx2d.fillText(it.sym, it.x, it.y);
     }
@@ -361,7 +361,6 @@
     overlay,
     height: 600,
     minWidth: 260,
-    background: [0.035, 0.05, 0.115],
     fov: 40,
     yaw: -0.6,
     pitch: 0.42,

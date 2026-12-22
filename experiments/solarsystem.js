@@ -456,15 +456,18 @@ function ringCanvas(kind){
 const stage = document.getElementById('stage');
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.setClearColor(0x04060d);
+const viewW = () => stage.clientWidth || innerWidth;
+const viewH = () => stage.clientHeight || innerHeight;
+renderer.setSize(viewW(), viewH());
+renderer.setClearColor(0x0b0e0d);
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.18;
-stage.appendChild(renderer.domElement);
+// Under the notices in the markup, which say what is happening until it is.
+stage.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, .5, 4000);
+const camera = new THREE.PerspectiveCamera(58, viewW() / viewH(), .5, 4000);
 const MAXANISO = renderer.capabilities.getMaxAnisotropy();
 
 function texFrom(canvas, srgb){
@@ -542,15 +545,15 @@ function labelTex(text){
   x.font = '600 30px ' + getComputedStyle(document.body).fontFamily;
   x.textAlign = 'center'; x.textBaseline = 'middle';
   x.shadowColor = 'rgba(0,0,0,.9)'; x.shadowBlur = 8;
-  x.fillStyle = '#e9edf8';
+  x.fillStyle = '#edf1ef';
   x.fillText(text, 128, 32);
   return new THREE.CanvasTexture(c);
 }
 function ringSpriteTex(){
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const x = c.getContext('2d');
-  x.strokeStyle = '#fff'; x.lineWidth = 7; x.globalAlpha = .95;
-  x.setLineDash([26, 14]);
+  x.strokeStyle = '#fff'; x.lineWidth = 3; x.globalAlpha = .8;
+  x.setLineDash([10, 10]);
   x.beginPath(); x.arc(128, 128, 120, 0, 7); x.stroke();
   return new THREE.CanvasTexture(c);
 }
@@ -686,7 +689,7 @@ function buildBodies(){
             return new THREE.Vector3(Math.cos(a) * b.orbitR, 0, Math.sin(a) * b.orbitR);
           })
         ),
-        new THREE.LineBasicMaterial({ color: 0x44507a, transparent: true, opacity: .5 })
+        new THREE.LineBasicMaterial({ color: 0x5c6964, transparent: true, opacity: .5 })
       );
       scene.add(orbit);
     }
@@ -720,13 +723,13 @@ const minR = () => selected ? selected.dispR * 2.4 + 2 : 16;
 function focusBody(b){
   selected = b;
   trans = { from: camTarget.clone(), fromR: radius, toR: b ? Math.max(b.dispR * 6, 15) : 300, t: 0 };
-  if(b){ openPanel(b); } else { openBody = null; panel.classList.remove('open'); }
+  if(b){ openPanel(b); } else { openBody = null; panel.hidden = true; }
   selRing.visible = !!b;
   if(b) selRing.material.color.set(b.ui);
   document.querySelectorAll('.chip').forEach(c => {
-    const on = b && c.dataset.id === b.id;
-    c.classList.toggle('on', on);
-    c.style.background = on ? b.ui : '';
+    const on = Boolean(b) && c.dataset.id === b.id;
+    c.classList.toggle('active', on);
+    c.setAttribute('aria-pressed', String(on));
   });
 }
 
@@ -777,7 +780,10 @@ el.addEventListener('wheel', e => {
 const raycaster = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 function pick(cx, cy){
-  ndc.set(cx / innerWidth * 2 - 1, -(cy / innerHeight) * 2 + 1);
+  // Both in the canvas's own coordinates: the scene is not the whole window.
+  const box = el.getBoundingClientRect();
+  cx -= box.left; cy -= box.top;
+  ndc.set(cx / box.width * 2 - 1, -(cy / box.height) * 2 + 1);
   raycaster.setFromCamera(ndc, camera);
   const hit = raycaster.intersectObjects(pickMeshes)[0];
   if(hit){ focusBody(hit.object.userData.body); return; }
@@ -786,7 +792,7 @@ function pick(cx, cy){
   BODIES.forEach(b => {
     v.copy(b.pos).project(camera);
     if(v.z > 1) return;
-    const sx = (v.x * .5 + .5) * innerWidth, sy = (-v.y * .5 + .5) * innerHeight;
+    const sx = (v.x * .5 + .5) * box.width, sy = (-v.y * .5 + .5) * box.height;
     const d = Math.hypot(sx - cx, sy - cy);
     if(d < bestD){ bestD = d; best = b; }
   });
@@ -796,32 +802,34 @@ function pick(cx, cy){
 /* ===================== UI ===================== */
 const panel = document.getElementById('panel');
 let openBody = null;
+/** A spot of the body's own colour, beside its name wherever that appears. */
+function dot(b){
+  const d = document.createElement('span');
+  d.className = 'body-dot';
+  d.style.background = b.ui;
+  return d;
+}
 function openPanel(b){
   openBody = b;
-  document.getElementById('pBar').style.background = b.ui;
-  document.getElementById('pEn').textContent = b.en;
-  document.getElementById('pName').textContent = T(b.nameKey);
+  document.getElementById('pName').replaceChildren(dot(b), T(b.nameKey));
   document.getElementById('pDesc').textContent = T(b.descKey);
   const grid = document.getElementById('pGrid');
   grid.innerHTML = '';
   b.rows.forEach(([labelKey, val, isKey]) => {
     const cell = document.createElement('div');
-    cell.className = 'cell';
-    const dt = document.createElement('dt'); dt.textContent = T(labelKey);
-    const dd = document.createElement('dd'); dd.textContent = isKey ? T(val) : val;
+    cell.className = 'property';
+    const dt = document.createElement('dt'); dt.className = 'property-label'; dt.textContent = T(labelKey);
+    const dd = document.createElement('dd'); dd.className = 'property-value'; dd.textContent = isKey ? T(val) : val;
     cell.append(dt, dd);
     grid.appendChild(cell);
   });
-  const fill = document.getElementById('cmpFill');
-  fill.style.background = `linear-gradient(90deg, ${b.ui}, #ffffffcc)`;
-  fill.style.width = Math.min(100, b.ratio / MAX_RATIO * 100) + '%';
+  document.getElementById('cmpFill').style.width = Math.min(100, b.ratio / MAX_RATIO * 100) + '%';
   document.getElementById('cmpCap').innerHTML =
     b.id === 'sun'
       ? T('ssDiameterSun', 'Diameter = <b>109.2×</b> Earth (off the scale)')
       : T('ssDiameter', 'Diameter = <b>{x}×</b> Earth').replace('{x}', b.ratio.toFixed(2));
-  panel.classList.add('open');
+  panel.hidden = false;
 }
-document.getElementById('pClose').addEventListener('click', () => focusBody(null));
 document.getElementById('resetBtn').addEventListener('click', () => focusBody(null));
 addEventListener('keydown', e => { if(e.key === 'Escape') focusBody(null); });
 
@@ -829,8 +837,10 @@ addEventListener('keydown', e => { if(e.key === 'Escape') focusBody(null); });
 const rail = document.getElementById('chips');
 BODIES.forEach(b => {
   const c = document.createElement('button');
-  c.className = 'chip'; c.dataset.id = b.id; c.dataset.i18n = b.nameKey;
-  c.textContent = T(b.nameKey);
+  c.type = 'button';
+  c.className = 'mol-btn chip'; c.dataset.id = b.id;
+  c.setAttribute('aria-pressed', 'false');
+  c.append(dot(b), T(b.nameKey));
   c.addEventListener('click', () => focusBody(b));
   rail.appendChild(c);
 });
@@ -842,22 +852,16 @@ const fmtMult = m => '×' + (m < .1 ? m.toFixed(2) : m < 10 ? m.toFixed(1) : Mat
 speedEl.addEventListener('input', () => {
   mult = Math.pow(10, (speedEl.value - 50) / 25);
   document.getElementById('spdLab').textContent = fmtMult(mult);
-  document.getElementById('tSpeed').textContent = fmtMult(mult);
 });
 const pauseBtn = document.getElementById('pauseBtn');
 /** The pause button carries two strings, so it is repainted rather than bound. */
 function paintPause(){
-  pauseBtn.textContent = paused ? T('ssResume', '▶ Play') : T('ssPause', '⏸ Pause');
-  pauseBtn.setAttribute('aria-label', T('ssPauseAria', 'Pause'));
+  pauseBtn.textContent = paused ? T('waveResumeBtn', 'Resume') : T('wavePauseBtn', 'Pause');
 }
 pauseBtn.addEventListener('click', () => { paused = !paused; paintPause(); });
 paintPause();
-speedEl.setAttribute('aria-label', T('ssSpeedAria', 'Time rate'));
-const labelBtn = document.getElementById('labelBtn');
-labelBtn.addEventListener('click', () => {
-  labelsGroup.visible = !labelsGroup.visible;
-  labelBtn.style.opacity = labelsGroup.visible ? 1 : .45;
-});
+const labelsOn = document.getElementById('show-labels');
+labelsOn.addEventListener('change', () => { labelsGroup.visible = labelsOn.checked; });
 
 /* ===================== 메인 루프 ===================== */
 /*
@@ -954,7 +958,7 @@ document.addEventListener('langchange', () => {
   paintPause();
   rail.querySelectorAll('.chip').forEach((c) => {
     const b = BODIES.find((x) => x.id === c.dataset.id);
-    if (b) c.textContent = T(b.nameKey);
+    if (b) c.replaceChildren(dot(b), T(b.nameKey));
   });
   if (openBody) openPanel(openBody);
   // The in-scene labels are baked into a texture, so they have to be redrawn
@@ -968,11 +972,11 @@ document.addEventListener('langchange', () => {
   });
 });
 
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
+new ResizeObserver(() => {
+  camera.aspect = viewW() / viewH();
   camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
+  renderer.setSize(viewW(), viewH());
+}).observe(stage);
 
 // Pause the heavy WebGL loop when the tab is hidden — every per-pixel
 // star-field + procedural planet shader stays cool in the background.

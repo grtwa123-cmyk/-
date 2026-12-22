@@ -53,12 +53,12 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  const FONT = 'Pretendard Variable, Pretendard, system-ui, sans-serif';
 
   const BASE_GM = 16000;
   const STAR_RADIUS = 22;
   const VELOCITY_SCALE = 0.45;
-  const PALETTE = ['#6ea8ff', '#ffb86b', '#6effc6', '#ff6b8a', '#c47bff', '#ffe14a'];
+  const PALETTE = ['#74aee0', '#f8bb78', '#9bd8af', '#e88573', '#aa96d7', '#f9d27b'];
 
   /*
    * Steps per orbit, counted at the periapsis rather than at wherever the
@@ -453,18 +453,16 @@
     const cy = starY();
     const R = starRadius();
     const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2.8);
-    grad.addColorStop(0, 'rgba(255, 235, 130, 0.95)');
-    grad.addColorStop(0.4, 'rgba(255, 184, 107, 0.4)');
-    grad.addColorStop(1, 'rgba(255, 184, 107, 0)');
+    grad.addColorStop(0, 'rgba(249, 210, 123, 0.95)');
+    grad.addColorStop(0.4, 'rgba(248, 187, 120, 0.4)');
+    grad.addColorStop(1, 'rgba(248, 187, 120, 0)');
     ctx.save();
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(cx, cy, R * 2.8, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.shadowColor = 'rgba(255, 220, 130, 0.85)';
-    ctx.shadowBlur = 24;
-    ctx.fillStyle = '#ffe0a0';
+    ctx.fillStyle = '#fee0a0';
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.fill();
@@ -522,7 +520,7 @@
         const life2 = (life - 0.08) / 0.92;
         ctx.globalAlpha = (1 - life2) * 0.55;
         ctx.lineWidth = 2.5 * (1 - life2 * 0.5);
-        ctx.strokeStyle = 'rgba(255, 240, 180, 1)';
+        ctx.strokeStyle = 'rgba(254, 238, 202, 1)';
         ctx.beginPath();
         ctx.arc(c.x, c.y, (12 + life2 * 130) * c.strength, 0, Math.PI * 2);
         ctx.stroke();
@@ -531,9 +529,9 @@
       const flashR = 36 * c.strength * Math.max(0, 1 - life * 1.3);
       if (flashR > 0.5) {
         const flashGrad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, flashR);
-        flashGrad.addColorStop(0, `rgba(255, 250, 220, ${Math.min(1, alpha * 1.4)})`);
-        flashGrad.addColorStop(0.45, `rgba(255, 210, 130, ${alpha * 0.75})`);
-        flashGrad.addColorStop(1, 'rgba(255, 180, 90, 0)');
+        flashGrad.addColorStop(0, `rgba(255, 248, 234, ${Math.min(1, alpha * 1.4)})`);
+        flashGrad.addColorStop(0.45, `rgba(248, 211, 127, ${alpha * 0.75})`);
+        flashGrad.addColorStop(1, 'rgba(245, 184, 117, 0)');
         ctx.globalAlpha = 1;
         ctx.fillStyle = flashGrad;
         ctx.beginPath();
@@ -542,8 +540,6 @@
       }
 
       ctx.globalAlpha = alpha;
-      ctx.shadowColor = c.color;
-      ctx.shadowBlur = 6;
       ctx.fillStyle = c.color;
       for (const part of c.particles) {
         ctx.beginPath();
@@ -571,8 +567,6 @@
       ctx.globalAlpha = 1;
     }
     if (p.alive) {
-      ctx.shadowColor = p.color;
-      ctx.shadowBlur = 10;
       ctx.fillStyle = p.color;
       ctx.beginPath();
       ctx.arc(cx + p.s.x, cy + p.s.y, isSelected ? 7 : 6, 0, Math.PI * 2);
@@ -584,7 +578,7 @@
   function drawDrag() {
     if (!drag) return;
     ctx.save();
-    ctx.strokeStyle = 'rgba(232, 236, 247, 0.7)';
+    ctx.strokeStyle = 'rgba(233, 237, 235, 0.7)';
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 6]);
     ctx.beginPath();
@@ -601,7 +595,7 @@
       const ny = dy / len;
       const tipX = drag.startX + dx;
       const tipY = drag.startY + dy;
-      ctx.fillStyle = 'rgba(232, 236, 247, 0.85)';
+      ctx.fillStyle = 'rgba(233, 237, 235, 0.85)';
       ctx.beginPath();
       ctx.moveTo(tipX, tipY);
       ctx.lineTo(tipX - nx * 12 - ny * 6, tipY - ny * 12 + nx * 6);
@@ -610,9 +604,7 @@
       ctx.fill();
     }
 
-    ctx.shadowColor = 'rgba(110, 168, 255, 0.5)';
-    ctx.shadowBlur = 8;
-    ctx.fillStyle = 'rgba(110, 168, 255, 0.85)';
+    ctx.fillStyle = 'rgba(116, 174, 224, 0.85)';
     ctx.beginPath();
     ctx.arc(drag.startX, drag.startY, 5, 0, Math.PI * 2);
     ctx.fill();
@@ -623,10 +615,12 @@
     if (planets.length > 0 || drag) return;
     ctx.save();
     ctx.font = `500 15px ${FONT}`;
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.45)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.45)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(i18nText('addPlanetHint', 'Drag on the canvas to launch a planet.'), CW / 2, CH - 40);
+    const hint = i18nText('addPlanetHint', 'Drag on the canvas to launch a planet.');
+    const lines = window.i18n ? window.i18n.wrap(ctx, hint, CW - 32) : [hint];
+    lines.forEach((line, i) => ctx.fillText(line, CW / 2, CH - 40 - (lines.length - 1 - i) * 21));
     ctx.restore();
   }
 
@@ -642,8 +636,7 @@
 
   // ── Drawing: the chart ──────────────────────────────────────────────
 
-  const PW = 280;
-  const PH = 200;
+  let PW = 280, PH = 200;            // the size it is shown at; see resizeCanvas()
   const PAD = { l: 40, r: 10, t: 12, b: 26 };
 
   /*
@@ -668,8 +661,8 @@
      * down counts pixels at alpha 200 or more, and 55% ink is 140 — a chart
      * full of axis labels then reads as an empty one.
      */
-    const ink = '#ecf0fb';
-    const muted = '#97a0bf';
+    const ink = '#edf1ef';
+    const muted = '#9ea2a0';
 
     pctx.save();
     pctx.strokeStyle = muted;
@@ -678,7 +671,7 @@
     pctx.strokeRect(PAD.l, PAD.t, PW - PAD.l - PAD.r, PH - PAD.t - PAD.b);
     pctx.globalAlpha = 1;
 
-    pctx.font = `500 10px ${FONT}`;
+    pctx.font = `500 11px ${FONT}`;
     pctx.fillStyle = muted;
     pctx.textAlign = 'center';
     pctx.fillText(i18nText('orbitsPlotX', 'semi-major axis a (log)'), (PAD.l + PW - PAD.r) / 2, PH - 8);
@@ -792,7 +785,7 @@
 
   function tick(ts) {
     if (!lastTs) lastTs = ts;
-    let dt = (ts - lastTs) / 1000;
+    let dt = Math.max(0, (ts - lastTs) / 1000);
     lastTs = ts;
     if (dt > 0.05) dt = 0.05;
     if (running) {
@@ -924,27 +917,22 @@
   document.addEventListener('langchange', () => { draw(); drawPlot(); });
 
   function resizeCanvas() {
-    // Un-pin the inline size from the previous pass before measuring —
-    // otherwise the canvas can never grow back when the window widens
-    // (it would keep re-measuring its own pinned width forever).
-    canvas.style.removeProperty('width');
-    canvas.style.removeProperty('height');
-    const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    CW = Math.max(Math.round(rect.width), 320);
+    CW = canvas.clientWidth || 640;
     CH = 640;
     canvas.width = Math.round(CW * dpr);
     canvas.height = Math.round(CH * dpr);
-    canvas.style.setProperty('width', CW + 'px', 'important');
-    canvas.style.setProperty('height', CH + 'px', 'important');
+    canvas.style.height = CH + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
 
+    // Drawn at the width it has. It was one 280 × 200 picture enlarged to fit
+    // a phone and shrunk to fit a smaller one, with its lettering to match.
+    PW = plotCanvas.clientWidth || 280;
+    PH = Math.round(PW * 0.7);
     plotCanvas.width = Math.round(PW * dpr);
     plotCanvas.height = Math.round(PH * dpr);
-    plotCanvas.style.setProperty('width', '100%', 'important');
-    plotCanvas.style.setProperty('height', 'auto', 'important');
     pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     draw();

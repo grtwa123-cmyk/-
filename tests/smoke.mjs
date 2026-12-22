@@ -26,6 +26,7 @@ import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import vm from "node:vm";
 
 const root = path.resolve(import.meta.dirname, "..");
 const results = [];
@@ -66,7 +67,7 @@ for (const e of EXPERIMENTS) {
 }
 check(`every catalogue entry has a card on its own hub — ${EXPERIMENTS.length} experiments`,
   offHub.length === 0, offHub.slice(0, 4).join("; "));
-check("and a link in the landing page's screen-reader navigation",
+check("and a link on the landing page",
   offIndex.length === 0, offIndex.slice(0, 4).join(", "));
 
 const known = new Set(EXPERIMENTS.map((e) => e.url));
@@ -83,23 +84,23 @@ check("and no hub carries a card the catalogue does not",
   strays.length === 0, strays.slice(0, 4).join("; "));
 
 /*
- * And the fourth copy, which nothing was watching: the <noscript> list on the
- * landing page. The index is drawn with WebGL, so without JavaScript that
- * list IS the site — and it had gone stale. Five experiments were missing
- * from it, all five added in the last fortnight, and the impact page was
- * still under a title it had outgrown. The screen-reader check above did not
- * see it because that one reads the <nav>.
+ * And the list of links on the landing page. It is three things at once: what
+ * a crawler and a screen reader get instead of a WebGL canvas, what the
+ * keyboard turns the wall with, and the whole page when no script runs. There
+ * used to be two of it, one for the screen reader and one in a <noscript>, and
+ * the second had gone stale: five experiments were missing and the impact page
+ * was still under a title it had outgrown.
  *
  * Held to the catalogue in both directions, and to the English dictionary for
  * the words, since a link a reader cannot recognise is only half a link.
  */
 {
-  const ns = (indexText.match(/<noscript>[\s\S]*?<\/noscript>/) || [""])[0];
-  const listed = new Map([...ns.matchAll(/href="(experiments\/[a-z0-9]+\.html)">([^<]*)<\/a>/g)]
+  const nav = (indexText.match(/<nav class="wall-links"[\s\S]*?<\/nav>/) || [""])[0];
+  const listed = new Map([...nav.matchAll(/href="(experiments\/[a-z0-9]+\.html)"[^>]*>([^<]*)<\/a>/g)]
     .map((m) => [m[1], m[2]]));
   const missing = EXPERIMENTS.filter((e) => !listed.has(e.url)).map((e) => e.url);
   const stray = [...listed.keys()].filter((u) => !known.has(u));
-  check(`the no-JavaScript list is the catalogue — ${EXPERIMENTS.length} experiments, both ways`,
+  check(`the landing page's list of links is the catalogue — ${EXPERIMENTS.length} experiments, both ways`,
     missing.length === 0 && stray.length === 0,
     [...missing.map((u) => `missing ${u}`), ...stray.map((u) => `stray ${u}`)].slice(0, 5).join(", "));
 
@@ -124,9 +125,7 @@ check("and no hub carries a card the catalogue does not",
  * in the markup and stays readable, so each page now says so.
  *
  * Checked as source rather than in a browser: it is markup being present, and
- * a page added without it should fail before anything is launched. The two
- * full-bleed 3D pages do not link styles.css, so theirs carry their own
- * declarations; both spellings are accepted, an empty <noscript> is not.
+ * a page added without it should fail before anything is launched.
  */
 {
   const naked = [];
@@ -141,19 +140,26 @@ check("and no hub carries a card the catalogue does not",
 }
 
 // ── i18n parity ───────────────────────────────────────────────────────────
-// Each dictionary is a call to window.i18nRegister, so they are read as
-// source rather than imported. Parity is what lets the runtime drop
-// cross-language fallback: if this check goes, missing keys go silent.
+// Parity is what lets the runtime drop cross-language fallback: if this check
+// goes, missing keys go silent. Each dictionary is a call to
+// window.i18nRegister, so each is run with one of our own. They used to be
+// searched for keys at the start of a line, which passed over the seven that
+// share a line with another, and those were held to nothing.
 const LANGS = ["en", "ko", "zh"];
-const dict = {};
+const dict = {}, twice = [];
 const presentLangs = [];
 for (const lang of LANGS) {
   const file = path.join(root, "i18n", `${lang}.js`);
   if (!fs.existsSync(file)) continue;
   presentLangs.push(lang);
-  dict[lang] = new Set(
-    [...fs.readFileSync(file, "utf8")
-      .matchAll(/^\s{2}([A-Za-z_][A-Za-z0-9_]*):/gm)].map((m) => m[1]));
+  const src = fs.readFileSync(file, "utf8");
+  vm.runInNewContext(src, { window: { i18nRegister: (l, d) => { dict[l] = new Set(Object.keys(d)); } } });
+  // The later of two silently wins, and an edit to the other does nothing.
+  const seen = new Set();
+  for (const [, k] of src.matchAll(/^\s{2}([A-Za-z_][A-Za-z0-9_]*):/gm)) {
+    if (seen.has(k)) twice.push(`${lang}.${k}`);
+    seen.add(k);
+  }
 }
 
 check("all three language dictionaries are present", presentLangs.length === 3,
@@ -166,6 +172,7 @@ for (const lang of ["ko", "zh"]) {
 }
 check(`en/ko/zh key sets are identical (${dict.en?.size ?? 0} keys)`,
   drift.length === 0, drift.slice(0, 5).join("; "));
+check("and no key is written twice in the same one", twice.length === 0, twice.slice(0, 5).join(", "));
 
 const missingTitles = EXPERIMENTS.filter((e) => !dict.en.has(e.titleKey));
 check("every catalogue title key is defined",
@@ -182,19 +189,6 @@ for (const [cat, hub] of Object.entries(hubs)) {
 }
 check("every experiment is linked from its category hub",
   unlinked.length === 0, unlinked.join(", "));
-
-// The landing page's canvas wall is drawn from the catalogue, so it grows on
-// its own — but the screen-reader nav beside it is hand-written markup, and
-// the README promises it links every experiment. It sat at 36 links while the
-// catalogue held 38: the two newest pages existed for sighted readers only.
-{
-  const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const nav = (idx.match(/<nav class="sr-only"[\s\S]*?<\/nav>/) || [""])[0];
-  const missing = EXPERIMENTS.filter((e) => !nav.includes(`href="${e.url}"`));
-  check("the screen-reader nav links every experiment in the catalogue",
-    nav.length > 0 && missing.length === 0,
-    missing.map((e) => e.url).join(", ") || "no sr-only nav found");
-}
 
 // ── SEO assets ────────────────────────────────────────────────────────────
 // sitemap.xml is generated from the catalogue by tools/build-seo.mjs. A
@@ -229,14 +223,34 @@ check("every experiment is linked from its category hub",
     const wrong = [];
     for (const f of ["index.html", "package.json", "README.md"]) {
       const text = fs.readFileSync(path.join(root, f), "utf8");
-      for (const m of text.matchAll(/(\d+) (?:hands-on|experiments)\b/g)) {
-        if (Number(m[1]) !== EXPERIMENTS.length) wrong.push(`${f}: "${m[0]}"`);
+      for (const m of text.matchAll(/(\d+) (?:hands-on|experiments|physics, chemistry)\b|badge\/experiments-(\d+)/g)) {
+        if (Number(m[1] || m[2]) !== EXPERIMENTS.length) wrong.push(`${f}: "${m[0]}"`);
       }
     }
     check("every sentence that counts the experiments counts the ones there are",
       wrong.length === 0,
       `${wrong.join(", ")} — catalogue has ${EXPERIMENTS.length}`
       + " — run node tools/build-seo.mjs");
+  }
+
+  // The README's own tables. Its headings carried generated counts, so they
+  // said twenty-one, twelve and ten while the tables under them were seven
+  // experiments short. Each row links to its page, and under each subject the
+  // links have to be that subject's experiments: all of them and no others.
+  {
+    const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
+    const wrong = [];
+    for (const cat of Object.keys(hubs)) {
+      const from = readme.indexOf(`### ${cat} (`);
+      const table = readme.slice(from, readme.indexOf("\n\n", readme.indexOf("| --- |", from)));
+      const there = [...table.matchAll(/^\| \[\*\*.+?\*\*\]\(\S+?\/(experiments\/\w+\.html)\)/gm)].map((m) => m[1]);
+      const want = EXPERIMENTS.filter((e) => e.cat === cat).map((e) => e.url);
+      for (const u of want) if (!there.includes(u)) wrong.push(`${cat} lacks ${u}`);
+      for (const u of there) if (!want.includes(u)) wrong.push(`${cat} has ${u}`);
+      if (there.length !== new Set(there).size) wrong.push(`${cat} lists one twice`);
+    }
+    check("the README's tables list every experiment, each under its own subject",
+      wrong.length === 0, wrong.slice(0, 6).join(", "));
   }
 
   // Second: the card image. That one is worse than the rest, because a number
@@ -247,7 +261,7 @@ check("every experiment is linked from its category hub",
   // anywhere in the script that draws it.
   {
     const src = fs.readFileSync(path.join(root, "tools/build-seo.mjs"), "utf8");
-    const literal = src.match(/[0-9]+ (?:hands-on|experiments)\b/g) || [];
+    const literal = src.match(/[0-9]+ (?:hands-on|experiments|physics, chemistry)\b/g) || [];
     check("no count is hand-written in the script that draws the social card",
       literal.length === 0,
       `${literal.join(", ")} — use EXPERIMENTS.length`);
@@ -324,6 +338,28 @@ if (!chromiumPath || !fs.existsSync(chromiumPath)) {
       await page.close();
       check(`${rel} loads with no console errors`, errors.length === 0 && title.length > 0,
         errors.slice(0, 2).join(" | ") || `title="${title}"`);
+    }
+
+    /*
+     * With no script at all the landing page is its list of links. The wall is
+     * WebGL, the table is built in the browser, and what is left has to be the
+     * whole site rather than a bar over an empty page.
+     */
+    {
+      const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1100, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(`${base}/index.html`, { waitUntil: "load" });
+      // Found under the point where it is drawn. A link that is clipped away
+      // still has a size and a place, which is what was asked for at first,
+      // and the check passed on a page that showed nothing.
+      const shown = await page.evaluate(() => [...document.querySelectorAll(".wall-links a")].filter((a) => {
+        a.scrollIntoView({ block: "center" });
+        const b = a.getClientRects()[0];          // its first line, if it has two
+        return b && document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === a;
+      }).length);
+      check("with JavaScript off the landing page shows every experiment as a link",
+        shown === EXPERIMENTS.length, `${shown} of ${EXPERIMENTS.length}`);
+      await ctx.close();
     }
 
     // On a phone the whole point of the page — the experiment — sat below

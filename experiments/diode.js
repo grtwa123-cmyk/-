@@ -14,27 +14,27 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  const FONT = 'Pretendard Variable, Pretendard, system-ui, sans-serif';
 
   const COLOR = {
-    electron: '#6ea8ff',
-    hole: '#ff6b8a',
-    si: '#6b748f',
-    donor: '#6effc6',
-    acceptor: '#ffb86b',
+    electron: '#74aee0',
+    hole: '#e88573',
+    si: '#727674',
+    donor: '#9bd8af',
+    acceptor: '#f8bb78',
     bondLine: 'rgba(255, 255, 255, 0.06)',
-    nFill: 'rgba(110, 168, 255, 0.08)',
-    pFill: 'rgba(255, 107, 138, 0.08)',
-    depletionFill: 'rgba(255, 184, 107, 0.12)',
-    depletionEdge: 'rgba(255, 184, 107, 0.45)',
-    builtIn: 'rgba(255, 184, 107, 0.7)',
+    nFill: 'rgba(116, 174, 224, 0.08)',
+    pFill: 'rgba(232, 133, 115, 0.08)',
+    depletionFill: 'rgba(248, 187, 120, 0.12)',
+    depletionEdge: 'rgba(248, 187, 120, 0.45)',
+    builtIn: 'rgba(248, 187, 120, 0.7)',
     junction: 'rgba(255, 255, 255, 0.5)',
-    border: 'rgba(110, 168, 255, 0.45)',
-    wire: '#8d97b6',
-    plus: '#ff6b8a',
-    minus: '#6ea8ff',
-    fieldArrow: 'rgba(255, 184, 107, 0.7)',
-    rowLabel: '#ecf0fb',
+    border: 'rgba(116, 174, 224, 0.45)',
+    wire: '#959997',
+    plus: '#e88573',
+    minus: '#74aee0',
+    fieldArrow: 'rgba(248, 187, 120, 0.7)',
+    rowLabel: '#edf1ef',
   };
 
   const ATOMS_X = 18;
@@ -192,11 +192,11 @@
     const by = top + 10;
 
     ctx.save();
-    ctx.fillStyle = 'rgba(35, 42, 68, 0.95)';
-    ctx.strokeStyle = 'rgba(110, 168, 255, 0.4)';
+    ctx.fillStyle = 'rgba(40, 45, 43, 0.95)';
+    ctx.strokeStyle = 'rgba(116, 174, 224, 0.4)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(bx, by, bW, bH, 14);
+    ctx.roundRect(bx, by, bW, bH, 4);
     ctx.fill();
     ctx.stroke();
 
@@ -223,7 +223,7 @@
     ctx.stroke();
 
     ctx.font = `600 16px ${FONT}`;
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.75)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.75)';
     ctx.fillText(i18nText('battery', 'Battery'), cx, by + bH / 2);
 
     // Wires from battery to device
@@ -338,12 +338,12 @@
 
     // Region labels
     ctx.save();
-    ctx.font = `700 22px ${FONT}`;
+    ctx.font = `600 15px ${FONT}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillStyle = 'rgba(110, 168, 255, 0.95)';
+    ctx.fillStyle = 'rgba(116, 174, 224, 0.95)';
     ctx.fillText(i18nText('nRegion', 'N'), (left + depL) / 2, top + 12);
-    ctx.fillStyle = 'rgba(255, 107, 138, 0.95)';
+    ctx.fillStyle = 'rgba(232, 133, 115, 0.95)';
     ctx.fillText(i18nText('pRegion', 'P'), (depR + right) / 2, top + 12);
     ctx.restore();
 
@@ -356,9 +356,9 @@
     ctx.font = `bold 28px ${FONT}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = batteryOn ? leftColor : 'rgba(141, 151, 182, 0.4)';
+    ctx.fillStyle = batteryOn ? leftColor : 'rgba(149, 153, 151, 0.4)';
     ctx.fillText(leftLabel, left - 20, (top + bottom) / 2);
-    ctx.fillStyle = batteryOn ? rightColor : 'rgba(141, 151, 182, 0.4)';
+    ctx.fillStyle = batteryOn ? rightColor : 'rgba(149, 153, 151, 0.4)';
     ctx.fillText(rightLabel, right + 20, (top + bottom) / 2);
     ctx.restore();
 
@@ -381,10 +381,13 @@
       ctx.lineTo(arrowEnd - 6, arrowY + 5);
       ctx.closePath();
       ctx.fill();
-      ctx.font = `600 15px ${FONT}`;
+      // Below the crystal, under the region it names. Beside the arrow it
+      // was printed across the carriers, which crowd exactly there.
+      ctx.font = `600 13px ${FONT}`;
       ctx.fillStyle = COLOR.builtIn;
       ctx.textAlign = 'center';
-      ctx.fillText(i18nText('builtInField', 'E_built-in'), (depL + depR) / 2, arrowY - 12);
+      ctx.textBaseline = 'top';
+      ctx.fillText(i18nText('builtInField', 'built-in field'), (depL + depR) / 2, bottom + 9);
       ctx.restore();
     }
   }
@@ -436,10 +439,10 @@
         ctx.arc(d.x, d.y, 9, 0, Math.PI * 2);
         ctx.fillStyle = COLOR.donor;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.strokeStyle = 'rgba(255, 255, 255,0.4)';
         ctx.lineWidth = 1;
         ctx.stroke();
-        ctx.fillStyle = '#0b1024';
+        ctx.fillStyle = '#0f1311';
         ctx.fillText('+', d.x, d.y);
       }
     }
@@ -449,10 +452,10 @@
         ctx.arc(d.x, d.y, 9, 0, Math.PI * 2);
         ctx.fillStyle = COLOR.acceptor;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.strokeStyle = 'rgba(255, 255, 255,0.4)';
         ctx.lineWidth = 1;
         ctx.stroke();
-        ctx.fillStyle = '#0b1024';
+        ctx.fillStyle = '#0f1311';
         ctx.fillText('−', d.x, d.y);
       }
     }
@@ -461,15 +464,12 @@
 
   function drawCarriers() {
     ctx.save();
-    ctx.shadowColor = 'rgba(110, 168, 255, 0.4)';
-    ctx.shadowBlur = 6;
     ctx.fillStyle = COLOR.electron;
     for (const e of electrons) {
       ctx.beginPath();
       ctx.arc(e.x, e.y, 4, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.shadowColor = 'rgba(255, 107, 138, 0.4)';
     ctx.fillStyle = COLOR.hole;
     for (const h of holes) {
       ctx.beginPath();
@@ -615,7 +615,7 @@
 
   function step(ts) {
     if (!lastTs) lastTs = ts;
-    let dt = (ts - lastTs) / 1000;
+    let dt = Math.max(0, (ts - lastTs) / 1000);
     lastTs = ts;
     if (dt > 0.05) dt = 0.05;
     updateCarriers(dt);
@@ -653,22 +653,15 @@
   document.addEventListener('langchange', updateReadouts);
 
   function resizeCanvas() {
-    // Un-pin the inline size from the previous pass before measuring —
-    // otherwise the canvas can never grow back when the window widens
-    // (it would keep re-measuring its own pinned width forever).
-    canvas.style.removeProperty('width');
-    canvas.style.removeProperty('height');
-    const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    const newCW = Math.max(Math.round(rect.width), 320);
+    const newCW = canvas.clientWidth || 640;
     const newCH = 720;
-    if (newCW === CW && newCH === CH && atoms.length) return;
+    if (newCW === CW && canvas.width === Math.round(newCW * dpr) && atoms.length) return;
     CW = newCW;
     CH = newCH;
     canvas.width = Math.round(CW * dpr);
     canvas.height = Math.round(CH * dpr);
-    canvas.style.setProperty('width', CW + 'px', 'important');
-    canvas.style.setProperty('height', CH + 'px', 'important');
+    canvas.style.height = CH + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';

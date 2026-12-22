@@ -260,14 +260,16 @@
     const narrow = W < 560;
     const padL = narrow ? 40 : 54;
     const padR = narrow ? 14 : 20;
-    const top = 14;
+    const top = 32;
     const strH = narrow ? 190 : 230;
-    const gap = narrow ? 34 : 40;
-    const specH = H - top - strH - gap - (narrow ? 34 : 38);
+    // Room under the string for its length, and above the bars for the
+    // caption and, on the line below it, the tallest bar's own frequency.
+    const gap = 58;
+    const specH = H - top - strH - gap - 44;
     L2 = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       x0: padL, x1: W - padR,
       sTop: top, sBot: top + strH,
       spTop: top + strH + gap, spBot: top + strH + gap + specH,
@@ -276,17 +278,14 @@
 
   const text = (str, x, y2, colour, size, align, bold) => {
     ctx.fillStyle = colour;
-    ctx.font = `${bold ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${bold ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "left";
     ctx.fillText(str, x, y2);
   };
 
   // ── Render ─────────────────────────────────────────────────────────────
   function render(p, amps) {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#080e1a");
-    bg.addColorStop(1, "#0b1424");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
     // ── The string.
@@ -297,13 +296,13 @@
       for (let i = 0; i <= N; i++) peak = Math.max(peak, Math.abs(y[i]));
       const scale = ((bot - top) * 0.42) / Math.max(peak, 0.0015);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.06)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.06)";
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(L2.x0, mid); ctx.lineTo(L2.x1, mid); ctx.stroke();
 
       // The two fixed ends: the entire boundary condition, drawn.
       for (const x of [L2.x0, L2.x1]) {
-        ctx.strokeStyle = "rgba(226,234,248,0.5)";
+        ctx.strokeStyle = "rgba(231, 235, 233,0.5)";
         ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(x, mid - 26); ctx.lineTo(x, mid + 26); ctx.stroke();
       }
@@ -312,14 +311,14 @@
       let strongest = 1, best = 0;
       amps.forEach((a, i) => { if (Math.abs(a) > best) { best = Math.abs(a); strongest = i + 1; } });
       if (strongest > 1) {
-        ctx.fillStyle = "rgba(255,209,102,0.5)";
+        ctx.fillStyle = "rgba(249, 210, 123,0.5)";
         for (let k = 1; k < strongest; k++) {
           const x = L2.x0 + (span * k) / strongest;
           ctx.beginPath(); ctx.arc(x, mid, 3, 0, Math.PI * 2); ctx.fill();
         }
       }
 
-      ctx.strokeStyle = "rgba(122,217,238,0.98)";
+      ctx.strokeStyle = "rgba(146, 216, 211,0.98)";
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       for (let i = 0; i <= N; i++) {
@@ -332,15 +331,15 @@
       // Where the pluck was, as the fraction it actually is.
       const px = L2.x0 + span * p.p;
       ctx.setLineDash([3, 4]);
-      ctx.strokeStyle = "rgba(255,209,102,0.35)";
+      ctx.strokeStyle = "rgba(249, 210, 123,0.35)";
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(px, top + 4); ctx.lineTo(px, bot - 4); ctx.stroke();
       ctx.setLineDash([]);
-      text(`${p.num}/${p.den}`, px, top + 12, "rgba(255,209,102,0.8)", L2.fsv, "center");
+      text(`${p.num}/${p.den}`, px, top + 12, "rgba(249, 210, 123,0.8)", L2.fsv, "center");
 
-      text(i18nText("swAxisString", "the string"), L2.x0, top - 4,
-        "rgba(226,234,248,0.6)", L2.fsv, "left");
-      text(`L = ${p.L.toFixed(2)} m`, L2.x1, bot + 15, "rgba(226,234,248,0.5)", L2.fsv, "right");
+      text(i18nText("swAxisString", "the string"), L2.x0, top - 12,
+        "rgba(231, 235, 233,0.6)", L2.fsv, "left");
+      text(`L = ${p.L.toFixed(2)} m`, L2.x1, bot + 15, "rgba(231, 235, 233,0.5)", L2.fsv, "right");
     }
 
     // ── The spectrum: what the motion is actually made of.
@@ -351,12 +350,12 @@
       let peak = 1e-12;
       for (const a of amps) peak = Math.max(peak, Math.abs(a));
 
-      ctx.strokeStyle = "rgba(255,255,255,0.07)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.07)";
       ctx.lineWidth = 1;
       for (let k = 0; k <= 4; k++) {
         const yy = bot - ((bot - top) * k) / 4;
         ctx.beginPath(); ctx.moveTo(L2.x0, yy); ctx.lineTo(L2.x1, yy); ctx.stroke();
-        text(`${(k * 25)}%`, L2.x0 - 6, yy + 3.5, "rgba(226,234,248,0.4)", L2.fsv, "right");
+        text(`${(k * 25)}%`, L2.x0 - 6, yy + 3.5, "rgba(231, 235, 233,0.4)", L2.fsv, "right");
       }
 
       for (let n = 1; n <= MODES; n++) {
@@ -367,32 +366,25 @@
         // A harmonic the pluck cannot reach is drawn as an empty slot, not a
         // sliver — that absence is the point of the experiment.
         if (rel < 1e-6) {
-          ctx.strokeStyle = "rgba(226,234,248,0.18)";
+          ctx.strokeStyle = "rgba(231, 235, 233,0.18)";
           ctx.setLineDash([2, 3]);
           ctx.lineWidth = 1;
           ctx.strokeRect(x + 0.5, bot - 10.5, w - 1, 10);
           ctx.setLineDash([]);
         } else {
-          const g = ctx.createLinearGradient(0, bot - h, 0, bot);
-          g.addColorStop(0, "rgba(122,217,238,0.95)");
-          g.addColorStop(1, "rgba(122,217,238,0.35)");
-          ctx.fillStyle = g;
+          ctx.fillStyle = "rgba(146, 216, 211,0.75)";
           ctx.fillRect(x, bot - h, w, h);
         }
         const cx = x + w / 2;
-        text(String(n), cx, bot + 14, "rgba(226,234,248,0.5)", L2.fsv, "center");
+        text(String(n), cx, bot + 14, "rgba(231, 235, 233,0.5)", L2.fsv, "center");
         if (rel > 0.06) {
-          // A tall bar's label goes inside it — above the tallest bar there is
-          // no room, and it landed on the panel caption.
-          const inside = h > (bot - top) * 0.86;
-          text(`${Math.round(n * p.f1)}`, cx, inside ? bot - h + 13 : bot - h - 5,
-            inside ? "rgba(8,14,26,0.85)" : "rgba(226,234,248,0.55)", L2.fsv, "center");
+          text(`${Math.round(n * p.f1)}`, cx, bot - h - 5, "rgba(231, 235, 233,0.7)", L2.fsv, "center");
         }
       }
       text(i18nText("swAxisSpectrum", "harmonic content (Hz above each bar)"),
-        L2.x0, top - 6, "rgba(226,234,248,0.6)", L2.fsv, "left");
-      text(i18nText("swAxisN", "harmonic n"), L2.x1, bot + (L2.narrow ? 26 : 28),
-        "rgba(226,234,248,0.5)", L2.fsv, "right");
+        L2.x0, top - 23, "rgba(231, 235, 233,0.6)", L2.fsv, "left");
+      text(i18nText("swAxisN", "harmonic n"), L2.x1, bot + 31,
+        "rgba(231, 235, 233,0.5)", L2.fsv, "right");
     }
   }
 
@@ -511,16 +503,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 260);
-    H = W < 560 ? 540 : 600;
+    W = stage.clientWidth || 640;
+    H = W < 560 ? 576 : 632;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     computeLayout();
   }

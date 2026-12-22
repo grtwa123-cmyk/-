@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Newton's Cannon — five bound shots, five measured apogees, one straight line whose ends are the circular and escape speeds." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Newton's Cannon · Physics" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%236ea8ff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%236ea8ff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="cannonPageTitle">Newton's Cannon · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="physics">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab active" aria-current="true" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../physics.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount6">Physics · Newton's cannon</span><span class="version-tag">v2.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="cannonTitle">Newton's Cannon</h1>
-      <p data-i18n="cannonIntro">Adjust the launch speed and fire. Below circular-orbit speed the ball falls back; above escape velocity it leaves the planet.</p>
+      <p data-i18n="cannonIntro">One law is written down here — a = −GM·r̂/r² — and everything else is measured off the paths it produces. Fire five bound cannonballs and measure how high each gets: plotted against 1/v₀², the apogees fall on a straight line. Where that line reaches infinity is escape speed; where it comes back to the muzzle is a circular orbit. Both read out beside the closed form, and both agree with it to under a part per million — from five shots that never left orbit.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v2.1.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -72,27 +83,29 @@
         <div class="property-list">
           <div class="property"><span class="property-label" data-i18n="outcome">Outcome</span><span class="property-value" id="prop-outcome">—</span></div>
           <div class="property"><span class="property-label" data-i18n="currentSpeed">Current speed</span><span class="property-value" id="prop-speed">0.00</span></div>
-          <div class="property"><span class="property-label" data-i18n="cannonApsides">Perigee / apogee altitude</span><span class="property-value" id="prop-apsides">—</span></div>
+          <div class="property"><span class="property-label" data-i18n="cannonApsides">Perigee / apogee altitude, measured</span><span class="property-value" id="prop-apsides">—</span></div>
           <div class="property"><span class="property-label" data-i18n="cannonEcc">Eccentricity, measured</span><span class="property-value" id="prop-ecc">—</span></div>
           <div class="property"><span class="property-label" data-i18n="cannonPeriod">Period, measured / 2π√(a³/GM)</span><span class="property-value" id="prop-period">—</span></div>
           <div class="property"><span class="property-label" data-i18n="cannonVCirc">Circular speed, measured / √(GM/r)</span><span class="property-value" id="prop-vcirc">—</span></div>
           <div class="property"><span class="property-label" data-i18n="cannonVEsc">Escape speed, measured / √(2GM/r)</span><span class="property-value" id="prop-vesc">—</span></div>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="cannonNotes">Notes</summary>
-          <ul>
-            <li data-i18n="cannonNote1">Gravity always pulls the ball toward the planet's center.</li>
-            <li data-i18n="cannonNote2">The two reference speeds are extrapolated from five measured apogees, not evaluated.</li>
-            <li data-i18n="cannonNote3">Everything in the panel is read off the flight, not computed for it.</li>
-            <li data-i18n="cannonNote4">Velocity Verlet keeps the ellipse an ellipse, and angular momentum exact.</li>
-            <li data-i18n="cannonNote5">Beyond escape velocity, the ball flies away.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
-        <canvas id="stage" width="800" height="700" aria-label="Newton's cannon"></canvas>
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+        <canvas role="img" id="stage" width="800" height="700" aria-label="The Earth with a cannon on a mountain top, and the paths of the balls fired from it" data-i18n-aria="altCannon"></canvas>
+      </section>
+
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="cannonNotes">Notes</summary>
+          <ul>
+            <li data-i18n="cannonNote1">Gravity always pulls the ball toward the planet's center, so the ball is constantly "falling." If the horizontal speed is high enough, the ball falls past the curving horizon at the same rate the surface curves away — that is orbit.</li>
+            <li data-i18n="cannonNote2">The two reference speeds are not evaluated, they are extrapolated. A horizontal launch leaves the muzzle at an apsis, so the ball's next turning point is exactly half an orbit later — one half-orbit gives the apogee, the eccentricity, and twice the time gives the period. Do that for five launch speeds and plot 1/(apogee) against 1/v₀²: the five points sit on a line to about a tenth of a part per million. Extending it to 1/(apogee) = 0 puts the apogee out of reach and gives 8.234; extending it to 1/r₀ brings the apogee home to the muzzle and gives 5.822. √(2GM/r₀) is 8.2339 and √(GM/r₀) is 5.8222.</li>
+            <li data-i18n="cannonNote3">Everything in the panel is read off the flight, not computed for it. The apsides are found by watching the radius turn around and fitting a parabola through the three samples that bracket the turn. That is worth doing for the time rather than for the radius: r is flat at a turning point, so the nearest sample already has the apogee to a part in 10¹¹, but it can be half a step out on when the turn happened — and the period is twice that. Locating the vertex is the difference between matching 2π√(a³/GM) to a tenth of a part per billion and matching it to three parts in 10⁵.</li>
+            <li data-i18n="cannonNote4">The integrator is velocity Verlet at a fixed step, which matters more than it sounds. It is symplectic, so the energy oscillates by a few parts in 10⁸ and never drifts — a plain Euler step would spiral the ball out of any orbit given long enough. Because the force is central it also conserves angular momentum to the last bit, which is Kepler's second law exactly rather than approximately: the area swept per unit time equals L/2 to fifteen digits.</li>
+            <li data-i18n="cannonNote5">Beyond escape velocity gravity can no longer pull the ball back and the trajectory opens into a hyperbola. The interesting boundary is lower down, though: below about 5.416 the ellipse the ball is already on intersects the ground before it can come back around. That is not a different kind of motion — the orbit is a perfectly good ellipse, the planet is simply in the way.</li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

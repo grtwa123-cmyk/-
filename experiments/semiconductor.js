@@ -13,21 +13,21 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  const FONT = 'Pretendard Variable, Pretendard, system-ui, sans-serif';
 
   const COLOR = {
-    electron: '#6ea8ff',
-    hole: '#ff6b8a',
-    si: '#6b748f',
-    donor: '#6effc6',
-    acceptor: '#ffb86b',
+    electron: '#74aee0',
+    hole: '#e88573',
+    si: '#727674',
+    donor: '#9bd8af',
+    acceptor: '#f8bb78',
     bondLine: 'rgba(255, 255, 255, 0.07)',
-    border: 'rgba(110, 168, 255, 0.45)',
-    wire: '#8d97b6',
-    plus: '#ff6b8a',
-    minus: '#6ea8ff',
-    fieldArrow: 'rgba(255, 184, 107, 0.55)',
-    rowLabel: '#ecf0fb',
+    border: 'rgba(116, 174, 224, 0.45)',
+    wire: '#959997',
+    plus: '#e88573',
+    minus: '#74aee0',
+    fieldArrow: 'rgba(248, 187, 120, 0.55)',
+    rowLabel: '#edf1ef',
   };
 
   const ATOMS_X = 16;
@@ -54,10 +54,15 @@
   function computeLayout() {
     const margin = 18;
     const batteryH = 130;
-    const rowsArea = CH - batteryH - margin * 2;
+    // A gap under the last row as well: the crystal used to run off the
+    // bottom edge with the wires still going.
+    const rowsArea = CH - batteryH - margin * 3;
     const rowH = Math.floor(rowsArea / TYPES.length);
-    const left = 180;
-    const right = CW - 40;
+    // The names stand to the left of the rows where there is room for them,
+    // and above on a phone, where a 180px margin left the crystal 130 wide.
+    const narrow = CW < 560;
+    const left = narrow ? 36 : 180;
+    const right = CW - (narrow ? 36 : 40);
     return {
       margin,
       batteryTop: margin,
@@ -65,6 +70,8 @@
       rowH,
       left,
       right,
+      narrow,
+      labelH: narrow ? 26 : 0,
       rowsTop: batteryH + margin * 2,
     };
   }
@@ -78,7 +85,7 @@
   }
 
   function rowBounds(idx) {
-    const top = layout.rowsTop + idx * layout.rowH + 18;
+    const top = layout.rowsTop + idx * layout.rowH + 18 + layout.labelH;
     const bottom = layout.rowsTop + (idx + 1) * layout.rowH - 12;
     const left = layout.left + 8;
     const right = layout.right - 8;
@@ -145,8 +152,8 @@
     const by = top + 10;
 
     ctx.save();
-    ctx.fillStyle = 'rgba(35, 42, 68, 0.95)';
-    ctx.strokeStyle = 'rgba(110, 168, 255, 0.4)';
+    ctx.fillStyle = 'rgba(40, 45, 43, 0.95)';
+    ctx.strokeStyle = 'rgba(116, 174, 224, 0.4)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.roundRect(bx, by, bW, bH, 14);
@@ -176,7 +183,7 @@
     ctx.stroke();
 
     ctx.font = `600 16px ${FONT}`;
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.75)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.75)';
     ctx.fillText(i18nText('battery', 'Battery'), cx, by + bH / 2);
 
     // Wires from battery terminals down and around to the semiconductor block left/right edges
@@ -192,12 +199,12 @@
     ctx.moveTo(bx + 36, wireY);
     ctx.lineTo(bx + 36, wireBottom - 30);
     ctx.lineTo(semiLeft, wireBottom - 30);
-    ctx.lineTo(semiLeft, layout.rowsTop + layout.rowH * TYPES.length);
+    ctx.lineTo(semiLeft, layout.rowsTop + layout.rowH * TYPES.length - 14);
     // Right wire from battery to semi-right
     ctx.moveTo(bx + bW - 36, wireY);
     ctx.lineTo(bx + bW - 36, wireBottom - 30);
     ctx.lineTo(semiRight, wireBottom - 30);
-    ctx.lineTo(semiRight, layout.rowsTop + layout.rowH * TYPES.length);
+    ctx.lineTo(semiRight, layout.rowsTop + layout.rowH * TYPES.length - 14);
     ctx.stroke();
 
     // Current flows out of + terminal, through both wires, into - terminal.
@@ -233,11 +240,11 @@
 
   function drawRowBackground(row, idx) {
     const b = row.bounds;
-    const top = layout.rowsTop + idx * layout.rowH + 10;
+    const top = layout.rowsTop + idx * layout.rowH + 10 + layout.labelH;
     const bottom = layout.rowsTop + (idx + 1) * layout.rowH - 5;
 
     ctx.save();
-    ctx.fillStyle = 'rgba(22, 27, 48, 0.85)';
+    ctx.fillStyle = 'rgba(25, 30, 28, 0.85)';
     ctx.strokeStyle = COLOR.border;
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -247,12 +254,18 @@
 
     // Row label (further left so it doesn't crowd the polarity marker)
     ctx.fillStyle = COLOR.rowLabel;
-    ctx.font = `700 20px ${FONT}`;
-    ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     const label = i18nText(row.type.labelKey, row.type.key);
     const midY = (top + bottom) / 2;
-    ctx.fillText(label, layout.left - 36, midY);
+    if (layout.narrow) {
+      ctx.font = `600 15px ${FONT}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(label, layout.left + 2, top - 14);
+    } else {
+      ctx.font = `600 18px ${FONT}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(label, layout.left - 36, midY);
+    }
 
     // Terminal markers on row sides (mirrors battery polarity)
     const leftLabel = polarity === 1 ? '−' : '+';
@@ -262,9 +275,9 @@
 
     ctx.font = `bold 26px ${FONT}`;
     ctx.textAlign = 'center';
-    ctx.fillStyle = batteryOn ? leftColor : 'rgba(141, 151, 182, 0.4)';
+    ctx.fillStyle = batteryOn ? leftColor : 'rgba(149, 153, 151, 0.4)';
     ctx.fillText(leftLabel, layout.left - 16, midY);
-    ctx.fillStyle = batteryOn ? rightColor : 'rgba(141, 151, 182, 0.4)';
+    ctx.fillStyle = batteryOn ? rightColor : 'rgba(149, 153, 151, 0.4)';
     ctx.fillText(rightLabel, layout.right + 18, midY);
 
     ctx.restore();
@@ -320,10 +333,7 @@
     drawRowBackground(row, idx);
     drawAtoms(row);
     ctx.save();
-    ctx.shadowColor = 'rgba(110, 168, 255, 0.45)';
-    ctx.shadowBlur = 6;
     for (const e of row.electrons) drawCarrier(e, COLOR.electron);
-    ctx.shadowColor = 'rgba(255, 107, 138, 0.45)';
     for (const h of row.holes) drawCarrier(h, COLOR.hole);
     ctx.restore();
   }
@@ -393,7 +403,7 @@
 
   function step(ts) {
     if (!lastTs) lastTs = ts;
-    let dt = (ts - lastTs) / 1000;
+    let dt = Math.max(0, (ts - lastTs) / 1000);
     lastTs = ts;
     if (dt > 0.05) dt = 0.05;
     updateCarriers(dt);
@@ -432,22 +442,15 @@
   document.addEventListener('langchange', updateReadouts);
 
   function resizeCanvas() {
-    // Un-pin the inline size from the previous pass before measuring —
-    // otherwise the canvas can never grow back when the window widens
-    // (it would keep re-measuring its own pinned width forever).
-    canvas.style.removeProperty('width');
-    canvas.style.removeProperty('height');
-    const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    const newCW = Math.max(Math.round(rect.width), 320);
+    const newCW = canvas.clientWidth || 640;
     const newCH = 840;
-    if (newCW === CW && newCH === CH && rows.length) return;
+    if (newCW === CW && canvas.width === Math.round(newCW * dpr) && rows.length) return;
     CW = newCW;
     CH = newCH;
     canvas.width = Math.round(CW * dpr);
     canvas.height = Math.round(CH * dpr);
-    canvas.style.setProperty('width', CW + 'px', 'important');
-    canvas.style.setProperty('height', CH + 'px', 'important');
+    canvas.style.height = CH + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';

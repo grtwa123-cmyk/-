@@ -260,29 +260,29 @@
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       boxTop: 10, boxBot,
       plotL: narrow ? 40 : 54,
       plotR: W - (narrow ? 14 : 20),
       // The gap has to clear both the legend row and the axis label under it.
       plotT: boxBot + (narrow ? 44 : 48),
-      plotB: H - (narrow ? 26 : 32),
+      plotB: H - 42,
     };
   }
 
   const text = (str, x, y, colour, size, align, bold) => {
     ctx.fillStyle = colour;
-    ctx.font = `${bold ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${bold ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "left";
     ctx.fillText(str, x, y);
   };
 
   /** Knock a hole in whatever is behind a label so it stays readable. */
   const plate = (str, x, y, size, align) => {
-    ctx.font = `${size}px ui-monospace, monospace`;
+    ctx.font = `${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     const w = ctx.measureText(str).width;
     const px = align === "right" ? x - w : align === "center" ? x - w / 2 : x;
-    ctx.fillStyle = "rgba(10,16,22,0.8)";
+    ctx.fillStyle = "rgba(12, 16, 15,0.8)";
     ctx.fillRect(px - 3, y - size - 1, w + 6, size + 6);
   };
 
@@ -298,18 +298,15 @@
   };
 
   const STATE_COLOUR = {
-    [FREE]: "#5fe0c8",
-    [ES]:   "#ffd166",
-    [EI]:   "#8891a8",
-    [ESI]:  "#b07fa8",
+    [FREE]: "#8ed3ce",
+    [ES]:   "#f9d27b",
+    [EI]:   "#8f9290",
+    [ESI]:  "#b67d9d",
   };
 
   // ── Render ─────────────────────────────────────────────────────────────
   function render(p) {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a1016");
-    bg.addColorStop(1, "#0c1222");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
     const { fs, fsv, plotL, plotR, plotT, plotB, narrow } = L;
@@ -320,12 +317,12 @@
     {
       const top = L.boxTop, bot = L.boxBot;
       const bx = plotL, bw = plotR - plotL, bh = bot - top;
-      ctx.strokeStyle = "rgba(255,255,255,0.10)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.10)";
       ctx.lineWidth = 1;
       ctx.strokeRect(bx + 0.5, top + 0.5, bw - 1, bh - 1);
 
       const nDots = Math.min(Math.round(p.S * 0.7), 150);
-      ctx.fillStyle = "rgba(140, 200, 255, 0.45)";
+      ctx.fillStyle = "rgba(142, 200, 252, 0.45)";
       for (let k = 0; k < nDots; k++) {
         // A fixed hash keeps the cloud steady instead of boiling every frame.
         const a = Math.sin(k * 12.9898) * 43758.5453;
@@ -336,7 +333,7 @@
       }
 
       for (const q of products) {
-        ctx.fillStyle = `rgba(229, 143, 255, ${0.75 * q.life})`;
+        ctx.fillStyle = `rgba(227, 158, 197, ${0.75 * q.life})`;
         ctx.beginPath();
         ctx.arc(bx + q.x * bw, top + q.y * bh, 2.6, 0, Math.PI * 2);
         ctx.fill();
@@ -348,11 +345,11 @@
         if (m.flash > 0) {
           // A brief pulse, not a permanent halo — at 20 turnovers a second a
           // slow one would never go out and the state colour would be lost.
-          ctx.fillStyle = `rgba(229,143,255,${0.3 * m.flash})`;
+          ctx.fillStyle = `rgba(227, 158, 197,${0.3 * m.flash})`;
           ctx.beginPath(); ctx.arc(cx, cy, r + 5 * m.flash, 0, Math.PI * 2); ctx.fill();
         }
         ctx.fillStyle = STATE_COLOUR[m.state];
-        ctx.strokeStyle = "rgba(255,255,255,0.45)";
+        ctx.strokeStyle = "rgba(255, 255, 255,0.45)";
         ctx.lineWidth = 1.2;
         // A notch in the side is the active site; it is filled when occupied.
         ctx.beginPath();
@@ -360,11 +357,11 @@
         ctx.closePath();
         ctx.fill(); ctx.stroke();
         if (m.state === ES || m.state === ESI) {
-          ctx.fillStyle = "rgba(140, 200, 255, 0.95)";
+          ctx.fillStyle = "rgba(142, 200, 252, 0.95)";
           ctx.beginPath(); ctx.arc(cx + r - 1, cy, 2.6, 0, Math.PI * 2); ctx.fill();
         }
         if (m.state === EI || m.state === ESI) {
-          ctx.fillStyle = "rgba(255,120,140,0.95)";
+          ctx.fillStyle = "rgba(238, 138, 120,0.95)";
           ctx.beginPath(); ctx.arc(cx - r + 2, cy - r + 4, 3, 0, Math.PI * 2); ctx.fill();
         }
       }
@@ -373,7 +370,7 @@
       // needed in full for the legend.
       const sLbl = `[S] = ${p.S} µM`;
       plate(sLbl, plotR - 8, top + 17, fsv, "right");
-      text(sLbl, plotR - 8, top + 17, "rgba(140,200,255,0.9)", fsv, "right");
+      text(sLbl, plotR - 8, top + 17, "rgba(142, 200, 252,0.9)", fsv, "right");
 
       // Legend: the four enzyme states plus the two loose species, which is the
       // whole model in one row.
@@ -381,13 +378,13 @@
       const legend = [
         [STATE_COLOUR[FREE], "E", 4], [STATE_COLOUR[ES], "ES", 4],
         [STATE_COLOUR[EI], "EI", 4], [STATE_COLOUR[ESI], "ESI", 4],
-        ["rgba(140,200,255,0.75)", "S", 2.6], ["rgba(229,143,255,0.8)", "P", 2.6],
+        ["rgba(142, 200, 252,0.75)", "S", 2.6], ["rgba(227, 158, 197,0.8)", "P", 2.6],
       ];
       for (const [colour, lbl, rad] of legend) {
         if ((lbl === "EI" || lbl === "ESI") && p.type === "none") continue;
         ctx.fillStyle = colour;
         ctx.beginPath(); ctx.arc(lx + 4, bot + 12, rad, 0, Math.PI * 2); ctx.fill();
-        text(lbl, lx + 12, bot + 15.5, "rgba(226,234,248,0.7)", fsv, "left");
+        text(lbl, lx + 12, bot + 15.5, "rgba(231, 235, 233,0.7)", fsv, "left");
         lx += 20 + lbl.length * 7;
       }
     }
@@ -400,32 +397,32 @@
       const X = (S) => plotL + (S / S_MAX) * (plotR - plotL);
       const Y = (v) => plotB - (v / vMax) * (plotB - plotT);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.08)";
       ctx.lineWidth = 1;
       for (let s = 0; s <= S_MAX; s += 50) {
         ctx.beginPath(); ctx.moveTo(X(s), plotT); ctx.lineTo(X(s), plotB); ctx.stroke();
-        text(String(s), X(s), plotB + 14, "rgba(226,234,248,0.45)", fsv, "center");
+        text(String(s), X(s), plotB + 14, "rgba(231, 235, 233,0.45)", fsv, "center");
       }
       for (let k = 0; k <= 4; k++) {
         const v = (vMax * k) / 4;
         ctx.beginPath(); ctx.moveTo(plotL, Y(v)); ctx.lineTo(plotR, Y(v)); ctx.stroke();
-        text(v.toFixed(1), plotL - 6, Y(v) + 3.5, "rgba(226,234,248,0.45)", fsv, "right");
+        text(v.toFixed(1), plotL - 6, Y(v) + 3.5, "rgba(231, 235, 233,0.45)", fsv, "right");
       }
 
       // Vmax and the half-max point that defines Kₘ.
-      ctx.strokeStyle = "rgba(255,225,74,0.35)";
+      ctx.strokeStyle = "rgba(249, 210, 123,0.35)";
       ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(plotL, Y(a.Vmax)); ctx.lineTo(plotR, Y(a.Vmax)); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(X(a.Km), plotB); ctx.lineTo(X(a.Km), Y(a.Vmax / 2)); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(plotL, Y(a.Vmax / 2)); ctx.lineTo(X(a.Km), Y(a.Vmax / 2)); ctx.stroke();
       ctx.setLineDash([]);
-      text("Vₘₐₓ", plotR - 4, Y(a.Vmax) - 5, "rgba(255,225,74,0.8)", fsv, "right");
-      text("Kₘ", X(a.Km), plotB - 4, "rgba(255,225,74,0.8)", fsv, "center");
+      text("Vₘₐₓ", plotR - 4, Y(a.Vmax) - 5, "rgba(249, 210, 123,0.8)", fsv, "right");
+      text("Kₘ", X(a.Km) + 5, plotB - 7, "rgba(249, 210, 123,0.8)", fsv, "left");
 
       clipped(() => {
         // The curve with no inhibitor, for comparison, then the current one.
         if (p.type !== "none" && p.i > 0) {
-          ctx.strokeStyle = "rgba(226,234,248,0.28)";
+          ctx.strokeStyle = "rgba(231, 235, 233,0.28)";
           ctx.lineWidth = 1.2;
           ctx.setLineDash([4, 4]);
           ctx.beginPath();
@@ -437,7 +434,7 @@
           ctx.stroke();
           ctx.setLineDash([]);
         }
-        ctx.strokeStyle = "rgba(123, 224, 208, 0.95)";
+        ctx.strokeStyle = "rgba(149, 218, 213, 0.95)";
         ctx.lineWidth = 2;
         ctx.beginPath();
         for (let px = plotL; px <= plotR; px++) {
@@ -448,44 +445,47 @@
         ctx.stroke();
 
         for (const q of points) {
-          ctx.fillStyle = "rgba(229,143,255,0.95)";
+          ctx.fillStyle = "rgba(227, 158, 197,0.95)";
           ctx.beginPath(); ctx.arc(X(q.S), Y(q.v), 3.4, 0, Math.PI * 2); ctx.fill();
         }
         const live = measuredRate();
         if (Number.isFinite(live)) {
-          ctx.strokeStyle = "rgba(255,255,255,0.9)";
+          ctx.strokeStyle = "rgba(255, 255, 255,0.9)";
           ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.arc(X(p.S), Y(live), 5.2, 0, Math.PI * 2); ctx.stroke();
         }
       });
       text(i18nText("mmRateAxis", "rate v (µM/s)"), plotL - 6, plotT - 10,
-        "rgba(123,224,208,0.75)", fsv, "left");
-      text(i18nText("mmConcAxis", "[S] (µM)"), plotR, plotB + (narrow ? 25 : 27),
-        "rgba(226,234,248,0.5)", fsv, "right");
+        "rgba(149, 218, 213,0.75)", fsv, "left");
+      text(i18nText("mmConcAxis", "[S] (µM)"), plotR, plotB + 31,
+        "rgba(231, 235, 233,0.5)", fsv, "right");
     } else {
       // Double reciprocal: a straight line whose intercepts are the constants.
       const xMax = 1 / 4;
       const yMax = Math.max(1 / mmRate(4, a.Km, a.Vmax), 1 / mmRate(4, p.Km, p.Vmax)) * 1.1;
-      const X = (x) => plotL + ((x + xMax * 0.35) / (xMax * 1.35)) * (plotR - plotL);
+      // Far enough left to hold the intercept, wherever Kₘ has put it: a small
+      // Kₘ sends −1/Kₘ off a fixed axis, and with it the number being read.
+      const left = Math.max(xMax * 0.35, 1.3 / a.Km);
+      const X = (x) => plotL + ((x + left) / (xMax + left)) * (plotR - plotL);
       const Y = (y) => plotB - (y / yMax) * (plotB - plotT);
 
       // A double-reciprocal plot is only readable with a scale on it: without
       // one you cannot tell an intercept from a shrug.
       const dec = yMax < 0.02 ? 4 : yMax < 0.2 ? 3 : yMax < 2 ? 2 : 1;
-      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.08)";
       ctx.lineWidth = 1;
       for (const x of (narrow ? [-0.05, 0, 0.1, 0.2] : [-0.05, 0, 0.05, 0.1, 0.15, 0.2, 0.25])) {
         ctx.beginPath(); ctx.moveTo(X(x), plotT); ctx.lineTo(X(x), plotB); ctx.stroke();
         text(x === 0 ? "0" : x.toFixed(2), X(x), plotB + 14,
-          "rgba(226,234,248,0.45)", fsv, "center");
+          "rgba(231, 235, 233,0.45)", fsv, "center");
       }
       for (let k = 0; k <= 4; k++) {
         const y = (yMax * k) / 4;
         ctx.beginPath(); ctx.moveTo(plotL, Y(y)); ctx.lineTo(plotR, Y(y)); ctx.stroke();
-        text(y.toFixed(dec), plotL - 6, Y(y) + 3.5, "rgba(226,234,248,0.45)", fsv, "right");
+        text(y.toFixed(dec), plotL - 6, Y(y) + 3.5, "rgba(231, 235, 233,0.45)", fsv, "right");
       }
       // The two axes themselves, brighter, since the intercepts live on them.
-      ctx.strokeStyle = "rgba(255,255,255,0.24)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.24)";
       ctx.beginPath(); ctx.moveTo(plotL, Y(0)); ctx.lineTo(plotR, Y(0)); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(X(0), plotT); ctx.lineTo(X(0), plotB); ctx.stroke();
 
@@ -501,18 +501,18 @@
       };
       const fit = fitFromPoints();
       clipped(() => {
-        if (p.type !== "none" && p.i > 0) lbLine(p.Km, p.Vmax, "rgba(226,234,248,0.3)", [4, 4], 1.2);
-        lbLine(a.Km, a.Vmax, "rgba(123,224,208,0.95)", [], 2);
+        if (p.type !== "none" && p.i > 0) lbLine(p.Km, p.Vmax, "rgba(231, 235, 233,0.3)", [4, 4], 1.2);
+        lbLine(a.Km, a.Vmax, "rgba(149, 218, 213,0.95)", [], 2);
 
         for (const q of points) {
           if (q.v <= 1e-9) continue;
-          ctx.fillStyle = "rgba(229,143,255,0.95)";
+          ctx.fillStyle = "rgba(227, 158, 197,0.95)";
           ctx.beginPath(); ctx.arc(X(1 / q.S), Y(1 / q.v), 3.4, 0, Math.PI * 2); ctx.fill();
         }
-        if (fit) lbLine(fit.Km, fit.Vmax, "rgba(255,180,120,0.9)", [6, 4], 1.5);
+        if (fit) lbLine(fit.Km, fit.Vmax, "rgba(246, 185, 118,0.9)", [6, 4], 1.5);
 
         // Ring the two intercepts so the labels have something to point at.
-        ctx.strokeStyle = "rgba(255,225,74,0.85)";
+        ctx.strokeStyle = "rgba(249, 210, 123,0.85)";
         ctx.lineWidth = 1.4;
         ctx.beginPath(); ctx.arc(X(0), Y(1 / a.Vmax), 3.6, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath(); ctx.arc(X(-1 / a.Km), Y(0), 3.6, 0, Math.PI * 2); ctx.stroke();
@@ -522,18 +522,18 @@
       // precision rather than the coarser one the gridlines are labelled with.
       const yLbl = `1/Vₘₐₓ = ${(1 / a.Vmax).toPrecision(3)}`;
       plate(yLbl, X(0) + 8, Y(1 / a.Vmax) - 7, fsv, "left");
-      text(yLbl, X(0) + 8, Y(1 / a.Vmax) - 7, "rgba(255,225,74,0.9)", fsv, "left");
+      text(yLbl, X(0) + 8, Y(1 / a.Vmax) - 7, "rgba(249, 210, 123,0.9)", fsv, "left");
       plate("−1/Kₘ", X(-1 / a.Km), plotB - 14, fsv, "center");
-      text("−1/Kₘ", X(-1 / a.Km), plotB - 14, "rgba(255,225,74,0.9)", fsv, "center");
+      text("−1/Kₘ", X(-1 / a.Km), plotB - 14, "rgba(249, 210, 123,0.9)", fsv, "center");
 
-      text(i18nText("mmLbY", "1/v"), plotL - 6, plotT - 10, "rgba(123,224,208,0.75)", fsv, "left");
-      text(i18nText("mmLbX", "1/[S]"), plotR, plotB + (narrow ? 25 : 27),
-        "rgba(226,234,248,0.5)", fsv, "right");
+      text(i18nText("mmLbY", "1/v"), plotL - 6, plotT - 10, "rgba(149, 218, 213,0.75)", fsv, "left");
+      text(i18nText("mmLbX", "1/[S]"), plotR, plotB + 31,
+        "rgba(231, 235, 233,0.5)", fsv, "right");
     }
 
     if (sweep) {
       text(`${i18nText("mmSweeping", "running the series")} ${sweep.index + 1}/${sweep.list.length}`,
-        plotR, plotT - 10, "rgba(255,225,74,0.9)", fsv, "right");
+        plotR, plotT - 10, "rgba(249, 210, 123,0.9)", fsv, "right");
     }
   }
 
@@ -670,16 +670,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 260);
-    H = W < 560 ? 480 : 560;
+    W = stage.clientWidth || 640;
+    H = W < 560 ? 500 : 576;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     computeLayout();
   }

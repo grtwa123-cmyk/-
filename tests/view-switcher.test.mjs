@@ -13,6 +13,13 @@ const CATS = EXPERIMENTS.reduce((a, e) => ((a[e.cat] = (a[e.cat] || 0) + 1), a),
 
 const B = url('index.html');
 
+/** The wall, up and still: its canvas is there and the loader has gone. */
+const wallUp = (p) => p.waitForFunction(
+  () => document.getElementById('loader').classList.contains('gone')
+    && document.querySelector('#scene canvas'), null, { timeout: 30000 });
+/** The arrival, or a turn, has finished and the frame loop has gone to sleep. */
+const settle = (p) => p.waitForFunction(() => window.__wall.still(), null, { timeout: 30000 });
+
 // ── 1. Default is still the wall, and it still boots ──────────────────
 {
   const p = await browser.newPage({ viewport:{width:1280,height:860} });
@@ -20,19 +27,100 @@ const B = url('index.html');
   p.on('console',m=>{ if(m.type()==='error') errs.push('C:'+m.text()); });
   await installCdnCache(p);
   await p.goto(B, { waitUntil:'domcontentloaded' });
-  await p.waitForFunction(() => document.getElementById('loader')?.classList.contains('gone'),
-    { timeout: 20000 }).catch(()=>{});
+  await wallUp(p).catch(()=>{});
   const st = await p.evaluate(()=>({
-    num: document.getElementById('ldNum')?.textContent.trim(),
     gone: document.getElementById('loader')?.classList.contains('gone'),
     canvas: !!document.querySelector('#scene canvas'),
     tableHidden: document.getElementById('tableView').hidden,
     active: document.querySelector('#uiSwitch .ui-btn.active')?.dataset.ui }));
-  chk('default view is the wall and it still boots to 100%',
-      st.gone && /100/.test(st.num||'') && st.canvas && st.tableHidden && st.active==='wall',
+  chk('the default view is the wall, and it boots',
+      st.gone && st.canvas && st.tableHidden && st.active==='wall',
       JSON.stringify(st));
   chk('wall boots with no errors', errs.length===0, errs.slice(0,2).join(' | '));
   await p.close();
+}
+
+// ── 1b. A card is a link: which presses open it, and which do not ─────
+{
+  const ctx = await browser.newContext({ viewport:{width:1280,height:860} });
+  const p = await ctx.newPage();
+  await installCdnCache(p);
+  await p.goto(B, { waitUntil:'domcontentloaded' });
+  await wallUp(p); await settle(p);
+  const box = await p.locator('#scene canvas').boundingBox();
+  // The upper card of the middle column. The last press below is the proof
+  // that there is one here; until then every check could pass on bare wall.
+  const x = box.x + box.width / 2, y = box.y + box.height * 0.3;
+  const home = p.url();
+
+  // A right click used to open the context menu and the experiment both.
+  await p.mouse.click(x, y, { button: 'right' });
+  await p.waitForTimeout(900);
+  chk('a right click on a card opens nothing', p.url() === home, p.url());
+
+  await p.mouse.move(x, y); await p.mouse.down();
+  // Two moves and no more. A press this quick is a tap by the clock, so the
+  // distance it covered is all that can tell it from one.
+  await p.mouse.move(x - 160, y); await p.mouse.move(x, y);
+  await p.mouse.up();
+  await p.waitForTimeout(900);
+  chk('nor does a drag that ends where it started', p.url() === home, p.url());
+
+  await settle(p);
+  await p.keyboard.down('Control');
+  const [tab] = await Promise.all([
+    ctx.waitForEvent('page', { timeout: 15000 }).catch(() => null),
+    p.mouse.click(x, y),
+  ]);
+  await p.keyboard.up('Control');
+  const opened = tab ? (await tab.waitForLoadState('domcontentloaded'), tab.url()) : 'no tab';
+  chk('a click with Ctrl held opens it in a new tab and leaves the wall alone',
+      /experiments\/\w+\.html$/.test(opened) && p.url() === home, `${opened}, wall at ${p.url()}`);
+  if (tab) await tab.close();
+
+  await p.bringToFront();
+  await p.mouse.click(x, y);
+  await p.waitForURL(/experiments\//, { timeout: 15000 }).catch(() => {});
+  chk('and a plain click opens it here', p.url() === opened, `${p.url()} vs ${opened}`);
+  await ctx.close();
+}
+
+// ── 1c. The wall from the keyboard ────────────────────────────────────
+/*
+ * The wall is a picture; what a keyboard and a screen reader use is the list
+ * of links after the header. Moving through the list turns the wall to the
+ * card the focus is on, so the two have to agree: press where that card
+ * should now be, and the page that opens has to be the one that had focus.
+ */
+{
+  const ctx = await browser.newContext({ viewport:{width:1280,height:860} });
+  const p = await ctx.newPage();
+  await installCdnCache(p);
+  await p.goto(B, { waitUntil:'domcontentloaded' });
+  await wallUp(p); await settle(p);
+  const links = await p.$$eval('#wallLinks a', (as) => as.length);
+  const names = [];
+  let href = '', row = 0;
+  for (const i of [0, 11, 30]) {
+    row = i % 2;
+    const f = await p.evaluate((n) => {
+      const a = document.querySelectorAll('#wallLinks a')[n];
+      a.focus();
+      return { t: a.textContent.trim(), hint: document.getElementById('hint').textContent.trim(),
+               href: a.getAttribute('href') };
+    }, i);
+    href = f.href;
+    names.push(f.hint === f.t ? '' : `${f.t} → ${f.hint}`);
+  }
+  chk(`the wall names the card the keyboard is on — ${links} links`,
+      links === TOTAL && names.every((n) => !n), names.filter(Boolean).join(' | '));
+  await settle(p);
+  const box = await p.locator('#scene canvas').boundingBox();
+  await p.mouse.click(box.x + box.width / 2, box.y + box.height * (row ? 0.7 : 0.3));
+  await p.waitForURL(/experiments\//, { timeout: 15000 }).catch(() => {});
+  chk('and has turned to it: the card in the middle is the one that had focus',
+      p.url().endsWith(href), `${p.url()} vs ${href}`);
+  await ctx.close();
 }
 
 // ── 2. Switching to the table, and it sticks across a reload ──────────
@@ -42,9 +130,9 @@ const B = url('index.html');
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await installCdnCache(p);
   await p.goto(B, { waitUntil:'domcontentloaded' });
-  await p.waitForTimeout(3000);
+  await wallUp(p);
   await p.click('#uiSwitch [data-ui="table"]');
-  await p.waitForTimeout(600);
+  await p.waitForSelector('.tv-table tbody tr');
   const st = await p.evaluate(()=>({
     tableShown: !document.getElementById('tableView').hidden,
     sceneHidden: document.getElementById('scene').hidden,
@@ -54,6 +142,8 @@ const B = url('index.html');
     saved: localStorage.getItem('ui-mode') }));
   chk('switching shows the table and hides the scene',
       st.tableShown && st.sceneHidden && st.bodyClass.includes('ui-table'), JSON.stringify(st.bodyClass));
+  chk('and a reader who pressed the button is not told that the wall failed',
+      await p.locator('#uiFallbackNote').isHidden());
   chk('table lists every experiment', st.rows === TOTAL, `${st.rows} rows`);
   chk('every row links to a real experiment page',
       st.links.length===TOTAL && st.links.every(h=>/^experiments\/.+\.html$/.test(h)), st.links.slice(0,2).join(','));
@@ -109,15 +199,40 @@ const B = url('index.html');
   await p.route('**/cdnjs.cloudflare.com/**', r => r.abort());
   await p.route('**/cdn.jsdelivr.net/**', r => r.abort());
   await p.goto(B, { waitUntil:'domcontentloaded' });
-  await p.waitForTimeout(11000);
+  await p.waitForFunction(() => !document.getElementById('tableView').hidden, null,
+                          { timeout: 20000 }).catch(() => {});
   const st = await p.evaluate(()=>({
     tableShown: !document.getElementById('tableView').hidden,
     rows: document.querySelectorAll('.tv-table tbody tr').length,
     note: !document.getElementById('uiFallbackNote').hidden,
-    stuck: /Building the wall/.test(document.body.innerText) }));
-  chk('CDN blocked: lands on the full table, not a dead spinner',
-      st.tableShown && st.rows===TOTAL && !st.stuck, JSON.stringify(st));
+    stuck: !document.getElementById('loader').classList.contains('gone') }));
+  chk('CDN blocked: lands on the full table and says why, not on a dead spinner',
+      st.tableShown && st.rows===TOTAL && st.note && !st.stuck, JSON.stringify(st));
 
+  await p.close();
+}
+
+// ── 4a. The page's own script never arrives ───────────────────────────────
+/*
+ * Everything above needs boot.js. Without it the button for the table is a
+ * button nobody is listening to, so the timer finds the table still hidden
+ * and uncovers the list of links the page was served with.
+ */
+{
+  const p = await browser.newPage({ viewport:{width:1280,height:900} });
+  await p.route('**/assets/index/boot.js', r => r.abort());
+  await p.goto(B, { waitUntil:'domcontentloaded' });
+  await p.waitForFunction(() => document.body.classList.contains('plain'), null,
+                          { timeout: 20000 }).catch(() => {});
+  const seen = await p.evaluate(() => {
+    // Found under the point where it is drawn: a clipped link has a size too.
+    const seen = (a) => { a.scrollIntoView({ block: 'center' }); const b = a.getClientRects()[0];
+      return b && document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === a; };
+    return { shown: [...document.querySelectorAll('#wallLinks a')].filter(seen).length,
+             loading: document.getElementById('loader').getClientRects().length > 0 };
+  });
+  chk('without the page\'s own script it falls back to the plain list of every experiment',
+      seen.shown === TOTAL && !seen.loading, JSON.stringify(seen));
   await p.close();
 }
 
@@ -146,14 +261,19 @@ const B = url('index.html');
   await p.route('**/cdnjs.cloudflare.com/**', hang);
   await p.route('**/cdn.jsdelivr.net/**', hang);
   await p.goto(B, { waitUntil: 'domcontentloaded' });
-  await p.waitForTimeout(11000);
+  await p.waitForFunction(() => !document.getElementById('tableView').hidden, null,
+                          { timeout: 20000 }).catch(() => {});
   const stalled = await p.evaluate(() => ({
     table: !document.getElementById('tableView').hidden,
+    told: !document.getElementById('uiFallbackNote').hidden,
     saved: (() => { try { return localStorage.getItem('ui-mode'); } catch (e) { return 'unreadable'; } })(),
   }));
   chk('a CDN that hangs still lands on the table, and is not remembered as a choice',
       stalled.table && stalled.saved === null,
       `table=${stalled.table}, ui-mode=${JSON.stringify(stalled.saved)}`);
+  // The recovery runs through the button's own handler, which hid the note on
+  // every press: the wall turned into a table and nothing said why.
+  chk('and says that the wall could not load', stalled.told);
   const blocked = stalled.table;
 
   // The network is fine again. Same profile, same storage, just a reload.

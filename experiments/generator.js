@@ -172,13 +172,23 @@
   }
 
   // ── Layout (logical px) ────────────────────────────────────────────────
-  let wheel, magnet, bulb, coilR;
+  /*
+   * The machine is one long row — tap, wheel, shaft, coil, lamp — and it needs
+   * about 560 pixels to be laid out in. Anything narrower gets the same row
+   * drawn smaller, with the traces under it still at their own size. It used
+   * to be held at 520 pixels instead, and a phone cut off the lamp.
+   */
+  const MACHINE_W = 560, MACHINE_H = 372;
+  let wheel, magnet, bulb, coilR, k = 1;
   function computeLayout() {
+    const w = Math.max(W, MACHINE_W);
+    k = W / w;
     const cyc = 208;
     wheel  = { x: 118, y: cyc, r: 62 };
-    magnet = { x: W * 0.52, y: cyc, len: 96, w: 34 };
+    magnet = { x: w * 0.52, y: cyc, len: 96, w: 34 };
     coilR  = { rx: 30, ry: 62 };
-    bulb   = { x: W - 78, y: cyc };
+    bulb   = { x: w - 78, y: cyc };
+    return k < 1 ? Math.round(MACHINE_H * k) + 142 : 500;
   }
 
   // ── Step ───────────────────────────────────────────────────────────────
@@ -205,20 +215,17 @@
 
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawBackground() {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a1024");
-    bg.addColorStop(1, "#0d1436");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
   }
 
   function drawFaucet(p) {
     const fx = wheel.x + 30, fy = wheel.y - wheel.r - 74;
-    ctx.fillStyle = "#8d97b6";
+    ctx.fillStyle = "#959997";
     ctx.fillRect(fx - 34, fy - 8, 30, 12);
     ctx.fillRect(fx - 8, fy - 8, 10, 22);
     if (p.flow > 0.01) {
-      ctx.strokeStyle = "rgba(140, 200, 255, 0.4)";
+      ctx.strokeStyle = "rgba(142, 200, 252, 0.4)";
       ctx.lineWidth = 2 + p.flow * 6;
       ctx.beginPath();
       ctx.moveTo(fx - 3, fy + 14);
@@ -235,29 +242,29 @@
 
   function drawWheel() {
     const { x, y, r } = wheel;
-    ctx.strokeStyle = "rgba(150, 200, 255, 0.55)";
+    ctx.strokeStyle = "rgba(144, 202, 253, 0.55)";
     ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
     const nP = 8;
     for (let i = 0; i < nP; i++) {
       const a = theta + (i / nP) * Math.PI * 2;
       const ox = Math.cos(a), oy = Math.sin(a);
-      ctx.strokeStyle = "rgba(150, 200, 255, 0.4)";
+      ctx.strokeStyle = "rgba(144, 202, 253, 0.4)";
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(x, y);
       ctx.lineTo(x + ox * r, y + oy * r);
       ctx.stroke();
-      ctx.fillStyle = "rgba(110, 168, 255, 0.28)";
+      ctx.fillStyle = "rgba(116, 174, 224, 0.28)";
       ctx.save();
       ctx.translate(x + ox * (r - 8), y + oy * (r - 8));
       ctx.rotate(a);
       ctx.fillRect(-3, -10, 10, 20);
       ctx.restore();
     }
-    ctx.fillStyle = "#2a3352";
+    ctx.fillStyle = "#313635";
     ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "rgba(180, 190, 210, 0.6)";
+    ctx.strokeStyle = "rgba(187, 191, 189, 0.6)";
     ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(magnet.x, y); ctx.stroke();
   }
@@ -302,7 +309,7 @@
         const ux = f.bx / len, uy = f.by / len;
         const a = bore ? Math.min(0.16 + f.mag * 0.5, 0.75)
                        : Math.min(0.05 + f.mag * 3200 * p.B, 0.5);
-        ctx.strokeStyle = bore ? `rgba(255, 214, 140, ${a})` : `rgba(150, 190, 255, ${a})`;
+        ctx.strokeStyle = bore ? `rgba(246, 211, 135, ${a})` : `rgba(137, 195, 247, ${a})`;
         ctx.lineWidth = bore ? 1.8 : 1.4;
         ctx.beginPath();
         ctx.moveTo(px - ux * 9, py - uy * 9);
@@ -323,7 +330,7 @@
     // The drawn loop half-height tracks the area slider, because that is what
     // decides how far out into the fading field the turn reaches.
     const ry = coilR.ry * Math.sqrt(p.A / 1.0);
-    ctx.strokeStyle = "rgba(210, 170, 120, 0.85)";
+    ctx.strokeStyle = "rgba(212, 169, 122, 0.85)";
     ctx.lineWidth = 2.4;
     const spread = Math.min(coilR.rx * 0.6, (magnet.len * 0.7) / Math.max(p.N, 1));
     for (let i = 0; i < p.N; i++) {
@@ -332,7 +339,7 @@
       ctx.ellipse(x + ox, y, coilR.rx, ry, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
-    ctx.strokeStyle = "rgba(200, 210, 230, 0.7)";
+    ctx.strokeStyle = "rgba(207, 211, 209, 0.7)";
     ctx.lineWidth = 2;
     const rightX = x + ((p.N - 1) / 2) * (spread * 1.6) + coilR.rx;
     ctx.beginPath();
@@ -348,17 +355,17 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(theta);
-    const nColor = pole > 0 ? "#ff6b8a" : "#6ea8ff";
-    const sColor = pole > 0 ? "#6ea8ff" : "#ff6b8a";
+    const nColor = pole > 0 ? "#e88573" : "#74aee0";
+    const sColor = pole > 0 ? "#74aee0" : "#e88573";
     ctx.fillStyle = sColor;
     ctx.fillRect(-len / 2, -w / 2, len / 2, w);
     ctx.fillStyle = nColor;
     ctx.fillRect(0, -w / 2, len / 2, w);
-    ctx.strokeStyle = "rgba(0,0,0,0.35)";
+    ctx.strokeStyle = "rgba(0, 0, 0,0.35)";
     ctx.lineWidth = 1;
     ctx.strokeRect(-len / 2, -w / 2, len, w);
-    ctx.fillStyle = "rgba(255,255,255,0.95)";
-    ctx.font = `700 ${Math.round(w * 0.7)}px ui-monospace, monospace`;
+    ctx.fillStyle = "rgba(255, 255, 255,0.95)";
+    ctx.font = `700 ${Math.round(w * 0.7)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(pole > 0 ? "N" : "S", len / 4, 0);
@@ -372,13 +379,13 @@
     const { x, y } = bulb;
     if (bright > 0.01) {
       const gl = ctx.createRadialGradient(x, y - 6, 0, x, y - 6, 60);
-      gl.addColorStop(0, `rgba(255, 244, 190, ${0.75 * bright})`);
-      gl.addColorStop(1, "rgba(255, 244, 190, 0)");
+      gl.addColorStop(0, `rgba(255, 242, 213, ${0.75 * bright})`);
+      gl.addColorStop(1, "rgba(255, 242, 213, 0)");
       ctx.fillStyle = gl;
       ctx.beginPath(); ctx.arc(x, y - 6, 60, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.strokeStyle = "rgba(255,255,255,0.55)";
-    ctx.fillStyle = `rgba(255, 240, 170, ${0.12 + 0.6 * bright})`;
+    ctx.strokeStyle = "rgba(255, 255, 255,0.55)";
+    ctx.fillStyle = `rgba(255, 237, 199, ${0.12 + 0.6 * bright})`;
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(x, y - 6, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = `rgba(255, ${Math.round(180 + 70 * bright)}, 90, ${0.5 + 0.5 * bright})`;
@@ -387,21 +394,21 @@
     ctx.moveTo(x - 7, y + 2);
     for (let i = 0; i <= 6; i++) ctx.lineTo(x - 7 + i * 2.3, y - 6 + (i % 2 ? -5 : 5));
     ctx.stroke();
-    ctx.fillStyle = "#8d97b6";
+    ctx.fillStyle = "#959997";
     ctx.fillRect(x - 8, y + 12, 16, 10);
   }
 
   function drawVoltmeter(p) {
     const { x, y } = bulb;
     const R = 34;
-    ctx.fillStyle = "rgba(20, 26, 44, 0.9)";
-    ctx.strokeStyle = "rgba(255,255,255,0.4)";
+    ctx.fillStyle = "rgba(24, 28, 27, 0.9)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.4)";
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(x, y, R + 6, Math.PI, 0); ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(x - R - 6, y); ctx.lineTo(x + R + 6, y);
     ctx.stroke();
-    ctx.strokeStyle = "rgba(200,210,230,0.5)";
+    ctx.strokeStyle = "rgba(207, 211, 209,0.5)";
     for (let k = -2; k <= 2; k++) {
       const a = (k / 2) * (Math.PI / 3);
       ctx.beginPath();
@@ -413,18 +420,18 @@
     const ref = Math.max(measuredPeak() ?? 0, 0.15);
     const frac = Math.max(-1, Math.min(1, emf(p) / ref));
     const a = frac * (Math.PI / 3);
-    ctx.strokeStyle = "#ff9f6b";
+    ctx.strokeStyle = "#f8a37a";
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + Math.sin(a) * (R - 2), y - Math.cos(a) * (R - 2));
     ctx.stroke();
-    ctx.fillStyle = "rgba(236,240,251,0.7)";
-    ctx.font = "600 10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239,0.7)";
+    ctx.font = "600 11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("V", x, y + 16);
-    ctx.fillStyle = "rgba(255,138,163,0.8)"; ctx.textAlign = "right"; ctx.fillText("−", x - R, y - 4);
-    ctx.fillStyle = "rgba(110,168,255,0.8)"; ctx.textAlign = "left"; ctx.fillText("+", x + R, y - 4);
+    ctx.fillStyle = "rgba(246, 146, 128,0.8)"; ctx.textAlign = "right"; ctx.fillText("−", x - R, y - 4);
+    ctx.fillStyle = "rgba(116, 174, 224,0.8)"; ctx.textAlign = "left"; ctx.fillText("+", x + R, y - 4);
   }
 
   /*
@@ -434,12 +441,13 @@
    * fastest, and vanishes where the flux is at a standstill.
    */
   function drawTrace(p) {
-    const gbox = { x0: 24, y0: H - 96, x1: W - 24, y1: H - 20 };
+    const side = k < 1 ? 14 : 24;
+    const gbox = { x0: side, y0: H - 98, x1: W - side, y1: H - 18 };
     const midY = (gbox.y0 + gbox.y1) / 2;
-    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.08)";
     ctx.lineWidth = 1;
     ctx.strokeRect(gbox.x0, gbox.y0, gbox.x1 - gbox.x0, gbox.y1 - gbox.y0);
-    ctx.strokeStyle = "rgba(255,255,255,0.15)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.15)";
     ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(gbox.x0, midY); ctx.lineTo(gbox.x1, midY); ctx.stroke();
     ctx.setLineDash([]);
@@ -463,25 +471,31 @@
       phiRef = Math.max(phiRef, Math.abs(s.phi));
       eRef = Math.max(eRef, Math.abs(s.e));
     }
-    curve((s) => s.phi, phiRef || 1, "rgba(122, 217, 238, 0.75)", 1.6);
-    curve((s) => s.e, eRef || 1, "rgba(255, 159, 107, 0.95)", 1.8);
+    curve((s) => s.phi, phiRef || 1, "rgba(146, 216, 211, 0.75)", 1.6);
+    curve((s) => s.e, eRef || 1, "rgba(248, 163, 122, 0.95)", 1.8);
 
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(122, 217, 238, 0.9)";
-    ctx.fillText(i18nText("genTraceFlux", "flux Φ"), gbox.x0 + 6, gbox.y0 + 12);
-    ctx.fillStyle = "rgba(255, 159, 107, 0.95)";
-    ctx.fillText(i18nText("genTraceEmf", "EMF = −dΦ/dt"), gbox.x0 + 58, gbox.y0 + 12);
+    // Above the box, not in it: the curves fill the box from edge to edge.
+    const flux = i18nText("genTraceFlux", "flux Φ");
+    ctx.fillStyle = "#92d8d3";
+    ctx.fillText(flux, gbox.x0, gbox.y0 - 8);
+    const w = ctx.measureText(flux).width;
+    ctx.fillStyle = "#f8a37a";
+    ctx.fillText(i18nText("genTraceEmf", "EMF = −dΦ/dt"), gbox.x0 + w + 16, gbox.y0 - 8);
   }
 
   function render(p) {
     drawBackground();
+    ctx.save();
+    ctx.scale(k, k);
     drawField(p);
     drawFaucet(p);
     drawWheel();
     drawCoil(p);
     drawMagnet();
     if (meter === "bulb") drawBulb(p); else drawVoltmeter(p);
+    ctx.restore();
     drawTrace(p);
   }
 
@@ -489,7 +503,7 @@
   function updateReadouts(p) {
     const e = emf(p);
     out.emf.textContent = e.toFixed(2);
-    out.emf.style.color = Math.abs(e) < 0.005 ? "" : (e > 0 ? "#ff9f6b" : "#6ea8ff");
+    out.emf.dataset.tone = Math.abs(e) < 0.005 ? "" : (e > 0 ? "warm" : "cool");
     const fromTrace = faradayFromTrace();
     out.faraday.textContent = fromTrace === null ? "—" : fromTrace.toFixed(2);
     out.rpm.textContent = String(Math.round((omega * 60) / (2 * Math.PI)));
@@ -577,18 +591,13 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 520);
-    H = 500;
+    W = stage.clientWidth || 640;
+    H = computeLayout();
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    computeLayout();
   }
   window.addEventListener("resize", resizeCanvas);
 

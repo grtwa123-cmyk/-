@@ -22,7 +22,7 @@ import { pathToFileURL } from "node:url";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SITE = "https://grtwa123-cmyk.github.io/-";
 
-const { EXPERIMENTS } = await import(
+const { EXPERIMENTS, PLATE } = await import(
   pathToFileURL(path.join(ROOT, "assets/index/experiments.js")).href
 );
 
@@ -64,11 +64,12 @@ console.log("robots.txt");
 // file on disk disagrees with the catalogue.
 const COUNTED = [
   ["index.html",
-   /(<meta (?:name|property)="(?:[a-z:]*)description" content=")\d+( hands-on)/g, 3],
+   /(<meta (?:name|property)="(?:[a-z:]*)description" content=")\d+( physics, chemistry and biology)/g, 3],
   ["package.json",
    /("description": "Browser-based science sandbox: )\d+( hands-on)/g, 1],
   ["README.md", /(\*\*)\d+( hands-on physics)/g, 1],
   ["README.md", /(anchor links to all )\d+( experiments)/g, 1],
+  ["README.md", /(badge\/experiments-)\d+(-)/g, 1],
 ];
 
 {
@@ -116,6 +117,18 @@ const COUNTED = [
     text = text.replace(re, `$1${n}$2`);
     shown.push(`${cat} ${n}`);
   }
+  // And the table of badges, whose five counts still added up to thirty-six
+  // when there were forty-three pages.
+  const METHOD = { measured: "Measured", integrated: "Integrated", model: "Real data",
+    solved: "Solved", illustrated: "Illustration" };
+  for (const [method, label] of Object.entries(METHOD)) {
+    const re = new RegExp(`(^\\| \\*\\*${label}\\*\\* \\|.*\\| )\\d+( \\|$)`, "m");
+    if (!re.test(text)) {
+      console.error(`${file}: no "| **${label}** | … | n |" row to count into`);
+      process.exit(1);
+    }
+    text = text.replace(re, `$1${EXPERIMENTS.filter((e) => e.method === method).length}$2`);
+  }
   if (text !== fs.readFileSync(abs, "utf8")) fs.writeFileSync(abs, text);
   console.log(`per category: ${shown.join(", ")}`);
 }
@@ -129,51 +142,49 @@ if (!chromiumPath || !fs.existsSync(chromiumPath)) {
 
 const motifSrc = fs.readFileSync(path.join(ROOT, "assets/index/motifs.js"), "utf8");
 
-// A dozen glyphs across the card, from the real catalogue.
-const picks = ["projectile", "orbit", "dna", "wave", "molecule", "crystal",
-  "blackhole", "spectra", "enzyme", "resonance", "lens", "diffraction"];
+/*
+ * The card is a corner of the wall: plates in the three subjects' colours,
+ * running off the edge on the right, and the name beside them. Dealt out from
+ * the catalogue, so it cannot show an experiment that is not there or a colour
+ * the site does not use.
+ */
+const seen = {}, total = {};
+for (const e of EXPERIMENTS) total[e.cat] = (total[e.cat] || 0) + 1;
+const shelf = EXPERIMENTS
+  .map((e) => ({ e, at: ((seen[e.cat] = (seen[e.cat] || 0) + 1) - 0.5) / total[e.cat] }))
+  .sort((a, b) => a.at - b.at)
+  .slice(0, 20)
+  .map(({ e }) => ({ motif: e.motif, plate: PLATE[e.cat] }));
 
 const html = `<!doctype html><meta charset="utf-8">
 <style>
-  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
-  body{background:#0b0f1e;font-family:ui-sans-serif,system-ui,sans-serif;color:#e6ecff}
-  #bg{position:absolute;inset:0}
-  .wrap{position:absolute;inset:0;display:flex;flex-direction:column;
-        justify-content:center;padding:0 78px;box-sizing:border-box}
-  h1{font-size:92px;margin:0;letter-spacing:-2px;font-weight:700}
-  p{font-size:34px;margin:18px 0 0;color:#97a0bf;max-width:660px;line-height:1.35}
-  .tags{margin-top:38px;display:flex;gap:14px}
-  .tag{font-size:23px;padding:9px 20px;border-radius:999px;
-       border:1px solid rgba(110,168,255,.35);background:rgba(110,168,255,.13);color:#bcd4ff}
+  @font-face { font-family: Pretendard; font-weight: 45 920;
+    src: url("assets/fonts/PretendardVariable.latin.woff2") format("woff2-variations"); }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { background: #f4f5f3; color: #1b211f; font-family: Pretendard, system-ui, sans-serif; }
+  canvas { position: absolute; inset: 0; }
+  .text { position: absolute; left: 72px; top: 0; height: 630px; width: 480px;
+          display: flex; flex-direction: column; justify-content: center; }
+  h1 { margin: 0; font-size: 84px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; }
+  p { margin: 26px 0 0; font-size: 33px; line-height: 1.42; letter-spacing: -0.01em; color: #56615c; }
 </style>
 <canvas id="bg" width="1200" height="630"></canvas>
-<div class="wrap">
+<div class="text">
   <h1>Science Lab</h1>
-  <p>${EXPERIMENTS.length} hands-on physics, chemistry and biology simulations. Real 3D models,
-     procedural sound, no build step.</p>
-  <div class="tags"><span class="tag">Physics</span><span class="tag">Chemistry</span>
-    <span class="tag">Biology</span><span class="tag">EN · KO · ZH</span></div>
+  <p>${EXPERIMENTS.length} physics, chemistry and biology experiments that run in your browser</p>
 </div>
 <script type="module">
 ${motifSrc.replace(/^export\s+/gm, "")}
-const ctx = document.getElementById('bg').getContext('2d');
-const g = ctx.createLinearGradient(0, 0, 1200, 630);
-g.addColorStop(0, '#0b0f1e'); g.addColorStop(0.55, '#111a33'); g.addColorStop(1, '#1b1030');
-ctx.fillStyle = g; ctx.fillRect(0, 0, 1200, 630);
-// A soft glow behind the glyph column so it reads against the gradient.
-const glow = ctx.createRadialGradient(1010, 315, 20, 1010, 315, 340);
-glow.addColorStop(0, 'rgba(110,168,255,0.16)');
-glow.addColorStop(1, 'rgba(110,168,255,0)');
-ctx.fillStyle = glow; ctx.fillRect(700, 0, 500, 630);
-
-const picks = ${JSON.stringify(picks)};
-ctx.globalAlpha = 0.85;
-picks.forEach((key, i) => {
-  const col = i % 3, row = (i / 3) | 0;
-  drawMotif(ctx, key, 872 + col * 112, 132 + row * 122, 36);
+const ctx = document.getElementById("bg").getContext("2d");
+const shelf = ${JSON.stringify(shelf)};
+const W = 168, H = 132, GAP = 14;
+shelf.forEach(({ motif, plate }, i) => {
+  const x = 604 + Math.floor(i / 5) * (W + GAP), y = -43 + (i % 5) * (H + GAP);
+  ctx.fillStyle = plate;
+  ctx.beginPath(); ctx.roundRect(x, y, W, H, 5); ctx.fill();
+  drawMotif(ctx, motif, x + W / 2, y + H / 2, W / 3.8);
 });
-ctx.globalAlpha = 1;
-window.__drawn = true;
+document.fonts.load("700 84px Pretendard").then(() => { window.__drawn = true; });
 </script>`;
 
 const tmp = path.join(ROOT, "og-card.tmp.html");
@@ -188,10 +199,10 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.goto(pathToFileURL(tmp).href, { waitUntil: "networkidle" });
   await page.waitForFunction(() => window.__drawn === true, { timeout: 15000 });
-  // JPEG, not PNG: the card is a smooth gradient, which PNG stores badly —
-  // 469 KB against 40-odd for a quality the crawlers downscale anyway.
+  // JPEG because the address is already in every page's meta tags, and in
+  // whatever has cached them.
   await page.screenshot({ path: path.join(ROOT, "assets/og-cover.jpg"),
-                          type: "jpeg", quality: 88 });
+                          type: "jpeg", quality: 92 });
   await browser.close();
   const size = fs.statSync(path.join(ROOT, "assets/og-cover.jpg")).size;
   console.log(`assets/og-cover.jpg — 1200×630, ${(size / 1024).toFixed(0)} KB`);

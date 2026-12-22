@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Every enzyme molecule is simulated as its own state machine — free, bound, catalysing, inhibited. Count the turnovers and the Michaelis-Menten curve appears on its own, with each inhibitor moving exactly the constant it should." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Enzyme Kinetics · Biology" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;path d='M8 48C8 24 22 16 32 16s24 4 24 4' fill='none' stroke='%237be0d0' stroke-width='4' stroke-linecap='round'/&gt;&lt;circle cx='20' cy='34' r='4' fill='%23e58fff'/&gt;&lt;circle cx='40' cy='19' r='4' fill='%23e58fff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%233a6847'/&gt;&lt;path d='M8 48C8 24 22 16 32 16s24 4 24 4' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/&gt;&lt;circle cx='20' cy='34' r='4' fill='%23ffffff'/&gt;&lt;circle cx='40' cy='19' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="mmPageTitle">Enzyme Kinetics · Biology</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="biology">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab active" aria-current="true" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../biology.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount27">Biology · Enzyme kinetics</span><span class="version-tag">v1.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
-      <h1 data-i18n="mmTitle">Enzyme Kinetics &mdash; Michaelis&ndash;Menten</h1>
-      <p data-i18n="mmIntro">Nothing here knows the Michaelis&ndash;Menten equation. Each enzyme molecule is its own little state machine &mdash; free, holding a substrate, releasing a product, blocked by an inhibitor &mdash; and it changes state at random with the rate constants of the mechanism. Count the products and divide by the time, and the hyperbola draws itself. Add an inhibitor and watch which of the two constants moves.</p>
+      <h1 data-i18n="mmTitle">Enzyme Kinetics — Michaelis–Menten</h1>
+      <p data-i18n="mmIntro">Nothing here knows the Michaelis–Menten equation. Each enzyme molecule is its own little state machine — free, holding a substrate, releasing a product, blocked by an inhibitor — and it changes state at random with the rate constants of the mechanism. Count the products and divide by the time, and the hyperbola draws itself. Add an inhibitor and watch which of the two constants moves.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v1.1.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -59,13 +70,13 @@
         </div>
 
         <div class="control">
-          <label for="km" data-i18n="mmKmLabel">Michaelis constant K&#8344;</label>
+          <label for="km" data-i18n="mmKmLabel">Michaelis constant Kₘ</label>
           <span class="value"><span id="km-value">25</span> &micro;M</span>
           <input type="range" id="km" min="10" max="100" step="1" value="25" />
         </div>
 
         <div class="control">
-          <label for="kcat" data-i18n="mmKcatLabel">Turnover number k&#8344;&#8336;&#8348;</label>
+          <label for="kcat" data-i18n="mmKcatLabel">Turnover number kcat</label>
           <span class="value"><span id="kcat-value">20</span> s&#8315;&sup1;</span>
           <input type="range" id="kcat" min="5" max="40" step="1" value="20" />
         </div>
@@ -76,10 +87,10 @@
           <input type="range" id="enzymes" min="2" max="24" step="1" value="12" />
         </div>
 
-        <div class="control" style="margin: 0.8rem 0 0.4rem;">
+        <div class="control solo">
           <label data-i18n="mmInhibitor">Inhibitor</label>
         </div>
-        <div class="molecule-list" id="inhibitor-list" style="grid-template-columns: 1fr 1fr; margin-bottom: 0.9rem;">
+        <div class="molecule-list two" id="inhibitor-list">
           <button type="button" class="mol-btn active" data-key="none" aria-pressed="true"><span data-i18n="mmInhNone">None</span></button>
           <button type="button" class="mol-btn" data-key="competitive" aria-pressed="false"><span data-i18n="mmInhComp">Competitive</span><small data-i18n="mmInhCompSub">binds free E</small></button>
           <button type="button" class="mol-btn" data-key="noncompetitive" aria-pressed="false"><span data-i18n="mmInhNon">Non-competitive</span><small data-i18n="mmInhNonSub">binds E and ES</small></button>
@@ -87,13 +98,13 @@
         </div>
 
         <div class="control" id="ratio-control">
-          <label for="iratio" data-i18n="mmRatioLabel">Inhibitor [I]/K&#8305;</label>
+          <label for="iratio" data-i18n="mmRatioLabel">Inhibitor [I]/Kᵢ</label>
           <span class="value"><span id="iratio-value">2.0</span></span>
           <input type="range" id="iratio" min="0" max="5" step="0.1" value="2" />
         </div>
 
         <div class="control">
-          <label for="lb-on" data-i18n="mmLineweaver">Lineweaver&ndash;Burk plot</label>
+          <label for="lb-on" data-i18n="mmLineweaver">Lineweaver–Burk plot</label>
           <span class="value"><input type="checkbox" id="lb-on" /></span>
         </div>
 
@@ -102,32 +113,10 @@
           <button id="record-btn" type="button" class="secondary" data-i18n="mmRecordBtn">Record this point</button>
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="mmFormulaMech">Mechanism</span>: <code>E + S &#8652; ES &rarr; E + P</code></li>
-            <li><span data-i18n="mmFormulaRate">Rate</span>: <code>v = V&#8344;&#8336;&#8339;[S] / (K&#8344; + [S])</code></li>
-            <li><span data-i18n="mmFormulaConsts">Constants</span>: <code>V&#8344;&#8336;&#8339; = k&#8344;&#8336;&#8348;[E]&#8348;</code>, <code>K&#8344; = (k&#8331;&#8321;+k&#8344;&#8336;&#8348;)/k&#8321;</code></li>
-            <li><span data-i18n="mmFormulaLB">Lineweaver&ndash;Burk</span>: <code>1/v = (K&#8344;/V&#8344;&#8336;&#8339;)(1/[S]) + 1/V&#8344;&#8336;&#8339;</code></li>
-            <li><span data-i18n="mmFormulaInh">Inhibition</span>: <code>&alpha; = 1 + [I]/K&#8305;</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="mmNotes">What to look for</summary>
-          <ul>
-            <li data-i18n="mmNote1">No line of code computes the rate law. Each molecule sits in one of four states and jumps between them at random with the mechanism's own rate constants; the products are counted and divided by the elapsed time. The hyperbola the points land on is what that bookkeeping comes to, which is exactly how Michaelis and Menten got it.</li>
-            <li data-i18n="mmNote2">At [S] = K&#8344; the rate is exactly half its maximum &mdash; that is the definition of K&#8344;, not a coincidence, and it is why the constant is worth measuring. Below K&#8344; the rate is nearly proportional to [S]; far above it, every enzyme is already busy and adding more substrate buys nothing.</li>
-            <li data-i18n="mmNote3">The three inhibitors each move exactly one thing, and the Lineweaver&ndash;Burk plot is built to show which. A competitive inhibitor raises K&#8344; and leaves V&#8344;&#8336;&#8339; alone, so the lines pivot about a shared y-intercept. A non-competitive one lowers V&#8344;&#8336;&#8339; and leaves K&#8344;, so they share the x-intercept. An uncompetitive one divides both, so the slope never changes and the lines run parallel.</li>
-            <li data-i18n="mmNote4">Watch the scatter, not just the curve. Every point is a finite count of random events, so it carries real noise that shrinks as √N &mdash; and the straight-line fit recovers K&#8344; and V&#8344;&#8336;&#8339; from those noisy points, which is the whole reason the plot was invented.</li>
-            <li data-i18n="mmNote5">The substrate is never used up. Every enzyme draws on the concentration on the slider as if from an endless pool, which is the initial-rate assay an experimentalist sets up on purpose &mdash; measure fast, before [S] has fallen. It is also why Michaelis&ndash;Menten is exact here rather than approximate: the law assumes a substrate the enzymes cannot deplete, and this one genuinely cannot be. Run it long enough and the products counted will pass the whole pool several times over.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
-        <canvas id="stage" width="800" height="560" style="touch-action: none;" aria-label="Enzyme molecules changing state as they bind substrate and release product, above a plot of reaction rate against substrate concentration"></canvas>
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+        <canvas role="img" id="stage" width="800" height="560" style="touch-action: none;" aria-label="Enzyme molecules changing state as they bind substrate and release product, above a plot of reaction rate against substrate concentration" data-i18n-aria="altEnzyme"></canvas>
 
         <div class="readouts">
           <div class="readout">
@@ -135,7 +124,7 @@
             <div class="num"><span id="out-rate">&mdash;</span> &micro;M/s</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="mmOutPredicted">Michaelis&ndash;Menten</div>
+            <div class="label" data-i18n="mmOutPredicted">Michaelis–Menten</div>
             <div class="num"><span id="out-predicted">&mdash;</span> &micro;M/s</div>
           </div>
           <div class="readout">
@@ -143,11 +132,11 @@
             <div class="num" id="out-turnovers">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="mmOutVmax">V&#8344;&#8336;&#8339; apparent</div>
+            <div class="label" data-i18n="mmOutVmax">Vmax apparent</div>
             <div class="num"><span id="out-vmax">&mdash;</span> &micro;M/s</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="mmOutKm">K&#8344; apparent</div>
+            <div class="label" data-i18n="mmOutKm">Kₘ apparent</div>
             <div class="num"><span id="out-km">&mdash;</span> &micro;M</div>
           </div>
           <div class="readout">
@@ -155,6 +144,30 @@
             <div class="num" id="out-fit">&mdash;</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="mmNotes">What to look for</summary>
+          <ul>
+            <li data-i18n="mmNote1">No line of code computes the rate law. Each molecule sits in one of four states and jumps between them at random with the mechanism's own rate constants; the products are counted and divided by the elapsed time. The hyperbola the points land on is what that bookkeeping comes to, which is exactly how Michaelis and Menten got it.</li>
+            <li data-i18n="mmNote2">At [S] = Kₘ the rate is exactly half its maximum — that is the definition of Kₘ, not a coincidence, and it is why the constant is worth measuring. Below Kₘ the rate is nearly proportional to [S]; far above it, every enzyme is already busy and adding more substrate buys nothing.</li>
+            <li data-i18n="mmNote3">The three inhibitors each move exactly one thing, and the Lineweaver–Burk plot is built to show which. A competitive inhibitor raises Kₘ and leaves Vmax alone, so the lines pivot about a shared y-intercept. A non-competitive one lowers Vmax and leaves Kₘ, so they share the x-intercept. An uncompetitive one divides both, so the slope never changes and the lines run parallel.</li>
+            <li data-i18n="mmNote4">Watch the scatter, not just the curve. Every point is a finite count of random events, so it carries real noise that shrinks as √N — and the straight-line fit recovers Kₘ and Vmax from those noisy points, which is the whole reason the plot was invented.</li>
+            <li data-i18n="mmNote5">The substrate is never used up. Every enzyme draws on the concentration on the slider as if from an endless pool, which is the initial-rate assay an experimentalist sets up on purpose — measure fast, before [S] has fallen. It is also why Michaelis–Menten is exact here rather than approximate: the law assumes a substrate the enzymes cannot deplete, and this one genuinely cannot be. Run it long enough and the products counted will pass the whole pool several times over.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="mmFormulaMech">Mechanism</span> <code>E + S ⇌ ES → E + P</code></li>
+            <li><span data-i18n="mmFormulaRate">Rate</span> <code>v = V<sub>max</sub>[S] / (K<sub>m</sub> + [S])</code></li>
+            <li><span data-i18n="mmFormulaConsts">Constants</span> <code>V<sub>max</sub> = k<sub>cat</sub>[E]<sub>T</sub>, K<sub>m</sub> = (k<sub>−1</sub> + k<sub>cat</sub>)/k<sub>1</sub></code></li>
+            <li><span data-i18n="mmFormulaLB">Lineweaver–Burk</span> <code>1/v = (K<sub>m</sub>/V<sub>max</sub>)(1/[S]) + 1/V<sub>max</sub></code></li>
+            <li><span data-i18n="mmFormulaInh">Inhibition</span> <code>α = 1 + [I]/K<sub>i</sub></code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

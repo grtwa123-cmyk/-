@@ -140,10 +140,10 @@ for (const file of text) {
 // ── 3. no theme colours on a canvas ───────────────────────────────────────
 /*
  * The experiment stages paint on a ground that stays dark in both themes, so
- * ink taken from the document's palette is only right in one of them. Four of
- * these variables flip: --text goes #ecf0fb → #141829, --muted #97a0bf →
- * #566080, and --border and --accent likewise. A canvas drawing with them
- * gives a light-theme reader dark ink on a dark ground.
+ * ink taken from the document's palette is only right in one of them. Every
+ * one of these variables flips: --text goes from near-white to near-black,
+ * and --muted, --line and --accent likewise. A canvas drawing with them gives
+ * a light-theme reader dark ink on a dark ground.
  *
  * This is not hypothetical and it is not once. The galvanic cell shipped with
  * it and was caught by eye; a hunt afterwards found the same fault on three
@@ -157,7 +157,8 @@ for (const file of text) {
  * wrong rule and should be changed deliberately rather than worked around.
  */
 {
-  const FLIPPING = ["--text", "--muted", "--border", "--accent"];
+  const FLIPPING = ["--text", "--muted", "--line", "--line-strong", "--accent",
+    "--bg", "--panel", "--sunken", "--good", "--warm", "--cool", "--danger"];
   const pages = fs.readdirSync(path.join(root, "experiments"))
     .filter((f) => f.endsWith(".js") || f.endsWith(".html"));
   for (const file of pages) {
@@ -227,6 +228,27 @@ for (const file of text) {
     failures.push(`styles.css:${i + 1}: \`${sel}\` removes the focus ring from everything `
       + "that can hold it — qualify it as :focus:not(:focus-visible) "
       + "(see the note in tests/lint.mjs)");
+  }
+}
+
+// ── 6. no page steps backwards ────────────────────────────────────────────
+/*
+ * The timestamp a frame is handed is when the frame began, and that can be
+ * earlier than a performance.now() read in the script before it. So the first
+ * step after a start, or after coming back to the tab, can be negative. Most
+ * pages clamped it. Doppler did not: a wavefront younger than nothing has a
+ * negative radius, arc() throws on one, and the frame was abandoned half
+ * drawn. Ten others stepped backwards too and got away with it.
+ */
+{
+  for (const file of fs.readdirSync(path.join(root, "experiments")).filter((f) => /\.(js|html)$/.test(f))) {
+    const src = fs.readFileSync(path.join(root, "experiments", file), "utf8");
+    for (const [i, line] of src.split("\n").entries()) {
+      if (/\((ts|now|t) - last\w*\) \/ 1000/.test(line) && !/Math\.max\(0,/.test(line)) {
+        failures.push(`experiments/${file}:${i + 1}: a time step that can be negative — `
+          + "wrap it in Math.max(0, …) (see the note in tests/lint.mjs)");
+      }
+    }
   }
 }
 

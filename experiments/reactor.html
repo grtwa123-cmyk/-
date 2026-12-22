@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="A PWR run from its own mechanism: six delayed-neutron groups, Doppler and moderator feedback, thirteen decay-heat groups, xenon, and zircaloy oxidation — pull the pumps and watch the core boil dry, burst and melt." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nuclear Reactor — From Criticality to Meltdown · Physics" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;circle cx='32' cy='32' r='6' fill='%23ffd166'/&gt;&lt;g fill='none' stroke='%23ff9b6b' stroke-width='3'&gt;&lt;ellipse cx='32' cy='32' rx='22' ry='9'/&gt;&lt;ellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(60 32 32)'/&gt;&lt;ellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(120 32 32)'/&gt;&lt;/g&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='6' fill='%23ffffff'/&gt;&lt;g fill='none' stroke='%23ffffff' stroke-width='3'&gt;&lt;ellipse cx='32' cy='32' rx='22' ry='9'/&gt;&lt;ellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(60 32 32)'/&gt;&lt;ellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(120 32 32)'/&gt;&lt;/g&gt;&lt;/svg&gt;" />
   <title data-i18n="nrPageTitle">Nuclear Reactor · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="physics">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab active" aria-current="true" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../physics.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="nrCrumb">Physics · Nuclear Reactor</span><span class="version-tag">v1.2.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="nrTitle">Nuclear Reactor — From Criticality to Meltdown</h1>
       <p data-i18n="nrIntro">A 3000 MW pressurised-water core, run from the mechanism rather than from a script. Neutrons multiply and decay with their six delayed groups, the fuel and the water push back on the reactivity as they heat, fission products keep the core warm long after the rods are in, and hot zircaloy burns in steam. Take the pumps away and none of it has to be told what to do next.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v1.3.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -83,36 +94,10 @@
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
           <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="nrFormulaPK">Point kinetics</span>: <code>dn/dt = (ρ − β)/Λ · n + Σ λᵢcᵢ</code></li>
-            <li><span data-i18n="nrFormulaInhour">Inhour equation</span>: <code>ρ = ωΛ + Σ βᵢω/(ω + λᵢ)</code></li>
-            <li><span data-i18n="nrFormulaJump">Prompt jump</span>: <code>n → β/(β − ρ)</code></li>
-            <li><span data-i18n="nrFormulaFeedback">Feedback</span>: <code>ρ = ρ_rod + α_F ΔT_F + α_M ΔT_C</code></li>
-            <li><span data-i18n="nrFormulaDecay">Decay heat</span>: <code>P/P₀ = 0.066 · t^(−0.2)</code></li>
-            <li><span data-i18n="nrFormulaBJ">Zircaloy oxidation</span>: <code>w² = A·e^(−B/RT)·t</code></li>
-            <li><span data-i18n="nrFormulaH2">Hydrogen</span>: <code>Zr + 2H₂O → ZrO₂ + 2H₂</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="nrNotes">Notes</summary>
-          <ul>
-            <li data-i18n="nrNote1">The period on the panel is measured, not looked up: a straight line is fitted through ln n over the last half-minute of plant time and inverted. The inhour equation is solved separately, from the reactivity the core happens to have, and the two are printed side by side so you can watch them agree.</li>
-            <li data-i18n="nrNote2">Pull a little reactivity in and the power jumps almost at once, then climbs slowly. The jump is the prompt neutrons, which live twenty microseconds; the climb waits on the delayed ones, which are six tenths of a percent of the total and take up to eighty seconds to appear. Those six tenths of a percent are the entire reason a reactor can be controlled by hand.</li>
-            <li data-i18n="nrNote3">The core corrects itself. Hotter fuel broadens the U-238 resonances and absorbs more neutrons; hotter water is thinner and moderates worse. Both are negative, so a rod step settles at a new power where the temperature rise has cancelled it exactly — no controller involved.</li>
-            <li data-i18n="nrNote4">A scram does not switch the heat off. Thirteen groups of fission products keep decaying, and their heat is integrated here rather than looked up — an hour after shutdown the core is still making about 1% of rated power, which for this plant is thirty megawatts with nowhere to go.</li>
-            <li data-i18n="nrNote5">Take the heat sink away and that thirty megawatts boils the primary inventory. The level falls, the top of the core comes out of the water, and bare rods in steam are cooled about five thousand times worse than rods under boiling water. Above 1100 K the zircaloy starts burning in the steam, which releases more heat than the decay does and produces hydrogen — the runaway that makes a meltdown a meltdown rather than a slow overheat.</li>
-            <li data-i18n="nrNote6">Two thermal zones, not one: the part of the core under water and the part standing in steam, each with its own fuel and cladding temperature, and a boundary that moves with the level. Within a zone it is still one temperature — there is no hot channel and no axial profile. That is enough to get the shape right. With no cooling at all this core reaches saturation at nine minutes, starts uncovering at fifty, bursts its cladding at eighty-three, starts to melt at a hundred and six, pours into the lower head at a hundred and eleven and fails it at about two and a half hours, having oxidised 44% of its cladding. Three Mile Island went through the same steps in the same order and oxidised about 45%, and stopped short of the last one because water came back. Here too, injection that outruns the boil-off holds the vessel even after the core has melted — though this model lets water take any heat the lower head offers it, with no boiling crisis, so it errs towards the vessel surviving.</li>
-            <li data-i18n="nrNote7">Export CSV hands over the plant's own log since the last Reset, not a copy of the chart: a row whenever something moves past its deadband, on every event and every change of the controls, and at least once an hour — dense through a meltdown, sparse through a week of shutdown, and the same file for the same run at any speed. The header carries the event timeline and the peaks.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
-        <canvas id="stage" width="860" height="440" aria-label="A cutaway of the reactor vessel showing the water level, the fuel rods coloured by temperature and the control rods, beside charts of power, temperature and reactivity against time"></canvas>
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+        <canvas role="img" id="stage" width="860" height="440" aria-label="A cutaway of the reactor vessel showing the water level, the fuel rods coloured by temperature and the control rods, beside charts of power, temperature and reactivity against time" data-i18n-aria="altReactor"></canvas>
 
         <div class="readouts">
           <div class="readout">
@@ -176,6 +161,34 @@
             <div class="num" id="out-clock">0.0 s</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="nrNotes">Notes</summary>
+          <ul>
+            <li data-i18n="nrNote1">The period on the panel is measured, not looked up: a straight line is fitted through ln n over the last half-minute of plant time and inverted. The inhour equation is solved separately, from the reactivity the core happens to have, and the two are printed side by side so you can watch them agree.</li>
+            <li data-i18n="nrNote2">Pull a little reactivity in and the power jumps almost at once, then climbs slowly. The jump is the prompt neutrons, which live twenty microseconds; the climb waits on the delayed ones, which are six tenths of a percent of the total and take up to eighty seconds to appear. Those six tenths of a percent are the entire reason a reactor can be controlled by hand.</li>
+            <li data-i18n="nrNote3">The core corrects itself. Hotter fuel broadens the U-238 resonances and absorbs more neutrons; hotter water is thinner and moderates worse. Both are negative, so a rod step settles at a new power where the temperature rise has cancelled it exactly — no controller involved.</li>
+            <li data-i18n="nrNote4">A scram does not switch the heat off. Thirteen groups of fission products keep decaying, and their heat is integrated here rather than looked up — an hour after shutdown the core is still making about 1% of rated power, which for this plant is thirty megawatts with nowhere to go.</li>
+            <li data-i18n="nrNote5">Take the heat sink away and that thirty megawatts boils the primary inventory. The level falls, the top of the core comes out of the water, and bare rods in steam are cooled about five thousand times worse than rods under boiling water. Above 1100 K the zircaloy starts burning in the steam, which releases more heat than the decay does and produces hydrogen — the runaway that makes a meltdown a meltdown rather than a slow overheat.</li>
+            <li data-i18n="nrNote6">Two thermal zones, not one: the part of the core under water and the part standing in steam, each with its own fuel and cladding temperature, and a boundary that moves with the level. Within a zone it is still one temperature — there is no hot channel and no axial profile. That is enough to get the shape right. With no cooling at all this core reaches saturation at nine minutes, starts uncovering at fifty, bursts its cladding at eighty-three, starts to melt at a hundred and six, pours into the lower head at a hundred and eleven and fails it at about two and a half hours, having oxidised 44% of its cladding. Three Mile Island went through the same steps in the same order and oxidised about 45%, and stopped short of the last one because water came back. Here too, injection that outruns the boil-off holds the vessel even after the core has melted — though this model lets water take any heat the lower head offers it, with no boiling crisis, so it errs towards the vessel surviving.</li>
+            <li data-i18n="nrNote7">Export CSV hands over the plant's own log since the last Reset, the same one the charts are drawn from: a row whenever something moves past its deadband, on every event and every change of the controls, and at least once an hour — dense through a meltdown, sparse through a week of shutdown, and the same file for the same run at any speed. The header carries the event timeline and the peaks.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="nrFormulaPK">Point kinetics</span> <code>dn/dt = (ρ − β)/Λ · n + Σ λ<sub>i</sub>c<sub>i</sub></code></li>
+            <li><span data-i18n="nrFormulaInhour">Inhour equation</span> <code>ρ = ωΛ + Σ β<sub>i</sub>ω/(ω + λ<sub>i</sub>)</code></li>
+            <li><span data-i18n="nrFormulaJump">Prompt jump</span> <code>n → n · β/(β − ρ)</code></li>
+            <li><span data-i18n="nrFormulaFeedback">Feedback</span> <code>ρ = ρ<sub>rod</sub> + α<sub>F</sub>ΔT<sub>F</sub> + α<sub>M</sub>ΔT<sub>C</sub> + Δρ<sub>Xe</sub></code></li>
+            <li><span data-i18n="nrFormulaDecay">Decay heat</span> <code>P/P<sub>0</sub> = 0.066 · t<sup>−0.2</sup></code></li>
+            <li><span data-i18n="nrFormulaBJ">Zircaloy oxidation</span> <code>w² = A · e<sup>−B/RT</sup> · t</code></li>
+            <li><span data-i18n="nrFormulaH2">Hydrogen</span> <code>Zr + 2H<sub>2</sub>O → ZrO<sub>2</sub> + 2H<sub>2</sub></code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

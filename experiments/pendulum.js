@@ -241,36 +241,47 @@
   let animId = null;
   let lastTs = 0;
 
-  function pivotForIndex(i, N) {
-    const padding = 40;
-    const y = CH * 0.12;
-    if (N <= 1) return { x: CW / 2, y };
-    const totalW = CW - 2 * padding;
-    return { x: padding + (totalW * i) / (N - 1), y };
-  }
-
-  function pixelsPerMeter(Lmax) {
-    const yTop = CH * 0.12;
-    const available = CH - yTop - 30;
-    return available / Math.max(Lmax, 0.0001);
+  /*
+   * Where the row hangs and how many pixels a metre is.
+   *
+   * The swing needs room at the sides as well as under the bar: a bob pulled
+   * back to 30 degrees hangs half its string's length away from its pivot, so
+   * a row pivoted from edge to edge sent the bobs at the end of it off the
+   * canvas. The scale is whichever of the two runs out first, and the end
+   * pivots stand one swing in from the edges.
+   */
+  function hang(N, Lbase, theta0) {
+    const y = CH * 0.12, bob = 14;
+    const swing = Math.sin(Math.min(Math.abs(theta0), Math.PI / 2));
+    const first = Math.max(Lbase, 0.0001);
+    const last = Math.max(lengthForIndex(N - 1, N, Lbase), 0.0001);
+    const down = (CH - y - 30) / first;
+    const across = (CW - 2 * bob - 10 * (N - 1)) / Math.max((first + last) * swing, 0.0001);
+    const ppm = Math.min(down, across);
+    const x0 = Math.max(40, first * ppm * swing + bob);
+    const x1 = CW - Math.max(40, last * ppm * swing + bob);
+    return {
+      ppm,
+      pivot: (i) => ({ x: N <= 1 ? CW / 2 : x0 + ((x1 - x0) * i) / (N - 1), y }),
+    };
   }
 
   function colorForIndex(i, N) {
-    if (N <= 1) return '#ffb86b';
+    if (N <= 1) return '#f8bb78';
     const hue = 25 + (200 * i) / Math.max(N - 1, 1);
-    return `hsl(${hue}, 80%, 62%)`;
+    return `hsl(${hue}, 46%, 66%)`;
   }
 
-  function drawScene(N, Lbase) {
+  function drawScene(N, Lbase, theta0) {
     ctx.clearRect(0, 0, CW, CH);
 
-    const ppm = pixelsPerMeter(Lbase);
+    const { ppm, pivot } = hang(N, Lbase, theta0);
 
     if (N > 1) {
-      const left = pivotForIndex(0, N);
-      const right = pivotForIndex(N - 1, N);
+      const left = pivot(0);
+      const right = pivot(N - 1);
       ctx.save();
-      ctx.strokeStyle = 'rgba(110, 168, 255, 0.45)';
+      ctx.strokeStyle = 'rgba(116, 174, 224, 0.45)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(left.x - 20, left.y);
@@ -281,28 +292,26 @@
 
     for (let i = 0; i < N; i++) {
       const p = pendulums[i];
-      const piv = pivotForIndex(i, N);
+      const piv = pivot(i);
       const lengthPx = p.L * ppm;
       const bobX = piv.x + lengthPx * Math.sin(p.theta);
       const bobY = piv.y + lengthPx * Math.cos(p.theta);
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(232, 236, 247, 0.85)';
+      ctx.strokeStyle = 'rgba(233, 237, 235, 0.85)';
       ctx.lineWidth = N > 8 ? 1 : 1.5;
       ctx.beginPath();
       ctx.moveTo(piv.x, piv.y);
       ctx.lineTo(bobX, bobY);
       ctx.stroke();
 
-      ctx.fillStyle = '#3a4570';
+      ctx.fillStyle = '#464947';
       ctx.beginPath();
       ctx.arc(piv.x, piv.y, N > 12 ? 3 : 4, 0, Math.PI * 2);
       ctx.fill();
 
       const bobR = N > 12 ? 7 : N > 6 ? 9 : 12;
       ctx.fillStyle = colorForIndex(i, N);
-      ctx.shadowColor = 'rgba(255, 184, 107, 0.4)';
-      ctx.shadowBlur = N > 10 ? 6 : 10;
       ctx.beginPath();
       ctx.arc(bobX, bobY, bobR, 0, Math.PI * 2);
       ctx.fill();
@@ -322,7 +331,7 @@
     // Swept sector: everything the plane has already turned through. The
     // plane has two ends, so shade both — that is what the fallen pegs record.
     if (Math.abs(plane) > 1e-4) {
-      ctx.fillStyle = 'rgba(110, 168, 255, 0.10)';
+      ctx.fillStyle = 'rgba(116, 174, 224, 0.10)';
       for (const base of [0, Math.PI]) {
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -333,11 +342,11 @@
     }
 
     // Compass, so the direction of turn is readable.
-    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.strokeStyle = 'rgba(255, 255, 255,0.10)';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.06, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = 'rgba(226,234,248,0.42)';
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillStyle = 'rgba(231, 235, 233,0.42)';
+    ctx.font = '12px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.textAlign = 'center';
     const marks = [['N', 0, -1], ['E', 1, 0], ['S', 0, 1], ['W', -1, 0]];
     for (const [t, dx, dy] of marks) {
@@ -354,7 +363,7 @@
       peg.down = Math.abs(plane) >= need;
       const px = cx + Math.cos(peg.az) * R * 0.96;
       const py = cy - Math.sin(peg.az) * R * 0.96;
-      ctx.fillStyle = peg.down ? 'rgba(255,120,140,0.55)' : 'rgba(226,234,248,0.85)';
+      ctx.fillStyle = peg.down ? 'rgba(238, 138, 120,0.55)' : 'rgba(231, 235, 233,0.85)';
       ctx.beginPath();
       if (peg.down) ctx.ellipse(px, py, 5, 2, peg.az, 0, Math.PI * 2);
       else ctx.arc(px, py, 2.6, 0, Math.PI * 2);
@@ -367,7 +376,7 @@
     const T = (2 * Math.PI) / foucault.omegaP;
     const blurred = T / Math.max(p.scale, 1) < 0.12;
     const ux = Math.cos(plane), uy = -Math.sin(plane);
-    ctx.strokeStyle = 'rgba(255, 184, 107, 0.85)';
+    ctx.strokeStyle = 'rgba(248, 187, 120, 0.85)';
     ctx.lineWidth = blurred ? 5 : 1.5;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -377,20 +386,17 @@
 
     if (!blurred) {
       const pos = foucault.position(fouT);
-      ctx.fillStyle = '#ffb86b';
-      ctx.shadowColor = 'rgba(255,184,107,0.5)';
-      ctx.shadowBlur = 12;
+      ctx.fillStyle = '#f8bb78';
       ctx.beginPath();
       ctx.arc(cx + pos.x * ppm, cy - pos.y * ppm, 8, 0, Math.PI * 2);
       ctx.fill();
-      ctx.shadowBlur = 0;
     }
-    ctx.fillStyle = 'rgba(226,234,248,0.7)';
+    ctx.fillStyle = 'rgba(231, 235, 233,0.7)';
     ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(226,234,248,0.55)';
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillStyle = 'rgba(231, 235, 233,0.55)';
+    ctx.font = '12px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('penTopDown', 'seen from above'), 12, 20);
     const dir = foucault.Oz > 0 ? i18nText('penCW', 'plane turning clockwise')
               : foucault.Oz < 0 ? i18nText('penCCW', 'plane turning counter-clockwise')
@@ -414,7 +420,7 @@
     const lenPx = Math.min(avail - rPx, swingRoom / Math.max(Math.abs(Math.sin(p.theta0)), 0.08));
     const x0 = CW / 2 - ((n - 1) * spacing) / 2;
 
-    ctx.strokeStyle = 'rgba(110, 168, 255, 0.45)';
+    ctx.strokeStyle = 'rgba(116, 174, 224, 0.45)';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(x0 - spacing, yTop); ctx.lineTo(x0 + n * spacing, yTop);
@@ -425,25 +431,24 @@
       const px = x0 + i * spacing;
       const bx = px + lenPx * Math.sin(b.theta);
       const by = yTop + lenPx * Math.cos(b.theta);
-      ctx.strokeStyle = 'rgba(232, 236, 247, 0.7)';
+      ctx.strokeStyle = 'rgba(233, 237, 235, 0.7)';
       ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(px, yTop); ctx.lineTo(bx, by); ctx.stroke();
-      ctx.fillStyle = '#3a4570';
+      ctx.fillStyle = '#464947';
       ctx.beginPath(); ctx.arc(px, yTop, 3, 0, Math.PI * 2); ctx.fill();
 
-      // Moving balls glow; the resting middle of the row stays cool.
+      // Moving balls warm from steel to orange; the resting middle stays grey.
       const speed = Math.abs(b.omega) * p.L;
       const hot = Math.min(speed / 1.4, 1);
-      const grd = ctx.createRadialGradient(bx - rPx * 0.3, by - rPx * 0.4, rPx * 0.1, bx, by, rPx);
-      grd.addColorStop(0, `rgb(${230 + 20 * hot}, ${216 - 30 * hot}, ${190 - 80 * hot})`);
-      grd.addColorStop(1, `rgb(${120 + 90 * hot}, ${118 - 10 * hot}, ${126 - 40 * hot})`);
-      ctx.fillStyle = grd;
-      if (hot > 0.02) { ctx.shadowColor = 'rgba(255,184,107,0.55)'; ctx.shadowBlur = 14 * hot; }
+      ctx.fillStyle = `rgb(${174 + 74 * hot}, ${180 + 7 * hot}, ${178 - 58 * hot})`;
       ctx.beginPath(); ctx.arc(bx, by, rPx, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0;
+      // Neighbours touch, so each needs an edge or the row reads as a bar.
+      ctx.strokeStyle = '#121716';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
     }
-    ctx.fillStyle = 'rgba(226,234,248,0.55)';
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillStyle = 'rgba(231, 235, 233,0.55)';
+    ctx.font = '12px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(
       `${i18nText('penPulledBack', 'pulled back')}: ${p.pulled}   ` +
@@ -541,7 +546,7 @@
   function draw(p) {
     if (mode === 'foucault') drawFoucault(p);
     else if (mode === 'newton') drawCradle(p);
-    else drawScene(pendulums.length || p.N, p.L);
+    else drawScene(pendulums.length || p.N, p.L, p.theta0);
   }
 
   /** One RK4 step of θ̈ = −(g/L)·sin θ − b·θ̇ for a list of {theta, omega, L}. */
@@ -603,7 +608,7 @@
   function step(ts) {
     if (!running) return;
     if (!lastTs) lastTs = ts;
-    let dt = (ts - lastTs) / 1000;
+    let dt = Math.max(0, (ts - lastTs) / 1000);
     lastTs = ts;
     if (dt > 0.05) dt = 0.05;
 
@@ -791,22 +796,15 @@
   });
 
   function resizeCanvas() {
-    // Un-pin the inline size from the previous pass before measuring —
-    // otherwise the canvas can never grow back when the window widens
-    // (it would keep re-measuring its own pinned width forever).
-    canvas.style.removeProperty('width');
-    canvas.style.removeProperty('height');
-    const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    CW = Math.max(Math.round(rect.width), 300);
+    CW = canvas.clientWidth || 640;
     // Foucault is a plan view, so it wants a squarer frame than the others.
     CH = mode === 'foucault'
       ? Math.max(Math.min(CW, 440), 300)
-      : Math.max(Math.round(rect.height), 240);
+      : 400;
     canvas.width = Math.round(CW * dpr);
     canvas.height = Math.round(CH * dpr);
-    canvas.style.setProperty('width', CW + 'px', 'important');
-    canvas.style.setProperty('height', CH + 'px', 'important');
+    canvas.style.height = CH + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';

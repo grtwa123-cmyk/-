@@ -38,9 +38,8 @@
    * These are the dark theme's own values, so the picture is unchanged there
    * and only the light theme is fixed. tests/lint.mjs now refuses the pattern.
    */
-  const INK = "#ecf0fb";
-  const INK_MUTED = "#97a0bf";
-  const ACCENT = "#ff6b8a";
+  const INK = "#edf1ef";
+  const INK_MUTED = "#9ea2a0";
 
   "use strict";
 
@@ -238,29 +237,43 @@
   // ── Drawing ────────────────────────────────────────────────────────────
   let W = stage.width, H = stage.height;
 
+  // Where the two pictures go: side by side, or one above the other on a
+  // phone. `field` and `hist` are boxes; each caption stands on its box.
+  const field = { x: 14, y: 34, w: 330, h: 290 };
+  const hist = { x: 370, y: 34, w: 270, h: 268 };
+  function place(width) {
+    if (width >= 560) {
+      const h = 350;
+      Object.assign(field, { x: 14, y: 34, w: Math.round(width * 0.5) - 14, h: h - 48 });
+      const x = field.x + field.w + 24;
+      Object.assign(hist, { x, y: 34, w: width - x - 16, h: h - 34 - 32 });
+      return h;
+    }
+    Object.assign(field, { x: 12, y: 32, w: width - 24, h: Math.round(width * 0.62) });
+    const y = field.y + field.h + 40;
+    Object.assign(hist, { x: 14, y, w: width - 28, h: 190 });
+    return y + 190 + 32;
+  }
 
   function render() {
     if (!s) return;
-    const acc = ACCENT, muted = INK_MUTED, fg = INK;
-    ctx.clearRect(0, 0, W, H);
+    const muted = INK_MUTED, fg = INK;
+    ctx.fillStyle = "#121716";
+    ctx.fillRect(0, 0, W, H);
 
-    const gap = 16;
-    const fieldW = Math.round(W * 0.52);
-    const histX = fieldW + gap;
-    const histW = W - histX - 8;
+    const fieldW = field.w, fieldH = field.h;
+    const histX = hist.x, histW = hist.w;
 
     // ── The field of cells ──
-    // A top band keeps the captions off the squares; the first cut drew them
-    // over the bottom row and pushed the histogram's legend clean off the
-    // canvas.
-    const bandY = 14, fieldTop = 22;
-    ctx.fillStyle = acc;
-    ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+    // The captions stand above their boxes, off the squares; the first cut
+    // drew them over the bottom row and pushed the histogram's legend clean
+    // off the canvas.
+    ctx.fillStyle = fg;
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText(i18nText("exprFieldLabel", "one square = one cell"), 4, bandY);
+    ctx.fillText(i18nText("exprFieldLabel", "one square = one cell"), field.x, field.y - 12);
 
     const n = s.m.length;
-    const fieldH = H - fieldTop;
     const cols = Math.ceil(Math.sqrt(n * (fieldW / fieldH)));
     const rows = Math.ceil(n / cols);
     const cw = fieldW / cols, ch = fieldH / rows;
@@ -272,13 +285,13 @@
     const ringShown = s.p.koff > 0 && size >= 4;
     for (let i = 0; i < n; i++) {
       const c = i % cols, r = (i / cols) | 0;
-      const x = c * cw + (cw - size) / 2, y = fieldTop + r * ch + (ch - size) / 2;
+      const x = field.x + c * cw + (cw - size) / 2, y = field.y + r * ch + (ch - size) / 2;
       const load = Math.min(1, s.m[i] / mx);
       // Brightness is the molecule count; the ring is the gene being on.
-      ctx.fillStyle = `rgba(255, 107, 138, ${0.06 + 0.94 * load})`;
+      ctx.fillStyle = `rgba(232, 133, 115, ${0.06 + 0.94 * load})`;
       ctx.fillRect(x, y, size, size);
       if (ringShown && s.on[i]) {
-        ctx.strokeStyle = "rgba(120, 240, 200, 0.6)";
+        ctx.strokeStyle = "rgba(155, 216, 175, 0.6)";
         ctx.lineWidth = 1;
         ctx.strokeRect(x - 0.5, y - 0.5, size + 1, size + 1);
       }
@@ -288,24 +301,29 @@
     const stat = measure(s);
     const bins = Math.max(8, Math.min(60, Math.ceil(stat.max * 1.15) + 1));
     const h = histogram(s, bins);
-    const peak = Math.max(1, ...h);
+    // The scale has to hold both shapes: for a bursty gene the Poisson is the
+    // taller of the two, and scaled to the bars alone it left the chart.
+    let peak = Math.max(1, ...h);
+    if (stat.mean > 0) {
+      for (let b = 0; b < bins; b++) peak = Math.max(peak, poissonPmf(b, stat.mean) * n);
+    }
     const bw = histW / bins;
-    const base = H - 26;
+    const base = hist.y + hist.h, bandY = hist.y - 12;
 
-    ctx.fillStyle = muted;
-    ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+    ctx.fillStyle = fg;
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText(i18nText("exprHistLabel", "mRNA per cell"), histX, bandY);
 
-    // The Poisson legend lives in the top band with a sample of its own
-    // line. It used to sit below the axis captions, which was below the
-    // canvas: the one label explaining the comparison was never visible.
+    // The Poisson legend shares that line, with a sample of its own stroke.
+    // It used to sit below the axis captions, which was below the canvas: the
+    // one label explaining the comparison was never visible.
     ctx.strokeStyle = fg;
     ctx.globalAlpha = 0.8;
     ctx.lineWidth = 1.6;
     const legendLabel = i18nText("exprPoissonLabel", "Poisson of the same mean");
     const legendW = ctx.measureText(legendLabel).width;
-    const legendX = Math.max(histX + 96, histX + histW - legendW - 26);
+    const legendX = histX + histW - legendW - 24;
     ctx.beginPath();
     ctx.moveTo(legendX, bandY - 4); ctx.lineTo(legendX + 18, bandY - 4);
     ctx.stroke();
@@ -314,8 +332,8 @@
     ctx.globalAlpha = 1;
 
     for (let b = 0; b < bins; b++) {
-      const bh = (h[b] / peak) * (base - 26);
-      ctx.fillStyle = "rgba(255, 107, 138, 0.55)";
+      const bh = (h[b] / peak) * hist.h;
+      ctx.fillStyle = "rgba(232, 133, 115, 0.55)";
       ctx.fillRect(histX + b * bw, base - bh, Math.max(1, bw - 1), bh);
     }
 
@@ -327,7 +345,7 @@
       ctx.globalAlpha = 0.8;
       ctx.beginPath();
       for (let b = 0; b < bins; b++) {
-        const y = base - (poissonPmf(b, stat.mean) * n / peak) * (base - 26);
+        const y = base - (poissonPmf(b, stat.mean) * n / peak) * hist.h;
         const x = histX + (b + 0.5) * bw;
         if (b === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
@@ -433,14 +451,12 @@
   });
 
   function resize() {
-    const rect = stage.parentElement.getBoundingClientRect();
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = Math.max(Math.round(rect.width) - 2, 320);
-    H = Math.round(W * 0.5);
+    const dpr = window.devicePixelRatio || 1;
+    W = stage.clientWidth || 640;
+    H = place(W);
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     render();
   }

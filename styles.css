@@ -1,23 +1,15 @@
 /*
- * Liquid Glass design system.
+ * One stylesheet for every page on the site.
  *
- * Translates Apple's Liquid Glass language (WWDC25) to the web: every
- * elevated surface is a translucent pane that samples the layer beneath
- * via backdrop-filter, gets a faint inner specular highlight at its top
- * edge, a soft layered shadow, and a hairline border whose top half is
- * brighter so the surface reads as if it's catching light from above.
+ * The page is quiet on purpose. Surfaces are flat, edges are hairlines, and
+ * the only colour outside a simulation is the subject's own: blue for
+ * physics, ochre for chemistry, green for biology. The picture an experiment
+ * draws is the thing to look at, and nothing around it glows, floats or
+ * blurs to compete with it.
  *
- * Tokens:
- *   --glass-tint(-*)   foreground fill before the blur kicks in
- *   --glass-blur       backdrop blur radius
- *   --glass-saturate   saturation boost — Liquid Glass overdrives chroma
- *                      from the layer below so it feels alive, not muddy
- *   --glass-spec       inset top highlight + faint bottom shade
- *   --glass-border(-*) hairline ring (top half slightly brighter)
- *   --glass-shadow(-*) layered drop shadows
- *
- * Every surface in this file pulls from those tokens, so the entire
- * site retunes by editing the :root values.
+ * Every colour below is a token, and every token has a light and a dark
+ * value. The landing page links this file like every other page;
+ * assets/index/index.css has only the wall and the table.
  */
 
 /*
@@ -62,254 +54,152 @@
   unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;
 }
 
+/* ── Tokens ──────────────────────────────────────────────────────────
+ *
+ * assets/theme.js stamps data-theme-mode on <html> before the first paint, so
+ * with scripts running there are only ever two cases to style. Without them
+ * nothing is stamped, and the media query at the end of this block gives a
+ * reader whose machine asks for dark pages the dark values.
+ */
 :root {
   --font-ui: "Pretendard Variable", Pretendard, system-ui, -apple-system, "Segoe UI", Roboto,
     "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans SC", "PingFang SC",
     "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
-  /* — Base palette — */
-  --bg: #07080f;
-  --bg-2: #0e1023;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-2: rgba(255, 255, 255, 0.06);
-  --text: #ecf0fb;
-  --muted: #97a0bf;
-  --accent: #6ea8ff;
-  --accent-2: #ffb86b;
-  --accent-soft: rgba(110, 168, 255, 0.18);
-  --accent-glow: rgba(110, 168, 255, 0.42);
-  --danger: #ff6b8a;
-  --border: rgba(255, 255, 255, 0.10);
-  /* Text on a filled accent. The dark theme's accent is pale, so near-black
-     reads on it; the light theme's has to be deep enough to work as link text
-     on paper, and at that depth the fill wants white. Four places carry text
-     on an accent — the two active pills, the active molecule button, and every
-     primary button — and three of them had a hand-written light-theme
-     override while the fourth did not: "Start" was #0b1024 on #7530b8, 3.01:1
-     measured off the pixels, against a 4.5 requirement. A token cannot be
-     forgotten on one member of the set. */
-  --on-accent: #0b1024;
-  /* The two spotlights the body plate is lit with. Liquid Glass needs
-     something underneath to sample or the panes read as flat grey. */
-  --spot-warm: rgba(255, 184, 107, 0.07);
-  --spot-cool: rgba(110, 168, 255, 0.10);
-  --max-width: 1040px;
 
-  /* — Liquid Glass tokens —
-     Tints dialled lower than the first pass (5/9/14 % → 3.5/6.5/10.5 %)
-     so the layer behind reads through more clearly, matching Apple's
-     own glass on iOS 26. */
-  --glass-blur: 24px;
-  --glass-saturate: 1.6;
-  --glass-tint: rgba(255, 255, 255, 0.035);
-  --glass-tint-2: rgba(255, 255, 255, 0.065);
-  --glass-tint-3: rgba(255, 255, 255, 0.105);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.12);
-  --glass-border-strong: 1px solid rgba(255, 255, 255, 0.18);
-  --glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.24),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.03),
-                inset 1px 0 0 rgba(255, 255, 255, 0.04),
-                inset -1px 0 0 rgba(255, 255, 255, 0.02);
-  --glass-spec-soft: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --glass-shadow: 0 18px 42px rgba(0, 0, 0, 0.45),
-                  0 2px 8px rgba(0, 0, 0, 0.30);
-  --glass-shadow-soft: 0 8px 22px rgba(0, 0, 0, 0.28);
-  --glass-shadow-press: 0 6px 16px rgba(0, 0, 0, 0.32);
-  --radius: 18px;
-  --radius-lg: 24px;
-  --radius-pill: 999px;
-  --shadow: var(--glass-shadow);
+  --bg: #f4f5f3;
+  --panel: #ffffff;
+  --sunken: #eaece9;
+  --text: #1b211f;
+  --muted: #56615c;
+  --line: #d9ddd9;
+  --line-strong: #b4bcb7;
+  --danger: #a93a2c;
+
+  /* A readout that takes a side: passed, failed, warm, cool. A canvas's own
+     inks are chosen against a dark ground and are not readable on this one. */
+  --good: #2e6b42;
+  --warm: #9a4a1f;
+  --cool: #28608f;
+
+  /* The accent is link text as well as a fill, so it has to read on paper and
+     carry a white label. Both are measured in tests/theme.test.mjs. */
+  --accent: #28608f;
+  --on-accent: #ffffff;
+  --accent-soft: rgba(40, 96, 143, 0.10);
+
+  /* The ground every simulation is drawn on, the same in both themes. The
+     colours inside a canvas are data, chosen against a dark field, so this
+     one does not flip. */
+  --stage: #121716;
+
+  /* The flat colour behind an experiment's line drawing: on the hubs here, on
+     the wall and in the table from the landing page. One per subject. */
+  --plate: #2c5675;
+
+  --max-width: 1040px;
+  --gutter: 1.25rem;
+  --radius: 6px;
 }
 
 body[data-theme="chemistry"] {
-  --accent: #c47bff;
-  --accent-2: #6effc6;
-  --accent-soft: rgba(196, 123, 255, 0.18);
-  --accent-glow: rgba(196, 123, 255, 0.42);
+  --accent: #86560f;
+  --accent-soft: rgba(134, 86, 15, 0.10);
+  --plate: #8a5a1c;
 }
 
 body[data-theme="biology"] {
-  --accent: #e58fff;
-  --accent-2: #7be0d0;
-  --accent-soft: rgba(229, 143, 255, 0.18);
-  --accent-glow: rgba(229, 143, 255, 0.45);
+  --accent: #2e6b42;
+  --accent-soft: rgba(46, 107, 66, 0.10);
+  --plate: #3a6847;
 }
 
-/* ── Light theme ─────────────────────────────────────────────────────
- *
- * assets/theme.js stamps data-theme-mode on <html> before first paint, so
- * there are only ever two cases to style and never an "auto" to reason about.
- * The media query underneath is the no-JS fallback: if that script fails to
- * load, a reader who asked their machine for light pages still gets them.
- *
- * Liquid Glass has to be re-derived rather than merely inverted. On a dark
- * page the panes are lit from above by a white specular edge over a white
- * tint; on a light page the tint goes *toward* white while the borders and
- * shadows carry the elevation, because a white highlight on near-white has
- * nothing to say.
- */
-:root[data-theme-mode="light"] {
-  --bg: #f4f6fc;
-  --bg-2: #e7ebf7;
-  --surface: rgba(255, 255, 255, 0.72);
-  --surface-2: rgba(255, 255, 255, 0.88);
-  --text: #141829;
-  --muted: #566080;
-  /* Deep enough that white reads on it as a filled pill AND that it reads
-     as link text on paper — a mid blue fails both, sitting in the middle of
-     the luminance range where nothing contrasts with it. */
-  --accent: #245cc8;
-  --accent-2: #8f4e08;
-  --accent-soft: rgba(36, 92, 200, 0.12);
-  --accent-glow: rgba(36, 92, 200, 0.26);
-  --danger: #cf2f4c;
-  --border: rgba(18, 24, 46, 0.12);
-  --on-accent: #ffffff;
-  --spot-warm: rgba(255, 170, 80, 0.16);
-  --spot-cool: rgba(90, 150, 255, 0.16);
+:root[data-theme-mode="dark"] {
+  --bg: #141817;
+  --panel: #1c2120;
+  --sunken: #101413;
+  --text: #e5e9e6;
+  --muted: #a0aaa5;
+  --line: #2e3533;
+  --line-strong: #4b5552;
+  --danger: #e58b7b;
+  --good: #93c69d;
+  --warm: #f0a67f;
+  --cool: #8bb8dc;
 
-  --glass-tint: rgba(255, 255, 255, 0.58);
-  --glass-tint-2: rgba(255, 255, 255, 0.74);
-  --glass-tint-3: rgba(255, 255, 255, 0.88);
-  --glass-border: 1px solid rgba(18, 24, 46, 0.10);
-  --glass-border-strong: 1px solid rgba(18, 24, 46, 0.17);
-  --glass-spec: inset 0 1px 0 rgba(255, 255, 255, 0.85),
-                inset 0 -1px 0 rgba(18, 24, 46, 0.04),
-                inset 1px 0 0 rgba(255, 255, 255, 0.5),
-                inset -1px 0 0 rgba(18, 24, 46, 0.02);
-  --glass-spec-soft: inset 0 1px 0 rgba(255, 255, 255, 0.7);
-  --glass-shadow: 0 18px 40px rgba(24, 34, 66, 0.13),
-                  0 2px 8px rgba(24, 34, 66, 0.07);
-  --glass-shadow-soft: 0 8px 20px rgba(24, 34, 66, 0.09);
-  --glass-shadow-press: 0 6px 14px rgba(24, 34, 66, 0.12);
+  --accent: #8bb8dc;
+  --on-accent: #121716;
+  --accent-soft: rgba(139, 184, 220, 0.14);
 }
 
-:root[data-theme-mode="light"] body[data-theme="chemistry"] {
-  --accent: #7530b8;
-  --accent-2: #0b7154;
-  --accent-soft: rgba(117, 48, 184, 0.13);
-  --accent-glow: rgba(117, 48, 184, 0.26);
+:root[data-theme-mode="dark"] body[data-theme="chemistry"] {
+  --accent: #dcae66;
+  --accent-soft: rgba(220, 174, 102, 0.14);
 }
 
-:root[data-theme-mode="light"] body[data-theme="biology"] {
-  --accent: #93309f;
-  --accent-2: #0a6b62;
-  --accent-soft: rgba(147, 48, 159, 0.13);
-  --accent-glow: rgba(147, 48, 159, 0.26);
+:root[data-theme-mode="dark"] body[data-theme="biology"] {
+  --accent: #93c69d;
+  --accent-soft: rgba(147, 198, 157, 0.14);
 }
 
-/* ── Theme toggle ────────────────────────────────────────────────────
-   Injected by assets/theme.js next to the language switcher, so it sits in
-   the same row and inherits the same glass treatment. The row it lands in
-   already right-aligns, and the negative top margin lifts it onto the same
-   line rather than stacking a second row above the crumbs. */
-.chrome-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  margin-bottom: 1rem;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme-mode]) {
+    color-scheme: dark;
+    --bg: #141817;
+    --panel: #1c2120;
+    --sunken: #101413;
+    --text: #e5e9e6;
+    --muted: #a0aaa5;
+    --line: #2e3533;
+    --line-strong: #4b5552;
+    --danger: #e58b7b;
+    --good: #93c69d;
+    --warm: #f0a67f;
+    --cool: #8bb8dc;
+    --accent: #8bb8dc;
+    --on-accent: #121716;
+    --accent-soft: rgba(139, 184, 220, 0.14);
+  }
+  :root:not([data-theme-mode]) body[data-theme="chemistry"] {
+    --accent: #dcae66;
+    --accent-soft: rgba(220, 174, 102, 0.14);
+  }
+  :root:not([data-theme-mode]) body[data-theme="biology"] {
+    --accent: #93c69d;
+    --accent-soft: rgba(147, 198, 157, 0.14);
+  }
 }
 
-/* Inside the row the language group supplies its own spacing already. */
-.chrome-row .lang-switch { margin-bottom: 0; flex: 0 1 auto; }
-
-.theme-btn {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  color: var(--muted);
-  border: var(--glass-border);
-  border-radius: var(--radius-pill);
-  padding: 0.4rem 0.9rem;
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: var(--glass-spec-soft);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-}
-
-.theme-btn:hover { color: var(--text); background: var(--glass-tint-2); }
-.theme-btn:active { transform: translateY(1px); box-shadow: var(--glass-shadow-press); }
-.theme-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.theme-icon { font-size: 0.95rem; line-height: 1; }
-
-@media (max-width: 560px) {
-  .theme-label { display: none; }
-  .theme-btn { padding: 0.4rem 0.7rem; }
-}
-
-/* The simulation canvases are drawn dark in both themes — their colours are
-   data, picked against a dark field. On a light page that needs a frame, or
-   the canvas reads as a hole punched through the paper rather than a screen
-   set into it. */
-:root[data-theme-mode="light"] .stage canvas,
-:root[data-theme-mode="light"] .stage-3d {
-  border: 1px solid rgba(18, 24, 46, 0.16);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 26px rgba(24, 34, 66, 0.14),
-              inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-
-/* ── Base helpers ───────────────────────────────────────────────────── */
+/* ── Base ────────────────────────────────────────────────────────────── */
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 
 body {
-  /* The hubs and experiment pages sit on a deep navy plate with two
-     spotlight gradients — Liquid Glass needs *something* underneath to
-     sample, otherwise the panes look like flat grey. */
-  background:
-    radial-gradient(900px 540px at 85% -10%, var(--accent-soft) 0%, transparent 60%) no-repeat,
-    radial-gradient(1100px 620px at 0% 0%, var(--spot-warm) 0%, transparent 55%) no-repeat,
-    radial-gradient(820px 460px at 50% 100%, var(--spot-cool) 0%, transparent 60%) no-repeat,
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-ui);
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
-  /* Opacity-only fade — a `transform` on <body> turns every descendant
-     into "no-backdrop-context" for 350 ms and the entire site flashes
-     grey-glass during the intro. Keep transforms off the root. */
-  animation: fadeIn 0.35s ease both;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-/* Pin the background on devices that can handle it. Mobile Safari /
-   Chrome fall back to scroll-attached anyway and burn cycles trying;
-   gate to large-pointer devices for the cleanest experience. */
-@media (min-width: 800px) and (hover: hover) {
-  body { background-attachment: fixed; }
-}
+/* Korean separates words with spaces, and a browser left to itself breaks a
+   line inside one anyway. Every paragraph on the site read that way until
+   this rule: "용융까" on one line and "지" on the next. A single word longer
+   than its box may still break, so nothing overflows. */
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes cardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Raised and lowered figures without pushing the lines apart. */
+sub, sup { font-size: 0.74em; line-height: 0; }
 
-.card-grid > *,
-.category-grid > * { animation: cardIn 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
-.card-grid > *:nth-child(2),
-.category-grid > *:nth-child(2) { animation-delay: 0.06s; }
-.card-grid > *:nth-child(3) { animation-delay: 0.12s; }
-.card-grid > *:nth-child(4) { animation-delay: 0.18s; }
-.card-grid > *:nth-child(5) { animation-delay: 0.24s; }
-.card-grid > *:nth-child(6) { animation-delay: 0.30s; }
-/* The physics hub holds 12 cards — without these, cards 7+ pop in at 0 s,
-   BEFORE cards 3–6, breaking the stagger. */
-.card-grid > *:nth-child(7)  { animation-delay: 0.36s; }
-.card-grid > *:nth-child(8)  { animation-delay: 0.42s; }
-.card-grid > *:nth-child(9)  { animation-delay: 0.48s; }
-.card-grid > *:nth-child(10) { animation-delay: 0.54s; }
-.card-grid > *:nth-child(11) { animation-delay: 0.60s; }
-.card-grid > *:nth-child(n + 12) { animation-delay: 0.66s; }
+h1, h2, h3 { line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance; }
+
+p { text-wrap: pretty; }
+
+::selection { background: var(--accent-soft); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -323,23 +213,11 @@ body {
 /*
  * The focus ring, given to everything that can hold focus.
  *
- * This used to be `:focus { outline: none }` followed by a list of six
- * selectors that got a ring back — and anything not on the list was left with
- * no indicator at all. Tabbing through all 46 pages found three kinds:
- * twenty-one checkboxes, the two metal selects on redox, and the .stage on
- * twenty-nine experiment pages, which Chromium puts in the tab order because
- * it is a scroll container — and that stop earns its place: at 320px, 18 of
- * the 42 stages really do overflow, because a canvas wider than a phone
- * scrolls inside its stage rather than dragging the page sideways. Measured
- * on cannon at 320px: Tab reaches the stage after eleven stops and two
- * ArrowRights scroll it from 0 to 37. A keyboard reader had invisible stops
- * on most of the site, and this was the one that could actually do something.
- *
- * Inverting it means the list cannot go stale: the browser's own ring is
- * removed only where ours replaces it. `outline` follows the element's own
- * border-radius on every modern engine, so this does not pin a square ring
- * that would clip the pill buttons (.lang-btn / .hub-tab / .back-home /
- * .crumbs a).
+ * This used to be `:focus { outline: none }` followed by a list of selectors
+ * that got a ring back, and anything not on the list was left with no
+ * indicator at all: twenty-one checkboxes and two selects. Written this way
+ * round there is no list to go stale. The browser's own ring comes off only
+ * where a mouse click would have drawn it.
  */
 :focus:not(:focus-visible) { outline: none; }
 
@@ -348,1159 +226,731 @@ body {
   outline-offset: 2px;
 }
 
-/* The stage is as wide as the column, so its ring goes inside rather than
-   drawing a box around the whole page's worth of picture. */
-.stage:focus-visible { outline-offset: -2px; }
-
 .container {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 2.5rem 1.25rem 4rem;
+  padding: 2.25rem var(--gutter) 4.5rem;
 }
 
-/* ── Glass primitive — every elevated surface uses this look ─────────
-   Implemented as a utility set rather than a class so existing class
-   names keep working. Each surface below copies these properties. */
+/* Everything up to a small laptop gets the column the simulations were laid
+   out against. A wider screen gives the difference to the picture. */
+@media (min-width: 1360px) {
+  :root { --max-width: 1240px; }
+}
 
-/* ── Language switcher ───────────────────────────────────────────── */
+/* ── Site bar ────────────────────────────────────────────────────────
+   The same bar on every page: the name goes home, the three subjects are
+   always one press away, and the settings sit at the far end. The subject a
+   page belongs to is the underlined one, which is also the way back. */
 
-.lang-switch {
+.site-bar { border-bottom: 1px solid var(--line); }
+
+.site-bar-in {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  min-height: 3.5rem;
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.75rem;
+}
+
+.site-name {
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-name:hover { color: var(--accent); }
+
+.hub-tabs { display: flex; align-self: stretch; gap: 1.1rem; }
+
+.hub-tab {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  /* Sits on the bar's own rule rather than above it. */
+  margin-bottom: -1px;
+}
+
+.hub-tab:hover { color: var(--text); }
+.hub-tab.active { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+
+/* assets/theme.js wraps the language group in this row and puts the theme
+   button in front of it; quality.js and sfx.js add theirs to the same row. */
+.chrome-row {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.lang-switch { display: flex; margin-left: auto; }
+.chrome-row .lang-switch { margin-left: 0.5rem; }
+
+.theme-btn,
+.lang-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.theme-btn:hover,
+.lang-btn:hover { color: var(--text); background: var(--sunken); }
+
+.lang-btn.active { color: var(--text); font-weight: 650; }
+
+/* The one Hangul label on an English or a Chinese page. In Pretendard its
+   three syllables would fetch the 400 KB half of the font that those readers
+   never otherwise need; every system has a face that can write them. */
+:root:not(:lang(ko)) .lang-btn[data-lang="ko"] {
+  font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+
+.theme-icon { display: block; width: 1rem; height: 1rem; }
+.theme-icon svg { display: block; width: 100%; height: 100%; }
+
+@media (max-width: 760px) {
+  /* Two lines on a phone: the name and the settings, then the subjects. The
+     words go and the icons stay, each a full 40px to press. */
+  .site-bar-in { column-gap: 0.5rem; padding-top: 0.35rem; }
+  .theme-label { display: none; }
+  .theme-btn { width: 2.5rem; min-height: 2.5rem; padding: 0; justify-content: center; }
+  .theme-icon { width: 1.15rem; height: 1.15rem; }
+  .lang-btn { min-height: 2.5rem; padding: 0 0.4rem; font-size: 0.82rem; }
+  .chrome-row { gap: 0; }
+  .chrome-row .lang-switch { margin-left: 0.1rem; }
+  .hub-tabs { order: 3; width: 100%; gap: 1.4rem; }
+}
+
+@media (max-width: 359px) {
+  .theme-btn { width: 2.1rem; }
+  .lang-btn { padding: 0 0.3rem; font-size: 0.78rem; }
+}
+
+/* ── Page header ─────────────────────────────────────────────────────── */
+
+.site-header { margin: 0 0 1.9rem; }
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.25rem + 1.55vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.site-header p {
+  max-width: 46rem;
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* How the page gets its numbers, whether a suite checks them, and which
+   version this is. The mark carries the difference and the colour only
+   repeats it, so the line reads the same to a colour-blind reader. */
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.method-tag, .method-verified { cursor: help; }
+
+.method-tag::before,
+.method-verified::before {
+  display: inline-block;
+  margin-right: 0.4em;
+  color: var(--accent);
+  font-weight: 700;
+}
+.method-tag[data-method="measured"]::before    { content: "●" / ""; }
+.method-tag[data-method="integrated"]::before  { content: "∫" / ""; }
+.method-tag[data-method="solved"]::before      { content: "≈" / ""; }
+.method-tag[data-method="formula"]::before     { content: "=" / ""; }
+.method-tag[data-method="model"]::before       { content: "◆" / ""; }
+.method-tag[data-method="illustrated"]::before { content: "○" / ""; }
+.method-verified::before { content: "✓" / ""; }
+
+.version-tag { font-variant-numeric: tabular-nums; }
+
+/* ── Hub: a list of experiments, each with its drawing ───────────────── */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr));
+  column-gap: 2.5rem;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 1.15rem;
+  padding: 1.15rem 0 1.25rem;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The plate is painted by the stylesheet, so it is there with scripts off;
+   assets/index/plates.js draws the experiment's figure onto it. */
+.card::before {
+  content: "";
+  grid-area: 1 / 1 / 3 / 2;
+  width: 6.5rem;
+  height: 5rem;
+  border-radius: 4px;
+  background: var(--plate);
+}
+
+.card .plate {
+  grid-area: 1 / 1 / 3 / 2;
+  width: 6.5rem;
+  height: 5rem;
+  background: none;
+}
+
+.card h2 { grid-column: 2; margin: 0; font-size: 1.06rem; font-weight: 650; }
+
+.card p {
+  grid-column: 2;
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+
+.card:hover h2 {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* 404 and offline list places to go rather than experiments, so there is no
+   drawing to show and no column kept for one. */
+.card-grid.plain .card { grid-template-columns: minmax(0, 1fr); }
+.card-grid.plain .card::before { content: none; }
+.card-grid.plain .card h2,
+.card-grid.plain .card p { grid-column: 1; }
+
+/* ── Experiment ──────────────────────────────────────────────────────
+   Picture on the left under its own title, controls beside it, and the
+   writing underneath at a width it can be read at. The notes used to live
+   inside the 320px control column, which set them twenty characters to a
+   line and left the other two thirds of the page empty beside them. */
+
+.experiment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  column-gap: 1.4rem;
+}
+
+.experiment > noscript { grid-column: 1 / -1; grid-row: 1; }
+.stage { grid-column: 1; grid-row: 2; min-width: 0; }
+.panel { grid-column: 2; grid-row: 2; align-self: start; }
+.notes { grid-column: 1 / -1; grid-row: 3; }
+
+@media (max-width: 860px) {
+  /* The experiment first, the dials second. Nobody adjusts a control they
+     cannot see the effect of, and in source order the panel wins. */
+  .experiment { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-row: 2; }
+  .panel { grid-column: 1; grid-row: 3; margin-top: 1.4rem; }
+  .notes { grid-row: 4; }
+}
+
+/* Every stage is computed in the browser, so with JavaScript off the reader
+   gets a blank rectangle and dials that do nothing. The prose is all in the
+   markup and stays readable, so this points at that. */
+.noscript-note {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.panel {
+  padding: 1.1rem 1.15rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.panel h2 { margin: 0 0 0.9rem; font-size: 1rem; font-weight: 650; }
+
+.panel-hint { margin: 0.4rem 0 0.8rem; color: var(--muted); font-size: 0.88rem; }
+
+/* ── Controls ────────────────────────────────────────────────────────── */
+
+.control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.control label { grid-column: 1; color: var(--muted); font-size: 0.9rem; }
+.control.solo { margin-bottom: 0.35rem; }
+
+.control .value {
+  grid-column: 2;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/*
+ * 24px is the target, not the track. The box a slider lives in is what a
+ * finger has to hit, and WCAG 2.5.8 asks for 24. The track inside it is a
+ * thin rule and the thumb is the only coloured thing, so a panel of nine
+ * sliders reads as nine values rather than nine blue bars.
+ */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.control input[type="range"],
+.control input[type="text"] { grid-column: 1 / 3; }
+/* A label over a box, where the others sit over the track of a slider. */
+.control input[type="text"] { margin-top: 0.35rem; }
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+input[type="range"]::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  vertical-align: -3px;
+  cursor: pointer;
+}
+
+input[type="text"],
+select {
+  max-width: 100%;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+/* The DNA page's sequence: letters in fixed columns, so a base sits over the
+   one it pairs with. */
+.sequence {
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+button {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+button:hover { background: color-mix(in srgb, var(--accent) 86%, var(--text)); }
+
+button.secondary {
+  border-color: var(--line-strong);
+  background: none;
+  color: var(--text);
+}
+
+button.secondary:hover { background: var(--sunken); }
+
+/* A label never breaks and a row never clips. Three to five buttons were
+   sharing one line that could not wrap, inside a panel that hid what stuck
+   out: in Korean "발전소 정전" stood on end one syllable per line, and in
+   English the reactor's Reset and Export were simply not there. */
+.buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.buttons button { flex: 1 1 auto; white-space: nowrap; }
+.buttons + .buttons { margin-top: 0.5rem; }
+.buttons + .control { margin-top: 1.1rem; }
+
+/* A choice of apparatus or preset: one of these is always on. */
+.molecule-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
   gap: 0.4rem;
   margin-bottom: 1rem;
 }
-
-.lang-btn {
-  flex: 0 0 auto;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  color: var(--muted);
-  border: var(--glass-border);
-  border-radius: var(--radius-pill);
-  padding: 0.4rem 0.95rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  box-shadow: var(--glass-spec-soft);
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-}
-
-.lang-btn:hover {
-  background: var(--glass-tint-2);
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.20);
-}
-
-.lang-btn.active {
-  background: var(--accent);                                    /* fallback for browsers without color-mix() */
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, white) 0%, var(--accent) 100%);
-  color: var(--on-accent);
-  border-color: rgba(255, 255, 255, 0.30);
-  box-shadow: var(--glass-spec), 0 8px 20px var(--accent-glow);
-}
-
-/* ── Tabs (used inside some experiment panels) ───────────────────── */
-
-.tabs {
-  display: flex;
-  gap: 0.4rem;
-  margin-bottom: 1.1rem;
-  padding: 0.3rem;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--glass-spec-soft);
-  align-self: flex-start;
-}
-
-.tab-btn {
-  flex: 0 0 auto;
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  padding: 0.45rem 1rem;
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.tab-btn:hover { color: var(--text); background: var(--glass-tint); }
-
-.tab-btn.active {
-  background: var(--glass-tint-3);
-  color: var(--text);
-  box-shadow: var(--glass-spec);
-}
-
-/* ── Molecule list (chemistry experiment) ─────────────────────────── */
-
-.molecule-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 0.45rem;
-}
+.molecule-list.two { grid-template-columns: 1fr 1fr; }
+.molecule-list.one { grid-template-columns: 1fr; }
+.molecule-list.row { grid-template-columns: repeat(auto-fit, minmax(5.4rem, 1fr)); }
 
 .molecule-list .mol-btn {
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(14px) saturate(var(--glass-saturate));
-  backdrop-filter: blur(14px) saturate(var(--glass-saturate));
+  padding: 0.42rem 0.5rem;
+  border-color: var(--line-strong);
+  background: none;
   color: var(--text);
-  border: var(--glass-border);
-  border-radius: 10px;
-  padding: 0.5rem 0.4rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-  line-height: 1.25;
-  text-align: center;
-  box-shadow: var(--glass-spec-soft);
-  transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
 .molecule-list .mol-btn small {
   display: block;
+  margin-top: 0.1rem;
   color: var(--muted);
   font-size: 0.78rem;
-  margin-top: 0.15rem;
-  font-weight: 500;
+  font-weight: 400;
 }
 
-.molecule-list .mol-btn:hover {
-  background: var(--glass-tint-2);
-  border-color: rgba(255, 255, 255, 0.20);
-  transform: translateY(-1px);
-}
+.molecule-list .mol-btn:hover { background: var(--sunken); }
 
 .molecule-list .mol-btn.active {
-  background: var(--accent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 88%, white), var(--accent));
-  color: var(--on-accent);
-  border-color: rgba(255, 255, 255, 0.30);
-  box-shadow: var(--glass-spec), 0 6px 18px var(--accent-glow);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 650;
 }
 
-.molecule-list .mol-btn.active small { color: rgba(11, 16, 36, 0.72); }
+/* ── Values a page reads out ─────────────────────────────────────────── */
 
-/* The active chip is the accent, and light mode's accent is a deep blue, so
-   the near-black label on it came in at 2.7:1. Same inversion the language
-   pills already make. */
-:root[data-theme-mode="light"] .molecule-list .mol-btn.active small { color: rgba(255, 255, 255, 0.94); }
-
-.property-list { margin-top: 1rem; display: grid; gap: 0.45rem; }
-
-/*
- * A measurement plot living in the control panel rather than on the stage.
- * The canvas carries its own backing-store resolution for the display's
- * pixel ratio, so it is sized here in CSS terms only and left to scale.
- */
-.plot-figure {
-  margin: 0.9rem 0 0;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(14px) saturate(var(--glass-saturate));
-  backdrop-filter: blur(14px) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: 10px;
-  padding: 0.6rem 0.7rem 0.5rem;
-  box-shadow: var(--glass-spec-soft);
-}
-
-.plot-figure canvas { display: block; width: 100%; height: auto; }
-
-.plot-figure figcaption {
-  margin-top: 0.45rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1.45;
-}
+.property-list { margin-top: 1.1rem; border-top: 1px solid var(--line); }
 
 .property {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 0.8rem;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(14px) saturate(var(--glass-saturate));
-  backdrop-filter: blur(14px) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: 10px;
-  padding: 0.5rem 0.75rem;
-  box-shadow: var(--glass-spec-soft);
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.property-label {
-  color: var(--muted);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
+.property-label { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
 
 .property-value {
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.legend-list {
-  list-style: none;
-  padding-left: 0;
-  margin: 0.4rem 0 0;
-  display: grid;
-  gap: 0.35rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.legend-list li { display: flex; align-items: center; gap: 0.55rem; }
-
-.legend-dot {
-  display: inline-block;
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  flex: 0 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
-.legend-dot.el-electron { background: #6ea8ff; }
-.legend-dot.el-hole     { background: #ff6b8a; }
-.legend-dot.el-si       { background: #6b748f; }
-.legend-dot.el-donor    { background: #6effc6; }
-.legend-dot.el-acceptor { background: #ffb86b; }
-
-/* ── Site header ────────────────────────────────────────────────── */
-
-header.site-header { text-align: center; margin: 0.5rem 0 2.5rem; }
-
-header.site-header h1 {
-  margin: 0;
-  font-size: clamp(2rem, 3.5vw + 1rem, 3rem);
-  letter-spacing: -0.015em;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--text) 0%, var(--accent) 110%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-header.site-header p {
-  color: var(--muted);
-  margin: 0.6rem auto 0;
-  max-width: 38rem;
-  font-size: 1.02rem;
-}
-
-/* Landing page hero — kept dramatic */
-body:not([data-theme]) header.site-header { margin: 1.5rem 0 3rem; position: relative; }
-
-/* The glow below is 460px across, and on a 320px phone that is 90px wider
-   than the header it sits behind — enough to make the whole page scroll
-   sideways by 70px. It is decorative, pointer-events:none and behind
-   everything, so it has no business affecting layout: overflow-x:clip trims
-   it at the header's sides while leaving the top free, which is the direction
-   it is actually meant to bleed in. `clip` rather than `hidden` on purpose —
-   hidden on one axis forces the other to auto, and would have cut the glow
-   off above the heading too.
-   Only 404 and offline were affected: the selector excludes anything with a
-   data-theme, which is every experiment and every hub. */
-body:not([data-theme]) header.site-header {
-  overflow-x: clip;
-}
-
-body:not([data-theme]) header.site-header::before {
-  content: "";
-  position: absolute;
-  inset: -60px auto auto 50%;
-  width: 460px;
-  height: 460px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(110, 168, 255, 0.20) 0%, rgba(196, 123, 255, 0.10) 35%, transparent 65%);
-  pointer-events: none;
-  z-index: -1;
-  animation: heroPulse 6s ease-in-out infinite;
-}
-
-@keyframes heroPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
-
-body:not([data-theme]) header.site-header h1 {
-  font-size: clamp(2.6rem, 5.5vw + 1rem, 4.4rem);
-  letter-spacing: -0.025em;
-  font-weight: 800;
-  line-height: 1.05;
-  background: linear-gradient(110deg, #ffffff 0%, #8cbaff 35%, #c47bff 70%, #ff8eb3 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 8px 30px rgba(110, 168, 255, 0.22));
-}
-
-body:not([data-theme]) header.site-header h1::after {
-  content: "";
-  display: block;
-  width: 64px;
-  height: 3px;
-  margin: 1rem auto 0;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #6ea8ff 0%, #c47bff 100%);
-  opacity: 0.85;
-}
-
-body:not([data-theme]) header.site-header p {
-  font-size: clamp(1rem, 0.6vw + 0.85rem, 1.2rem);
-  /* Was #b8c2db, a dark-theme grey nailed down where the ground is not.
-     This rule reaches 404.html and offline.html, the two pages with a hero
-     header and no data-theme on the body, and both carry the theme toggle —
-     so in light mode the subtitle was pale grey on near-white. Measured off
-     the rendered pixels: 1.62:1 against a 4.5 requirement, where the same
-     text in dark reads 11.12:1. --muted is 5.21:1 light and 7.25:1 dark. */
-  color: var(--muted);
-  margin-top: 1.2rem;
-}
-
-/* ── Subnav (Back · Hub tabs · …) ─────────────────────────────────── */
-
-.subnav {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  margin-bottom: 1.2rem;
-  gap: 1rem;
-}
-
-.subnav > :first-child { justify-self: start; }
-.subnav > .hub-tabs    { justify-self: center; }
-.subnav > :last-child:not(.hub-tabs) { justify-self: end; }
-
-@media (max-width: 540px) {
-  .subnav { grid-template-columns: 1fr; gap: 0.6rem; }
-  .subnav > .hub-tabs { justify-self: center; }
-}
-
-.subnav .back-home {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 0.88rem;
-  font-weight: 600;
-  padding: 0.45rem 0.95rem;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--glass-spec-soft);
-  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-}
-
-.subnav .back-home:hover {
-  color: var(--text);
-  background: var(--glass-tint-2);
-  transform: translateX(-2px);
-}
-
-.hub-tabs {
-  display: inline-flex;
-  gap: 0.2rem;
-  padding: 0.32rem;
-  /* Three tabs and their padding come to 302px, which does not fit a 320px
-     phone: the strip is centred in its row, so it hung 11px off each side and
-     the hub scrolled sideways by 2px. An inline-flex will not shrink to fit,
-     so let it scroll within itself instead — the same answer .stage and
-     .chip-rail already use for content with a minimum width of its own. */
-  max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--glass-spec), var(--glass-shadow-soft);
-}
-
-.hub-tabs::-webkit-scrollbar { display: none; }
-
-.hub-tab {
-  flex: 0 0 auto;
-  padding: 0.5rem 1.15rem;
-  color: var(--muted);
-  text-decoration: none;
-  border-radius: var(--radius-pill);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: color 0.2s ease, background 0.2s ease;
-  position: relative;
-}
-
-.hub-tab:hover { color: var(--text); background: var(--glass-tint); }
-
-.hub-tab.active {
-  background: var(--accent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 90%, white), var(--accent));
-  color: var(--on-accent);
-  box-shadow: var(--glass-spec), 0 6px 18px var(--accent-glow);
-}
-
-.hub-tab.active:hover {
-  background: var(--accent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, white), var(--accent));
-}
-
-/* ── Landing category cards ──────────────────────────────────────── */
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.category-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(28px) saturate(var(--glass-saturate));
-  backdrop-filter: blur(28px) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: var(--radius-lg);
-  padding: 1.8rem 1.6rem 1.6rem;
-  color: inherit;
-  text-decoration: none;
-  overflow: hidden;
-  isolation: isolate;
-  min-height: 240px;
-  box-shadow: var(--glass-spec), var(--glass-shadow);
-  transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
-              border-color 0.25s ease,
-              box-shadow 0.25s ease,
-              background 0.25s ease;
-}
-
-.category-card::before {
-  /* Specular sweep — Liquid Glass catches a horizon-line of light at
-     ~25% from the top. */
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(180deg,
-    rgba(255, 255, 255, 0.07) 0%,
-    rgba(255, 255, 255, 0.00) 24%,
-    rgba(255, 255, 255, 0.00) 80%,
-    rgba(0, 0, 0, 0.14) 100%);
-  z-index: -1;
-}
-
-.category-card::after {
-  content: "";
-  position: absolute;
-  inset: -40% -40% auto auto;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--card-glow, var(--accent-glow)) 0%, transparent 70%);
-  opacity: 0.65;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  z-index: -1;
-}
-
-.category-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.28);
-  background: var(--glass-tint-2);
-  box-shadow: var(--glass-spec), 0 24px 50px rgba(0, 0, 0, 0.50);
-}
-
-.category-card:hover::after { opacity: 1; }
-
-.category-card .category-icon {
-  width: 72px; height: 72px;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 18px;
-  background: rgba(0, 0, 0, 0.45);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: #ecf0fb;
-  border: 1px solid var(--card-accent, var(--accent));
-  margin-bottom: 1.1rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 0 transparent;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-.category-card:hover .category-icon {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 0 0 6px var(--card-glow, var(--accent-glow));
-  transform: translateY(-2px);
-}
-
-.category-card.physics   { --card-accent: #6ea8ff; --card-glow: rgba(110, 168, 255, 0.40); }
-.category-card.chemistry { --card-accent: #c47bff; --card-glow: rgba(196, 123, 255, 0.40); }
-.category-card.biology   { --card-accent: #e58fff; --card-glow: rgba(229, 143, 255, 0.45); }
-
-.category-card h2 { margin: 0; font-size: 1.5rem; color: var(--text); letter-spacing: -0.005em; }
-
-.category-card .tagline {
-  margin: 0.25rem 0 0;
-  color: var(--card-accent, var(--accent));
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-}
-
-.category-card p.description {
-  margin: 0.85rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.category-card .cta {
-  margin-top: auto;
-  padding-top: 1.2rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--card-accent, var(--accent));
-  display: inline-flex; align-items: center; gap: 0.35rem;
-}
-
-.category-card .cta::after { content: "→"; transition: transform 0.25s ease; }
-.category-card:hover .cta::after { transform: translateX(5px); }
-
-/* ── Crumbs (Back ← · Subtitle) ──────────────────────────────────── */
-
-.crumbs {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-/*
- * The category label on an experiment's crumbs line. It carried
- * style="color: var(--muted); font-size: 0.9rem;" inline on forty pages —
- * the same declaration forty times, in the one place a stylesheet cannot see
- * it. Same two properties, one rule.
- */
-.crumb-label {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.version-tag {
-  display: inline-block;
-  margin-left: 0.55rem;
-  padding: 0.15rem 0.55rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--muted);
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: var(--glass-border);
-  border-radius: var(--radius-pill);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  box-shadow: var(--glass-spec-soft);
-}
-
-/* ── Method badge ───────────────────────────────────────────────────────
-   How this page produces its numbers, stated on the page itself. The point
-   of the site is that most of these results are measured rather than typed
-   in — which is invisible unless it is said. Saying it also means saying so
-   where it is *not* true, which is why "closed form" and "illustration" are
-   in the set. `.is-verified` is only ever rendered for a page with a physics
-   suite of its own; `tests/method-badges.test.mjs` enforces that. */
-.method-tag {
-  display: inline-block;
-  margin-left: 0.4rem;
-  padding: 0.15rem 0.55rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  border-radius: var(--radius-pill);
-  border: 1px solid transparent;
-  letter-spacing: 0.02em;
-  cursor: help;
-  vertical-align: middle;
-}
-/* One --tone per method: the pill's text, fill and border are three strengths
-   of a single colour rather than three numbers to keep in step. The landing
-   page repeats these badges from its own stylesheet — keep the two in step. */
-.method-tag[data-method="measured"]    { --tone: #7ee0b0; }
-.method-tag[data-method="integrated"]  { --tone: #8fc0f5; }
-.method-tag[data-method="solved"]      { --tone: #b7a8f0; }
-.method-tag[data-method="formula"]     { --tone: #e8c07a; }
-.method-tag[data-method="model"]       { --tone: #9fd3d8; }
-.method-tag[data-method="illustrated"] { --tone: #a3adc6; }
-.method-verified { --tone: #7ee0b0; }
-
-/* These are text colours, not just fills, and every one of them was picked
-   against a near-black page. On paper the mint badge measured 1.3:1 — a word
-   that is not there. Light mode keeps each hue and takes the lightness the
-   other way. tests/theme.test.mjs walks the badges and computes the ratio. */
-:root[data-theme-mode="light"] .method-tag[data-method="measured"]    { --tone: #0a6340; }
-:root[data-theme-mode="light"] .method-tag[data-method="integrated"]  { --tone: #1a55ac; }
-:root[data-theme-mode="light"] .method-tag[data-method="solved"]      { --tone: #5236b8; }
-:root[data-theme-mode="light"] .method-tag[data-method="formula"]     { --tone: #7f4e05; }
-:root[data-theme-mode="light"] .method-tag[data-method="model"]       { --tone: #0f6570; }
-:root[data-theme-mode="light"] .method-tag[data-method="illustrated"] { --tone: #4f5872; }
-:root[data-theme-mode="light"] .method-verified { --tone: #0a6340; }
-
-.method-tag {
-  color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 15%, transparent);
-  border-color: color-mix(in srgb, var(--tone) 34%, transparent);
-}
-
-.method-verified {
-  display: inline-block;
-  margin-left: 0.3rem;
-  padding: 0.15rem 0.5rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--tone);
-  background: color-mix(in srgb, var(--tone) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
-  border-radius: var(--radius-pill);
-  letter-spacing: 0.02em;
-  cursor: help;
-  vertical-align: middle;
-}
-.method-verified::before { content: "✓ "; }
-
-@media (max-width: 560px) {
-  .method-tag, .method-verified { margin-left: 0.3rem; font-size: 0.66rem; padding: 0.12rem 0.45rem; }
-}
-
-.crumbs a {
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 0.4rem 0.85rem;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: var(--radius-pill);
-  box-shadow: var(--glass-spec-soft);
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.crumbs a:hover {
-  text-decoration: none;
-  background: var(--glass-tint-2);
-  transform: translateX(-2px);
-}
-
-/* ── Hub grid (experiment cards) ─────────────────────────────────── */
-
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.2rem;
-}
-
-.card {
-  position: relative;
-  display: block;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: var(--radius);
-  padding: 1.4rem 1.4rem 1.5rem;
-  color: inherit;
-  text-decoration: none;
-  overflow: hidden;
-  isolation: isolate;
-  box-shadow: var(--glass-spec), var(--glass-shadow-soft);
-  transition: transform 0.22s cubic-bezier(0.22, 0.61, 0.36, 1),
-              border-color 0.22s ease,
-              background 0.22s ease,
-              box-shadow 0.22s ease;
-}
-
-.card::before {
-  /* Vertical glass sheen — bright shoulder at the top, slight bottom
-     fade so the surface reads as a curved pane catching room light. */
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(180deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(255, 255, 255, 0.00) 22%,
-    rgba(255, 255, 255, 0.00) 78%,
-    rgba(0, 0, 0, 0.12) 100%);
-  z-index: -1;
-}
-
-.card::after {
-  /* Accent-coloured aura sweeps in on hover. */
-  content: "";
-  position: absolute;
-  inset: -60% -60% auto auto;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-  z-index: -1;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.26);
-  background: var(--glass-tint-2);
-  box-shadow: var(--glass-spec), 0 24px 48px rgba(0, 0, 0, 0.45);
-}
-
-.card:hover::after { opacity: 0.7; }
-
-.card h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1.2rem;
-  color: var(--text);
-  letter-spacing: -0.005em;
-  font-weight: 700;
-}
-
-.card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-
-.card.coming-soon { opacity: 0.55; cursor: not-allowed; }
-.card.coming-soon:hover { transform: none; border-color: var(--border); background: var(--glass-tint); }
-.card.coming-soon h2 { color: var(--muted); }
-
-.tag {
-  display: inline-block;
-  margin-top: 0.7rem;
-  padding: 0.18rem 0.55rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  border-radius: var(--radius-pill);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
-
-/* ── Experiment layout ───────────────────────────────────────────── */
-
-.experiment {
-  display: grid;
-  grid-template-columns: 320px 1fr;
-  gap: 1.4rem;
-}
-
-/* Every stage on the site is computed in the browser, so with JavaScript off
-   the reader gets a blank rectangle and dials that do nothing — and, until
-   now, nothing saying why. The prose is all in the markup and stays readable,
-   so the note points at that rather than apologising. It spans both columns
-   of the grid because it belongs to the page, not to the panel. */
-.noscript-note {
-  grid-column: 1 / -1;
-  margin: 0 0 1rem;
-  padding: 0.9rem 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--glass-tint);
-  color: var(--muted);
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-@media (max-width: 800px) {
-  .experiment { grid-template-columns: 1fr; }
-  /* The experiment first, the dials second. In source order the panel wins,
-     which on a phone put the canvas two screens down — below every slider
-     and an open Notes block. Nobody adjusts a control they cannot see the
-     effect of. */
-  .experiment .panel { order: 2; }
-  .experiment .stage { order: 1; }
-}
-
-.panel {
-  position: relative;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: var(--radius);
-  padding: 1.3rem 1.35rem;
-  box-shadow: var(--glass-spec), var(--glass-shadow);
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(180deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0.00) 28%);
-  z-index: -1;
-}
-
-.panel h2 {
-  margin: 0 0 1rem;
-  font-size: 1.05rem;
-  color: var(--accent);
-  letter-spacing: 0.02em;
-  font-weight: 700;
-}
-
-/* ── Controls ────────────────────────────────────────────────────── */
-
-.control {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 0.4rem 0.6rem;
-  margin-bottom: 0.95rem;
-}
-
-.control label {
-  grid-column: 1 / 2;
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.control .value {
-  grid-column: 2 / 3;
-  font-variant-numeric: tabular-nums;
   color: var(--text);
   font-size: 0.92rem;
   font-weight: 600;
-  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
   text-align: right;
-  padding: 0.12rem 0.5rem;
-  background: var(--glass-tint);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-pill);
-}
-
-.control input[type="range"] {
-  grid-column: 1 / 3;
-  width: 100%;
-  accent-color: var(--accent);
-  /*
-   * 24px is the target, not the track. The track is still the thin line the
-   * browser draws — `appearance` stays `auto`, so `accent-color` still paints
-   * it and the thumb is the platform's — but the box it lives in was 4px
-   * tall, and the box is what a finger has to hit.
-   *
-   * Measured rather than assumed: clicking at each vertical offset from the
-   * track centre and watching for the value to move, the real hit height was
-   * 16px (the UA thumb overhangs the 4px box by six either side). WCAG 2.5.8
-   * asks for 24, and the hit height follows the box exactly once the box is
-   * larger than the thumb — 20px box, 20px hit; 24px box, 24px hit.
-   *
-   * It costs 20px of panel height per slider, and there are 158 of them. That
-   * is the price of the site's controls being usable on a phone at all.
-   */
-  height: 24px;
-}
-
-/* Text inputs (e.g. DNA sequence) — glass field */
-input[type="text"] {
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(10px) saturate(var(--glass-saturate));
-  backdrop-filter: blur(10px) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: 10px;
-  box-shadow: var(--glass-spec-soft);
-  color: var(--text);
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-input[type="text"]:hover { background: var(--glass-tint-2); }
-input[type="text"]:focus-visible {
-  border-color: rgba(110, 168, 255, 0.6);
-  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
-  background: var(--glass-tint-2);
-}
-
-.buttons { display: flex; gap: 0.65rem; margin-top: 0.7rem; }
-
-button {
-  flex: 1;
-  position: relative;
-  background: var(--accent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 90%, white) 0%, var(--accent) 100%);
-  color: var(--on-accent);
-  border: 1px solid rgba(255, 255, 255, 0.30);
-  border-radius: 10px;
-  padding: 0.62rem 0.9rem;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  cursor: pointer;
-  box-shadow: var(--glass-spec), 0 6px 16px var(--accent-glow);
-  transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
-}
-
-button:hover {
-  background: var(--accent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 95%, white) 0%, color-mix(in srgb, var(--accent) 92%, white) 100%);
-  box-shadow: var(--glass-spec), 0 10px 22px var(--accent-glow);
-  transform: translateY(-1px);
-}
-
-button:active {
-  transform: translateY(1px);
-  box-shadow: var(--glass-shadow-press);
-}
-
-button.secondary {
-  background: var(--glass-tint-2);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  color: var(--text);
-  border: var(--glass-border-strong);
-  box-shadow: var(--glass-spec-soft), var(--glass-shadow-soft);
-}
-
-button.secondary:hover {
-  background: var(--glass-tint-3);
-  transform: translateY(-1px);
-}
-
-/* ── Stage (canvas + readouts) ───────────────────────────────────── */
-
-.stage {
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  /* Several simulations need a minimum drawing width (their two-panel
-     layouts stop making sense below it), which is wider than a phone.
-     Let that canvas scroll inside its own stage instead of dragging the
-     whole page sideways — the body must never scroll horizontally. */
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-}
-
-canvas {
-  width: 100%;
-  height: 400px;
-  display: block;
-  background:
-    radial-gradient(800px 400px at 50% 0%, rgba(110, 168, 255, 0.08) 0%, transparent 65%),
-    linear-gradient(180deg, #0a1024 0%, #0d1538 65%, #0f1842 100%);
-  border-radius: var(--radius);
-  border: var(--glass-border);
-  box-shadow: var(--glass-spec-soft), var(--glass-shadow);
 }
 
 .readouts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  column-gap: 1.25rem;
+  margin-top: 0.4rem;
 }
 
-.readout {
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: 12px;
-  padding: 0.65rem 0.8rem;
-  box-shadow: var(--glass-spec-soft);
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
+.readout { padding: 0.65rem 0 0.7rem; border-bottom: 1px solid var(--line); }
+.readout.wide { grid-column: 1 / -1; }
 
-.readout:hover { background: var(--glass-tint-2); border-color: rgba(255, 255, 255, 0.18); }
-
-.readout .label {
-  color: var(--muted);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 600;
-}
+.readout .label { color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
 
 .readout .num {
+  margin-top: 0.1rem;
+  font-size: 1.08rem;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
-  font-size: 1.18rem;
-  font-weight: 700;
-  margin-top: 0.15rem;
+  letter-spacing: -0.01em;
 }
 
-details.formulas {
-  margin-top: 1rem;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  border-radius: 12px;
-  padding: 0.7rem 0.95rem;
-  box-shadow: var(--glass-spec-soft);
+[data-tone="good"] { color: var(--good); }
+[data-tone="bad"]  { color: var(--danger); }
+[data-tone="warm"] { color: var(--warm); }
+[data-tone="cool"] { color: var(--cool); }
+
+/* A value that is a colour carries a chip of it; the figures stay in ink. */
+[data-swatch]::before {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.4em;
+  border-radius: 2px;
+  background: var(--swatch);
 }
 
-details.formulas summary {
-  cursor: pointer;
-  color: var(--accent);
-  font-weight: 700;
-  letter-spacing: 0.01em;
+.readout .num.sequence { letter-spacing: 0.14em; font-size: 1rem; overflow-wrap: anywhere; }
+
+/* ── Stage ───────────────────────────────────────────────────────────── */
+
+/*
+ * The frame is a ring outside the box, not a border inside it. The pages size
+ * their backing store from getBoundingClientRect, which includes a border, so
+ * a 1px one had every canvas drawn 658 pixels wide and shown in 656: a third
+ * of a per cent of resampling, across all the text on it.
+ */
+canvas {
+  display: block;
+  width: 100%;
+  height: 400px;
+  background: var(--stage);
 }
 
-details.formulas ul { margin: 0.7rem 0 0; padding-left: 1.2rem; color: var(--muted); }
-details.formulas code {
-  color: var(--text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.92em;
-  background: rgba(255, 255, 255, 0.05);
-  padding: 0.05rem 0.32rem;
-  border-radius: 4px;
-}
-
-/* ── 3D viewer stage (WebGL canvas + 2D label overlay) ─────────────── */
+.stage > canvas,
 .stage-3d {
-  position: relative;
-  line-height: 0;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: var(--glass-border);
-  box-shadow: var(--glass-spec-soft), var(--glass-shadow);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--line);
 }
 
-.stage-3d canvas {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: none;
-  touch-action: none;
-}
+.stage-3d { position: relative; overflow: hidden; line-height: 0; }
+.stage-3d canvas { touch-action: none; }
 
 /* The model is keyboard-operable (arrows orbit, +/- zoom, 0 resets), so it
-   takes focus and needs a visible ring when reached by keyboard. */
-.stage-3d canvas:focus { outline: none; }
-.stage-3d canvas:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -3px;
-}
+   takes focus and needs a ring that is not cut off by its own frame. */
+.stage-3d canvas:focus-visible { outline-offset: -3px; }
 
 .stage-3d .overlay-2d {
   position: absolute;
   inset: 0;
+  background: none;
   pointer-events: none;
 }
 
-.stage-3d .hint-3d {
+/* On the canvas, so in the canvas's own colours rather than the page's. */
+.hint-3d {
   position: absolute;
   left: 12px;
   bottom: 10px;
   margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  opacity: 0.75;
-  pointer-events: none;
+  color: #a0aaa5;
+  font-size: 0.8rem;
   line-height: 1.4;
+  pointer-events: none;
 }
 
-/* ── Sound toggle (injected by assets/sfx.js on every experiment) ──── */
-.sfx-toggle {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 60;
-  width: 46px;
-  height: 46px;
-  flex: 0 0 auto;
+/* ── A scene that fills the window ───────────────────────────────────
+   The black hole and the solar system want the room, so their picture takes
+   everything the bar and one column leave it. The column is the same title,
+   controls and values as on any other page; both of these used to float their
+   own in glass over the scene, and on a phone the controls lay on top of the
+   way back and the language buttons. */
+
+body.full {
   display: grid;
-  place-items: center;
-  padding: 0;
-  font-size: 1.2rem;
-  line-height: 1;
-  border-radius: 50%;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.full .site-bar-in { max-width: none; }
+
+.scene-page { display: grid; grid-template-columns: minmax(0, 1fr) 23rem; min-height: 0; }
+
+.scene { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #0b0e0d; }
+.scene canvas { position: absolute; inset: 0; height: auto; background: none; touch-action: none; }
+
+.scene-side {
+  overflow-y: auto;
+  padding: 1.6rem 1.5rem 2.25rem;
+  border-left: 1px solid var(--line);
+}
+.scene-side h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.025em; }
+.scene-side h2 { margin: 0; font-size: 1.15rem; }
+.scene-side .page-meta { margin: 0.45rem 0 0; }
+.scene-side .intro { margin: 0.9rem 0 1.3rem; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
+.scene-side .noscript-note { margin: 1.25rem 0 0; }
+
+/* Over the scene, so in the scene's colours rather than the page's. */
+.scene-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 1.5rem;
+  color: #a0aaa5;
+  text-align: center;
+}
+.scene-status[hidden] { display: none; }
+.scene-status p { margin: 0 0 0.4rem; }
+.scene-status strong { color: #e5e9e6; font-weight: 650; }
+.scene-status a { color: #8bb8dc; }
+
+/* The solar system's card: what is known about the body in view. */
+.body-card { margin: 1.2rem 0 1.4rem; }
+.body-card p { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+.body-card .property-list { margin: 0.9rem 0 0; }
+.property dt, .property dd { margin: 0; }
+.size-bar { height: 6px; margin-top: 1rem; border-radius: 2px; background: var(--line); }
+.size-bar div { height: 100%; min-width: 2px; border-radius: 2px; background: var(--accent); }
+
+.body-dot { display: inline-block; width: 0.62em; height: 0.62em; margin-right: 0.4em; border-radius: 50%; }
+
+@media (max-width: 860px) {
+  body.full { display: block; height: auto; overflow: visible; }
+  .scene-page { display: block; }
+  .scene { height: 60vh; height: 60svh; }
+  .scene-side { padding: 1.4rem var(--gutter) 3rem; border-left: 0; overflow: visible; }
+}
+
+/* A measurement plot in the control column. The canvas carries its own
+   backing store, so it is sized here in CSS terms only and left to scale. */
+.plot-figure { margin: 1.1rem 0 0; }
+.plot-figure canvas { height: auto; border-radius: 4px; }
+.plot-figure figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 0.82rem; line-height: 1.5; }
+
+/* ── Notes ───────────────────────────────────────────────────────────── */
+
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 1.75rem 3rem;
+  margin-top: 2.5rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+/* A page with only one of the two keeps it at a readable measure. */
+.notes > :only-child { grid-column: 1 / -1; max-width: 46rem; }
+
+@media (max-width: 860px) {
+  .notes { grid-template-columns: minmax(0, 1fr); }
+}
+
+details.formulas summary {
   color: var(--text);
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: var(--glass-border);
-  box-shadow: var(--glass-spec-soft), var(--glass-shadow);
+  font-size: 1.04rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+details.formulas summary::marker { color: var(--muted); font-size: 0.8em; }
+
+details.formulas ul { margin: 0.8rem 0 0; padding-left: 1.15rem; color: var(--muted); }
+details.formulas li { margin-bottom: 0.6rem; padding-left: 0.15rem; font-size: 0.95rem; line-height: 1.75; }
+details.formulas li::marker { color: var(--line-strong); }
+details.formulas p { margin: 0.7rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
+details.formulas strong { color: var(--text); font-weight: 650; }
+
+/* Name above, equation below: these are looked up, not read through. */
+details.formulas ul.equations { padding-left: 0; list-style: none; }
+details.formulas ul.equations li {
+  margin: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+details.formulas ul.equations code { display: block; margin-top: 0.1rem; font-size: 1rem; }
+
+details.formulas code {
+  color: var(--text);
+  font-family: inherit;
+  font-feature-settings: "tnum";
+  overflow-wrap: anywhere;
 }
 
-.sfx-toggle:hover {
-  transform: translateY(-2px);
-  background: var(--glass-tint-2);
-  border-color: rgba(255, 255, 255, 0.22);
+.legend-list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.88rem;
 }
 
-.sfx-toggle:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
+.stage .legend-list { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; margin-top: 0.8rem; }
 
-.sfx-toggle.is-muted { opacity: 0.72; }
+.legend-list li { display: flex; align-items: center; gap: 0.5rem; }
 
-@media (max-width: 540px) {
-  .sfx-toggle { width: 42px; height: 42px; right: 12px; bottom: 12px; font-size: 1.1rem; }
-}
+.legend-dot { flex: 0 0 11px; width: 11px; height: 11px; border-radius: 50%; }
 
-/* Fallback for browsers without backdrop-filter — bump the tints to
-   stay legible without the blur. */
-@supports not ((backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px))) {
-  .lang-btn, .crumbs a, .subnav .back-home,
-  .hub-tabs, .card, .panel, .readout,
-  details.formulas, .category-card, .tabs,
-  .molecule-list .mol-btn, .property,
-  button.secondary, input[type="text"], .sfx-toggle {
-    background: rgba(28, 32, 50, 0.92);
-  }
-}
+/* The same fixed inks the canvas uses: a key has to match the picture, not
+   the theme. */
+.legend-dot.el-electron { background: #74aee0; }
+.legend-dot.el-hole     { background: #e88573; }
+.legend-dot.el-si       { background: #727674; }
+.legend-dot.el-donor    { background: #9bd8af; }
+.legend-dot.el-acceptor { background: #f8bb78; }
+.legend-dot.el-depletion { background: #6b5a43; }
 
-/* Reduced-motion notice — only ever inserted when the reader's system asks
-   for reduced motion, by assets/reduced-motion.js. */
+/* ── Reduced-motion notice ───────────────────────────────────────────
+   Only ever inserted when the reader's system asks for reduced motion, by
+   assets/reduced-motion.js. */
 .motion-notice {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
   margin-bottom: 0.75rem;
-  padding: 0.6rem 0.85rem;
-  border: 1px solid var(--accent-soft);
-  border-radius: 12px;
-  background: rgba(28, 32, 50, 0.72);
+  padding: 0.55rem 0.55rem 0.55rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.87rem;
   line-height: 1.4;
 }
 
-.motion-notice-btn {
-  flex: none;
-  padding: 0.35rem 0.9rem;
-  border: 1px solid var(--accent-soft);
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--text);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.motion-notice-btn:hover { border-color: var(--accent); }
-.motion-notice-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.motion-notice-btn { flex: none; padding: 0.3rem 0.8rem; font-size: 0.87rem; }

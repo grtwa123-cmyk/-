@@ -71,8 +71,8 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const PREY_COLOR = "#7be0d0";
-  const PRED_COLOR = "#ff8aa3";
+  const PREY_COLOR = "#95dad5";
+  const PRED_COLOR = "#f69280";
 
   // ── State ──────────────────────────────────────────────────────────────
   let x = 10, y = 5;        // prey, predator populations
@@ -244,12 +244,17 @@
 
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawBackground() {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a1810");
-    bg.addColorStop(1, "#120b1e");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
   }
+
+  /*
+   * Too narrow for the two plots side by side, so the orbit goes underneath.
+   * It used to be skipped, on a canvas that was held at 520 pixels wide — so
+   * a phone showed most of one plot and none of the other, and the page is
+   * about how the two are the same thing.
+   */
+  const narrow = () => W < 560;
 
   function seriesMax() {
     let m = 1;
@@ -258,15 +263,17 @@
   }
 
   function drawTimeSeries(p) {
-    const g = { x0: 52, y0: 26, x1: Math.max(W * 0.62, 320), y1: H - 42 };
+    const g = narrow()
+      ? { x0: 40, y0: 34, x1: W - 16, y1: 274 }
+      : { x0: 52, y0: 34, x1: W * 0.62, y1: H - 42 };
     const yMax = seriesMax();
     const tToX = (tt) => g.x1 - ((t - tt) / WINDOW) * (g.x1 - g.x0);
     const nToY = (n) => g.y1 - (n / yMax) * (g.y1 - g.y0);
 
     // Grid + axes
-    ctx.strokeStyle = "rgba(255,255,255,0.08)";
-    ctx.fillStyle = "rgba(236,240,251,0.5)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.08)";
+    ctx.fillStyle = "rgba(237, 241, 239,0.5)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.lineWidth = 1;
     for (let k = 0; k <= 4; k++) {
       const n = (yMax / 4) * k;
@@ -276,17 +283,17 @@
       ctx.fillText(n.toFixed(0), g.x0 - 6, yy + 3);
     }
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(236,240,251,0.6)";
-    ctx.fillText(i18nText("lotkaAxisPop", "population"), g.x0 - 44, g.y0 - 8);
+    ctx.fillStyle = "rgba(237, 241, 239,0.6)";
+    ctx.fillText(i18nText("lotkaAxisPop", "population"), Math.max(g.x0 - 44, 12), g.y0 - 12);
     ctx.textAlign = "right";
     ctx.fillText(i18nText("lotkaAxisTime", "time →"), g.x1, g.y1 + 22);
 
     // Equilibrium lines
     const xEq = p.gamma / p.delta, yEq = p.alpha / p.beta;
     ctx.setLineDash([4, 5]);
-    ctx.strokeStyle = "rgba(123,224,208,0.35)";
+    ctx.strokeStyle = "rgba(149, 218, 213,0.35)";
     ctx.beginPath(); ctx.moveTo(g.x0, nToY(xEq)); ctx.lineTo(g.x1, nToY(xEq)); ctx.stroke();
-    ctx.strokeStyle = "rgba(255,138,163,0.35)";
+    ctx.strokeStyle = "rgba(246, 146, 128,0.35)";
     ctx.beginPath(); ctx.moveTo(g.x0, nToY(yEq)); ctx.lineTo(g.x1, nToY(yEq)); ctx.stroke();
     ctx.setLineDash([]);
 
@@ -321,22 +328,18 @@
           if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
         }
         ctx.stroke();
-        // Glowing marker on the newest sample
-        ctx.save();
-        ctx.shadowColor = color;
-        ctx.shadowBlur = 8;
+        // A dot on the newest sample
         ctx.fillStyle = color;
         ctx.beginPath();
         ctx.arc(lastPt.px, lastPt.py, 3.5, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
     };
-    plot("x", PREY_COLOR, "rgba(123, 224, 208, 0.08)");
-    plot("y", PRED_COLOR, "rgba(255, 138, 163, 0.08)");
+    plot("x", PREY_COLOR, "rgba(149, 218, 213, 0.08)");
+    plot("y", PRED_COLOR, "rgba(246, 146, 128, 0.08)");
 
     // Legend
-    ctx.font = "11px ui-monospace, monospace";
+    ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillStyle = PREY_COLOR;
     ctx.fillText("● " + i18nText("lotkaPrey", "prey"), g.x0 + 6, g.y0 + 12);
@@ -345,21 +348,20 @@
   }
 
   function drawPhasePortrait(p) {
-    const size = Math.min(H - 60, W * 0.3);
-    const px0 = W - size - 24, py0 = 30;
+    const size = narrow() ? Math.min(W - 96, 250) : Math.min(H - 60, W * 0.3);
+    const px0 = narrow() ? (W - size) / 2 + 8 : W - size - 24, py0 = narrow() ? 326 : 30;
     const g = { x0: px0, y0: py0, x1: px0 + size, y1: py0 + size };
-    if (g.x0 < W * 0.6) return;   // too narrow: skip on small screens
 
     let mx = p.gamma / p.delta * 2.2, my = p.alpha / p.beta * 2.2;
     for (const o of orbit) { if (o.x > mx) mx = o.x * 1.1; if (o.y > my) my = o.y * 1.1; }
     const xToPx = (v) => g.x0 + (v / mx) * size;
     const yToPy = (v) => g.y1 - (v / my) * size;
 
-    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.12)";
     ctx.lineWidth = 1;
     ctx.strokeRect(g.x0, g.y0, size, size);
-    ctx.fillStyle = "rgba(236,240,251,0.55)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239,0.55)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(i18nText("lotkaPrey", "prey") + " →", (g.x0 + g.x1) / 2, g.y1 + 14);
     ctx.save();
@@ -369,7 +371,7 @@
     ctx.restore();
 
     // Orbit trail
-    ctx.strokeStyle = "rgba(196,123,255,0.85)";
+    ctx.strokeStyle = "rgba(170, 150, 215,0.85)";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     for (let i = 0; i < orbit.length; i++) {
@@ -380,20 +382,16 @@
 
     // Fixed point
     const fxx = xToPx(p.gamma / p.delta), fyy = yToPy(p.alpha / p.beta);
-    ctx.strokeStyle = "rgba(255,224,130,0.9)";
+    ctx.strokeStyle = "rgba(249, 210, 123,0.9)";
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(fxx - 5, fyy); ctx.lineTo(fxx + 5, fyy);
     ctx.moveTo(fxx, fyy - 5); ctx.lineTo(fxx, fyy + 5); ctx.stroke();
 
-    // Current state — glowing
-    ctx.save();
-    ctx.shadowColor = "#c47bff";
-    ctx.shadowBlur = 10;
-    ctx.fillStyle = "#f2f5ff";
+    // Current state
+    ctx.fillStyle = "#f2f6f4";
     ctx.beginPath();
     ctx.arc(xToPx(x), yToPy(y), 4, 0, Math.PI * 2);
     ctx.fill();
-    ctx.restore();
   }
 
   function render(p) {
@@ -493,16 +491,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 520);
-    H = 460;
+    W = stage.clientWidth || 640;
+    H = narrow() ? 326 + Math.min(W - 96, 250) + 32 : 460;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener("resize", resizeCanvas);

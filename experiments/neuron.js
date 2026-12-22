@@ -285,14 +285,14 @@
     const top = 8;
     const memH = narrow ? 74 : 92;
     const gap = narrow ? 26 : 30;
-    const rest = H - top - memH - gap * 3 - (narrow ? 34 : 38);
+    const rest = H - top - memH - gap * 3 - 44;
     const vH = Math.round(rest * 0.5);
     const gH = Math.round(rest * 0.25);
     const cH = rest - vH - gH;
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       x0: padL, x1: W - padR,
       memTop: top, memBot: top + memH,
       vTop: top + memH + gap, vBot: top + memH + gap + vH,
@@ -303,7 +303,7 @@
 
   const text = (str, x, y, colour, size, align, bold) => {
     ctx.fillStyle = colour;
-    ctx.font = `${bold ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${bold ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "left";
     ctx.fillText(str, x, y);
   };
@@ -323,13 +323,13 @@
   /** A panel: axes, gridlines, labels, and one or more traces through it. */
   function panel(top, bot, lo, hi, ticks, series, label) {
     const Y = (v) => bot - ((v - lo) / (hi - lo)) * (bot - top);
-    ctx.strokeStyle = "rgba(255,255,255,0.07)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.07)";
     ctx.lineWidth = 1;
     for (const tick of ticks) {
       ctx.beginPath(); ctx.moveTo(L.x0, Y(tick)); ctx.lineTo(L.x1, Y(tick)); ctx.stroke();
-      text(String(tick), L.x0 - 6, Y(tick) + 3.5, "rgba(226,234,248,0.45)", L.fsv, "right");
+      text(String(tick), L.x0 - 6, Y(tick) + 3.5, "rgba(231, 235, 233,0.45)", L.fsv, "right");
     }
-    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.14)";
     ctx.beginPath(); ctx.moveTo(L.x0, bot); ctx.lineTo(L.x1, bot); ctx.stroke();
     clipTo(top, bot, () => {
       for (const { pick, colour, width } of series) {
@@ -344,7 +344,7 @@
         ctx.stroke();
       }
     });
-    text(label, L.x0, top - 6, "rgba(226,234,248,0.6)", L.fsv, "left");
+    text(label, L.x0, top - 6, "rgba(231, 235, 233,0.6)", L.fsv, "left");
     return Y;
   }
 
@@ -353,10 +353,7 @@
     viewSpan = windowSpan(p);
     viewT0 = windowStart(p);
 
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a1016");
-    bg.addColorStop(1, "#0c1222");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
     const [V, m, h, n] = s;
@@ -367,9 +364,9 @@
     //    a picture of the state vector rather than a decoration.
     {
       const top = L.memTop, bot = L.memBot, mid = (top + bot) / 2;
-      ctx.fillStyle = "rgba(255,255,255,0.05)";
+      ctx.fillStyle = "rgba(255, 255, 255,0.05)";
       ctx.fillRect(L.x0, mid - 9, L.x1 - L.x0, 18);
-      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.12)";
       ctx.lineWidth = 1;
       ctx.strokeRect(L.x0 + 0.5, mid - 9.5, L.x1 - L.x0 - 1, 19);
 
@@ -380,12 +377,12 @@
       const insideNegative = V < 0;
       for (let k = 0; k < 26; k++) {
         const x = L.x0 + 12 + (k / 25) * (L.x1 - L.x0 - 24);
-        ctx.fillStyle = "rgba(255,138,163,0.55)";
+        ctx.fillStyle = "rgba(246, 146, 128,0.55)";
         ctx.fillText(insideNegative ? "+" : "−", x, mid - 14);   // outside
-        ctx.fillStyle = "rgba(110,168,255,0.55)";
+        ctx.fillStyle = "rgba(116, 174, 224,0.55)";
         ctx.fillText(insideNegative ? "−" : "+", x, mid + 22);   // inside
       }
-      ctx.font = `${L.fsv}px ui-monospace, monospace`;
+      ctx.font = `${L.fsv + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
 
       const drawChannel = (cx, open, colour, label) => {
         const w = 13, gapW = open * 9;
@@ -402,46 +399,46 @@
       };
       const span = L.x1 - L.x0;
       for (let k = 0; k < 4; k++) {
-        drawChannel(L.x0 + span * (0.14 + k * 0.09), openNa, "rgba(255,209,102,0.95)", k === 0 ? "Na⁺" : "");
-        drawChannel(L.x0 + span * (0.56 + k * 0.09), openK, "rgba(123,224,208,0.95)", k === 0 ? "K⁺" : "");
+        drawChannel(L.x0 + span * (0.14 + k * 0.09), openNa, "rgba(249, 210, 123,0.95)", k === 0 ? "Na⁺" : "");
+        drawChannel(L.x0 + span * (0.56 + k * 0.09), openK, "rgba(149, 218, 213,0.95)", k === 0 ? "K⁺" : "");
       }
       text(`${(openNa * 100).toFixed(1)}%`, L.x0 + span * 0.14 + 46, bot - 2,
-        "rgba(255,209,102,0.7)", L.fsv, "left");
+        "rgba(249, 210, 123,0.7)", L.fsv, "left");
       text(`${(openK * 100).toFixed(1)}%`, L.x0 + span * 0.56 + 46, bot - 2,
-        "rgba(123,224,208,0.7)", L.fsv, "left");
+        "rgba(149, 218, 213,0.7)", L.fsv, "left");
     }
 
     // ── Voltage.
     const vY = panel(L.vTop, L.vBot, -90, 60, [-80, -40, 0, 40], [
-      { pick: (d) => d.V, colour: "rgba(255,209,102,0.98)", width: 2.2 },
+      { pick: (d) => d.V, colour: "rgba(249, 210, 123,0.98)", width: 2.2 },
     ], i18nText("hhAxisV", "membrane potential (mV)"));
 
     // Rest and the sodium reversal, the two levels the spike lives between.
     ctx.setLineDash([4, 4]);
-    ctx.strokeStyle = "rgba(226,234,248,0.22)";
+    ctx.strokeStyle = "rgba(231, 235, 233,0.22)";
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(L.x0, vY(REST[0])); ctx.lineTo(L.x1, vY(REST[0])); ctx.stroke();
-    ctx.strokeStyle = "rgba(255,209,102,0.25)";
+    ctx.strokeStyle = "rgba(249, 210, 123,0.25)";
     ctx.beginPath(); ctx.moveTo(L.x0, vY(E_NA)); ctx.lineTo(L.x1, vY(E_NA)); ctx.stroke();
     ctx.setLineDash([]);
-    text("E_Na", L.x1 - 4, vY(E_NA) + 12, "rgba(255,209,102,0.6)", L.fsv, "right");
-    text(i18nText("hhRest", "rest"), L.x1 - 4, vY(REST[0]) - 5, "rgba(226,234,248,0.5)", L.fsv, "right");
+    text(i18nText("hhRevNa", "Na⁺ reversal"), L.x1 - 4, vY(E_NA) + 14, "rgba(249, 210, 123,0.75)", L.fsv, "right");
+    text(i18nText("hhRest", "rest"), L.x1 - 4, vY(REST[0]) - 5, "rgba(231, 235, 233,0.5)", L.fsv, "right");
 
     // The stimulus itself, as a band along the bottom of the voltage panel.
     clipTo(L.vTop, L.vBot, () => {
-      ctx.fillStyle = "rgba(110,168,255,0.22)";
+      ctx.fillStyle = "rgba(116, 174, 224,0.22)";
       for (const pt of trace) {
         if (pt.I > 0) ctx.fillRect(tX(pt.t), L.vBot - 7, 2, 7);
       }
     });
     text(i18nText("hhStimBand", "stimulus"), L.x1 - 4, L.vBot - 10,
-      "rgba(110,168,255,0.65)", L.fsv, "right");
+      "rgba(116, 174, 224,0.65)", L.fsv, "right");
 
     // ── Gates.
     panel(L.gTop, L.gBot, 0, 1, [0, 0.5, 1], [
-      { pick: (d) => d.m, colour: "rgba(255,209,102,0.95)" },
-      { pick: (d) => d.h, colour: "rgba(255,138,163,0.95)" },
-      { pick: (d) => d.n, colour: "rgba(123,224,208,0.95)" },
+      { pick: (d) => d.m, colour: "rgba(249, 210, 123,0.95)" },
+      { pick: (d) => d.h, colour: "rgba(246, 146, 128,0.95)" },
+      { pick: (d) => d.n, colour: "rgba(149, 218, 213,0.95)" },
     ], i18nText("hhAxisGates", "gates  m (Na open) · h (Na inactivate) · n (K open)"));
 
     // ── Currents. The scale follows the trace, since blocking a channel
@@ -450,21 +447,21 @@
     for (const d of trace) peakI = Math.max(peakI, Math.abs(d.iNa), Math.abs(d.iK));
     peakI = Math.ceil(peakI / 100) * 100;
     panel(L.cTop, L.cBot, -peakI, peakI, [-peakI, 0, peakI], [
-      { pick: (d) => d.iNa, colour: "rgba(255,209,102,0.9)" },
-      { pick: (d) => d.iK, colour: "rgba(123,224,208,0.9)" },
+      { pick: (d) => d.iNa, colour: "rgba(249, 210, 123,0.9)" },
+      { pick: (d) => d.iK, colour: "rgba(149, 218, 213,0.9)" },
     ], i18nText("hhAxisI", "ionic current (µA/cm²)  inward Na⁺ · outward K⁺"));
 
     // Time axis.
     for (let k = 0; k <= 5; k++) {
       const tt = viewT0 + (viewSpan * k) / 5;
-      text(tt.toFixed(0), tX(tt), L.cBot + 14, "rgba(226,234,248,0.45)", L.fsv, "center");
+      text(tt.toFixed(0), tX(tt), L.cBot + 14, "rgba(231, 235, 233,0.45)", L.fsv, "center");
     }
-    text(i18nText("hhAxisT", "time (ms)"), L.x1, L.cBot + (L.narrow ? 24 : 26),
-      "rgba(226,234,248,0.5)", L.fsv, "right");
+    text(i18nText("hhAxisT", "time (ms)"), L.x1, L.cBot + 31,
+      "rgba(231, 235, 233,0.5)", L.fsv, "right");
 
     if (!running && trace.length === 0) {
       text(i18nText("hhIdle", "press Stimulate"), (L.x0 + L.x1) / 2, (L.vTop + L.vBot) / 2,
-        "rgba(226,234,248,0.35)", L.fs, "center");
+        "rgba(231, 235, 233,0.35)", L.fs, "center");
     }
   }
 
@@ -586,16 +583,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 260);
-    H = W < 560 ? 560 : 620;
+    W = stage.clientWidth || 640;
+    H = W < 560 ? 576 : 632;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     computeLayout();
   }

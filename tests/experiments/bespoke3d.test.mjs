@@ -136,12 +136,12 @@ const text = (p, sel) => p.$eval(sel, e => e.textContent.trim()).catch(() => '<n
   chk('blackhole has no console errors', errs.length === 0, errs.slice(0, 2).join(' | '));
   await lang(p, 'en');
   const enSpin = await text(p, '#ui-spin');
-  const enMass = await text(p, 'label[for="ui-mass"] span');
+  const enMass = await text(p, 'label[for="ui-mass"]');
   await lang(p, 'zh');
   const zhSpin = await text(p, '#ui-spin');
-  const zhMass = await text(p, 'label[for="ui-mass"] span');
+  const zhMass = await text(p, 'label[for="ui-mass"]');
   chk('the spin toggle translates', enSpin !== zhSpin, `${enSpin} / ${zhSpin}`);
-  chk('the control labels translate', enMass !== zhMass, `${enMass} / ${zhMass}`);
+  chk('the control labels translate', /mass/i.test(enMass) && /质量/.test(zhMass), `${enMass} / ${zhMass}`);
   await p.click('#ui-spin'); await p.waitForTimeout(250);
   chk('and it stays translated after being clicked',
       (await text(p, '#ui-spin')) !== zhSpin && !/Spin:/.test(await text(p, '#ui-spin')),

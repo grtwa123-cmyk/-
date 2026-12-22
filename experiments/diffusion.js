@@ -48,11 +48,12 @@
   const i18nText = (k, f) => (window.i18n && window.i18n.t(k)) || f;
 
   /* Fixed colours on a ground this canvas paints itself — see CLAUDE.md. */
-  const INK = '#ecf0fb';
-  const DIM = '#97a0bf';
-  const LINE = 'rgba(236, 240, 251, 0.22)';
-  const LEFT_COL = '#6ea8ff';
-  const RIGHT_COL = '#ff9f6e';
+  const GROUND = '#121716';
+  const INK = '#edf1ef';
+  const DIM = '#9ea2a0';
+  const LINE = 'rgba(237, 241, 239, 0.22)';
+  const LEFT_COL = '#74aee0';
+  const RIGHT_COL = '#f8a37a';
 
   /** The sub-step. Everything about D follows from this and the jump length. */
   const H_STEP = 1 / 120;
@@ -161,16 +162,33 @@
   }
 
   // ── drawing ─────────────────────────────────────────────────────────────
-  const CW = () => canvas.width / (window.devicePixelRatio || 1);
-  const CH = () => canvas.height / (window.devicePixelRatio || 1);
+  /*
+   * The box the walkers live in is 716 units wide whatever it is shown on: D,
+   * the flux and the time to even out are all quoted in those units, so it
+   * cannot follow the width of a phone. What follows is the scale it is shown
+   * at, the same in both directions. The canvas used to be 800 pixels wide
+   * always and left to the stylesheet to squash, which on a phone drew this
+   * box at 44% of its width and all of its height, captions included.
+   */
+  const PAD = 16;
+  const view = { w: 0, h: 0, k: 1, y: 46, traceY: 0, traceH: 88 };
+
+  function layout(width) {
+    view.w = width;
+    view.k = (width - 2 * PAD) / BOX.w;
+    view.traceY = view.y + BOX.h * view.k + 48;
+    view.h = Math.round(view.traceY + view.traceH + 16);
+  }
 
   function draw() {
-    const st = state, w = CW(), h = CH();
-    const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#0a1020');
-    bg.addColorStop(1, '#0d1526');
-    ctx.fillStyle = bg;
+    const st = state, { w, h, k } = view;
+    ctx.fillStyle = GROUND;
     ctx.fillRect(0, 0, w, h);
+
+    // From here to the captions, box units.
+    ctx.save();
+    ctx.translate(PAD - BOX.x * k, view.y - BOX.y * k);
+    ctx.scale(k, k);
 
     // The two compartments, tinted by how full each is.
     const l = leftCount(st), r = st.parts.length - l;
@@ -184,12 +202,12 @@
     ctx.globalAlpha = 1;
 
     ctx.strokeStyle = LINE;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5 / k;
     ctx.strokeRect(BOX.x, BOX.y, BOX.w, BOX.h);
 
     // The membrane, drawn as the wall it is with the holes left out.
-    ctx.strokeStyle = 'rgba(236, 240, 251, 0.55)';
-    ctx.lineWidth = 5;
+    ctx.strokeStyle = 'rgba(237, 241, 239, 0.55)';
+    ctx.lineWidth = 4 / k;
     ctx.beginPath();
     let cursor = BOX.y;
     const holes = [];
@@ -207,12 +225,13 @@
     ctx.lineCap = 'butt';
     // The openings, marked so a hole reads as a hole rather than as a gap in
     // the drawing.
-    ctx.strokeStyle = 'rgba(110, 255, 198, 0.55)';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(155, 216, 175, 0.55)';
+    ctx.lineWidth = 1.5 / k;
+    const lip = 6 / k;
     for (const [a, b] of holes) {
       ctx.beginPath();
-      ctx.moveTo(MID - 7, a); ctx.lineTo(MID + 7, a);
-      ctx.moveTo(MID - 7, b); ctx.lineTo(MID + 7, b);
+      ctx.moveTo(MID - lip, a); ctx.lineTo(MID + lip, a);
+      ctx.moveTo(MID - lip, b); ctx.lineTo(MID + lip, b);
       ctx.stroke();
     }
 
@@ -221,42 +240,44 @@
       ctx.fillStyle = q.from === 0 ? LEFT_COL : RIGHT_COL;
       ctx.globalAlpha = 0.85;
       ctx.beginPath();
-      ctx.arc(q.x, q.y, 2.6, 0, Math.PI * 2);
+      ctx.arc(q.x, q.y, Math.max(1.6, 2.6 * Math.sqrt(k)) / k, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
 
+    const half = (w - 2 * PAD) / 2;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
-    ctx.font = '600 15px system-ui, sans-serif';
+    ctx.font = '600 15px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = INK;
-    ctx.fillText(String(l), BOX.x + (MID - BOX.x) / 2, BOX.y - 14);
-    ctx.fillText(String(r), MID + (BOX.x + BOX.w - MID) / 2, BOX.y - 14);
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.fillText(String(l), PAD + half / 2, view.y - 11);
+    ctx.fillText(String(r), PAD + half * 1.5, view.y - 11);
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = DIM;
-    ctx.fillText(i18nText('dfLeftCap', 'left'), BOX.x + (MID - BOX.x) / 2, BOX.y - 30);
-    ctx.fillText(i18nText('dfRightCap', 'right'), MID + (BOX.x + BOX.w - MID) / 2, BOX.y - 30);
+    ctx.fillText(i18nText('dfLeftCap', 'left'), PAD + half / 2, view.y - 29);
+    ctx.fillText(i18nText('dfRightCap', 'right'), PAD + half * 1.5, view.y - 29);
     /*
      * The dots are coloured by where a walker started and the compartments by
      * which side they are, which is two meanings for one pair of colours. It
      * needs saying out loud, or the right-hand box filling with left-coloured
      * dots reads as a mistake rather than as the whole point.
      */
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('dfOriginCap', 'each dot is coloured by the side it started on'),
-                 BOX.x + BOX.w / 2, BOX.y + BOX.h + 18);
+                 w / 2, view.y + BOX.h * k + 17);
 
-    drawTrace(st, w, h);
+    drawTrace(st);
   }
 
-  function drawTrace(st, w, h) {
-    const y0 = BOX.y + BOX.h + 34, y1 = h - 18, x0 = BOX.x, x1 = BOX.x + BOX.w;
+  function drawTrace(st) {
+    const y0 = view.traceY, y1 = y0 + view.traceH, x0 = PAD, x1 = view.w - PAD;
     ctx.strokeStyle = LINE;
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('dfTraceCap', 'how many on each side'), x0, y0 - 6);
     if (st.hist.length < 2) return;
     const t0 = st.hist[0].t, t1 = Math.max(st.hist[st.hist.length - 1].t, t0 + 1);
@@ -273,7 +294,7 @@
       ctx.stroke();
     }
     // Half, which is where both are heading.
-    ctx.strokeStyle = 'rgba(236, 240, 251, 0.18)';
+    ctx.strokeStyle = 'rgba(237, 241, 239, 0.18)';
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
     ctx.moveTo(x0, y1 - 0.5 * (y1 - y0)); ctx.lineTo(x1, y1 - 0.5 * (y1 - y0));
@@ -308,7 +329,7 @@
   // ── loop ────────────────────────────────────────────────────────────────
   function step(ts) {
     if (!lastTs) lastTs = ts;
-    let dt = (ts - lastTs) / 1000;
+    let dt = Math.max(0, (ts - lastTs) / 1000);
     lastTs = ts;
     if (dt > 0.05) dt = 0.05;
     if (!paused && dt > 0) {
@@ -372,9 +393,10 @@
 
   function resize() {
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(800 * dpr);
-    canvas.height = Math.round(430 * dpr);
-    canvas.style.height = '430px';
+    layout(canvas.clientWidth || 640);
+    canvas.width = Math.round(view.w * dpr);
+    canvas.height = Math.round(view.h * dpr);
+    canvas.style.height = `${view.h}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (state) draw();
   }

@@ -15,7 +15,7 @@
 
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
-  const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  const FONT = 'Pretendard Variable, Pretendard, system-ui, sans-serif';
 
   // Real Solar System data. a in AU, real planet radius in km.
   const EARTH_RADIUS_KM = 6371;
@@ -33,7 +33,7 @@
   const SUN_R = 30;                // sun visual radius (px); still far smaller than true scale
   const EARTH_PX = 2.6;            // Earth's visual radius; other planets scale LINEARLY from real radii
   const EARTH_VIS_PERIOD = 365.25; // days the Earth orbit takes in sim time
-  const ADDED_PLANET_PALETTE = ['#c47bff', '#6effc6', '#ff6b8a', '#ffe14a', '#7fd0ff', '#ff9f6b'];
+  const ADDED_PLANET_PALETTE = ['#aa96d7', '#9bd8af', '#e88573', '#f9d27b', '#8ed1e8', '#f8a37a'];
 
   let DISTANCE_SCALE = 60;
   let MU_SUN = 1;        // GM of the sun (mass 1 ⊙), in px³/day²
@@ -232,7 +232,7 @@
               const m = A.mass + B.mass;
               const mx = (A.x * A.mass + B.x * B.mass) / m;
               const my = (A.y * A.mass + B.y * B.mass) / m;
-              spawnExplosion(mx, my, '#ffd27a', 1.6);
+              spawnExplosion(mx, my, '#f9d27b', 1.6);
               A.x = mx;
               A.y = my;
               A.vx = (A.vx * A.mass + B.vx * B.mass) / m;
@@ -337,7 +337,7 @@
         sun.mass = 0;
         sun.alive = false;
         sun.draining = null;
-        spawnExplosion(sun.x, sun.y, '#ffd27a', 2.2);
+        spawnExplosion(sun.x, sun.y, '#f9d27b', 2.2);
       }
     }
 
@@ -378,7 +378,7 @@
   function drawOrbits() {
     if (!sun.alive) return;
     ctx.save();
-    ctx.strokeStyle = 'rgba(232, 236, 247, 0.07)';
+    ctx.strokeStyle = 'rgba(233, 237, 235, 0.07)';
     ctx.lineWidth = 1;
     for (const p of planets) {
       if (!p.alive || !p.isTemplate) continue;
@@ -394,17 +394,15 @@
     const x = sun.x, y = sun.y;
     const R = sunR();
     const grad = ctx.createRadialGradient(x, y, 0, x, y, R * 2.4);
-    grad.addColorStop(0, 'rgba(255, 240, 180, 0.9)');
-    grad.addColorStop(0.45, 'rgba(255, 200, 110, 0.35)');
-    grad.addColorStop(1, 'rgba(255, 184, 107, 0)');
+    grad.addColorStop(0, 'rgba(254, 238, 202, 0.9)');
+    grad.addColorStop(0.45, 'rgba(244, 205, 118, 0.35)');
+    grad.addColorStop(1, 'rgba(248, 187, 120, 0)');
     ctx.save();
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(x, y, R * 2.4, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowColor = 'rgba(255, 220, 130, 0.9)';
-    ctx.shadowBlur = 24;
-    ctx.fillStyle = '#ffe0a0';
+    ctx.fillStyle = '#fee0a0';
     ctx.beginPath();
     ctx.arc(x, y, R, 0, Math.PI * 2);
     ctx.fill();
@@ -429,7 +427,7 @@
       const bow = k * Math.min(14, d * 0.18);
       const mx = (sx + bh.x) / 2 + px * bow;
       const my = (sy + bh.y) / 2 + py * bow;
-      ctx.strokeStyle = `rgba(255, 205, 125, ${0.55 - Math.abs(k) * 0.18})`;
+      ctx.strokeStyle = `rgba(247, 209, 123, ${0.55 - Math.abs(k) * 0.18})`;
       ctx.lineWidth = 3.5 - Math.abs(k) * 1.2;
       ctx.beginPath();
       ctx.moveTo(sx, sy);
@@ -437,7 +435,7 @@
       ctx.stroke();
     }
     // Plasma blobs travelling along the stream
-    ctx.fillStyle = 'rgba(255, 235, 170, 0.9)';
+    ctx.fillStyle = 'rgba(255, 233, 187, 0.9)';
     for (let i = 0; i < 4; i++) {
       const t = ((bh.spin * 0.45 + i / 4) % 1);
       const bx = sx + (bh.x - sx) * t;
@@ -477,8 +475,6 @@
       ctx.stroke();
       ctx.globalAlpha = 1;
     }
-    ctx.shadowColor = p.color;
-    ctx.shadowBlur = Math.min(12, 4 + p.r);
     ctx.fillStyle = p.color;
     const stretch = tidalStretch(p);
     if (stretch) {
@@ -495,8 +491,7 @@
       ctx.fill();
     }
     if (p.ring && !stretch) {
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = 'rgba(255, 230, 170, 0.8)';
+      ctx.strokeStyle = 'rgba(255, 230, 175, 0.8)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.ellipse(p.x, p.y, p.r * 1.8, p.r * 0.62, 0.4, 0, Math.PI * 2);
@@ -518,10 +513,10 @@
     ctx.rotate(tilt);
     ctx.scale(1, 0.42);
     const grad = ctx.createRadialGradient(0, 0, eh * 0.9, 0, 0, disk);
-    grad.addColorStop(0, 'rgba(255, 220, 140, 0)');
-    grad.addColorStop(0.18, 'rgba(255, 200, 110, 0.85)');
-    grad.addColorStop(0.5, 'rgba(255, 140, 70, 0.6)');
-    grad.addColorStop(1, 'rgba(190, 80, 40, 0)');
+    grad.addColorStop(0, 'rgba(247, 211, 131, 0)');
+    grad.addColorStop(0.18, 'rgba(244, 205, 118, 0.85)');
+    grad.addColorStop(0.5, 'rgba(235, 151, 111, 0.6)');
+    grad.addColorStop(1, 'rgba(173, 95, 56, 0)');
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(0, 0, disk, 0, Math.PI * 2);
@@ -532,7 +527,7 @@
     for (let k = 0; k < 3; k++) {
       const rr = eh * 1.25 + ((disk - eh * 1.25) * (k + 0.5)) / 3;
       const start = bh.spin * (1 + k * 0.35) + k * 2.1;
-      ctx.strokeStyle = `rgba(255, 230, 180, ${0.35 - k * 0.08})`;
+      ctx.strokeStyle = `rgba(254, 230, 180, ${0.35 - k * 0.08})`;
       ctx.beginPath();
       ctx.arc(0, 0, rr, start, start + 2.0);
       ctx.stroke();
@@ -541,7 +536,7 @@
     ctx.rotate(-tilt);
 
     // Photon ring
-    ctx.strokeStyle = 'rgba(255, 230, 170, 0.55)';
+    ctx.strokeStyle = 'rgba(255, 230, 175, 0.55)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.arc(0, 0, eh * 1.18, 0, Math.PI * 2);
@@ -569,9 +564,9 @@
     const flashR = 26 * e.scale * Math.max(0, 1 - life * 1.4);
     if (flashR > 0.5) {
       const g = ctx.createRadialGradient(e.x, e.y, 0, e.x, e.y, flashR);
-      g.addColorStop(0, `rgba(255, 248, 210, ${Math.min(1, alpha * 1.3)})`);
-      g.addColorStop(0.5, `rgba(255, 200, 120, ${alpha * 0.6})`);
-      g.addColorStop(1, 'rgba(255, 180, 90, 0)');
+      g.addColorStop(0, `rgba(255, 246, 227, ${Math.min(1, alpha * 1.3)})`);
+      g.addColorStop(0.5, `rgba(250, 189, 122, ${alpha * 0.6})`);
+      g.addColorStop(1, 'rgba(245, 184, 117, 0)');
       ctx.globalAlpha = 1;
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -579,8 +574,6 @@
       ctx.fill();
     }
     ctx.globalAlpha = alpha;
-    ctx.shadowColor = e.color;
-    ctx.shadowBlur = 6;
     ctx.fillStyle = e.color;
     for (const p of e.parts) {
       ctx.beginPath();
@@ -593,7 +586,7 @@
   function drawDrag() {
     if (!drag || spawnMode !== 'planet') return;
     ctx.save();
-    ctx.strokeStyle = 'rgba(232, 236, 247, 0.7)';
+    ctx.strokeStyle = 'rgba(233, 237, 235, 0.7)';
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 6]);
     ctx.beginPath();
@@ -601,7 +594,7 @@
     ctx.lineTo(drag.curX, drag.curY);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(196, 123, 255, 0.9)';
+    ctx.fillStyle = 'rgba(170, 150, 215, 0.9)';
     ctx.beginPath();
     ctx.arc(drag.startX, drag.startY, 5, 0, Math.PI * 2);
     ctx.fill();
@@ -612,11 +605,13 @@
     if (blackHoles.length > 0 || drag) return;
     ctx.save();
     ctx.font = `500 14px ${FONT}`;
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.5)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.5)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const key = spawnMode === 'planet' ? 'solarHintPlanet' : 'solarHintBlackHole';
-    ctx.fillText(i18nText(key, ''), CW / 2, CH - 28);
+    const text = i18nText(key, '');
+    const lines = window.i18n ? window.i18n.wrap(ctx, text, CW - 32) : [text];
+    lines.forEach((line, i) => ctx.fillText(line, CW / 2, CH - 28 - (lines.length - 1 - i) * 20));
     ctx.restore();
   }
 
@@ -635,7 +630,7 @@
 
   function tick(ts) {
     if (!lastTs) lastTs = ts;
-    let dt = (ts - lastTs) / 1000;
+    let dt = Math.max(0, (ts - lastTs) / 1000);
     lastTs = ts;
     if (dt > 0.05) dt = 0.05;
     step(dt);
@@ -750,14 +745,8 @@
   document.addEventListener('langchange', draw);
 
   function resizeCanvas() {
-    // Un-pin the inline size from the previous pass before measuring —
-    // otherwise the canvas can never grow back when the window widens
-    // (it would keep re-measuring its own pinned width forever).
-    canvas.style.removeProperty('width');
-    canvas.style.removeProperty('height');
-    const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    const newCW = Math.max(Math.round(rect.width), 320);
+    const newCW = canvas.clientWidth || 640;
     const newCH = 720;
     const shiftX = (newCW - CW) / 2;
     const shiftY = (newCH - CH) / 2;
@@ -765,8 +754,7 @@
     CH = newCH;
     canvas.width = Math.round(CW * dpr);
     canvas.height = Math.round(CH * dpr);
-    canvas.style.setProperty('width', CW + 'px', 'important');
-    canvas.style.setProperty('height', CH + 'px', 'important');
+    canvas.style.height = CH + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
@@ -833,7 +821,7 @@
     circularVelocityAround: (x, y) => circularVelocityAround(sun, x, y),
     setPlanets(list) {
       planets = list.map((q, i) => ({
-        key: `probe${i}`, nameKey: null, color: '#6ea8ff', radiusKm: EARTH_RADIUS_KM,
+        key: `probe${i}`, nameKey: null, color: '#74aee0', radiusKm: EARTH_RADIUS_KM,
         x: q.x, y: q.y, vx: q.vx, vy: q.vy, alive: true, trail: [],
       }));
       updateCounts();

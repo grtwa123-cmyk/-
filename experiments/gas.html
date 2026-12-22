@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Gas particles in a piston chamber: pressure measured from real wall impacts tracks PV = NkT, and compressing the piston rides the isotherm." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Ideal Gas · Chemistry" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;path d='M12 16 h30 M12 48 h30 M12 16 v32' fill='none' stroke='%23c47bff' stroke-width='3' stroke-linecap='round'/&gt;&lt;path d='M42 20 v24 M42 32 h12' stroke='%23f0b060' stroke-width='4' stroke-linecap='round'/&gt;&lt;circle cx='22' cy='26' r='3' fill='%23f0b060'/&gt;&lt;circle cx='30' cy='40' r='3' fill='%23f0b060'/&gt;&lt;circle cx='19' cy='40' r='3' fill='%23f0b060'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%238a5a1c'/&gt;&lt;path d='M12 16 h30 M12 48 h30 M12 16 v32' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round'/&gt;&lt;path d='M42 20 v24 M42 32 h12' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/&gt;&lt;circle cx='22' cy='26' r='3' fill='%23ffffff'/&gt;&lt;circle cx='30' cy='40' r='3' fill='%23ffffff'/&gt;&lt;circle cx='19' cy='40' r='3' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="gasPageTitle">Ideal Gas · Chemistry</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="chemistry">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab active" aria-current="true" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../chemistry.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount12">Chemistry · Ideal gas</span><span class="version-tag">v1.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="gasTitle">Ideal Gas &amp; Kinetic Theory</h1>
       <p data-i18n="gasIntro">Gas particles rattle around a chamber sealed by a piston. The pressure gauge is honest — it sums real momentum kicks on the walls — and sits right on the ideal-gas isotherm. Drag the piston (or the sliders) and watch P, V, T negotiate.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v1.1.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -74,28 +85,10 @@
           <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="gasFormulaState">Equation of state (2D)</span>: <code>P&middot;A = N&middot;k&middot;T</code></li>
-            <li><span data-i18n="gasFormulaVrms">RMS speed</span>: <code>v&#7523;&#8344;&#8347; = &radic;(2kT/m)</code></li>
-            <li><span data-i18n="gasFormulaPressure">Pressure from impacts</span>: <code>P = &Sigma; 2m|v&#8869;| / (&Delta;t &middot; L)</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open>
-          <summary data-i18n="gasNotes">Notes</summary>
-          <ul>
-            <li data-i18n="gasNote1">Pressure is nothing but wall collisions: the measured value (impulse per time per wall length) fluctuates around NkT/V, and the fluctuations shrink as N grows.</li>
-            <li data-i18n="gasNote2">At constant temperature P &prop; 1/V (Boyle's law). Push the piston in and the dot climbs the hyperbolic isotherm.</li>
-            <li data-i18n="gasNote3">An ideal gas has no interactions — particles never collide with each other here, only with the walls. A thermostat rescales speeds so T stays where you set it (isothermal compression).</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
-        <canvas id="stage" width="800" height="520" style="touch-action: none;" aria-label="Gas particles bouncing in a piston chamber beside a live pressure-volume diagram"></canvas>
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+        <canvas role="img" id="stage" width="800" height="520" style="touch-action: none;" aria-label="Gas particles bouncing in a cylinder closed by a piston, beside a graph of pressure against volume" data-i18n-aria="altGas"></canvas>
 
         <div class="readouts">
           <div class="readout">
@@ -115,7 +108,7 @@
             <div class="num"><span id="out-volume">70</span> %</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="outVrms">v&#7523;&#8344;&#8347;</div>
+            <div class="label" data-i18n="outVrms">vᵣₘₛ</div>
             <div class="num"><span id="out-vrms">—</span> u</div>
           </div>
           <div class="readout">
@@ -123,6 +116,26 @@
             <div class="num" id="out-n">80</div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="gasNotes">Notes</summary>
+          <ul>
+            <li data-i18n="gasNote1">Pressure is nothing but wall collisions: the measured value (impulse per time per wall length) fluctuates around NkT/V, and the fluctuations shrink as N grows.</li>
+            <li data-i18n="gasNote2">At constant temperature P ∝ 1/V (Boyle's law). Push the piston in and the dot climbs the hyperbolic isotherm.</li>
+            <li data-i18n="gasNote3">An ideal gas has no interactions — particles never collide with each other here, only with the walls. A thermostat rescales speeds so T stays where you set it (isothermal compression).</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="gasFormulaState">Equation of state (2D)</span> <code>P · A = N · k · T</code></li>
+            <li><span data-i18n="gasFormulaVrms">RMS speed</span> <code>v<sub>rms</sub> = √(2kT/m)</code></li>
+            <li><span data-i18n="gasFormulaPressure">Pressure from impacts</span> <code>P = Σ m(|v<sub>⟂</sub>|<sub>in</sub> + |v<sub>⟂</sub>|<sub>out</sub>) / (Δt · L)</code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

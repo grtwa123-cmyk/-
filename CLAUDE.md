@@ -48,16 +48,16 @@ Each experiment carries exactly one, and the words mean what they say:
 | `measured` | The mechanism runs and the textbook result is read back out of it. Nothing on the page types the answer in. |
 | `model` ("Real data") | A three-dimensional structure built from measured constants — geometry rather than simulation. |
 | `integrated` | The equations of motion are stepped forward in time. What you see is where they go. |
+| `solved` | The governing equation is solved numerically every frame, rather than pieced together from special cases. |
 | `illustrated` ("Illustration") | An animation of the idea. There is no quantitative model behind it. |
 | `verified` | An automated suite holds this page's physics against its closed form on every commit. |
 
 `verified` is an invariant, not a label: it is true iff
 `tests/experiments/<name>.test.mjs` exists, the page carries a
-`.method-verified` span, **and** the URL is in the `VERIFIED` set in
-`assets/index/table-view.js`. `tests/method-badges.test.mjs` enforces all
-three, and also that the page's badge matches the `method` field of its row
-in `assets/index/experiments.js` — change one and it will tell you about the
-other.
+`.method-verified` span, **and** its row in `assets/index/experiments.js`
+says `verified: true`. `tests/method-badges.test.mjs` enforces all three, and
+also that the page's badge matches the `method` field of the same row —
+change one and it will tell you about the other.
 
 `illustrated` does not license illustrating the wrong thing. The diode was
 badged an illustration and still conducted more freely in reverse than
@@ -68,16 +68,49 @@ forward; that was a bug, and the badge was no defence.
 ## 3. House conventions
 
 **No build step.** Vanilla HTML, CSS, Canvas 2D and WebGL. Three.js is loaded
-from a CDN, and only by `solarsystem` and `blackhole`.
+from a CDN, and only by `solarsystem`, `blackhole` and the landing page's
+wall.
+
+**The page is quiet and the picture is not.** Surfaces are flat, edges are
+hairlines, corners are 6 px, labels are in sentence case. No gradients, no
+glass, no blur, no glow, no pills, no emoji: the site once had all of them and
+looked like every other page that does. Colour outside a canvas is the
+subject's one accent — blue for physics, ochre for chemistry, green for
+biology — and every colour is a token in `styles.css` with a light and a dark
+value. What identifies an experiment is its line drawing in
+`assets/index/motifs.js`, white on the subject's `PLATE`, shared by the wall,
+the table, the hubs and the social card. A new page needs one that shows what
+the page does, not what subject it belongs to.
 
 **Canvas colours are fixed and opaque — never the theme's.** The stages paint
-their own dark ground in both themes, so ink taken from `--text`, `--muted`,
-`--border` or `--accent` is dark-on-dark for a light-theme reader. This
-shipped twice (the galvanic cell, then the orbit page's Kepler plot at
+their own ground, `#121716`, in both themes, so ink taken from `--text`,
+`--muted`, `--line` or `--accent` is dark-on-dark for a light-theme reader.
+This shipped twice (the galvanic cell, then the orbit page's Kepler plot at
 1.16:1 where 4.5:1 is the floor for text). `tests/lint.mjs` refuses the
-pattern outright now. Use the dark theme's own values as constants so dark
-mode is unchanged. Opaque, not translucent: some checks count pixels at
+pattern outright now. Opaque, not translucent: some checks count pixels at
 alpha ≥ 200, and 55% ink is 140.
+
+**And a canvas's inks stay on the canvas.** They were chosen against a dark
+ground, so a readout in the page painted in one is light-on-light: "stable" in
+the nuclide chart's own mint stood at 1.2:1 on a light page, and five other
+pages did the same. A readout that takes a side — passed, failed, warmer, cooler — says so with `data-tone`, and the
+stylesheet has a value for each theme.
+
+**A canvas is drawn at the size it is shown.** Width from `clientWidth`,
+height chosen by the page and written to `style.height`, the buffer both of
+them times `devicePixelRatio`, and all of it again on `resize`. Every page
+used to paint one 860 px picture for the stylesheet to stretch, which on a
+phone was the same drawing at 41% of its width and 91% of its height,
+lettering and all. Under about 560 px the apparatus stands above its graph
+instead of beside it. Lettering is 11 px or more, and a sentence goes through
+`window.i18n.wrap()`, because `fillText` does not wrap.
+
+**A time step is never negative.** The timestamp a frame is handed is when the
+frame began, and that can be earlier than the `performance.now()` read in
+`start()` just before it. Eleven pages took a small step backwards on that
+frame. Ten got away with it; on Doppler a wavefront came out younger than
+nothing, `arc()` threw on its negative radius, and the frame was abandoned
+half drawn. Write `Math.max(0, …)`; lint insists.
 
 **Deferred scripts execute at `readyState === "interactive"`, not
 `"loading"`.** Parsing is finished and `DOMContentLoaded` has *not* fired.
@@ -98,12 +131,14 @@ its `dt` from that timestamp. It does **not** stop:
   particles still and went on counting collisions into its Boltzmann tally,
   and the bars drawn from that tally moved. Guard with `if (dt > 0)`.
 
-Where a bar must be shown on a full-bleed page with no `.stage`, it floats
-rather than displacing: prepending it to `body` pushed a viewport-height
+The notice goes at the head of `.stage`, or of `.scene-side` on the two pages
+whose scene fills the window. Prepending it to `body` pushed a viewport-height
 canvas down an `overflow:hidden` page and cut the bottom off the scene.
 
 **i18n.** `i18n.js` plus `i18n/{en,ko,zh}.js`, split per page into
-`i18n/pages/<lang>/<page>.js` by `tools/split-i18n.py`. All three
+`i18n/pages/<lang>/<page>.js` by `tools/split-i18n.py`, which also writes the
+dictionary's English into the markup (`data-i18n`, `data-i18n-aria`,
+`data-i18n-title`), so edit the dictionary and rerun it. All three
 dictionaries must have **exact key parity**. The event is `langchange` on
 `document` — not `i18n:change` on `window`. Keys built dynamically
 (`"series_" + k`) still have to exist; a sweep for that is worth repeating.
@@ -115,8 +150,11 @@ A reworded sentence stops the build rather than going quietly stale. The
 social card is the one that had been wrong longest: a number baked into a
 JPEG, where no check can read it.
 
-**`index.html`'s screen-reader nav is hand-written.** A new experiment needs
-a row there too; `tests/smoke.mjs` will say so.
+**`index.html`'s list of links is hand-written.** It is the landing page for a
+crawler, for a screen reader and for a reader with no JavaScript, and tabbing
+through it is how the wall is turned from a keyboard. A new experiment needs a
+row there, a card on its hub and a row in the README's tables;
+`tests/smoke.mjs` will say which is missing.
 
 ---
 
@@ -133,33 +171,37 @@ exception that proves it: they carry `<b>` on purpose and are painted with
 catalogue in a test.** Three copies were found stale or unchecked in one pass:
 a 42-URL `VERIFIED` set in `table-view.js`, the hub cards and screen-reader
 nav, and the `<noscript>` list on the landing page, which was missing the five
-newest experiments. Counts are not enough — the hubs had the right *number* of
-cards while nothing checked they were the right ones. Add the copy to
-`smoke.mjs` in both directions the same day you add the copy.
+newest experiments. A fourth turned up a month later: the README's tables,
+seven experiments short under headings whose counts were generated and so
+quite right. Counts are not enough — the hubs had the right *number* of cards
+while nothing checked they were the right ones. Add the copy to `smoke.mjs` in
+both directions the same day you add the copy.
 
 ## 3b. What is already the way it should be
 
 Written down so a later pass does not spend a day rediscovering it, or worse,
 "improves" it.
 
-- **Model and UI are already separable.** All 41 experiment scripts expose a
-  `window.__x` hook, and all 56 suites drive the model through it rather than
-  through the page. Splitting each file into model/renderer/ui would make 82
-  new files, a script-ordering problem, and no testability that is not
+- **Model and UI are already separable.** Every experiment script exposes a
+  `window.__x` hook, and the suites drive the model through it rather than
+  through the page. Splitting each file into model/renderer/ui would make
+  eighty new files, a script-ordering problem, and no testability that is not
   already there.
-- **The stylesheet is essentially tokenised.** 1464 lines, four `!important`
-  — all inside `prefers-reduced-motion`, which is what that is for — and two
-  z-index values. Splitting it into nine files under a no-build site costs
-  eight requests and buys nothing at this size. "Zero hex outside the token
-  blocks" was claimed here once and was wrong: there are sixteen. Five are
-  legend dots deliberately mirroring the fixed canvas colours they explain,
-  three are gradients, and the remaining eight are foreground colours on
-  coloured chrome — `#0b1024` four times, `#fff` twice — which are the only
-  ones that should become tokens. Count before writing "zero".
+- **There is one stylesheet, and it is tokenised.** 956 lines, four
+  `!important` — all inside `prefers-reduced-motion`, which is what that is
+  for — and no z-index. The landing page links it like every other page;
+  `assets/index/index.css` holds only the wall and the table. Splitting it
+  under a no-build site costs requests and buys nothing at this size. Eleven
+  hex values stand outside the token blocks: six are legend dots deliberately
+  mirroring the fixed canvas colours they explain, and five belong to the two
+  3D scenes, whose ground is dark in both themes. Count before writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  1574 keys, in `tests/smoke.mjs`.
-- **Every canvas is labelled** (44 of 44), no page allocates inside `resize`,
-  and `AudioContext` is gated behind a gesture with a check to prove it.
+  1646 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  line for a long time, and so passed over the seven that share one; it runs
+  them now.
+- **Every canvas says what it shows**, `role="img"` with a label in three
+  languages, no page allocates inside `resize`, and `AudioContext` is gated
+  behind a gesture with a check to prove it.
 
 ## 4. Tests
 
@@ -177,6 +219,9 @@ node tests/experiments/gas.test.mjs    # one suite, on its own
 requests from a disk cache filled by curl — the two 3D pages need it here,
 and it means neither suite can be turned red by someone else's outage.
 
+`tests/layout.test.mjs` takes page names, `SHIFT=1` or `2` to walk each page in
+another language, and `ALL=1` to list every fault instead of the first six.
+
 **CI runs four shards on four runners** with `fail-fast: false`, triggered by
 `pull_request` (and pushes to `main`) — one run per push, not two. The job
 ceiling is 25 minutes and it is a ceiling, not a target: the suite once grew
@@ -192,6 +237,28 @@ named. The fix is `python3 tools/build-font.py` (needs `fonttools` and
 never runs. Korean is usually safe: the Hangul half carries all 2 350 KS X
 1001 syllables. It is the mathematics that catches you out. Run the `fonts`
 suite before shipping any page with new prose in it.
+
+**The Hangul half of the font is 400 KB, and one word can fetch it.** The
+language button reads `한국어` on every page. The day it was first set in the
+site's own face, every English and Chinese visit downloaded a font it never
+otherwise used. That button takes a system face unless the page is in Korean,
+and the `fonts` suite, which weighs a first visit, is what noticed.
+
+**The picture can be tested, and nothing was testing it.** The pages' suites
+read the model through its hook, so a label could run off the canvas, land on
+another or shrink past reading with everything green, and on most pages one
+did. `tests/layout.test.mjs` hooks `fillText`, records the box each string
+really covered, and asks of the whole frame. Three things it took to make that
+worth having: compare slanted labels as the quadrilaterals they are and not by
+their bounding boxes; take every control to both ends, since a label that is
+clear at the default is printed on its neighbour at the maximum; and wind the
+page forward by running its frames on a clock of the test's own, because the
+half-life marks do not collide until about the tenth half-life.
+
+**On a phone, `innerWidth` is not the width of the phone.** It grows to
+whatever overflowed, so `scrollWidth > innerWidth` cannot fail there. Measure
+against `document.documentElement.clientWidth`. This was found by planting a
+420 px tab bar on a 390 px page and watching the check pass.
 
 **Size every bound against measured scatter, not against a round number.** A
 stochastic check has a standard error, and the bound has to be several of
@@ -307,10 +374,10 @@ check requires each to have been climbing before the Reset so that a page
 which stops carrying one is named rather than dropping out of the coverage.
 
 **This container's browser cannot reach a CDN and CI's can.** Any sweep that
-walks every page therefore covers 40 here and 42 there, and the two missing
-are blackhole and solarsystem — the heaviest and least ordinary renderers on
-the site. `serveCdn(ctx)` from the harness closes it. If a whole-catalogue
-check passes here three times and fails on CI naming a 3D page, this is why.
+walks every page without `serveCdn(ctx)` from the harness therefore covers two
+fewer here than there, and the two missing are blackhole and solarsystem — the
+heaviest and least ordinary renderers on the site. If a whole-catalogue check
+passes here three times and fails on CI naming a 3D page, this is why.
 
 **A sigma is not enough — look at the shape of the tail.** `epidemic` held R₀
 to 6% on four replicates whose per-run scatter is 2.6%, which reads like four
@@ -336,7 +403,9 @@ straight to the table with the network working perfectly. `ev.isTrusted` is
 exactly this distinction — true for a person, false for `element.click()` —
 and Playwright's own clicks are trusted, so tests still exercise the real
 path. Wherever a fallback drives the UI through the same code a reader does,
-ask what it writes down.
+ask what it writes down — and what it takes away: the same handler hid the
+line that says the wall could not load, so a reader on a hanging connection
+was moved to a table without a word about why.
 
 **A blocked request and a hanging one are different failures, and a test that
 aborts cannot see the second.** `route.abort()` rejects the script's `onerror`
@@ -367,9 +436,12 @@ exist to catch. The whole investigation is in the suite header.
   `serveCdn` rather than concluding a page is untestable.
 - **Background `sleep` does not consume wall time between turns.** To wait,
   use `end=$(( $(date +%s) + N )); until [ $(date +%s) -ge $end ]; do :; done`.
-- **GitHub REST is blocked.** Use the `mcp__github__*` tools. CI logs are
-  reachable: `mcp__github__get_job_logs` without `return_content` gives a
-  `results-receiver` URL that `curl` can fetch in full.
+- **How GitHub is reached has changed more than once.** It has been the
+  `mcp__github__*` tools with REST blocked, and it has been `gh api` with REST
+  only, where GraphQL, and with it `gh pr`, is refused. Go by what the session
+  says. With `gh`, the state of a commit is
+  `gh api repos/{owner}/{repo}/commits/{sha}/check-runs` and a log is
+  `gh api repos/{owner}/{repo}/actions/jobs/{id}/logs`.
 - Environment: `NODE_PATH=/opt/node22/lib/node_modules`,
   `CHROMIUM_PATH=/opt/pw-browsers/chromium`,
   `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`.

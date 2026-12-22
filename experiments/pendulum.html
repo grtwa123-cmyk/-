@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Three pendulums: a wave pendulum built from slightly different periods, Foucault's pendulum precessing at Ω·sin φ as the ground turns under it, and Newton's cradle where k balls in gives exactly k balls out." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Pendulums · Physics" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%236ea8ff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%236ea8ff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="pendulumPageTitle">Pendulums · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,38 +25,49 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="physics">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab active" aria-current="true" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../physics.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount2">Physics · Pendulums</span><span class="version-tag">v1.0.0</span><span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="pendulumTitle">Pendulums</h1>
       <p data-i18n="pendulumIntro">Three pendulums that each show something different. A wave pendulum turns a row of slightly different periods into a travelling pattern; Foucault's pendulum keeps swinging in one plane while the ground turns under it; Newton's cradle passes a collision straight through a row of touching balls.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v1.1.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control" style="margin-bottom: 0.4rem;">
+        <div class="control solo">
           <label data-i18n="penMode">Pendulum</label>
         </div>
-        <div class="molecule-list" id="mode-list" data-reset="keep" style="grid-template-columns: 1fr; margin-bottom: 0.9rem;">
-          <button type="button" class="mol-btn active" data-key="wave" aria-pressed="true"><span data-i18n="penModeWave">Simple &amp; wave pendulum</span><small data-i18n="penModeWaveSub">θ̈ = −(g/L)·sin θ</small></button>
+        <div class="molecule-list one" id="mode-list" data-reset="keep">
+          <button type="button" class="mol-btn active" data-key="wave" aria-pressed="true"><span data-i18n="penModeWave">Simple &amp; wave pendulum</span><small data-i18n="penModeWaveSub">θ″ = −(g/L)·sin θ</small></button>
           <button type="button" class="mol-btn" data-key="foucault" aria-pressed="false"><span data-i18n="penModeFoucault">Foucault's pendulum</span><small data-i18n="penModeFoucaultSub">the ground turns beneath it</small></button>
           <button type="button" class="mol-btn" data-key="newton" aria-pressed="false"><span data-i18n="penModeNewton">Newton's cradle</span><small data-i18n="penModeNewtonSub">elastic collisions in a row</small></button>
         </div>
@@ -119,47 +130,10 @@
           <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="formulas">Formulas</summary>
-          <ul>
-            <li><span data-i18n="formulaPeriod">Period (small angle)</span>: <code>T = 2π · √(L / g)</code></li>
-            <li><span data-i18n="formulaEom">Equation of motion</span>: <code>θ̈ = −(g/L)·sin(θ) − b·θ̇</code></li>
-            <li><span data-i18n="penFormulaCoriolis">Foucault (rotating frame)</span>: <code>ζ̈ + 2iΩ&#8338;ζ̇ + ω²ζ = 0</code></li>
-            <li><span data-i18n="penFormulaPrecess">Precession</span>: <code>T&#8346; = T&#8337;&#8342;&#8340;&#8342;&#8341;&#8342;&#8337;&#8338; / |sin φ|</code></li>
-            <li><span data-i18n="penFormulaCollision">Equal-mass elastic collision</span>: <code>v&#8321;&prime; = v&#8322;, v&#8322;&prime; = v&#8321;</code></li>
-          </ul>
-        </details>
-
-        <details class="formulas" open id="notes-wave">
-          <summary data-i18n="penNotes">What to look for</summary>
-          <ul>
-            <li data-i18n="penNoteWave1">Each pendulum is a little shorter than the last, so each runs at a slightly higher frequency. Nothing is choreographed — the travelling wave, the split into two counter-rotating strands, and the moment they all line up again are just those frequencies drifting in and out of step.</li>
-            <li data-i18n="penNoteWave2">The period depends on length and gravity but not on mass, and only weakly on amplitude. Push θ₀ past about 30° and the real period creeps above the small-angle 2π√(L/g).</li>
-          </ul>
-        </details>
-
-        <details class="formulas" id="notes-foucault">
-          <summary data-i18n="penNotes">What to look for</summary>
-          <ul>
-            <li data-i18n="penNoteFou1">The pendulum keeps swinging in one plane; it is the ground that turns. Seen from above, the plane creeps clockwise in the northern hemisphere and counter-clockwise in the southern, knocking over the ring of pegs one by one.</li>
-            <li data-i18n="penNoteFou2">Only the vertical part of Earth's rotation counts, so the plane turns at Ω·sin φ and a full turn takes one sidereal day divided by |sin φ| — 23.93 h at the pole, 31.8 h in Paris, and never at the equator. Slide the latitude to zero and the precession stops dead.</li>
-            <li data-i18n="penNoteFou3">Real time runs far too slowly to watch, so the clock is accelerated; the readouts show simulated time, not yours. At high acceleration the swing itself blurs into a bar — that bar is the plane.</li>
-          </ul>
-        </details>
-
-        <details class="formulas" id="notes-newton">
-          <summary data-i18n="penNotes">What to look for</summary>
-          <ul>
-            <li data-i18n="penNoteNew1">Pull back one ball and one ball leaves; pull back three and exactly three leave. Nothing here counts balls — the collision rule is only that two equal masses hitting head-on elastically swap velocities, and the count comes out of it.</li>
-            <li data-i18n="penNoteNew2">That result needs the collisions to happen one after another, which is why the balls rest a hair apart rather than in perfect contact — real cradles do too. A genuinely simultaneous multi-ball collision has no unique answer.</li>
-            <li data-i18n="penNoteNew3">Momentum and kinetic energy are both conserved at every strike, which is what forces k in to give k out: any other number would satisfy one law and break the other. The energy drift readout is the integrator checking itself.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
-        <canvas id="stage" width="800" height="400" aria-label="Pendulum swing"></canvas>
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+        <canvas role="img" id="stage" width="800" height="400" aria-label="A row of pendulums swinging, or a Foucault pendulum seen from above, or a Newton's cradle" data-i18n-aria="altPendulum"></canvas>
 
         <div class="readouts">
           <div class="readout">
@@ -187,6 +161,45 @@
             <div class="num"><span id="out-x2">&mdash;</span> <span id="unit-x2"></span></div>
           </div>
         </div>
+      </section>
+
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
+        <details class="formulas" open id="notes-wave">
+          <summary data-i18n="penNotes">What to look for</summary>
+          <ul>
+            <li data-i18n="penNoteWave1">Each pendulum is a little shorter than the last, so each runs at a slightly higher frequency. Nothing is choreographed — the travelling wave, the split into two counter-rotating strands, and the moment they all line up again are just those frequencies drifting in and out of step.</li>
+            <li data-i18n="penNoteWave2">The period depends on length and gravity but not on mass, and only weakly on amplitude. Push θ₀ past about 30° and the real period creeps above the small-angle 2π√(L/g).</li>
+          </ul>
+        </details>
+
+        <details class="formulas" id="notes-foucault">
+          <summary data-i18n="penNotes">What to look for</summary>
+          <ul>
+            <li data-i18n="penNoteFou1">The pendulum keeps swinging in one plane; it is the ground that turns. Seen from above, the plane creeps clockwise in the northern hemisphere and counter-clockwise in the southern, knocking over the ring of pegs one by one.</li>
+            <li data-i18n="penNoteFou2">Only the vertical part of Earth's rotation counts, so the plane turns at Ω·sin φ and a full turn takes one sidereal day divided by |sin φ| — 23.93 h at the pole, 31.8 h in Paris, and never at the equator. Slide the latitude to zero and the precession stops dead.</li>
+            <li data-i18n="penNoteFou3">Real time runs far too slowly to watch, so the clock is accelerated; the readouts show simulated time, not yours. At high acceleration the swing itself blurs into a bar — that bar is the plane.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" id="notes-newton">
+          <summary data-i18n="penNotes">What to look for</summary>
+          <ul>
+            <li data-i18n="penNoteNew1">Pull back one ball and one ball leaves; pull back three and exactly three leave. Nothing here counts balls — the collision rule is only that two equal masses hitting head-on elastically swap velocities, and the count comes out of it.</li>
+            <li data-i18n="penNoteNew2">That result needs the collisions to happen one after another, which is why the balls rest a hair apart rather than in perfect contact — real cradles do too. A genuinely simultaneous multi-ball collision has no unique answer.</li>
+            <li data-i18n="penNoteNew3">Momentum and kinetic energy are both conserved at every strike, which is what forces k in to give k out: any other number would satisfy one law and break the other. The energy drift readout is the integrator checking itself.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="formulaPeriod">Period (small angle)</span> <code>T = 2π√(L/g)</code></li>
+            <li><span data-i18n="formulaEom">Equation of motion</span> <code>θ″ = −(g/L) sin θ − bθ′</code></li>
+            <li><span data-i18n="penFormulaCoriolis">Foucault (rotating frame)</span> <code>ζ″ + 2i(Ω sin φ)ζ′ + ω²ζ = 0</code></li>
+            <li><span data-i18n="penFormulaPrecess">Precession</span> <code>T<sub>p</sub> = 23.93 h / |sin φ|</code></li>
+            <li><span data-i18n="penFormulaCollision">Equal-mass elastic collision</span> <code>v<sub>1</sub>′ = v<sub>2</sub>, v<sub>2</sub>′ = v<sub>1</sub></code></li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

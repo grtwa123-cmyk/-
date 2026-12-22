@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Eight planets orbit the Sun. Summon a dynamic black hole and see how the planets respond." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Solar System · Physics" />
@@ -16,7 +16,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%236ea8ff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%236ea8ff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <title data-i18n="solarPageTitle">Solar System · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
@@ -25,31 +25,42 @@
   <link rel="stylesheet" href="../styles.css" />
 </head>
 <body data-theme="physics">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab active" aria-current="true" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="crumbs">
-      <a href="../physics.html" data-i18n="backToHub">&larr; Back</a>
-      <span><span class="crumb-label" data-i18n="experimentCount10">Physics · Solar system</span><span class="version-tag">v1.0.0</span><span class="method-tag" data-method="integrated" data-i18n="methodIntegrated" data-i18n-title="methodIntegratedWhy" title="">Integrated</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span></span>
-    </div>
-
     <header class="site-header">
       <h1 data-i18n="solarTitle">Solar System &amp; Black Holes</h1>
-      <p data-i18n="solarIntro">The eight planets orbit a Sun-scale star. Tap the canvas to drop a black hole and watch the orbits warp.</p>
+      <p data-i18n="solarIntro">The eight planets orbit the Sun under real Newtonian gravity — distances are compressed so all eight orbits fit, and the periods follow Kepler's third law for those compressed distances. Tap anywhere on the canvas to drop a black hole at that point and watch it warp every orbit.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="integrated" data-i18n="methodIntegrated" data-i18n-title="methodIntegratedWhy" title="The equations of motion are stepped forward in time. What you see is where they go.">Integrated</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v1.1.0</span>
+      </div>
     </header>
 
     <main class="experiment">
-  <noscript>
-    <p class="noscript-note">This experiment is computed in your browser, so with
-      JavaScript switched off the stage stays blank and the controls do nothing. The
-      description and the notes below are still here to read, and
-      <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
-  </noscript>
-      <section class="panel" aria-label="Controls">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
@@ -64,20 +75,20 @@
           <input type="range" id="bh-mass" min="0.2" max="20" step="0.1" value="2.0" />
         </div>
 
-        <div class="control" style="margin-bottom: 0.4rem;">
+        <div class="control solo">
           <label data-i18n="spawnModeLabel">Tap creates</label>
         </div>
-        <div class="molecule-list" id="mode-list" style="display: flex; gap: 0.35rem; margin-bottom: 0.7rem;">
+        <div class="molecule-list row" id="mode-list">
           <button type="button" class="mol-btn active" data-key="blackhole"><span data-i18n="modeBlackHole">Black hole</span></button>
           <button type="button" class="mol-btn" data-key="planet"><span data-i18n="modePlanet">Planet</span></button>
         </div>
 
-        <p style="color: var(--muted); font-size: 0.9rem; margin: 0.4rem 0 0.8rem;" id="spawn-hint" data-i18n="solarHintBlackHole">Tap to summon a black hole. Massive ones even drag the Sun.</p>
+        <p class="panel-hint" id="spawn-hint" data-i18n="solarHintBlackHole">Tap to summon a black hole. Massive ones even drag the Sun.</p>
 
         <div class="buttons">
           <button id="clear-bh-btn" type="button" class="secondary" data-i18n="clearBlackHolesBtn">Remove black holes</button>
         </div>
-        <div class="buttons" style="margin-top: 0.6rem;">
+        <div class="buttons">
           <button id="reset-btn" type="button" class="secondary" data-i18n="resetSolarBtn">Reset orbits</button>
         </div>
 
@@ -85,19 +96,21 @@
           <div class="property"><span class="property-label" data-i18n="propPlanetsRemaining">Planets remaining</span><span class="property-value" id="prop-planets">8</span></div>
           <div class="property"><span class="property-label" data-i18n="propBlackHoles">Black holes</span><span class="property-value" id="prop-bh">0</span></div>
         </div>
-
-        <details class="formulas">
-          <summary data-i18n="solarNotes">Notes</summary>
-          <ul>
-            <li data-i18n="solarNote1">Periods follow Kepler's third law; radii are compressed by √a.</li>
-            <li data-i18n="solarNote2">A black hole pulls every planet just like the Sun does.</li>
-            <li data-i18n="solarNote3">Planets crossing the event horizon are consumed.</li>
-          </ul>
-        </details>
       </section>
 
-      <section class="stage" aria-label="Visualisation">
-        <canvas id="stage" width="800" height="720" aria-label="Solar system simulation"></canvas>
+      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+        <canvas role="img" id="stage" width="800" height="720" aria-label="The planets circling the Sun, with a black hole wherever one has been dropped" data-i18n-aria="altSolar"></canvas>
+      </section>
+
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="solarNotes">Notes</summary>
+          <ul>
+            <li data-i18n="solarNote1">Planet sizes use the real radius ratios — Jupiter really is ~11× Earth on screen. Distances are compressed by √a so all eight orbits fit, and every planet starts at its stable circular speed v = √(GM/r).</li>
+            <li data-i18n="solarNote2">Black holes are dynamic bodies: they fall toward the Sun, orbit it, and merge on contact. A hole touching the Sun doesn't delete it — it drains it through a glowing accretion stream: the Sun shrinks while the hole's mass and horizon grow. A black hole always wins, no matter how small it looks.</li>
+            <li data-i18n="solarNote3">A planet approaching a horizon is tidally stretched (spaghettification) before it is consumed. Every destruction — planet into Sun, planet into hole, Sun into hole, hole merger — plays a collision flash.</li>
+          </ul>
+        </details>
       </section>
     </main>
   </div>

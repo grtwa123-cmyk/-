@@ -167,7 +167,7 @@ async function warmed(base, pagePath) {
     links: document.querySelectorAll("a").length,
   })).catch((e) => ({ h1: `(nothing loaded: ${e.message.slice(0, 40)})`, links: 0 }));
   chk("a page never visited gets the offline notice, not a browser error",
-      /Offline/i.test(shown.h1), shown.h1 || "(nothing rendered)");
+      /^No network/i.test(shown.h1), shown.h1 || "(nothing rendered)");
   chk("and it offers somewhere to go", shown.links >= 4, String(shown.links));
   await ctx.close();
 }

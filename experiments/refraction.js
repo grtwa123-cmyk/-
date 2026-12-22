@@ -210,32 +210,32 @@
 
   function drawBackground(p) {
     const ox = originX(), oy = originY();
-    const tint = (n) => `rgba(90, 140, 220, ${0.05 + Math.min((n - 1) * 0.10, 0.28)})`;
-    ctx.fillStyle = "#0a1024";
+    const tint = (n) => `rgba(89, 146, 195, ${0.05 + Math.min((n - 1) * 0.10, 0.28)})`;
+    ctx.fillStyle = "#0e1311";
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = tint(p.n1);
     ctx.fillRect(0, 0, W, oy);
     ctx.fillStyle = tint(p.n2);
     ctx.fillRect(0, oy, W, H - oy);
 
-    ctx.strokeStyle = "rgba(236, 240, 251, 0.55)";
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.55)";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
 
-    ctx.strokeStyle = "rgba(236, 240, 251, 0.35)";
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.35)";
     ctx.setLineDash([6, 6]);
     ctx.beginPath();
     ctx.moveTo(ox, 24); ctx.lineTo(ox, H - 24); ctx.stroke();
     ctx.setLineDash([]);
 
-    ctx.fillStyle = "rgba(236, 240, 251, 0.8)";
-    ctx.font = "600 13px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.8)";
+    ctx.font = "600 14px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText(`n₁ = ${p.n1.toFixed(2)}`, 14, 22);
     ctx.fillText(`n₂ = ${p.n2.toFixed(2)}`, 14, H - 14);
     ctx.textAlign = "right";
-    ctx.fillStyle = "rgba(236, 240, 251, 0.4)";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.4)";
     ctx.fillText(i18nText("refractionNormal", "normal"), ox - 8, 34);
   }
 
@@ -260,7 +260,7 @@
     for (let i = 0; i < m.xs.length; i++) {
       const r = m.rs[i] * scale;
       if (r <= 0.5) continue;
-      ctx.strokeStyle = m.tir ? "rgba(255,107,138,0.30)" : "rgba(122,217,238,0.30)";
+      ctx.strokeStyle = m.tir ? "rgba(232, 133, 115,0.30)" : "rgba(146, 216, 211,0.30)";
       ctx.beginPath();
       ctx.arc(px(m.xs[i]), oy, r, 0, Math.PI);
       ctx.stroke();
@@ -269,12 +269,12 @@
 
     // The stretch of interface already struck, and the wavelet sources on it.
     ctx.save();
-    ctx.strokeStyle = "rgba(255,210,122,0.85)";
+    ctx.strokeStyle = "rgba(249, 210, 123,0.85)";
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(px(0), oy); ctx.lineTo(px(APERTURE), oy);
     ctx.stroke();
-    ctx.fillStyle = "rgba(255,210,122,0.9)";
+    ctx.fillStyle = "rgba(249, 210, 123,0.9)";
     for (let i = 0; i < m.xs.length; i += 3) {
       ctx.beginPath(); ctx.arc(px(m.xs[i]), oy, 1.8, 0, Math.PI * 2); ctx.fill();
     }
@@ -287,7 +287,7 @@
       const L = Math.min(W, H) * 0.45;
       const cx = px(m.offset * s), cy = oy + m.offset * c * scale;
       ctx.save();
-      ctx.strokeStyle = "rgba(140, 255, 210, 0.95)";
+      ctx.strokeStyle = "rgba(155, 216, 175, 0.95)";
       ctx.lineWidth = 2.2;
       ctx.setLineDash([9, 5]);
       ctx.beginPath();
@@ -316,8 +316,6 @@
     ctx.stroke();
     if (dashDir) {
       ctx.globalAlpha = alpha;
-      ctx.shadowColor = color;
-      ctx.shadowBlur = 9;
       ctx.setLineDash([13, 11]);
       ctx.lineDashOffset = dashDir * phase * 85;
       ctx.beginPath();
@@ -325,7 +323,6 @@
       ctx.lineTo(ex, ey);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.shadowBlur = 0;
     }
     ctx.globalAlpha = alpha;
     ctx.lineWidth = width;
@@ -349,7 +346,7 @@
     if (label) {
       const mid = (a0 + a1) / 2;
       ctx.fillStyle = color;
-      ctx.font = "600 12px ui-monospace, monospace";
+      ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(label, ox + Math.cos(mid) * (r + 14), oy + Math.sin(mid) * (r + 14));
@@ -364,28 +361,25 @@
 
     if (p.huygens) drawHuygens(p, m);
 
-    ray(ox, oy, -p.theta1, L, "#ffd27a", 3, 1, +1, phase);
+    ray(ox, oy, -p.theta1, L, "#f9d27b", 3, 1, +1, phase);
     const rAlpha = 0.35 + 0.6 * m.R;
-    ray(ox, oy, p.theta1, L * 0.85, "#ff9f6b", 2.4, rAlpha, -1, phase);
+    ray(ox, oy, p.theta1, L * 0.85, "#f8a37a", 2.4, rAlpha, -1, phase);
 
     if (!m.tir) {
       const tAlpha = 0.35 + 0.6 * (1 - m.R);
       const ex = ox + Math.sin(m.theta2) * L;
       const ey = oy + Math.cos(m.theta2) * L;
       ctx.save();
-      ctx.strokeStyle = "#7ad9ee";
+      ctx.strokeStyle = "#92d8d3";
       ctx.lineCap = "round";
       ctx.lineWidth = 3;
       ctx.globalAlpha = tAlpha * 0.45;
       ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
       ctx.globalAlpha = tAlpha;
-      ctx.shadowColor = "#7ad9ee";
-      ctx.shadowBlur = 9;
       ctx.setLineDash([13, 11]);
       ctx.lineDashOffset = -phase * 85;
       ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.shadowBlur = 0;
       const fwd = m.theta2;
       ctx.beginPath();
       ctx.moveTo(ex, ey);
@@ -396,19 +390,20 @@
       ctx.restore();
     }
 
-    arc(ox, oy, -Math.PI / 2 - p.theta1, -Math.PI / 2, 46, "rgba(255,210,122,0.9)", "θ₁");
+    arc(ox, oy, -Math.PI / 2 - p.theta1, -Math.PI / 2, 46, "rgba(249, 210, 123,0.9)", "θ₁");
     if (!m.tir) {
-      arc(ox, oy, Math.PI / 2, Math.PI / 2 + m.theta2, 46, "rgba(122,217,238,0.9)", "θ₂");
+      arc(ox, oy, Math.PI / 2, Math.PI / 2 + m.theta2, 46, "rgba(146, 216, 211,0.9)", "θ₂");
     }
 
-    ctx.fillStyle = "#f2f5ff";
+    ctx.fillStyle = "#f2f6f4";
     ctx.beginPath(); ctx.arc(ox, oy, 4, 0, Math.PI * 2); ctx.fill();
 
     if (m.tir) {
-      ctx.fillStyle = "rgba(255, 107, 138, 0.95)";
-      ctx.font = "700 15px ui-monospace, monospace";
+      ctx.fillStyle = "rgba(232, 133, 115, 0.95)";
+      ctx.font = "700 15px Pretendard Variable, Pretendard, system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(i18nText("refractionTIR", "Total internal reflection"), ox, oy - 12 - L);
+      // In the lower medium, which nothing enters: that is what the words say.
+      ctx.fillText(i18nText("refractionTIR", "Total internal reflection"), ox, H - 44);
     }
   }
 
@@ -534,16 +529,12 @@
   document.addEventListener("langchange", draw);
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 320);
+    W = stage.clientWidth || 640;
     H = 460;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener("resize", resizeCanvas);

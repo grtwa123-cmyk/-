@@ -36,16 +36,16 @@
   // Distinct hues for A / T / G / C, picked for accessibility on the dark
   // backdrop.
   const COLORS = {
-    A: "#ff8aa3", // adenine — salmon
-    T: "#ffcf6e", // thymine — amber
-    G: "#7be0d0", // guanine — aqua
-    C: "#c79bff", // cytosine — violet
+    A: "#f69280", // adenine — salmon
+    T: "#f8d17a", // thymine — amber
+    G: "#95dad5", // guanine — aqua
+    C: "#bba7e9", // cytosine — violet
   };
   const COMPLEMENT = { A: "T", T: "A", G: "C", C: "G" };
 
-  const BACKBONE_A = "#8fb0e8";
-  const BACKBONE_B = "#e8b08f";
-  const HBOND = "#dfe6f5";
+  const BACKBONE_A = "#7fb5e5";
+  const BACKBONE_B = "#eaaf93";
+  const HBOND = "#e3e7e5";
 
   const inputs = {
     seq:    document.getElementById("seq"),
@@ -180,8 +180,8 @@
       // spanned by the hydrogen bonds.
       const mA = lerp(pA, pB, 0.36);
       const mB = lerp(pB, pA, 0.36);
-      const colA = rgb(COLORS[baseA] || "#8899aa");
-      const colB = rgb(COLORS[baseB] || "#8899aa");
+      const colA = rgb(COLORS[baseA] || "#949896");
+      const colB = rgb(COLORS[baseB] || "#949896");
       cylinders.push({ a: pA, b: mA, r: STRUT_R, color: colA });
       cylinders.push({ a: pB, b: mB, r: STRUT_R, color: colB });
 
@@ -228,14 +228,15 @@
     ctx2d.textAlign = "center";
     ctx2d.textBaseline = "middle";
     for (const it of items) {
-      const px = Math.max(8, Math.min(17, it.size * (it.end ? 1.1 : 1.35)));
-      if (px < 8.5) continue;
+      const seen = it.size * (it.end ? 1.1 : 1.35);
+      if (seen < 8.5) continue;                 // too far off to be worth naming
+      const px = Math.max(10, Math.min(17, seen));
       // Skip anything a nearer label already covers, so back-facing bases
       // don't print through the front of the helix.
       if (placed.some((p) => Math.hypot(p.x - it.x, p.y - it.y) < px * 0.85)) continue;
       placed.push(it);
-      ctx2d.font = `700 ${px}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      ctx2d.fillStyle = it.end ? it.color : "rgba(12, 14, 26, 0.92)";
+      ctx2d.font = `700 ${px + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
+      ctx2d.fillStyle = it.end ? it.color : "rgba(12, 16, 15, 0.92)";
       if (!it.end) {
         ctx2d.strokeStyle = it.color;
         ctx2d.lineWidth = Math.max(2.6, px * 0.42);
@@ -360,7 +361,6 @@
     overlay,
     height: 520,
     minWidth: 260,
-    background: [0.055, 0.03, 0.10],
     fov: 40,
     yaw: 0.5,
     pitch: 0.12,

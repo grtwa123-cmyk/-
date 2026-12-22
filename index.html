@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0a0a0d" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
-  <meta name="description" content="43 hands-on physics, chemistry and biology simulations you can touch — real 3D molecule, crystal and DNA models, procedural sound, and no build step. Hover a card to bring it to life, tap to enter the experiment." />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
+  <meta name="description" content="43 physics, chemistry and biology experiments that run in your browser. Change a value and watch what follows: most of them measure the textbook result off a running mechanism rather than printing what the formula says." />
 
   <title data-i18n="pageTitle">Science Lab</title>
 
   <!-- Social cards -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Science Lab" />
-  <meta property="og:description" content="43 hands-on physics, chemistry and biology simulations — real 3D models, procedural sound, zero runtime dependencies." />
+  <meta property="og:description" content="43 physics, chemistry and biology experiments that run in your browser. Change a value and watch what follows." />
   <meta property="og:url" content="https://grtwa123-cmyk.github.io/-/" />
   <meta property="og:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -21,10 +21,9 @@
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Science Lab" />
-  <meta name="twitter:description" content="43 hands-on physics, chemistry and biology simulations — real 3D models, procedural sound, zero runtime dependencies." />
+  <meta name="twitter:description" content="43 physics, chemistry and biology experiments that run in your browser. Change a value and watch what follows." />
 
-  <!-- Inline SVG favicon — keeps the no-build promise intact -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230a0a0d'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23f3f1ea' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23f3f1ea'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -32,14 +31,38 @@
        first paint, so navigating never flashes the wrong one. -->
   <script src="assets/theme.js"></script>
   <script src="assets/offline.js" defer></script>
+  <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="assets/index/index.css" />
 </head>
-<body>
-  <div id="scene"></div>
-  <div class="vignette" aria-hidden="true"></div>
+<!-- "plain" is the page with nothing running: the bar and a list of links.
+     The first script takes it off, and the one at the foot puts it back if the
+     rest never arrives. -->
+<body class="plain">
+  <script>document.body.classList.remove("plain");</script>
 
-  <!-- Screen readers + search engines: real anchor links to every experiment -->
-  <nav class="sr-only" aria-label="All experiments">
+  <header class="site-bar">
+    <div class="site-bar-in">
+      <h1 class="site-name" data-i18n="pageTitle">Science Lab</h1>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="ui-switch" id="uiSwitch" role="group" aria-label="View" data-i18n-aria="ariaView">
+        <button type="button" class="ui-btn active" data-ui="wall" aria-pressed="true" data-i18n="uiWall">Wall</button>
+        <button type="button" class="ui-btn" data-ui="table" aria-pressed="false" data-i18n="uiTable">Table</button>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Every experiment as a link: the index for a crawler and a screen reader,
+       the wall's keyboard control, and the whole page when no script runs. -->
+  <nav class="wall-links" id="wallLinks" aria-label="All experiments" data-i18n-aria="ariaExperiments">
     <ul>
       <li><a href="experiments/projectile.html" data-i18n="projectileTitle">Projectile Motion</a></li>
       <li><a href="experiments/pendulum.html" data-i18n="pendulumTitle">Pendulums</a></li>
@@ -48,171 +71,64 @@
       <li><a href="experiments/refraction.html" data-i18n="refractionTitle">Refraction &amp; Total Internal Reflection</a></li>
       <li><a href="experiments/generator.html" data-i18n="generatorTitle">Electromagnetic Generator</a></li>
       <li><a href="experiments/photoelectric.html" data-i18n="peTitle">Photoelectric Effect</a></li>
-      <li><a href="experiments/circuit.html" data-i18n="circuitTitle">Ohm&rsquo;s Law &mdash; Series &amp; Parallel</a></li>
+      <li><a href="experiments/circuit.html" data-i18n="circuitTitle">Ohm’s Law — Series &amp; Parallel</a></li>
       <li><a href="experiments/diffraction.html" data-i18n="diffTitle">Double-Slit Interference &amp; Diffraction</a></li>
       <li><a href="experiments/lens.html" data-i18n="lensTitle">Lenses &amp; Image Formation</a></li>
       <li><a href="experiments/resonance.html" data-i18n="resTitle">Driven Oscillation &amp; Resonance</a></li>
       <li><a href="experiments/cannon.html" data-i18n="cannonTitle">Newton's Cannon</a></li>
       <li><a href="experiments/orbit.html" data-i18n="orbitsTitle">Gravity &amp; Orbits</a></li>
-      <li><a href="experiments/impact.html" data-i18n="impactTitle">Impulse &amp; Force</a></li>
+      <li><a href="experiments/impact.html" data-i18n="impactTitle">Impulse &amp; Force (Egg Drop)</a></li>
       <li><a href="experiments/dna.html" data-i18n="dnaTitle">DNA Double Helix</a></li>
-      <li><a href="experiments/solarsystem.html" data-i18n="solarSystemTitle">Solar System Tour (3D)</a></li>
+      <li><a href="experiments/solarsystem.html" data-i18n="solarSystemTitle">Solar System Tour</a></li>
       <li><a href="experiments/string.html" data-i18n="swTitle">Standing Waves &amp; Harmonics</a></li>
-        <li><a href="experiments/solar.html" data-i18n="solarTitle">Solar System &amp; Black Holes</a></li>
-      <li><a href="experiments/blackhole.html" data-i18n="bhTitle">Black Hole Lensing (WebGL)</a></li>
+      <li><a href="experiments/solar.html" data-i18n="solarTitle">Solar System &amp; Black Holes</a></li>
+      <li><a href="experiments/blackhole.html" data-i18n="bhTitle">Black Hole Lensing</a></li>
       <li><a href="experiments/semiconductor.html" data-i18n="semiTitle">Semiconductors &amp; Battery</a></li>
       <li><a href="experiments/diode.html" data-i18n="diodeTitle">PN Junction Diode</a></li>
-      <li><a href="experiments/reactor.html" data-i18n="reactorTitle">Nuclear Reactor &mdash; Criticality to Meltdown</a></li>
+      <li><a href="experiments/reactor.html" data-i18n="reactorTitle">Nuclear Reactor — Criticality to Meltdown</a></li>
       <li><a href="experiments/molecule.html" data-i18n="moleculeTitle">Molecule Viewer</a></li>
       <li><a href="experiments/crystal.html" data-i18n="crystalTitle">Crystal Lattice</a></li>
-      <li><a href="experiments/titration.html" data-i18n="titrationTitle">Acid&ndash;Base Titration</a></li>
+      <li><a href="experiments/titration.html" data-i18n="titrationTitle">Acid–Base Titration</a></li>
       <li><a href="experiments/gas.html" data-i18n="gasTitle">Ideal Gas &amp; Kinetic Theory</a></li>
       <li><a href="experiments/decay.html" data-i18n="decayTitle">Radioactive Decay</a></li>
       <li><a href="experiments/electrolysis.html" data-i18n="elTitle">Electrolysis of Water</a></li>
       <li><a href="experiments/redox.html" data-i18n="rxTitle">Galvanic Cell</a></li>
       <li><a href="experiments/kinetics.html" data-i18n="kinTitle">Reaction Rates &amp; Collision Theory</a></li>
-      <li><a href="experiments/phases.html" data-i18n="mdTitle">States of Matter &mdash; One Potential, Three Phases</a></li>
-        <li><a href="experiments/atom.html" data-i18n="atomTitle">Build an Atom</a></li>
+      <li><a href="experiments/phases.html" data-i18n="mdTitle">States of Matter — One Potential, Three Phases</a></li>
+      <li><a href="experiments/atom.html" data-i18n="atomTitle">Build an Atom</a></li>
       <li><a href="experiments/equilibrium.html" data-i18n="eqTitle">Chemical Equilibrium &amp; Le Chatelier</a></li>
-        <li><a href="experiments/spectra.html" data-i18n="spectraTitle">Hydrogen Spectrum</a></li>
+      <li><a href="experiments/spectra.html" data-i18n="spectraTitle">Hydrogen Spectrum</a></li>
       <li><a href="experiments/lotka.html" data-i18n="lotkaTitle">Predator &amp; Prey</a></li>
       <li><a href="experiments/selection.html" data-i18n="nsTitle">Natural Selection &amp; Genetic Drift</a></li>
-      <li><a href="experiments/enzyme.html" data-i18n="mmTitle">Enzyme Kinetics &mdash; Michaelis&ndash;Menten</a></li>
-      <li><a href="experiments/neuron.html" data-i18n="hhTitle">Nerve Impulse &mdash; Hodgkin&ndash;Huxley</a></li>
-      <li><a href="experiments/epidemic.html" data-i18n="epidemicTitle">Epidemic &mdash; R&#8320; Counted</a></li>
+      <li><a href="experiments/enzyme.html" data-i18n="mmTitle">Enzyme Kinetics — Michaelis–Menten</a></li>
+      <li><a href="experiments/neuron.html" data-i18n="hhTitle">Nerve Impulse — Hodgkin–Huxley</a></li>
+      <li><a href="experiments/epidemic.html" data-i18n="epidemicTitle">Epidemic — R₀ Counted</a></li>
       <li><a href="experiments/expression.html" data-i18n="expressionTitle">Gene Expression Noise</a></li>
       <li><a href="experiments/diffusion.html" data-i18n="dfTitle">Diffusion Across a Membrane</a></li>
-      <li><a href="experiments/chemotaxis.html" data-i18n="ctTitle">Chemotaxis &mdash; Run and Tumble</a></li>
-      <li><a href="experiments/coalescent.html" data-i18n="clTitle">The Coalescent &mdash; Where a Family Tree Comes From</a></li>
+      <li><a href="experiments/chemotaxis.html" data-i18n="ctTitle">Chemotaxis — Run and Tumble</a></li>
+      <li><a href="experiments/coalescent.html" data-i18n="clTitle">The Coalescent — Where a Family Tree Comes From</a></li>
     </ul>
   </nav>
 
-  <header class="topbar">
-    <div class="col">
-      <div class="mark">&diams; SCIENCE&nbsp;LAB</div>
-      <div class="sub">Interactive Index</div>
-    </div>
-    <div class="col" style="align-items:center">
-      <div class="tagline" data-i18n="indexTagline">Science Lab is a collection of hands-on physics &amp; chemistry simulations you can touch.</div>
-    </div>
-    <div class="col right">
-      <div class="clock">
-        <div>In view <b id="focus">—</b></div>
-        <div>Pieces <b id="count">—</b></div>
-      </div>
-      <nav class="links" aria-label="Grid views">
-        <a href="physics.html" data-i18n="categoryPhysics">Physics</a>
-        <a href="chemistry.html" data-i18n="categoryChemistry">Chemistry</a>
-        <a href="biology.html" data-i18n="categoryBiology">Biology</a>
-      </nav>
-    </div>
-  </header>
-
-  <div class="hint" id="hint" data-i18n="indexHint">Drag to explore · Hover to reveal · Tap a card to enter</div>
-
-  <div class="ui-switch" id="uiSwitch" role="group" aria-label="View">
-    <button type="button" class="ui-btn active" data-ui="wall" aria-pressed="true" data-i18n="uiWall">Wall</button>
-    <button type="button" class="ui-btn" data-ui="table" aria-pressed="false" data-i18n="uiTable">Table</button>
-  </div>
-
-  <div class="lang-switch" role="group" aria-label="Language">
-    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-    <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한</button>
-    <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中</button>
-  </div>
-
-  <div class="cursor" id="cursor" aria-hidden="true"><span class="lbl">Enter</span></div>
+  <div id="scene"></div>
+  <p id="loader" role="status" data-i18n="wallLoading">Loading…</p>
+  <p class="hint" id="hint" aria-hidden="true" data-i18n="indexHint">Drag to look around. Press a card to open it.</p>
   <div class="nav-fade" id="navFade" aria-hidden="true"></div>
 
-  <main id="tableView" class="table-view" hidden></main>
-  <p id="uiFallbackNote" class="ui-note" role="status" hidden data-i18n="uiWallUnavailable">The 3D wall could not load, so here is the plain view.</p>
-
-  <div id="loader" role="status" aria-live="polite">
-    <div class="num" id="ldNum">0%</div>
-    <div class="cap">Building the wall</div>
-  </div>
+  <p id="uiFallbackNote" class="ui-note" role="status" hidden data-i18n="uiWallUnavailable">The 3D wall could not load, so here is the table.</p>
+  <main id="tableView" class="container table-view" hidden></main>
 
   <script>
-    // The wall needs three.js + gsap from CDNs. If either fails (offline,
-    // strict firewall), the loader would sit at "Building the wall"
-    // forever. After 8 s without boot, swap the loader for plain links so
-    // the site stays navigable. If the wall finishes late anyway, its own
-    // fade-out still runs and removes this fallback with it.
+    // The wall needs Three.js and gsap from a CDN. If either hangs, the wait
+    // would never end, so after eight seconds press the button for the table,
+    // which needs neither. If that changes nothing, this page's own module
+    // never arrived either, and the plain list is still here to show.
     setTimeout(function () {
-      var loader = document.getElementById("loader");
-      if (!loader || loader.classList.contains("gone")) return;
-      // The plain view needs no CDN at all, so switching to it is a real
-      // recovery rather than a consolation prize.
-      var btn = document.querySelector('#uiSwitch [data-ui="table"]');
-      if (btn) { btn.click(); return; }
-      loader.innerHTML =
-        '<div class="cap">The 3D wall could not load</div>' +
-        '<nav aria-label="Category hubs" style="display:flex;gap:14px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:0.12em;text-transform:uppercase">' +
-        '<a href="physics.html" style="color:#8cbaff">Physics</a>' +
-        '<a href="chemistry.html" style="color:#c47bff">Chemistry</a>' +
-        '<a href="biology.html" style="color:#e58fff">Biology</a>' +
-        "</nav>";
+      if (document.getElementById("loader").classList.contains("gone")) return;
+      document.querySelector('#uiSwitch [data-ui="table"]').click();
+      if (document.getElementById("tableView").hidden) document.body.classList.add("plain");
     }, 8000);
   </script>
-
-  <noscript>
-    <style>
-      #loader, .vignette, .topbar, .hint, .lang-switch, .cursor, .nav-fade { display: none !important; }
-      body { overflow: auto; padding: 2rem; cursor: auto; font: 16px/1.5 system-ui, sans-serif; }
-      .noscript-fallback h1 { font-size: 2rem; margin-bottom: 1rem; }
-      .noscript-fallback ul { padding-left: 1.4rem; }
-      .noscript-fallback a { color: #8cbaff; }
-    </style>
-    <div class="noscript-fallback">
-      <h1>Science Lab</h1>
-      <p>This index is rendered with WebGL; the experiments below work in any modern browser.</p>
-      <ul>
-        <li><a href="experiments/projectile.html">Projectile Motion</a></li>
-        <li><a href="experiments/pendulum.html">Pendulums</a></li>
-        <li><a href="experiments/wave.html">Wave Interference</a></li>
-        <li><a href="experiments/doppler.html">Doppler Effect</a></li>
-        <li><a href="experiments/cannon.html">Newton's Cannon</a></li>
-        <li><a href="experiments/orbit.html">Gravity &amp; Orbits</a></li>
-        <li><a href="experiments/impact.html">Impulse &amp; Force (Egg Drop)</a></li>
-        <li><a href="experiments/dna.html">DNA Double Helix</a></li>
-        <li><a href="experiments/solarsystem.html">Solar System Tour (3D)</a></li>
-        <li><a href="experiments/blackhole.html">Black Hole Lensing (WebGL)</a></li>
-        <li><a href="experiments/semiconductor.html">Semiconductors &amp; Battery</a></li>
-        <li><a href="experiments/diode.html">PN Junction Diode</a></li>
-        <li><a href="experiments/refraction.html">Refraction &amp; Total Internal Reflection</a></li>
-        <li><a href="experiments/generator.html">Electromagnetic Generator</a></li>
-        <li><a href="experiments/photoelectric.html">Photoelectric Effect</a></li>
-        <li><a href="experiments/circuit.html">Ohm’s Law — Series &amp; Parallel</a></li>
-        <li><a href="experiments/diffraction.html">Double-Slit Interference &amp; Diffraction</a></li>
-        <li><a href="experiments/lens.html">Lenses &amp; Image Formation</a></li>
-        <li><a href="experiments/resonance.html">Driven Oscillation &amp; Resonance</a></li>
-        <li><a href="experiments/solar.html">Solar System &amp; Black Holes</a></li>
-        <li><a href="experiments/molecule.html">Molecule Viewer</a></li>
-        <li><a href="experiments/reactor.html">Nuclear Reactor — Criticality to Meltdown</a></li>
-        <li><a href="experiments/crystal.html">Crystal Lattice</a></li>
-        <li><a href="experiments/titration.html">Acid–Base Titration</a></li>
-        <li><a href="experiments/gas.html">Ideal Gas &amp; Kinetic Theory</a></li>
-        <li><a href="experiments/decay.html">Radioactive Decay</a></li>
-        <li><a href="experiments/electrolysis.html">Electrolysis of Water</a></li>
-        <li><a href="experiments/redox.html">Galvanic Cell</a></li>
-        <li><a href="experiments/kinetics.html">Reaction Rates &amp; Collision Theory</a></li>
-        <li><a href="experiments/atom.html">Build an Atom</a></li>
-        <li><a href="experiments/spectra.html">Hydrogen Spectrum</a></li>
-        <li><a href="experiments/lotka.html">Predator &amp; Prey</a></li>
-        <li><a href="experiments/epidemic.html">Epidemic — R₀ Counted</a></li>
-        <li><a href="experiments/expression.html">Gene Expression Noise</a></li>
-        <li><a href="experiments/diffusion.html">Diffusion Across a Membrane</a></li>
-        <li><a href="experiments/chemotaxis.html">Chemotaxis — Run and Tumble</a></li>
-        <li><a href="experiments/coalescent.html">The Coalescent — Where a Family Tree Comes From</a></li>
-        <li><a href="experiments/selection.html">Natural Selection &amp; Genetic Drift</a></li>
-        <li><a href="experiments/enzyme.html">Enzyme Kinetics — Michaelis–Menten</a></li>
-        <li><a href="experiments/neuron.html">Nerve Impulse — Hodgkin–Huxley</a></li>
-        <li><a href="experiments/equilibrium.html">Chemical Equilibrium &amp; Le Chatelier</a></li>
-        <li><a href="experiments/string.html">Standing Waves &amp; Harmonics</a></li>
-        <li><a href="experiments/phases.html">States of Matter — One Potential, Three Phases</a></li>
-      </ul>
-    </div>
-  </noscript>
 
   <script src="i18n.js" defer></script>
   <script type="module" src="assets/index/boot.js"></script>

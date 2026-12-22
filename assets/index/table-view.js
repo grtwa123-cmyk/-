@@ -3,15 +3,16 @@
  *
  * The curved wall is the front door, but it costs a WebGL context, two CDN
  * downloads and a drag gesture before you can read a single title. This is
- * the other option: one ordinary table of every experiment, sorted, filterable
- * by category, keyboard-navigable, and readable by anything that can render
- * HTML.
+ * the other option: one ordinary table of every experiment, filterable by
+ * subject, keyboard-navigable, and readable by anything that can render HTML.
  *
- * It imports the catalogue and nothing else — no Three.js, no gsap, no
- * WebGL — which is why it can also stand in when the CDN is unreachable.
+ * It imports the catalogue and the drawings and nothing else — no Three.js,
+ * no gsap, no WebGL — which is why it can also stand in when the CDN is
+ * unreachable.
  */
 
-import { EXPERIMENTS } from "./experiments.js";
+import { EXPERIMENTS, PLATE } from "./experiments.js";
+import { drawPlate } from "./motifs.js";
 
 const CATS = ["Physics", "Chemistry", "Biology"];
 
@@ -21,12 +22,12 @@ const METHOD_KEY = {
 };
 
 /*
- * A marker beside each method label. Six pills that differ only in hue are
- * six pills a colour-blind reader cannot tell apart, so the shape carries the
- * distinction and the colour only reinforces it: a filled dot for a
- * measurement, an integral sign for something stepped forward in time, an
- * approximation sign for a numerical solve, an equals sign for a closed form,
- * a solid diamond for a built structure, an empty circle for an illustration.
+ * A marker beside each method label. The shape carries the distinction, so
+ * the column reads the same to a reader who cannot tell the colours of six
+ * pills apart: a filled dot for a measurement, an integral sign for something
+ * stepped forward in time, an approximation sign for a numerical solve, an
+ * equals sign for a closed form, a solid diamond for a built structure, an
+ * empty circle for an illustration.
  *
  * Every glyph here is one upstream Pretendard actually has, and
  * tests/fonts.test.mjs walks the rendered table and fails on one that is not.
@@ -56,145 +57,108 @@ const tr = (key, fallback) =>
  */
 const METHOD_ORDER = ["measured", "integrated", "solved", "formula", "model", "illustrated"];
 
+/** An element with a class and some children, which is most of what this does. */
+function make(tag, className, ...children) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  el.append(...children);
+  return el;
+}
+
 /** A badge's shape marker: decorative, so the label is what gets read out. */
 function mark(glyph) {
-  const s = document.createElement("span");
-  s.className = "method-mark";
+  const s = make("span", "method-mark", glyph || "");
   s.setAttribute("aria-hidden", "true");
-  s.textContent = glyph || "";
   return s;
 }
 
 let filter = "All";
 let root = null;
-
-function counts() {
-  const c = { All: EXPERIMENTS.length };
-  for (const cat of CATS) c[cat] = EXPERIMENTS.filter((e) => e.cat === cat).length;
-  return c;
-}
+let plates = [];
 
 function buildFilters() {
-  const n = counts();
-  const bar = document.createElement("div");
-  bar.className = "tv-filters";
+  const bar = make("div", "tv-filters");
   bar.setAttribute("role", "group");
-  bar.setAttribute("aria-label", tr("tvFilterLabel", "Filter by category"));
+  bar.setAttribute("aria-label", tr("tvFilterLabel", "Filter by subject"));
   for (const cat of ["All", ...CATS]) {
-    const b = document.createElement("button");
+    const n = cat === "All" ? EXPERIMENTS.length : EXPERIMENTS.filter((e) => e.cat === cat).length;
+    const b = make("button", "tv-filter" + (cat === filter ? " active" : ""),
+      make("span", "", cat === "All" ? tr("tvAll", "All") : tr(CAT_KEY[cat], cat)),
+      " ", make("small", "", String(n)));
     b.type = "button";
-    b.className = "tv-filter" + (cat === filter ? " active" : "");
     b.dataset.cat = cat;
     b.setAttribute("aria-pressed", String(cat === filter));
-    b.innerHTML =
-      `<span>${cat === "All" ? tr("tvAll", "All") : tr(CAT_KEY[cat], cat)}</span>` +
-      `<small>${n[cat]}</small>`;
-    b.addEventListener("click", () => { filter = cat; render(); });
-    bar.appendChild(b);
+    b.addEventListener("click", () => {
+      filter = cat;
+      render();
+      // The buttons are built again with the table, so put the focus back on
+      // the one that was pressed rather than dropping it to the page.
+      root.querySelector(`.tv-filter[data-cat="${cat}"]`).focus();
+    });
+    bar.append(b);
   }
   return bar;
 }
 
-function buildTable() {
-  const rows = EXPERIMENTS
-    .map((e, i) => ({ ...e, index: i }))
-    .filter((e) => filter === "All" || e.cat === filter);
+function buildRow(e) {
+  const plate = make("canvas", "tv-plate");
+  plate.style.background = PLATE[e.cat];
+  plate.setAttribute("aria-hidden", "true");
+  plates.push([plate, e.motif]);
 
-  const table = document.createElement("table");
-  table.className = "tv-table";
+  const subject = tr(CAT_KEY[e.cat], e.cat);
+  const method = tr(METHOD_KEY[e.method], e.method);
 
-  const thead = document.createElement("thead");
-  thead.innerHTML =
-    "<tr>" +
-    `<th scope="col" class="tv-num">#</th>` +
-    `<th scope="col">${tr("tvColExperiment", "Experiment")}</th>` +
-    `<th scope="col">${tr("tvColCategory", "Category")}</th>` +
-    `<th scope="col" class="tv-method">${tr("methodLegend", "How the numbers are produced")}</th>` +
-    `<th scope="col" class="tv-tags">${tr("tvColTopics", "Topics")}</th>` +
-    "</tr>";
-  table.appendChild(thead);
+  // The whole row is clickable, but the anchor is what carries the
+  // semantics — keyboard and screen readers get a real link, not a
+  // click handler bolted onto a <tr>.
+  const link = make("a", "tv-link", tr(e.titleKey, e.titleKey));
+  link.href = e.url;
+  // A phone has no room for the two columns to the right, so they are said
+  // again under the title there and hidden here.
+  const meta = make("div", "tv-meta", `${subject} · ${method}`);
+  meta.setAttribute("aria-hidden", "true");
+  const name = make("td", "tv-name", make("div", "tv-exp", plate, make("div", "",
+    link, meta,
+    make("div", "tv-desc", tr(e.titleKey.replace(/Title$/, "Desc"), " ")))));
 
-  const tbody = document.createElement("tbody");
-  for (const e of rows) {
-    const tr_ = document.createElement("tr");
-
-    /*
-     * The two colours the wall paints this experiment's card with, handed to
-     * the stylesheet as custom properties: --row-a is the accent, --row-b the
-     * deep base. The row's rail, its hover wash and its title on hover are all
-     * mixed from them, so the table and the wall are recognisably one
-     * catalogue rather than two lists that happen to agree.
-     */
-    const [deep, accent] = e.colors || [];
-    if (accent) tr_.style.setProperty("--row-a", accent);
-    if (deep) tr_.style.setProperty("--row-b", deep);
-
-    const num = document.createElement("td");
-    num.className = "tv-num";
-    num.textContent = String(e.index + 1).padStart(2, "0");
-
-    const name = document.createElement("td");
-    name.className = "tv-name";
-    const a = document.createElement("a");
-    a.href = e.url;
-    a.className = "tv-link";
-    a.textContent = tr(e.titleKey, e.titleKey);
-    // The whole row is clickable, but the anchor is what carries the
-    // semantics — keyboard and screen readers get a real link, not a
-    // click handler bolted onto a <tr>.
-    name.appendChild(a);
-    const desc = document.createElement("div");
-    desc.className = "tv-desc";
-    const descKey = e.titleKey.replace(/Title$/, "Desc");
-    const d = window.i18n && window.i18n.t(descKey);
-    if (d) desc.textContent = d;
-    name.appendChild(desc);
-
-    const cat = document.createElement("td");
-    const chip = document.createElement("span");
-    chip.className = "tv-cat tv-cat-" + e.cat.toLowerCase();
-    chip.textContent = tr(CAT_KEY[e.cat], e.cat);
-    cat.appendChild(chip);
-
-    // How the page produces its numbers, and whether a suite checks it.
-    const method = document.createElement("td");
-    method.className = "tv-method";
-    const mTag = document.createElement("span");
-    mTag.className = "method-tag";
-    mTag.dataset.method = e.method;
-    mTag.append(mark(METHOD_MARK[e.method]), tr(METHOD_KEY[e.method], e.method));
-    mTag.title = tr(METHOD_KEY[e.method] + "Why", "");
-    method.appendChild(mTag);
-    if (e.verified) {
-      const v = document.createElement("span");
-      v.className = "method-verified";
-      v.append(mark("✓"), tr("methodVerified", "Verified"));
-      v.title = tr("methodVerifiedWhy", "");
-      method.appendChild(v);
-    }
-
-    const tags = document.createElement("td");
-    tags.className = "tv-tags";
-    tags.textContent = (e.tags || []).join(" · ");
-
-    tr_.append(num, name, cat, method, tags);
-    tr_.addEventListener("click", (ev) => {
-      if (ev.target.closest("a")) return;      // let the real link win
-      location.href = e.url;
-    });
-    tbody.appendChild(tr_);
+  // How the page produces its numbers, and whether a suite checks it.
+  const tag = make("span", "method-tag", mark(METHOD_MARK[e.method]), method);
+  tag.dataset.method = e.method;
+  tag.title = tr(METHOD_KEY[e.method] + "Why", "");
+  const how = make("td", "tv-method", tag);
+  if (e.verified) {
+    const v = make("span", "method-verified", mark("✓"), tr("methodVerified", "Verified"));
+    v.title = tr("methodVerifiedWhy", "");
+    how.append(v);
   }
-  table.appendChild(tbody);
-  return table;
+
+  const row = make("tr", "", name, make("td", "tv-cat", subject), how);
+  row.addEventListener("click", (ev) => {
+    if (ev.target.closest("a")) return;      // let the real link win
+    location.href = e.url;
+  });
+  return row;
+}
+
+function buildTable() {
+  const head = make("tr", "",
+    make("th", "", tr("tvColExperiment", "Experiment")),
+    make("th", "tv-cat", tr("tvColCategory", "Subject")),
+    make("th", "tv-method", tr("tvColMethod", "Numbers")));
+  for (const th of head.children) th.scope = "col";
+  return make("table", "tv-table", make("thead", "", head),
+    make("tbody", "", ...EXPERIMENTS
+      .filter((e) => filter === "All" || e.cat === filter).map(buildRow)));
 }
 
 /*
- * What the badges in the method column mean, spelled out on the page.
+ * What the marks in the method column mean, spelled out on the page.
  *
  * They already carried an explanation, in a `title` tooltip — which is to say
  * they carried one for readers with a mouse and nobody else. A tooltip never
- * opens on a touchscreen, so on a phone the six badges were six words with no
- * way to find out what any of them claimed.
+ * opens on a touchscreen, so on a phone they were six words with no way to
+ * find out what any of them claimed.
  *
  * The counts are taken from the catalogue rather than written down, so the
  * legend cannot come to disagree with the table above it, and a method with
@@ -204,62 +168,38 @@ function buildLegend() {
   const tally = {};
   for (const e of EXPERIMENTS) tally[e.method] = (tally[e.method] || 0) + 1;
 
-  const sec = document.createElement("section");
-  sec.className = "tv-legend";
-
-  const h2 = document.createElement("h2");
-  h2.textContent = tr("methodLegend", "How the numbers are produced");
-  sec.appendChild(h2);
-
-  const dl = document.createElement("dl");
-  const row = (glyph, label, count, why, extra) => {
-    const dt = document.createElement("dt");
-    if (extra) dt.className = extra;
-    dt.append(mark(glyph), label);
-    if (count !== null) {
-      const n = document.createElement("span");
-      n.className = "tv-legend-n";
-      n.textContent = String(count);
-      dt.appendChild(n);
-    }
-    const dd = document.createElement("dd");
-    dd.textContent = why;
-    dl.append(dt, dd);
+  const dl = make("dl", "");
+  const row = (glyph, label, count, why) => {
+    dl.append(
+      make("dt", "", mark(glyph), label, " ", make("span", "tv-legend-n", String(count))),
+      make("dd", "", why));
   };
-
   for (const m of METHOD_ORDER) {
     if (!tally[m]) continue;
     row(METHOD_MARK[m], tr(METHOD_KEY[m], m), tally[m], tr(METHOD_KEY[m] + "Why", ""));
   }
-  // Verified is not a method but a second, independent claim, so it sits
-  // apart from the six and is counted the same way the rows are marked.
+  // Verified is not a method but a second, independent claim, so it comes
+  // after them and is counted the same way the rows are marked.
   row("✓", tr("methodVerified", "Verified"),
-      EXPERIMENTS.filter((e) => e.verified).length,
-      tr("methodVerifiedWhy", ""), "tv-legend-verified");
+    EXPERIMENTS.filter((e) => e.verified).length, tr("methodVerifiedWhy", ""));
 
-  sec.appendChild(dl);
-  return sec;
+  // What the marks are for, said where they are explained rather than between
+  // the reader and the list.
+  return make("section", "tv-legend",
+    make("h2", "", tr("methodLegend", "How the numbers are produced")),
+    make("p", "tv-principle", tr("tvPrinciple", "")), dl);
 }
 
+const paint = () => { for (const [canvas, motif] of plates) drawPlate(canvas, motif); };
+
 function render() {
-  if (!root) return;
-  root.textContent = "";
-
-  const head = document.createElement("header");
-  head.className = "tv-head";
-  const h1 = document.createElement("h1");
-  h1.textContent = tr("pageTitle", "Science Lab");
-  const p = document.createElement("p");
-  p.textContent = tr("tvIntro",
-    "Every experiment on one page. Pick a row to open it.");
-  // The thing that makes this catalogue different from a list of animations,
-  // said on the front door instead of only in the source.
-  const principle = document.createElement("p");
-  principle.className = "tv-principle";
-  principle.textContent = tr("tvPrinciple", "");
-  head.append(h1, p, principle);
-
-  root.append(head, buildFilters(), buildTable(), buildLegend());
+  plates = [];
+  root.replaceChildren(
+    make("header", "tv-head",
+      make("h2", "", tr("tvHeading", "Every experiment")),
+      make("p", "", tr("indexTagline", ""))),
+    buildFilters(), buildTable(), buildLegend());
+  paint();
 }
 
 /** Mount the plain view into `el` and keep it in step with the language. */
@@ -267,4 +207,5 @@ export function mountTable(el) {
   root = el;
   render();
   document.addEventListener("langchange", render);
+  addEventListener("resize", paint);
 }

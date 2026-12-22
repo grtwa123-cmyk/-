@@ -506,31 +506,28 @@
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
-      maskTop: 10,
-      maskBot: narrow ? 74 : 88,
-      bandTop: narrow ? 88 : 104,
-      bandBot: narrow ? 132 : 156,
-      plotL: narrow ? 34 : 46,
+      fsv: 10,
+      maskTop: 12,
+      maskBot: narrow ? 76 : 90,
+      bandTop: narrow ? 106 : 120,
+      bandBot: narrow ? 150 : 172,
+      plotL: narrow ? 38 : 46,
       plotR: W - (narrow ? 12 : 18),
-      plotT: narrow ? 158 : 190,
-      plotB: H - (narrow ? 26 : 30),
+      plotT: narrow ? 202 : 208,
+      plotB: H - 42,
     };
   }
 
   const text = (str, x, y, colour, size, align, bold) => {
     ctx.fillStyle = colour;
-    ctx.font = `${bold ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${bold ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "left";
     ctx.fillText(str, x, y);
   };
 
   // ── Render ─────────────────────────────────────────────────────────────
   function render(p) {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#080c18");
-    bg.addColorStop(1, "#0c1124");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
     const { plotL, plotR, plotT, plotB, fs, fsv, narrow } = L;
@@ -552,9 +549,9 @@
       const x = mx - 46 + i * 11;
       ctx.beginPath(); ctx.moveTo(x, L.maskTop + 4); ctx.lineTo(x, L.maskBot - 4); ctx.stroke();
     }
-    ctx.fillStyle = "rgba(150, 170, 210, 0.9)";
+    ctx.fillStyle = "rgba(167, 171, 169, 0.9)";
     ctx.fillRect(mx - 3, L.maskTop + 2, 6, maskH - 4);
-    ctx.fillStyle = "#080c18";
+    ctx.fillStyle = "#0c100f";
     for (let i = 0; i < p.N; i++) {
       const off = (i - (p.N - 1) / 2) * p.d;
       const h = Math.max(p.a * mmScale, 1.2);
@@ -567,14 +564,18 @@
       for (const t of [-1, 0, 1]) {
         ctx.beginPath();
         ctx.moveTo(mx + 3, y0);
-        ctx.lineTo(plotR - 6, mcy + t * (maskH * 0.42));
+        ctx.lineTo(plotR - 88, mcy + t * (maskH * 0.42));
         ctx.stroke();
       }
     }
-    text(`N = ${p.N}   a = ${(p.a / UM).toFixed(0)} µm   d = ${(p.d / UM).toFixed(0)} µm`,
-      plotR, L.maskTop + 12, "rgba(226,234,248,0.6)", fsv, "right");
+    // The dimensions stand in a column the rays stop short of, and the note
+    // under the whole picture: both used to be printed across the beam.
+    const dims = [`N = ${p.N}`, `a = ${(p.a / UM).toFixed(0)} µm`, `d = ${(p.d / UM).toFixed(0)} µm`];
+    dims.slice(0, p.N > 1 ? 3 : 2).forEach((line, i) => {
+      text(line, plotR - 74, mcy - 12 + i * 17, "rgba(231, 235, 233,0.75)", fsv, "left");
+    });
     text(i18nText("diffMaskNote", "mask to scale across the slits"),
-      plotR, L.maskBot - 2, "rgba(226,234,248,0.38)", fsv, "right");
+      plotL, L.maskBot + 15, "rgba(231, 235, 233,0.55)", fsv, "left");
 
     // ── The screen: brightness is the intensity, hue is the wavelength.
     //    Every value below comes out of the one scan, so the band, the curve,
@@ -587,13 +588,13 @@
       ctx.fillStyle = `rgb(${Math.round(cr * v)}, ${Math.round(cg * v)}, ${Math.round(cb * v)})`;
       ctx.fillRect(px, L.bandTop, 1, bandH);
     }
-    ctx.strokeStyle = "rgba(255,255,255,0.14)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.14)";
     ctx.lineWidth = 1;
     ctx.strokeRect(plotL + 0.5, L.bandTop + 0.5, plotR - plotL - 1, bandH - 1);
 
     // Accumulated photons, scattered across the band at their landing points.
     if (photons.length) {
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.fillStyle = "rgba(255, 255, 255,0.85)";
       for (const ph of photons) {
         const x = X(ph.y);
         if (x < plotL || x > plotR) continue;
@@ -602,11 +603,11 @@
     }
 
     // ── The curve.
-    ctx.strokeStyle = "rgba(255,255,255,0.09)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.09)";
     for (const v of [0, 0.25, 0.5, 0.75, 1]) {
       const yy = plotB - v * (plotB - plotT);
       ctx.beginPath(); ctx.moveTo(plotL, yy + 0.5); ctx.lineTo(plotR, yy + 0.5); ctx.stroke();
-      text(v.toFixed(2), plotL - 6, yy + 3.5, "rgba(226,234,248,0.45)", fsv, "right");
+      text(v.toFixed(2), plotL - 6, yy + 3.5, "rgba(231, 235, 233,0.45)", fsv, "right");
     }
 
     // The single-slit envelope, dashed — the same aperture with the other
@@ -636,7 +637,7 @@
     // not where the grating equation says they should be. The two differ by
     // a visible amount at low N, which is the point.
     const mm = measure(p);
-    ctx.fillStyle = "rgba(255, 226, 168, 0.95)";
+    ctx.fillStyle = "rgba(254, 227, 168, 0.95)";
     for (const q of mm.principal) {
       const x = X(q.y);
       if (x < plotL || x > plotR) continue;
@@ -646,6 +647,10 @@
     // Order markers, with the missing ones called out where they would be.
     const missing = mm.missing;
     ctx.textAlign = "center";
+    // Number as many of the orders as there is room for, always the same ones
+    // either side of the middle.
+    const step = Math.abs(X(yOf(p.lam / p.d, p.L)) - X(0));
+    const stride = [1, 2, 3, 4, 6].find((n) => n * step >= 21) || 12;
     for (let m = -12; m <= 12; m++) {
       if (m === 0) continue;
       const s = (m * p.lam) / p.d;
@@ -653,25 +658,25 @@
       const x = X(yOf(s, p.L));
       if (x < plotL + 4 || x > plotR - 4) continue;
       const gone = missing.includes(Math.abs(m));
-      ctx.strokeStyle = gone ? "rgba(255,120,140,0.5)" : "rgba(226,234,248,0.18)";
+      ctx.strokeStyle = gone ? "rgba(238, 138, 120,0.5)" : "rgba(231, 235, 233,0.18)";
       ctx.lineWidth = 1;
       ctx.setLineDash(gone ? [3, 3] : []);
       ctx.beginPath(); ctx.moveTo(x, plotT); ctx.lineTo(x, plotB); ctx.stroke();
       ctx.setLineDash([]);
-      if (!narrow || Math.abs(m) <= 4) {
+      if (m % stride === 0) {
         text(String(m), x, plotB + 14,
-          gone ? "rgba(255,120,140,0.85)" : "rgba(226,234,248,0.45)", fsv, "center");
+          gone ? "rgba(238, 138, 120,0.85)" : "rgba(231, 235, 233,0.45)", fsv, "center");
       }
     }
-    text(i18nText("diffScreenAxis", "position on screen (mm)"), plotR, plotB + (narrow ? 25 : 27),
-      "rgba(226,234,248,0.45)", fsv, "right");
+    text(i18nText("diffScreenAxis", "position on screen (mm)"), plotR, plotB + 31,
+      "rgba(231, 235, 233,0.45)", fsv, "right");
     text(`${i18nText("diffHalfWidth", "screen half-width")} ±${(half * 1000).toFixed(0)} mm`,
-      plotL, plotB + (narrow ? 25 : 27), "rgba(226,234,248,0.45)", fsv, "left");
-    text(i18nText("diffIntensityAxis", "relative intensity"), plotL - 6, plotT - 10,
-      "rgba(226,234,248,0.6)", fsv, "left");
+      plotL, plotB + 31, "rgba(231, 235, 233,0.45)", fsv, "left");
+    text(i18nText("diffIntensityAxis", "relative intensity"), narrow ? 12 : plotL - 6, plotT - 14,
+      "rgba(231, 235, 233,0.6)", fsv, "left");
     if (missing.length) {
       text(i18nText("diffMissingNote", "dashed = order missing, envelope is zero there"),
-        plotR, plotT - 10, "rgba(255,120,140,0.8)", fsv, "right");
+        plotR, plotT - (narrow ? 31 : 14), "rgba(238, 138, 120,0.8)", fsv, "right");
     }
   }
 
@@ -802,16 +807,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 260);
-    H = W < 560 ? 470 : 560;
+    W = stage.clientWidth || 640;
+    H = W < 560 ? 530 : 596;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     computeLayout();
   }

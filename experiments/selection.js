@@ -70,11 +70,11 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const C_AA = "#5fe0c8";
-  const C_AB = "#b98cff";
-  const C_BB = "#ff7aa8";
-  const C_DET = "#ffd166";
-  const C_POP = "#7be0d0";
+  const C_AA = "#8ed3ce";
+  const C_AB = "#af9bdc";
+  const C_BB = "#f18d7b";
+  const C_DET = "#f9d27b";
+  const C_POP = "#95dad5";
 
   const PRESETS = {
     neutral:     { wAA: 1,    wAa: 1,    waa: 1    },
@@ -233,7 +233,7 @@
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       fieldTop,
       fieldBot: panelA - barsH - 24,   // room for the "observed" caption
       barsTop: panelA - barsH,
@@ -247,7 +247,7 @@
   // ── Drawing helpers ────────────────────────────────────────────────────
   function text(str, x, y, colour, size, align, bold) {
     ctx.fillStyle = colour;
-    ctx.font = `${bold ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${bold ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "left";
     ctx.fillText(str, x, y);
   }
@@ -262,21 +262,18 @@
       // Percentages only where the segment is wide enough to hold them.
       if (seg > 34) {
         text(`${(frac * 100).toFixed(0)}%`, cx + seg / 2, y + h / 2 + 3.5,
-             "rgba(10,14,26,0.86)", L.fsv, "center", true);
+             "rgba(12, 16, 15,0.86)", L.fsv, "center", true);
       }
       cx += seg;
     });
-    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.18)";
     ctx.lineWidth = 1;
     ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   }
 
   // ── Render ─────────────────────────────────────────────────────────────
   function render() {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0b1018");
-    bg.addColorStop(1, "#0d1222");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
     const { fs, fsv, plotL, plotR, plotT, plotB, narrow } = L;
@@ -290,10 +287,10 @@
     [[C_AA, "AA", nAA], [C_AB, "Aa", nAa], [C_BB, "aa", nbb]].forEach(([c, lbl, n]) => {
       ctx.fillStyle = c;
       ctx.beginPath(); ctx.arc(lx + 4, legendY - 3.5, 4, 0, Math.PI * 2); ctx.fill();
-      text(`${lbl} ${n}`, lx + 13, legendY, "rgba(226,234,248,0.88)", fs, "left", true);
+      text(`${lbl} ${n}`, lx + 13, legendY, "rgba(231, 235, 233,0.88)", fs, "left", true);
       lx += (narrow ? 74 : 92);
     });
-    text(`N = ${N}`, plotR, legendY, "rgba(226,234,248,0.6)", fsv, "right");
+    text(`N = ${N}`, plotR, legendY, "rgba(231, 235, 233,0.6)", fsv, "right");
 
     const fw = plotR - plotL;
     const fh = L.fieldBot - L.fieldTop;
@@ -316,11 +313,11 @@
     // proportions — with selection acting, the adults are not at H–W.
     const bh = 16;
     text(i18nText("nsObserved", "observed"), plotL, L.barsTop - 4,
-         "rgba(226,234,248,0.62)", fsv, "left");
+         "rgba(231, 235, 233,0.62)", fsv, "left");
     stackedBar(plotL, L.barsTop, fw, bh,
       [[nAA / N, C_AA], [nAa / N, C_AB], [nbb / N, C_BB]]);
     text(i18nText("nsExpected", "Hardy–Weinberg expected for this p"), plotL, L.barsTop + bh + 15,
-         "rgba(226,234,248,0.62)", fsv, "left");
+         "rgba(231, 235, 233,0.62)", fsv, "left");
     stackedBar(plotL, L.barsTop + bh + 20, fw, bh,
       [[p * p, C_AA], [2 * p * q, C_AB], [q * q, C_BB]]);
 
@@ -329,12 +326,12 @@
     const X = (g) => plotL + (g / span) * (plotR - plotL);
     const Y = (v) => plotB - v * (plotB - plotT);
 
-    ctx.strokeStyle = "rgba(255,255,255,0.09)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.09)";
     ctx.lineWidth = 1;
     for (const v of [0, 0.25, 0.5, 0.75, 1]) {
       ctx.beginPath();
       ctx.moveTo(plotL, Y(v) + 0.5); ctx.lineTo(plotR, Y(v) + 0.5); ctx.stroke();
-      text(v.toFixed(2), plotL - 6, Y(v) + 3.5, "rgba(226,234,248,0.5)", fsv, "right");
+      text(v.toFixed(2), plotL - 6, Y(v) + 3.5, "rgba(231, 235, 233,0.5)", fsv, "right");
     }
     // Tick labels are skipped near the right edge so they never collide with
     // the axis caption sitting there.
@@ -342,17 +339,17 @@
     const capW = ctx.measureText(i18nText("nsGeneration", "generation")).width + 26;
     for (let g = 0; g <= span; g += span / (narrow ? 3 : 6)) {
       if (X(g) > plotR - capW) continue;
-      text(String(Math.round(g)), X(g), axisY, "rgba(226,234,248,0.5)", fsv, "center");
+      text(String(Math.round(g)), X(g), axisY, "rgba(231, 235, 233,0.5)", fsv, "center");
     }
     text(i18nText("nsFreqA", "frequency of A"), plotL - 6, plotT - 12,
-         "rgba(226,234,248,0.62)", fsv, "left");
+         "rgba(231, 235, 233,0.62)", fsv, "left");
     text(i18nText("nsGeneration", "generation"), plotR, axisY,
-         "rgba(226,234,248,0.5)", fsv, "right");
+         "rgba(231, 235, 233,0.5)", fsv, "right");
 
     // Interior equilibrium, when there is one.
     const eq = equilibrium();
     if (eq) {
-      ctx.strokeStyle = eq.stable ? "rgba(120,230,190,0.55)" : "rgba(255,140,160,0.5)";
+      ctx.strokeStyle = eq.stable ? "rgba(155, 216, 175,0.55)" : "rgba(246, 146, 128,0.5)";
       ctx.lineWidth = 1.2;
       ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(plotL, Y(eq.p)); ctx.lineTo(plotR, Y(eq.p)); ctx.stroke();
@@ -370,7 +367,7 @@
       }
       ctx.stroke();
     };
-    histReps.forEach((h) => trace(h, "rgba(123,224,208,0.26)", 1.2));
+    histReps.forEach((h) => trace(h, "rgba(149, 218, 213,0.26)", 1.2));
     trace(histDet, C_DET, 2.2);
     trace(histPop, C_POP, 2);
 
@@ -383,13 +380,13 @@
       const label = `p* = ${eq.p.toFixed(3)} · ${eq.stable
         ? i18nText("nsStable", "stable")
         : i18nText("nsUnstable", "unstable")}`;
-      ctx.font = `${fsv}px ui-monospace, monospace`;
+      ctx.font = `${fsv + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
       const tw = ctx.measureText(label).width;
       const ly2 = Y(eq.p) - (eq.p > 0.88 ? -16 : 8);   // flip below the line up top
-      ctx.fillStyle = "rgba(11,17,32,0.82)";
+      ctx.fillStyle = "rgba(15, 19, 17,0.82)";
       ctx.fillRect(plotR - tw - 10, ly2 - fsv - 2, tw + 10, fsv + 8);
       text(label, plotR - 5, ly2,
-           eq.stable ? "rgba(120,230,190,0.95)" : "rgba(255,140,160,0.92)", fsv, "right");
+           eq.stable ? "rgba(155, 216, 175,0.95)" : "rgba(246, 146, 128,0.92)", fsv, "right");
     }
 
     // Legend for the two tracks.
@@ -397,14 +394,14 @@
     let x2 = plotR;
     const key = (colour, label) => {
       const wgt = ctx.measureText(label).width;
-      text(label, x2, ly, "rgba(226,234,248,0.72)", fsv, "right");
+      text(label, x2, ly, "rgba(231, 235, 233,0.72)", fsv, "right");
       ctx.strokeStyle = colour; ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(x2 - wgt - 20, ly - 3.5); ctx.lineTo(x2 - wgt - 6, ly - 3.5);
       ctx.stroke();
       x2 -= wgt + 32;
     };
-    ctx.font = `${fsv}px ui-monospace, monospace`;
+    ctx.font = `${fsv + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     key(C_POP, i18nText("nsPopulation", "this population"));
     key(C_DET, i18nText("nsDeterministic", "infinite N"));
 
@@ -418,7 +415,7 @@
       // Its own row above the plot, so it never lands on the axis caption or
       // the track legend that share the line below it.
       text(status, (plotL + plotR) / 2, plotT - 30,
-           extinct || p === 0 ? "rgba(255,140,160,0.95)" : "rgba(120,230,190,0.95)",
+           extinct || p === 0 ? "rgba(246, 146, 128,0.95)" : "rgba(155, 216, 175,0.95)",
            fs, "center", true);
     }
   }
@@ -538,16 +535,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 260);
+    W = stage.clientWidth || 640;
     H = W < 560 ? 520 : 560;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     computeLayout();
   }

@@ -77,7 +77,7 @@
   const STERIC = 0.15;          // fraction of energetic collisions that react
   const BOX = { x0: 24, y0: 24, x1: 0, y1: 0 };   // x1/y1 set on resize
 
-  const COLOR = { A: "#ff8aa3", B: "#7ab8ff", C: "#c47bff" };
+  const COLOR = { A: "#f69280", B: "#80baed", C: "#aa96d7" };
 
   // ── State ──────────────────────────────────────────────────────────────
   const parts = [];             // { kind: 'A'|'B'|'C', x, y, vx, vy, m }
@@ -298,13 +298,10 @@
 
   // ── Drawing ────────────────────────────────────────────────────────────
   function render(p) {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#180d1e");
-    bg.addColorStop(1, "#12101f");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
-    ctx.strokeStyle = "rgba(255,255,255,0.35)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.35)";
     ctx.lineWidth = 1.5;
     ctx.strokeRect(BOX.x0, BOX.y0, BOX.x1 - BOX.x0, BOX.y1 - BOX.y0);
 
@@ -321,22 +318,15 @@
       const age = nowS - flashes[i].ts;
       if (age > 0.5) { flashes.splice(i, 1); continue; }
       const k = age / 0.5;
-      ctx.strokeStyle = `rgba(196, 123, 255, ${0.85 * (1 - k)})`;
+      ctx.strokeStyle = `rgba(170, 150, 215, ${0.85 * (1 - k)})`;
       ctx.lineWidth = 2 * (1 - k * 0.5);
       ctx.beginPath();
       ctx.arc(flashes[i].x, flashes[i].y, R + 2 + k * 26, 0, Math.PI * 2);
       ctx.stroke();
-      const g = ctx.createRadialGradient(flashes[i].x, flashes[i].y, 0, flashes[i].x, flashes[i].y, R + 10);
-      g.addColorStop(0, `rgba(230, 200, 255, ${0.5 * (1 - k)})`);
-      g.addColorStop(1, "rgba(230, 200, 255, 0)");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(flashes[i].x, flashes[i].y, R + 10, 0, Math.PI * 2);
-      ctx.fill();
     }
 
     // Legend
-    ctx.font = "600 12px ui-monospace, monospace";
+    ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     let lx = BOX.x0 + 4;
     for (const [kind, labelKey, fallback] of [["A", "kinLegendA", "A"], ["B", "kinLegendB", "B"], ["C", "kinLegendC", "C (product)"]]) {
@@ -345,10 +335,14 @@
       lx += 90;
     }
 
-    // Arrhenius panel: measured vs theory bar pair
-    const gx = BOX.x1 + 24, gw = W - gx - 26;
-    if (gw > 90) {
-      const gy0 = 60, gy1 = H - 70;
+    // Arrhenius panel: measured vs theory bar pair, beside the box or, where
+    // there is no beside, under it. The panel used to be left out altogether
+    // on a narrow canvas, and the canvas used to be wider than the phone.
+    const narrow = W < 560;
+    {
+      const gx = narrow ? BOX.x0 : BOX.x1 + 24;
+      const gw = narrow ? W - 2 * BOX.x0 : W - gx - 26;
+      const gy0 = narrow ? BOX.y1 + 44 : 60, gy1 = narrow ? H - 34 : H - 70;
       const meas = nCollisions > 0 ? nEnergetic / nCollisions : 0;
       const theo = Math.exp(-p.Ea / p.T);
       const bar = (i, v, color, label) => {
@@ -357,20 +351,23 @@
         const bh = Math.min(v, 1) * (gy1 - gy0);
         ctx.fillStyle = color;
         ctx.fillRect(x, gy1 - bh, bw, bh);
-        ctx.strokeStyle = "rgba(255,255,255,0.25)";
+        ctx.strokeStyle = "rgba(255, 255, 255,0.25)";
         ctx.strokeRect(x, gy0, bw, gy1 - gy0);
-        ctx.fillStyle = "rgba(236,240,251,0.85)";
-        ctx.font = "600 11px ui-monospace, monospace";
+        ctx.fillStyle = "rgba(237, 241, 239,0.85)";
+        ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(label, x + bw / 2, gy1 + 16);
-        ctx.fillText((v * 100).toFixed(1) + "%", x + bw / 2, gy1 - bh - 6);
+        // Over the bar while there is room in the frame, and in it when the bar
+        // is nearly full: the number used to end up on the chart's title.
+        const top = gy1 - bh;
+        ctx.fillText((v * 100).toFixed(1) + "%", x + bw / 2, top - 18 < gy0 ? top + 16 : top - 6);
       };
-      bar(0, meas, "rgba(255, 138, 163, 0.6)", i18nText("kinMeasured", "measured"));
-      bar(1, theo, "rgba(196, 123, 255, 0.6)", "e^(−Ea/kT)");
-      ctx.fillStyle = "rgba(236,240,251,0.6)";
-      ctx.font = "11px ui-monospace, monospace";
+      bar(0, meas, "rgba(246, 146, 128, 0.6)", i18nText("kinMeasured", "measured"));
+      bar(1, theo, "rgba(170, 150, 215, 0.6)", "exp(−Eₐ/kT)");
+      ctx.fillStyle = "rgba(237, 241, 239,0.6)";
+      ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(i18nText("kinChartTitle", "reaction probability per collision"), gx + gw / 2, 44);
+      ctx.fillText(i18nText("kinChartTitle", "reaction probability per collision"), gx + gw / 2, gy0 - 16);
     }
   }
 
@@ -467,19 +464,18 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 520);
-    H = 460;
+    W = stage.clientWidth || 640;
+    H = W < 560 ? 530 : 460;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    BOX.x1 = Math.min(W * 0.62, 470);
-    BOX.y1 = H - 28;
+    if (W < 560) {
+      BOX.x0 = 14; BOX.x1 = W - 14; BOX.y1 = 330;
+    } else {
+      BOX.x0 = 24; BOX.x1 = Math.min(W * 0.62, 470); BOX.y1 = H - 28;
+    }
     // Keep particles inside the (possibly smaller) box
     for (const q of parts) {
       q.x = Math.min(Math.max(q.x, BOX.x0 + R), BOX.x1 - R);

@@ -70,15 +70,15 @@
   const i18nText = (k, f) => (window.i18n && window.i18n.t(k)) || f;
 
   /* Fixed colours on a ground this canvas paints itself — see CLAUDE.md. */
-  const INK = '#ecf0fb';
-  const DIM = '#97a0bf';
-  const LINE = 'rgba(236, 240, 251, 0.20)';
-  const PEDIGREE = 'rgba(236, 240, 251, 0.10)';
-  const LIVE = '#7be0d0';
-  const MERGE = '#ffd166';
-  const MUT = '#ff6b8a';
-  const BAR = '#7be0d0';
-  const PRED = '#ff9f6e';
+  const INK = '#edf1ef';
+  const DIM = '#9ea2a0';
+  const LINE = 'rgba(237, 241, 239, 0.20)';
+  const PEDIGREE = 'rgba(237, 241, 239, 0.10)';
+  const LIVE = '#95dad5';
+  const MERGE = '#f9d27b';
+  const MUT = '#e88573';
+  const BAR = '#95dad5';
+  const PRED = '#f8a37a';
 
   /*
    * The pedigree gets a narrow column on purpose. A lineage's parent is a
@@ -86,9 +86,32 @@
    * four times longer than a generation is tall and the picture reads as
    * horizontal stripes. At 372 px it reads as lineages descending.
    */
-  const TREE = { x: 42, y: 48, w: 372, h: 300 };
-  const SPEC = { x: 470, y: 48, w: 288, h: 300 };
-  const HIST = { x: 42, y: 400, w: 716, h: 104 };
+  /*
+   * Three panels, placed for the width there is: the pedigree beside its
+   * level times where both fit, and one above the other on a phone. Nothing
+   * in them is a length the model knows about — generations and individuals
+   * are counts — so they can be any size.
+   */
+  const TREE = { x: 0, y: 0, w: 0, h: 0 };
+  const SPEC = { x: 0, y: 0, w: 0, h: 0 };
+  const HIST = { x: 0, y: 0, w: 0, h: 0 };
+  const view = { w: 0, h: 0 };
+
+  function layout(width) {
+    const M = 16;
+    view.w = width;
+    if (width >= 560) {
+      const split = Math.round(width * 0.55);
+      Object.assign(TREE, { x: 36, y: 32, w: split - 36, h: 300 });
+      Object.assign(SPEC, { x: split + 28, y: 32, w: width - split - 28 - M, h: 292 });
+      Object.assign(HIST, { x: M, y: 392, w: width - 2 * M, h: 96 });
+    } else {
+      Object.assign(TREE, { x: 32, y: 32, w: width - 32 - M, h: 250 });
+      Object.assign(SPEC, { x: M, y: 340, w: width - 2 * M, h: 150 });
+      Object.assign(HIST, { x: M, y: 548, w: width - 2 * M, h: 84 });
+    }
+    view.h = HIST.y + HIST.h + 34;
+  }
   const NBIN = 28;
 
   let paused = false, state = null, animId = null, lastTs = 0, acc = 0;
@@ -262,13 +285,10 @@
   }
 
   // ── drawing ─────────────────────────────────────────────────────────────
-  const CW = () => canvas.width / (window.devicePixelRatio || 1);
-  const CH = () => canvas.height / (window.devicePixelRatio || 1);
-
   function draw() {
-    const st = state, w = CW(), h = CH();
-    ctx.fillStyle = '#0a1420';
-    ctx.fillRect(0, 0, w, h);
+    const st = state;
+    ctx.fillStyle = '#121716';
+    ctx.fillRect(0, 0, view.w, view.h);
 
     // The frame the pedigree lives in. The present is the bottom edge.
     ctx.strokeStyle = LINE;
@@ -277,11 +297,10 @@
     ctx.moveTo(TREE.x, TREE.y + TREE.h); ctx.lineTo(TREE.x + TREE.w, TREE.y + TREE.h);
     ctx.stroke();
 
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = DIM;
     ctx.textAlign = 'left';
     ctx.fillText(i18nText('clPastCap', 'the past'), TREE.x, TREE.y - 8);
-    ctx.textAlign = 'right';
     ctx.textAlign = 'right';
     ctx.fillText(i18nText('clNowCap', 'today'), TREE.x + TREE.w, TREE.y + TREE.h + 15);
 
@@ -296,16 +315,16 @@
 
     // A rung every ten generations, so the vertical is a scale and not a mood.
     const rung = span > 120 ? 50 : span > 60 ? 20 : 10;
-    ctx.strokeStyle = 'rgba(236, 240, 251, 0.07)';
+    ctx.strokeStyle = 'rgba(237, 241, 239, 0.07)';
     ctx.lineWidth = 1;
-    ctx.font = '500 9px system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(151, 160, 191, 0.75)';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(158, 162, 160, 0.75)';
     for (let g = rung; g <= span; g += rung) {
       const y = gy(g);
       ctx.beginPath(); ctx.moveTo(TREE.x, y); ctx.lineTo(TREE.x + TREE.w, y); ctx.stroke();
       ctx.fillText(String(g), TREE.x - 5, y + 3);
     }
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
 
     // Everybody's parent, faintly: this is the pedigree the sample is a
     // thread through, and without it a coalescence looks arranged.
@@ -326,7 +345,7 @@
     // The present generation, with the sampled individuals filled in.
     const sampled = new Set(st.paths.map((p) => p[0]));
     for (let i = 0; i < st.N; i++) {
-      ctx.fillStyle = sampled.has(i) ? LIVE : 'rgba(236, 240, 251, 0.30)';
+      ctx.fillStyle = sampled.has(i) ? LIVE : 'rgba(237, 241, 239, 0.30)';
       ctx.beginPath();
       ctx.arc(gx(i), gy(0), sampled.has(i) ? 3 : 1.6, 0, Math.PI * 2);
       ctx.fill();
@@ -371,7 +390,7 @@
       ctx.arc(gx(st.mrca.i), gy(st.mrca.g), 6, 0, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = MERGE;
-      ctx.font = '600 11px system-ui, sans-serif';
+      ctx.font = '600 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(i18nText('clMrcaCap', 'common ancestor'),
                    Math.min(Math.max(gx(st.mrca.i), TREE.x + 50), TREE.x + TREE.w - 50),
@@ -391,7 +410,7 @@
     const t = st.tally;
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('clSpecCap', 'generations spent with k lineages'), SPEC.x, SPEC.y - 8);
     const rows = [];
     for (let k = st.n; k >= 2; k--) rows.push(k);
@@ -407,7 +426,7 @@
       const y = SPEC.y + i * rh + 2, hgt = Math.max(3, rh - 6);
       const meas = t.hits[k] ? t.tk[k] / t.hits[k] : 0;
       ctx.fillStyle = DIM;
-      ctx.font = '500 10px system-ui, sans-serif';
+      ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(String(k), SPEC.x + 18, y + hgt - 1);
       ctx.fillStyle = BAR;
@@ -423,11 +442,27 @@
       tick(exactTk(st.N, k), PRED, 1.6);
     });
     ctx.textAlign = 'left';
-    ctx.font = '500 10px system-ui, sans-serif';
-    ctx.fillStyle = PRED;
-    ctx.fillText(i18nText('clSpecExact', '1/(1−q_k)'), SPEC.x, SPEC.y + SPEC.h + 14);
-    ctx.fillStyle = MUT;
-    ctx.fillText(i18nText('clSpecLimit', '2N/k(k−1)'), SPEC.x + 72, SPEC.y + SPEC.h + 14);
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
+    key(SPEC.x, SPEC.y + SPEC.h + 15, [
+      [PRED, i18nText('clSpecExact', 'this population')],
+      [MUT, i18nText('clSpecLimit', '2N/k(k−1)')],
+    ]);
+  }
+
+  /** A row of labelled swatches under a panel. */
+  function key(x, y, entries) {
+    ctx.textAlign = 'left';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
+    for (const [colour, label, dash] of entries) {
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = 2;
+      ctx.setLineDash(dash || []);
+      ctx.beginPath(); ctx.moveTo(x, y - 4); ctx.lineTo(x + 14, y - 4); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = colour;
+      ctx.fillText(label, x + 19, y);
+      x += 19 + ctx.measureText(label).width + 16;
+    }
   }
 
   function drawHist(st) {
@@ -437,8 +472,8 @@
     ctx.beginPath(); ctx.moveTo(HIST.x, y1); ctx.lineTo(HIST.x + HIST.w, y1); ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
-    ctx.font = '500 11px system-ui, sans-serif';
-    ctx.fillText(i18nText('clHistCap', 'how deep each tree turned out to be'), HIST.x, HIST.y - 5);
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
+    ctx.fillText(i18nText('clHistCap', 'how deep each tree turned out to be'), HIST.x, HIST.y - 9);
     if (!t.trees) return;
 
     // A fixed axis in units of the exact prediction, so the spread is
@@ -458,22 +493,23 @@
     }
     ctx.globalAlpha = 1;
 
-    const mark = (gen, col, label, dash, row) => {
+    const mark = (gen, col, dash) => {
       const x = HIST.x + Math.min(gen / top, 1) * HIST.w;
       ctx.strokeStyle = col;
       ctx.lineWidth = 1.5;
       ctx.setLineDash(dash);
       ctx.beginPath(); ctx.moveTo(x, HIST.y); ctx.lineTo(x, y1); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = col;
-      ctx.font = '500 10px system-ui, sans-serif';
-      ctx.textAlign = x > HIST.x + HIST.w - 70 ? 'right' : 'left';
-      // The two marks sit almost on top of each other when the measurement
-      // has converged, which is the good case, so they get their own lines.
-      ctx.fillText(label, x + (x > HIST.x + HIST.w - 70 ? -4 : 4), HIST.y + row);
     };
-    mark(exactChain(st.N, st.n).T, PRED, i18nText('clHistExact', 'exact mean'), [4, 3], 11);
-    mark(t.T / t.trees, INK, i18nText('clHistMeasured', 'measured mean'), [], 25);
+    mark(exactChain(st.N, st.n).T, PRED, [4, 3]);
+    mark(t.T / t.trees, INK, []);
+    // Named below the axis: the two lines land almost on top of each other
+    // when the measurement has converged, which is the good case, and labels
+    // beside them were printed over each other and over the bars.
+    key(HIST.x, y1 + 19, [
+      [INK, i18nText('clHistMeasured', 'measured mean')],
+      [PRED, i18nText('clHistExact', 'exact mean'), [4, 3]],
+    ]);
   }
 
   // ── readouts ────────────────────────────────────────────────────────────
@@ -503,7 +539,7 @@
   // ── loop ────────────────────────────────────────────────────────────────
   function step(ts) {
     if (!lastTs) lastTs = ts;
-    let dt = (ts - lastTs) / 1000;
+    let dt = Math.max(0, (ts - lastTs) / 1000);
     lastTs = ts;
     if (dt > 0.05) dt = 0.05;
     if (!paused && dt > 0) {
@@ -558,9 +594,10 @@
 
   function resize() {
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(800 * dpr);
-    canvas.height = Math.round(540 * dpr);
-    canvas.style.height = '540px';
+    layout(canvas.clientWidth || 640);
+    canvas.width = Math.round(view.w * dpr);
+    canvas.height = Math.round(view.h * dpr);
+    canvas.style.height = `${view.h}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (state) draw();
   }

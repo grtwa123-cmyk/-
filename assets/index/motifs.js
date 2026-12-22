@@ -1,879 +1,635 @@
 /**
- * Procedural line-art glyphs drawn on each card's image block.
+ * One figure per experiment.
  *
- * Pure 2D canvas drawing — no Three.js, no DOM. Receives the 2D context,
- * a motif kind, a centre point in canvas coordinates, and a size factor.
+ * Each is a small diagram of what the page behind it does, in one ink on a
+ * flat ground: the wall's cards, the hub lists and the social card all draw
+ * from here, so an experiment looks the same wherever it is listed.
  *
- * Each motif is intentionally a sketch (≤ ~15 strokes) so the cards read
- * as editorial illustrations rather than icons.
+ * Drawn in units, not pixels. `drawMotif` scales the context so that a figure
+ * fills x ∈ [-1.5, 1.5] and y ∈ [-1.05, 1.05], and line weights and dots are
+ * in the same units, which is what keeps a 100px thumbnail and a 540px card
+ * the same drawing rather than one with hairlines and one without.
+ *
+ * Where the textbook has a curve the figure runs the equation: the decay is
+ * 2^-t, the epidemic integrates SIR, the spike integrates Hodgkin–Huxley. A
+ * hand-drawn impression of a curve is the one thing this site should not put
+ * on its front page.
  */
 
-const PRIMITIVES = (ctx) => ({
-  dot:  (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); },
-  circ: (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke(); },
-  line: (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); },
-  // Parabola: x ∈ [-a/2, a/2], y = (4t² + k) · b   where t = (i/N - 0.5)
-  para: (a, b, k) => {
-    ctx.beginPath();
-    for (let i = 0; i <= 44; i++) {
-      const t = i / 44, xx = (t - 0.5) * a;
-      const yy = ((t - 0.5) * (t - 0.5) * 4 + k) * b;
-      i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy);
-    }
-    ctx.stroke();
-  },
-});
+const TAU = Math.PI * 2;
+const LINE = 0.05;
+const DIM = 0.5;
 
-const RENDERERS = {
-  projectile(p, s) {
-    p.para(s * 2.2, s * 0.7, -1);
-    p.dot(-s * 1.1, s * 0.7, 4); p.dot(s * 1.1, s * 0.7, 4);
-  },
-  wave(p, s, ctx) {
-    // Two point sources radiating circular wavefronts that meet in the
-    // middle — denser rings + solid strokes so the eye registers the
-    // overlap as interference, not just two icons placed side by side.
-    const left  = { x: -s * 0.95, y: 0 };
-    const right = { x:  s * 0.95, y: 0 };
-    ctx.save();
-    ctx.lineWidth = 1.4;
-    for (let k = 1; k <= 5; k++) {
-      const a = 0.72 - k * 0.11;
-      ctx.strokeStyle = `rgba(180, 224, 255, ${a})`;
-      p.circ(left.x,  left.y,  s * 0.32 * k);
-      p.circ(right.x, right.y, s * 0.32 * k);
-    }
-    // Two short central fringe segments — the visual signature of
-    // constructive interference where wavefronts coincide.
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-    ctx.lineWidth = 2.2;
-    p.line(0, -s * 0.18, 0, s * 0.18);
-    ctx.restore();
-    // Source dots
-    p.dot(left.x,  left.y,  5);
-    p.dot(right.x, right.y, 5);
+/** The handful of strokes every figure is made of. */
+function pen(ctx) {
+  const p = {
+    line(x1, y1, x2, y2) {
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    },
+    path(pts, close) {
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      if (close) ctx.closePath();
+      ctx.stroke();
+    },
+    /** y = f(x) between two ends, as one path so the joins are round. */
+    curve(f, x0, x1, n = 72) {
+      const pts = [];
+      for (let i = 0; i <= n; i++) {
+        const x = x0 + ((x1 - x0) * i) / n;
+        pts.push([x, f(x)]);
+      }
+      p.path(pts);
+    },
+    dot(x, y, r = 0.09) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); },
+    ring(x, y, r = 0.09) { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); },
+    arc(x, y, r, a, b) { ctx.beginPath(); ctx.arc(x, y, r, a, b); ctx.stroke(); },
+    oval(x, y, rx, ry, a = 0, b = TAU, tilt = 0) {
+      ctx.beginPath(); ctx.ellipse(x, y, rx, ry, tilt, a, b); ctx.stroke();
+    },
+    /** An arrowhead at (x, y) pointing along `angle`. */
+    head(x, y, angle, size = 0.17) {
+      const a = angle + Math.PI;
+      p.path([[x + Math.cos(a - 0.5) * size, y + Math.sin(a - 0.5) * size], [x, y],
+              [x + Math.cos(a + 0.5) * size, y + Math.sin(a + 0.5) * size]]);
+    },
+    arrow(x1, y1, x2, y2, size) {
+      p.line(x1, y1, x2, y2);
+      p.head(x2, y2, Math.atan2(y2 - y1, x2 - x1), size);
+    },
+    /** The second voice: axes, guides, the thing being compared against. */
+    dim(draw) {
+      ctx.save(); ctx.globalAlpha *= DIM; draw(); ctx.restore();
+    },
+    dashed(draw) {
+      ctx.save(); ctx.globalAlpha *= DIM; ctx.setLineDash([0.1, 0.1]); draw(); ctx.restore();
+    },
+    heavy(draw, w = 2) {
+      ctx.save(); ctx.lineWidth *= w; draw(); ctx.restore();
+    },
+    axes(x0 = -1.4, y0 = 0.9, x1 = 1.45, y1 = -0.95) {
+      p.dim(() => p.path([[x0, y1], [x0, y0], [x1, y0]]));
+    },
+  };
+  return p;
+}
+
+/** Fixed-step integration of a small system, returning every state. */
+function run(state, deriv, dt, steps) {
+  const out = [state];
+  let y = state;
+  for (let i = 0; i < steps; i++) {
+    const k1 = deriv(y);
+    const k2 = deriv(y.map((v, j) => v + (dt / 2) * k1[j]));
+    y = y.map((v, j) => v + dt * k2[j]);
+    out.push(y);
+  }
+  return out;
+}
+
+const FIGURES = {
+  // Two flights off the same muzzle: the parabola, and the one with air in it.
+  projectile(p) {
+    p.dim(() => p.line(-1.45, 0.9, 1.45, 0.9));
+    p.dashed(() => p.curve((x) => 0.9 - 1.62 * (1 - (x / 1.3) ** 2), -1.3, 1.3));
+    const vx = 2.6, vy = 6.48, g = 12.96, k = 0.2;
+    const pts = run([-1.3, 0, vx, vy], ([, , u, v]) => {
+      const s = Math.hypot(u, v);
+      return [u, v, -k * s * u, -g - k * s * v];
+    }, 0.01, 120).filter(([, y]) => y >= 0).map(([x, y]) => [x, 0.9 - y]);
+    p.path(pts);
+    const at = pts[Math.floor(pts.length * 0.62)];
+    p.dot(at[0], at[1], 0.12);
   },
 
-  doppler(p, s, ctx) {
-    // Moving source: rings centred at past emission points along the
-    // motion axis. Spacing compresses to the right (direction of motion)
-    // and stretches to the left — the Doppler signature at a glance.
-    const cx = s * 0.55;          // current source position (heading right)
+  // The wave pendulum: a row of slightly different lengths, part-way round.
+  pendulum(p) {
+    p.heavy(() => p.line(-1.4, -0.92, 1.4, -0.92), 1.5);
+    for (let i = 0; i < 8; i++) {
+      const x = -1.22 + i * 0.35, L = 1.8 - i * 0.13, a = 0.2 * Math.cos(i * 0.9);
+      const bx = x + Math.sin(a) * L, by = -0.92 + Math.cos(a) * L;
+      p.dim(() => p.line(x, -0.92, bx, by));
+      p.dot(bx, by, 0.1);
+    }
+  },
+
+  // Two sources, and the wavefronts they throw at a screen.
+  wave(p) {
+    for (const y of [-0.42, 0.42]) {
+      p.dot(-1.2, y, 0.09);
+      for (let k = 1; k <= 7; k++) {
+        const r = 0.32 * k, a = Math.min(0.8, Math.asin(Math.min(1, 0.58 / r)));
+        p.arc(-1.2, y, r, -a, a);
+      }
+    }
+    p.heavy(() => p.line(1.4, -1, 1.4, 1), 1.6);
+  },
+
+  // Rings left behind by a source that has since moved on.
+  doppler(p) {
+    const x = 0.55, v = 0.62;
+    for (let k = 1; k <= 5; k++) p.ring(x - v * k * 0.22, 0, k * 0.22);
+    p.dot(x, 0, 0.1);
+    p.arrow(x + 0.2, 0, 1.45, 0);
+  },
+
+  // Newton's own drawing: a mountain, and shots that fall further each time.
+  // The last one's ellipse has the Earth at a focus, because that is where it
+  // is.
+  cannon(p, ctx) {
+    const R = 0.42, r0 = 0.6, far = 1.02;
+    const c = (far - r0) / 2, b = (far + r0) / 2, a = Math.sqrt(b * b - c * c);
     ctx.save();
-    ctx.lineWidth = 1.4;
-    // Past emission points, regular emission rate but shifted by motion
-    const v = 0.55;               // Mach-like fraction
-    const T = s * 0.32;           // base radius increment
-    for (let k = 1; k <= 4; k++) {
-      const a = 0.75 - k * 0.13;
-      ctx.strokeStyle = `rgba(255, 200, 160, ${a})`;
-      // Each ring's centre = cx − v · k · T (where the source was)
-      p.circ(cx - v * k * T, 0, T * k);
-    }
-    // Motion arrow ahead of the source
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
-    ctx.lineWidth = 1.8;
-    p.line(cx,  0, cx + s * 0.45, 0);
-    p.line(cx + s * 0.45, 0, cx + s * 0.30, -s * 0.10);
-    p.line(cx + s * 0.45, 0, cx + s * 0.30,  s * 0.10);
+    ctx.globalAlpha *= 0.3;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill();
     ctx.restore();
-    // Source dot
-    p.dot(cx, 0, 6);
+    p.ring(0, 0, R);
+    p.path([[-0.11, -R], [0, -r0], [0.11, -R]]);
+    p.curve((x) => -r0 + x * x * 1.9, 0, 0.36);
+    p.dashed(() => p.ring(0, 0, r0));
+    p.oval(0, c, a, b);
+    p.dot(Math.cos(0.5) * a, c + Math.sin(0.5) * b, 0.1);
   },
-  pendulum(p, s, ctx) {
-    p.line(-s * 0.95, -s * 0.85, s * 0.95, -s * 0.85);
-    const a = 0.42;
-    p.line(0, -s * 0.85, Math.sin(a) * s * 1.55, -s * 0.85 + Math.cos(a) * s * 1.55);
-    p.dot(Math.sin(a) * s * 1.55, -s * 0.85 + Math.cos(a) * s * 1.55, 8);
-    ctx.strokeStyle = "rgba(255,255,255,0.30)"; ctx.setLineDash([3, 5]);
-    ctx.beginPath();
-    ctx.arc(0, -s * 0.85, s * 1.55, Math.PI / 2 - 0.55, Math.PI / 2 + 0.55);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  },
-  cannon(p, s, ctx) {
-    ctx.beginPath();
-    ctx.arc(0, s * 2.9, s * 2.6, -Math.PI * 0.78, -Math.PI * 0.22);
-    ctx.stroke();
-    ctx.beginPath();
-    for (let i = 0; i <= 44; i++) {
-      const t = i / 44, xx = (t - 0.5) * s * 2.3;
-      const yy = ((t - 0.5) * (t - 0.5) * 3.5 - 0.95) * s * 0.75;
-      i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy);
+
+  // Kepler: the star sits at a focus, and equal areas go in equal times.
+  orbit(p, ctx) {
+    const a = 1.35, e = 0.55, b = a * Math.sqrt(1 - e * e), c = a * e;
+    p.oval(0, 0, a, b);
+    ctx.save();
+    ctx.globalAlpha *= 0.28;
+    for (const [from, to] of [[2.45, 3.05], [-0.26, 0.02]]) {
+      ctx.beginPath();
+      ctx.moveTo(-c, 0);
+      ctx.ellipse(0, 0, a, b, 0, from, to);
+      ctx.closePath();
+      ctx.fill();
     }
-    ctx.stroke();
-    p.dot(s * 1.15, s * 0.65, 4);
-  },
-  orbit(p, s, ctx) {
-    ctx.beginPath();
-    ctx.ellipse(s * 0.18, 0, s * 1.4, s * 0.85, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    p.dot(-s * 0.5, 0, 7); p.dot(s * 1.45, s * 0.05, 4);
-  },
-  impact(p, s, ctx) {
-    p.line(-s * 0.5, -s * 1.0, -s * 0.5, s * 0.7);
-    p.line( s * 0.5, -s * 1.0,  s * 0.5, s * 0.7);
-    ctx.beginPath();
-    ctx.moveTo(-s * 0.5, s * 0.7);
-    ctx.quadraticCurveTo(0, s * 1.25, s * 0.5, s * 0.7);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(0, -s * 0.7, s * 0.3, s * 0.4, 0, 0, Math.PI * 2);
-    ctx.stroke();
-  },
-  solar(p, s) {
-    p.dot(0, 0, 8);
-    for (let k = 1; k <= 3; k++) {
-      p.circ(0, 0, s * 0.5 * k);
-      const a = k * 0.7 + 0.2;
-      p.dot(Math.cos(a) * s * 0.5 * k, Math.sin(a) * s * 0.5 * k, 4);
-    }
-  },
-  solarsystem(p, s, ctx) {
-    ctx.save(); ctx.scale(1, 0.4);
-    p.dot(0, 0, 9);
-    for (let k = 1; k <= 4; k++) p.circ(0, 0, s * 0.4 * k);
     ctx.restore();
-    for (let k = 1; k <= 4; k++) {
-      const a = k * 0.85;
-      p.dot(Math.cos(a) * s * 0.4 * k, Math.sin(a) * s * 0.4 * k * 0.4, 4);
-    }
+    p.dot(-c, 0, 0.17);
+    p.dot(Math.cos(-0.26) * a, Math.sin(-0.26) * b, 0.1);
   },
-  blackhole(_, s, ctx) {
-    ctx.fillStyle = "#000";
+
+  // An egg, a floor, and the same impulse spent two ways.
+  impact(p, ctx) {
     ctx.beginPath();
-    ctx.arc(0, 0, s * 0.78, 0, Math.PI * 2);
+    ctx.ellipse(-1.02, -0.36, 0.25, 0.33, 0, 0, TAU);
     ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,0.92)";
-    ctx.strokeStyle = "rgba(255,255,255,0.9)";
-    ctx.lineWidth = 2.6;
-    ctx.beginPath();
-    ctx.ellipse(0, s * 0.08, s * 1.32, s * 0.38, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.lineWidth = 1.8;
-    ctx.strokeStyle = "rgba(255,255,255,0.78)";
-  },
-  semi(p, s) {
-    for (let k = -1; k <= 1; k++) {
-      p.line(-s * 1.25, k * s * 0.5, s * 1.25, k * s * 0.5);
-      for (let i = 0; i < 6; i++) p.dot(-s * 1.05 + i * s * 0.42, k * s * 0.5 - s * 0.16, 2.2);
-    }
-  },
-  diode(p, s, ctx) {
-    ctx.beginPath();
-    ctx.moveTo(-s * 0.8, -s * 0.6);
-    ctx.lineTo(s * 0.2, 0);
-    ctx.lineTo(-s * 0.8, s * 0.6);
-    ctx.closePath();
-    ctx.stroke();
-    p.line(s * 0.2, -s * 0.7, s * 0.2, s * 0.7);
-    p.line(-s * 1.4, 0, -s * 0.8, 0);
-    p.line(s * 0.2, 0, s * 1.4, 0);
-  },
-  molecule(p, s) {
-    const r = s * 0.24;
-    const A = { x: 0, y: 0 };
-    const B = { x: s * 0.95, y: -s * 0.7 };
-    const C = { x: s * 0.95, y:  s * 0.7 };
-    const D = { x: -s * 1.1, y: 0 };
-    p.line(A.x, A.y, B.x, B.y); p.line(A.x, A.y, C.x, C.y); p.line(A.x, A.y, D.x, D.y);
-    p.circ(A.x, A.y, r * 1.3); p.circ(B.x, B.y, r); p.circ(C.x, C.y, r); p.circ(D.x, D.y, r);
-  },
-  dna(p, s, ctx) {
-    // Two intertwined sinusoidal strands + colored base discs at each
-    // crossing. Tuned so the helix fills the card without crowding the
-    // title — three full turns left-to-right, sampled densely so the
-    // strands read as ribbon curves rather than polylines.
-    const span = s * 1.8;
-    const amp  = s * 0.36;
-    const turns = 3;
-    const segs = 64;
-    const x0 = -span / 2;
-    ctx.save();
-
-    // Strand A
-    ctx.strokeStyle = "rgba(232, 200, 255, 0.85)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i <= segs; i++) {
-      const t = i / segs;
-      const x = x0 + span * t;
-      const y = Math.sin(t * Math.PI * turns) * amp;
-      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-    }
-    ctx.stroke();
-
-    // Strand B (antiparallel offset by π)
-    ctx.strokeStyle = "rgba(255, 200, 240, 0.85)";
-    ctx.beginPath();
-    for (let i = 0; i <= segs; i++) {
-      const t = i / segs;
-      const x = x0 + span * t;
-      const y = Math.sin(t * Math.PI * turns + Math.PI) * amp;
-      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-    }
-    ctx.stroke();
-
-    // Rungs + colored base discs at peaks/troughs
-    const baseColors = ["#ff8aa3", "#ffcf6e", "#7be0d0", "#c79bff"];
-    const pairs = 6;
-    ctx.lineWidth = 1.2;
-    for (let k = 0; k < pairs; k++) {
-      const t = (k + 0.5) / pairs;
-      const x = x0 + span * t;
-      const yA = Math.sin(t * Math.PI * turns) * amp;
-      const yB = Math.sin(t * Math.PI * turns + Math.PI) * amp;
-      ctx.strokeStyle = "rgba(255, 240, 255, 0.45)";
-      p.line(x, yA, x, yB);
-      ctx.fillStyle = baseColors[k % 4];
-      p.dot(x, yA, 3.6);
-      ctx.fillStyle = baseColors[(k + 2) % 4];
-      p.dot(x, yB, 3.6);
-    }
-    ctx.restore();
+    p.dim(() => {
+      p.line(-1.17, -0.98, -1.17, -0.8);
+      p.line(-0.87, -0.98, -0.87, -0.8);
+      p.line(-1.02, -1.04, -1.02, -0.82);
+    });
+    p.heavy(() => p.line(-1.45, 0.42, -0.58, 0.42), 1.5);
+    p.axes(-0.32, 0.9, 1.45, -0.95);
+    const bump = (m, w, h) => p.curve((x) => 0.9 - h * Math.exp(-(((x - m) / w) ** 2)), -0.28, 1.4);
+    bump(0.12, 0.13, 1.7);
+    p.dim(() => bump(0.72, 0.36, 0.614));
   },
 
-  crystal(p, s) {
-    for (let i = -1; i <= 1; i++) {
-      for (let j = -1; j <= 1; j++) {
-        const px = i * s * 0.72, py = j * s * 0.72;
-        if (i < 1) p.line(px, py, px + s * 0.72, py);
-        if (j < 1) p.line(px, py, px, py + s * 0.72);
-      }
-    }
-    for (let i = -1; i <= 1; i++) {
-      for (let j = -1; j <= 1; j++) p.dot(i * s * 0.72, j * s * 0.72, 4.5);
-    }
-  },
-
-  titration(p, s, ctx) {
-    // Burette tip above, one falling drop, Erlenmeyer flask below with a
-    // liquid line — the whole titration story in a glance.
-    p.line(-s * 0.12, -s * 1.55, -s * 0.12, -s * 0.85);
-    p.line( s * 0.12, -s * 1.55,  s * 0.12, -s * 0.85);
-    p.line(-s * 0.12, -s * 0.85, 0, -s * 0.62);
-    p.line( s * 0.12, -s * 0.85, 0, -s * 0.62);
-    p.dot(0, -s * 0.38, 3.6);                     // the drop
-    ctx.beginPath();
-    ctx.moveTo(-s * 0.26, -s * 0.10);
-    ctx.lineTo( s * 0.26, -s * 0.10);
-    ctx.lineTo( s * 0.26,  s * 0.30);
-    ctx.lineTo( s * 0.92,  s * 1.30);
-    ctx.lineTo(-s * 0.92,  s * 1.30);
-    ctx.lineTo(-s * 0.26,  s * 0.30);
-    ctx.closePath();
-    ctx.stroke();
-    ctx.strokeStyle = "rgba(255, 170, 220, 0.85)";
-    p.line(-s * 0.60, s * 0.86, s * 0.60, s * 0.86);   // pink liquid line
-  },
-
-  gas(p, s, ctx) {
-    // Piston chamber (open right) with a plate + rod, particles inside.
-    const w = s * 1.9, h = s * 1.5;
-    const x0 = -s * 1.15, y0 = -h / 2;
-    ctx.beginPath();
-    ctx.moveTo(x0 + w, y0);
-    ctx.lineTo(x0, y0);
-    ctx.lineTo(x0, y0 + h);
-    ctx.lineTo(x0 + w, y0 + h);
-    ctx.stroke();
-    const px = x0 + w * 0.74;                     // piston plate
-    ctx.lineWidth = 3.4;
-    p.line(px, y0 + 3, px, y0 + h - 3);
-    ctx.lineWidth = 1.8;
-    p.line(px, 0, x0 + w + s * 0.45, 0);          // rod
-    p.line(x0 + w + s * 0.45, -s * 0.20, x0 + w + s * 0.45, s * 0.20);
-    p.dot(x0 + w * 0.16, -h * 0.22, 3.4);         // particles
-    p.dot(x0 + w * 0.42,  h * 0.05, 3.4);
-    p.dot(x0 + w * 0.24,  h * 0.28, 3.4);
-    p.dot(x0 + w * 0.58, -h * 0.26, 3.4);
-    p.dot(x0 + w * 0.60,  h * 0.24, 3.4);
-  },
-
-  refraction(p, s, ctx) {
-    // Interface (horizontal) + dashed normal + incident/refracted ray
-    // bending toward the normal, as air → glass.
-    p.line(-s * 1.3, 0, s * 1.3, 0);
-    ctx.save();
-    ctx.strokeStyle = "rgba(255,255,255,0.35)";
-    ctx.setLineDash([3, 4]);
-    p.line(0, -s * 1.15, 0, s * 1.15);
-    ctx.restore();
-    // Incident ray from upper-left to origin (steep), refracted ray
-    // continues into lower medium at a smaller angle from the normal.
-    ctx.strokeStyle = "rgba(255,255,255,0.85)";
-    p.line(-s * 0.95, -s * 1.0, 0, 0);
-    p.line(0, 0, s * 0.42, s * 1.05);
-    // Faint reflected ray
-    ctx.save();
-    ctx.strokeStyle = "rgba(255,255,255,0.4)";
-    p.line(0, 0, s * 0.95, -s * 1.0);
-    ctx.restore();
-  },
-
-  decay(p, s, ctx) {
-    // A falling exponential curve with a few nuclei dropping off it.
-    ctx.beginPath();
-    for (let i = 0; i <= 40; i++) {
-      const t = i / 40;
-      const x = (-0.5 + t) * s * 2.4;
-      const y = (0.85 - Math.pow(0.5, t * 3.2) * 1.7) * s;
-      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-    }
-    ctx.stroke();
-    p.dot(-s * 1.0, -s * 0.72, 4);
-    p.dot(-s * 0.3, -s * 0.18, 3.4);
-    p.dot(s * 0.35, s * 0.5, 3);
-    // A couple of decayed ones peeling away downward
-    ctx.save();
-    ctx.globalAlpha = 0.5;
-    p.dot(s * 0.1, s * 0.95, 2.6);
-    p.dot(s * 0.7, s * 1.0, 2.4);
-    ctx.restore();
-  },
-
-  redox(p, s, ctx) {
-    // Two beakers of different heights of solution, a salt bridge arching
-    // between them and a wire over the top with an electron on it.
-    const bw = s * 0.78, bh = s * 0.95, gap = s * 0.34;
-    const y0 = -s * 0.1;
-    for (const sign of [-1, 1]) {
-      const x0 = sign < 0 ? -gap / 2 - bw : gap / 2;
-      ctx.beginPath();
-      ctx.moveTo(x0, y0 - s * 0.1);
-      ctx.lineTo(x0, y0 + bh);
-      ctx.lineTo(x0 + bw, y0 + bh);
-      ctx.lineTo(x0 + bw, y0 - s * 0.1);
-      ctx.stroke();
-      // The electrode standing in it, reaching up out of the beaker.
-      ctx.lineWidth = 3.2;
-      p.line(x0 + bw / 2, y0 - s * 0.72, x0 + bw / 2, y0 + bh - s * 0.16);
-      ctx.lineWidth = 1.8;
-    }
-    // Salt bridge across the top of the two solutions.
-    ctx.save();
-    ctx.strokeStyle = "rgba(255,255,255,0.4)";
-    ctx.beginPath();
-    ctx.moveTo(-gap / 2 - bw * 0.22, y0 + s * 0.22);
-    ctx.lineTo(-gap / 2 - bw * 0.22, y0 + s * 0.02);
-    ctx.lineTo(gap / 2 + bw * 0.22, y0 + s * 0.02);
-    ctx.lineTo(gap / 2 + bw * 0.22, y0 + s * 0.22);
-    ctx.stroke();
-    ctx.restore();
-    // Wire over the top, with one electron on its way across.
-    p.line(-gap / 2 - bw / 2, y0 - s * 0.72, gap / 2 + bw / 2, y0 - s * 0.72);
-    p.dot(0, y0 - s * 0.72, 2.6);
-  },
-
-  diffusion(p, s, ctx) {
-    // A box with a wall down the middle, a gap in it, and dots on both sides
-    // — more on the left, a few having made it through.
-    const w = s * 1.9, h = s * 1.25;
-    const x0 = -w / 2, y0 = -h / 2;
-    ctx.strokeRect(x0, y0, w, h);
-    // The membrane, drawn as two stubs with a hole between them.
-    p.line(0, y0, 0, y0 + h * 0.32);
-    p.line(0, y0 + h * 0.68, 0, y0 + h);
-    // Crowded on the left.
-    p.dot(x0 + w * 0.16, y0 + h * 0.22, 2.2);
-    p.dot(x0 + w * 0.30, y0 + h * 0.48, 2.2);
-    p.dot(x0 + w * 0.14, y0 + h * 0.74, 2.2);
-    p.dot(x0 + w * 0.34, y0 + h * 0.84, 2.0);
-    p.dot(x0 + w * 0.38, y0 + h * 0.14, 2.0);
-    // One in the gap, two through.
-    p.dot(0, y0 + h * 0.5, 2.2);
-    p.dot(x0 + w * 0.70, y0 + h * 0.36, 2.2);
-    p.dot(x0 + w * 0.82, y0 + h * 0.66, 2.0);
-  },
-
-  chemotaxis(p, s, ctx) {
-    // One bacterium's path: three straight runs with a sharp tumble between
-    // each, drifting up-and-right towards the food it cannot see.
-    const pts = [
-      [-s * 1.5, s * 0.75], [-s * 0.85, s * 0.05], [-s * 1.05, -s * 0.55],
-      [-s * 0.1, -s * 0.2], [s * 0.25, s * 0.45], [s * 1.0, -s * 0.35],
-    ];
-    ctx.beginPath();
-    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-    ctx.stroke();
-    // The tumbles, marked where the path breaks.
-    for (const [x, y] of pts.slice(1, -1)) p.circ(x, y, 2.2);
-    // The attractant it is climbing towards, and the ramp it sits on.
-    p.dot(s * 1.35, -s * 0.6, 4);
-    ctx.save();
-    ctx.globalAlpha = 0.45;
-    for (let i = 0; i < 3; i++) p.line(s * (0.5 + i * 0.35), -s, s * (0.5 + i * 0.35), s);
-    ctx.restore();
-  },
-
-  coalescent(p, s, ctx) {
-    // Four lines rising out of the present and merging, twice, then once
-    // more — a genealogy read from the bottom up.
-    const y0 = s * 0.95, top = -s * 0.95;
-    const leaf = [-s * 1.35, -s * 0.62, s * 0.18, s * 1.25];
-    const j1 = (leaf[0] + leaf[1]) / 2, h1 = s * 0.15;
-    const j2 = (leaf[2] + leaf[3]) / 2, h2 = -s * 0.3;
-    const j3 = (j1 + j2) / 2;
-    const rise = (x, ya, xb, yb) => { p.line(x, ya, x, yb); p.line(x, yb, xb, yb); };
-    rise(leaf[0], y0, j1, h1); rise(leaf[1], y0, j1, h1);
-    rise(leaf[2], y0, j2, h2); rise(leaf[3], y0, j2, h2);
-    rise(j1, h1, j3, top + s * 0.25); rise(j2, h2, j3, top + s * 0.25);
-    p.line(j3, top + s * 0.25, j3, top);
-    // The sample at the bottom, and the two coalescences above it.
-    for (const x of leaf) p.dot(x, y0, 2.6);
-    p.circ(j1, h1, 2.8); p.circ(j2, h2, 2.8);
-    p.dot(j3, top, 3.4);
-  },
-
-  electrolysis(p, s, ctx) {
-    // Beaker with two electrodes and rising bubbles (H₂ side busier).
-    const w = s * 1.8, h = s * 1.4;
-    const x0 = -w / 2, y0 = -s * 0.3;
-    ctx.beginPath();
-    ctx.moveTo(x0, y0 - s * 0.35);
-    ctx.lineTo(x0, y0 + h);
-    ctx.lineTo(x0 + w, y0 + h);
-    ctx.lineTo(x0 + w, y0 - s * 0.35);
-    ctx.stroke();
-    // Water line
-    ctx.save();
-    ctx.strokeStyle = "rgba(255,255,255,0.4)";
-    p.line(x0, y0, x0 + w, y0);
-    ctx.restore();
-    // Electrodes
-    ctx.lineWidth = 3.2;
-    p.line(x0 + w * 0.3, y0 + s * 0.15, x0 + w * 0.3, y0 + h - s * 0.15);
-    p.line(x0 + w * 0.7, y0 + s * 0.15, x0 + w * 0.7, y0 + h - s * 0.15);
-    ctx.lineWidth = 1.8;
-    // Bubbles: cathode (left) twice as many
-    p.dot(x0 + w * 0.30, y0 + s * 0.35, 2.4);
-    p.dot(x0 + w * 0.25, y0 + s * 0.62, 2.0);
-    p.dot(x0 + w * 0.34, y0 + s * 0.85, 2.2);
-    p.dot(x0 + w * 0.36, y0 + s * 0.15, 1.8);
-    p.dot(x0 + w * 0.70, y0 + s * 0.45, 2.2);
-    p.dot(x0 + w * 0.66, y0 + s * 0.80, 1.9);
-    // Wires up to a source
-    p.line(x0 + w * 0.3, y0 + s * 0.15, x0 + w * 0.3, y0 - s * 0.85);
-    p.line(x0 + w * 0.7, y0 + s * 0.15, x0 + w * 0.7, y0 - s * 0.85);
-    p.line(x0 + w * 0.3, y0 - s * 0.85, x0 + w * 0.7, y0 - s * 0.85);
-  },
-
-  kinetics(p, s, ctx) {
-    // Two particles on a collision course + an energy barrier hump the
-    // pair must clear — collision theory in one glyph.
-    ctx.beginPath();
-    for (let i = 0; i <= 40; i++) {
-      const t = i / 40;
-      const x = (-0.5 + t) * s * 2.4;
-      const y = s * 0.9 - Math.exp(-Math.pow((t - 0.5) * 3.4, 2)) * s * 1.5;
-      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-    }
-    ctx.stroke();
-    // Reactant pair (left) and product (right)
-    p.dot(-s * 1.05, s * 0.55, 5.5);
-    p.dot(-s * 0.78, s * 0.72, 5.5);
-    p.dot(s * 0.95, s * 0.62, 7);
-    // Arrow over the barrier
-    ctx.save();
-    ctx.strokeStyle = "rgba(255,255,255,0.5)";
-    ctx.setLineDash([3, 4]);
-    p.line(-s * 0.75, s * 0.35, -s * 0.15, -s * 0.42);
-    ctx.restore();
-  },
-
-  lotka(p, s, ctx) {
-    // Two out-of-phase population waves (prey leading, predator trailing).
-    const span = s * 2.4, x0 = -span / 2, amp = s * 0.5;
-    const wave = (phase, color) => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let i = 0; i <= 60; i++) {
-        const t = i / 60;
-        const x = x0 + span * t;
-        const y = -Math.sin(t * Math.PI * 2 + phase) * amp;
-        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-      }
-      ctx.stroke();
-    };
-    wave(0, "rgba(123,224,208,0.9)");            // prey
-    wave(Math.PI * 0.5, "rgba(255,138,163,0.9)"); // predator, quarter-cycle behind
-  },
-
-  // Hydrogen spectrum: crowding energy rungs on the left, emission lines right.
-  // Photoelectric: a beam striking a plate, electrons flying off it.
-  photoelectric(p, s) {
-    // Incoming light, drawn as three converging rays.
-    for (let i = -1; i <= 1; i++) {
-      p.line(-s * 1.7, s * i * 0.42, -s * 0.34, s * i * 0.16);
-    }
-    // The metal plate.
-    p.line(-s * 0.3, -s * 1.0, -s * 0.3, s * 1.0);
-    // Ejected electrons scattering to the upper right.
-    p.dot(s * 0.28, -s * 0.62, 3.2);
-    p.dot(s * 0.92, -s * 0.24, 3.2);
-    p.dot(s * 0.62, s * 0.5, 2.8);
-    p.line(-s * 0.22, -s * 0.3, s * 0.86, -s * 0.32);
-    p.line(-s * 0.22, s * 0.16, s * 0.56, s * 0.44);
-  },
-
-  // Resonance: the amplitude curve A/X₀ = 1/√((1−r²)²+(2ζr)²) for ζ = 0.12,
-  // drawn from the real expression, with the peak marked and the drive line
-  // standing on it.
-  resonance(p, s) {
-    const A = (r) => 1 / Math.hypot(1 - r * r, 2 * 0.12 * r);
-    const peak = A(Math.sqrt(1 - 2 * 0.12 * 0.12));
-    const X = (r) => s * (r * 1.15 - 1.55);
-    const Y = (g) => s * (0.95 - 1.85 * (g / peak));
-    for (let i = 0; i < 46; i++) {
-      const r0 = (i / 46) * 2.7, r1 = ((i + 1) / 46) * 2.7;
-      p.line(X(r0), Y(A(r0)), X(r1), Y(A(r1)));
-    }
-    p.line(-s * 1.6, s * 0.95, s * 1.6, s * 0.95);          // frequency axis
-    p.dot(X(Math.sqrt(1 - 2 * 0.12 * 0.12)), Y(peak), 3.4); // the peak
-    p.line(X(1), s * 0.95, X(1), Y(peak) - s * 0.12);       // f₀
-  },
-
-  // Lens: a biconvex outline with the two rays that define an image — the
-  // one arriving parallel leaving through the far focus, and the one through
-  // the centre carrying straight on. They cross where the image is.
-  lens(p, s, ctx) {
-    ctx.beginPath();
-    ctx.moveTo(0, -s * 1.05);
-    ctx.quadraticCurveTo(s * 0.42, 0, 0, s * 1.05);
-    ctx.quadraticCurveTo(-s * 0.42, 0, 0, -s * 1.05);
-    ctx.stroke();
-    p.line(-s * 1.8, 0, s * 1.8, 0);                 // optical axis
-    p.line(-s * 1.35, -s * 0.62, 0, -s * 0.62);      // parallel in
-    p.line(0, -s * 0.62, s * 1.5, s * 0.7);          // out through the far focus
-    p.line(-s * 1.35, -s * 0.62, s * 1.5, s * 0.7);  // straight through the centre
-    p.line(-s * 1.35, 0, -s * 1.35, -s * 0.62);      // object
-    p.line(s * 0.9, 0, s * 0.9, s * 0.42);           // image, where they cross
-    p.dot(s * 0.9, s * 0.42, 3.2);
-    p.dot(s * 0.62, 0, 2.6);                         // focus
-    p.dot(-s * 0.62, 0, 2.6);
-  },
-
-  // Diffraction: a slit mask on the left, and the fringe pattern it throws —
-  // bar heights follow the real (sin α/α)²·cos²β with a = d/3, so the third
-  // order is missing exactly as it should be.
-  diffraction(p, s) {
-    for (const y of [-0.95, -0.32, 0.32, 0.95]) {
-      p.line(-s * 1.5, s * y, -s * 1.5, s * (y + (y < 0 ? 0.42 : -0.42)));
-    }
-    for (let m = -4; m <= 4; m++) {
-      const beta = (Math.PI / 3) * m;                    // d·sinθ = mλ
-      const al = beta / 3;                               // a = d/3
-      const env = al === 0 ? 1 : Math.sin(al) / al;
-      const h = env * env;                               // cos²β = 1 at maxima
-      if (h < 0.012) continue;                           // the missing order
-      const x = s * (m * 0.36 + 0.3);
-      p.line(x, s * 0.95, x, s * (0.95 - 1.75 * h));
-    }
-    p.line(-s * 0.42, s * 0.95, s * 1.72, s * 0.95);
-    p.dot(-s * 1.5, 0, 3);
-  },
-
-  // Enzyme kinetics: the Michaelis–Menten hyperbola drawn from the real
-  // expression, with Kₘ marked at the half-maximum and Vmax as the asymptote.
-  neuron(p, s, ctx) {
-    // A real action potential: the same Hodgkin-Huxley equations the page
-    // integrates, run once at build time here so the glyph is the curve
-    // rather than a hand-drawn impression of one.
-    const aM=V=>Math.abs(V+40)<1e-6?1:0.1*(V+40)/(1-Math.exp(-(V+40)/10));
-    const bM=V=>4*Math.exp(-(V+65)/18);
-    const aH=V=>0.07*Math.exp(-(V+65)/20);
-    const bH=V=>1/(1+Math.exp(-(V+35)/10));
-    const aN=V=>Math.abs(V+55)<1e-6?0.1:0.01*(V+55)/(1-Math.exp(-(V+55)/10));
-    const bN=V=>0.125*Math.exp(-(V+65)/80);
-    let V=-65, m=0.053, h=0.596, n=0.318;
-    const pts=[], dt=0.01;
-    for (let i=0;i<2200;i++){
-      const tt=i*dt, I=tt<0.5?25:0;
-      const dV=(I-120*m*m*m*h*(V-50)-36*n*n*n*n*(V+77)-0.3*(V+54.387));
-      const dm=aM(V)*(1-m)-bM(V)*m, dh=aH(V)*(1-h)-bH(V)*h, dn=aN(V)*(1-n)-bN(V)*n;
-      V+=dV*dt; m+=dm*dt; h+=dh*dt; n+=dn*dt;
-      if (i%12===0) pts.push([tt, V]);
-    }
-    const X=(tt)=>s*(-1.55+(tt/22)*3.1);
-    const Y=(v)=>s*(0.85-((v+90)/150)*1.7);
-    for (let i=1;i<pts.length;i++) p.line(X(pts[i-1][0]),Y(pts[i-1][1]),X(pts[i][0]),Y(pts[i][1]));
-    p.line(-s*1.55, s*0.85, s*1.6, s*0.85);              // time axis
-    p.line(-s*1.55, s*0.85, -s*1.55, -s*0.9);            // voltage axis
-    ctx.save();
-    ctx.setLineDash([3, 4]);
-    p.line(-s*1.55, Y(-65), s*1.6, Y(-65));              // resting potential
-    ctx.restore();
-    ctx.setLineDash([]);
-  },
-
-  equilibrium(p, s, ctx) {
-    // Two opposed arrows of unequal length: the reaction runs both ways at
-    // once, and the position of the equilibrium is which way runs harder.
-    const arrow = (x0, x1, y) => {
-      p.line(x0, y, x1, y);
-      const dir = Math.sign(x1 - x0), head = s * 0.22;
-      p.line(x1, y, x1 - dir * head, y - head * 0.62);
-      p.line(x1, y, x1 - dir * head, y + head * 0.62);
-    };
-    arrow(-s * 1.15, s * 1.15, -s * 0.34);        // forward, longer
-    arrow(s * 0.72, -s * 1.15, s * 0.34);         // reverse, shorter
-    p.dot(-s * 1.42, -s * 0.34, s * 0.15);        // A + B on the left
-    p.dot(-s * 1.42, s * 0.34, s * 0.15);
-    p.circ(s * 1.42, 0, s * 0.24);                // C on the right
-    ctx.save();
-    ctx.setLineDash([3, 4]);
-    p.line(0, -s * 0.95, 0, s * 0.95);            // the balance point
-    ctx.restore();
-    ctx.setLineDash([]);
-  },
-
-  standing(p, s, ctx) {
-    // The first three modes between two fixed ends, drawn from the sine each
-    // one actually is — so the glyph shows why only whole numbers fit.
-    const half = (n, yScale, from, to) => {
-      const steps = 60;
-      for (let i = 0; i < steps; i++) {
-        const u0 = i / steps, u1 = (i + 1) / steps;
-        p.line(from + (to - from) * u0, yScale * Math.sin(Math.PI * n * u0),
-               from + (to - from) * u1, yScale * Math.sin(Math.PI * n * u1));
-      }
-    };
-    half(1, -s * 0.72, -s * 1.3, s * 1.3);
-    half(2, -s * 0.42, -s * 1.3, s * 1.3);
-    half(3, -s * 0.24, -s * 1.3, s * 1.3);
-    p.line(-s * 1.3, -s * 1.0, -s * 1.3, s * 1.0);      // the fixed ends
-    p.line(s * 1.3, -s * 1.0, s * 1.3, s * 1.0);
-    p.dot(-s * 1.3, 0, s * 0.11);
-    p.dot(s * 1.3, 0, s * 0.11);
-  },
-
-  // Reactor: the vessel in cutaway — control rods dropped through the head,
-  // the fuel band they pass into, and the water line falling past its top.
-  reactor(p, s, ctx) {
-    const w = s * 0.92, top = -s * 1.08, bot = s * 1.05;
-    ctx.beginPath();
-    ctx.moveTo(-w, top + s * 0.3);
-    ctx.quadraticCurveTo(-w, top, -w + s * 0.3, top);
-    ctx.lineTo(w - s * 0.3, top);
-    ctx.quadraticCurveTo(w, top, w, top + s * 0.3);
-    ctx.lineTo(w, bot - s * 0.34);
-    ctx.quadraticCurveTo(w, bot, w - s * 0.34, bot);
-    ctx.lineTo(-w + s * 0.34, bot);
-    ctx.quadraticCurveTo(-w, bot, -w, bot - s * 0.34);
-    ctx.closePath();
-    ctx.stroke();
-    for (let i = 0; i < 5; i++) {                       // fuel assemblies
-      const x = -s * 0.62 + i * s * 0.31;
-      p.line(x, -s * 0.18, x, s * 0.66);
-    }
-    for (let i = 0; i < 3; i++) {                       // control rods
-      const x = -s * 0.46 + i * s * 0.46;
-      p.line(x, top - s * 0.22, x, -s * 0.34);
-    }
-    ctx.save();
-    ctx.setLineDash([4, 3]);
-    p.line(-w, -s * 0.44, w, -s * 0.44);                // the water line
-    ctx.restore();
-    ctx.setLineDash([]);
-    p.dot(0, s * 0.24, s * 0.16);                       // the hot spot
-  },
-
-  phases(p, s, ctx) {
-    // Ordered on the left, disordered on the right: the same particles, and
-    // the only difference between the two halves is temperature.
-    const rows = [-0.62, 0, 0.62];
-    rows.forEach((ry, r) => {
-      for (let c = 0; c < 3; c++) {
-        const x = -s * (1.28 - c * 0.44) + (r % 2) * s * 0.22;
-        p.dot(x, ry * s, s * 0.13);                    // lattice
+  dna(p) {
+    const y = (x, ph) => 0.62 * Math.sin((x + 1.4) * 2.7 + ph);
+    p.dim(() => {
+      for (let i = 0; i < 11; i++) {
+        const x = -1.3 + i * 0.26;
+        if (Math.abs(y(x, 0) - y(x, Math.PI)) > 0.3) p.line(x, y(x, 0), x, y(x, Math.PI));
       }
     });
-    const loose = [[0.42, -0.74], [0.95, -0.36], [0.5, 0.12], [1.24, 0.32],
-                   [0.72, 0.78], [1.32, -0.86]];
-    for (const [dx, dy] of loose) p.circ(dx * s, dy * s, s * 0.13);
-    ctx.save();
-    ctx.setLineDash([3, 4]);
-    p.line(s * 0.16, -s * 1.05, s * 0.16, s * 1.05);   // the transition
-    ctx.restore();
-    ctx.setLineDash([]);
+    p.curve((x) => y(x, 0), -1.45, 1.45);
+    p.curve((x) => y(x, Math.PI), -1.45, 1.45);
   },
 
-  enzyme(p, s, ctx) {
-    const Km = 0.8;
-    const V = (S) => S / (Km + S);
-    const X = (S) => s * (S * 0.62 - 1.5);
-    const Y = (v) => s * (0.92 - 1.8 * v);
-    for (let i = 0; i < 40; i++) {
-      const a = (i / 40) * 4.6, b = ((i + 1) / 40) * 4.6;
-      p.line(X(a), Y(V(a)), X(b), Y(V(b)));
-    }
-    p.line(-s * 1.5, s * 0.92, s * 1.6, s * 0.92);       // [S] axis
-    p.line(-s * 1.5, s * 0.92, -s * 1.5, -s * 0.95);     // v axis
-    ctx.save();
-    ctx.setLineDash([3, 4]);
-    p.line(-s * 1.5, Y(1), s * 1.6, Y(1));               // Vmax asymptote
-    p.line(X(Km), s * 0.92, X(Km), Y(0.5));              // Kₘ at half-maximum
-    ctx.restore();
-    ctx.setLineDash([]);
-    p.dot(X(Km), Y(0.5), 3.4);
-  },
-
-  // Epidemic: the three SIR curves crossing — susceptible falling away,
-  // infectious rising to a hump and back down, recovered climbing to meet it.
-  epidemic(p, s) {
-    const X = (t) => s * t * 1.4;
-    const logistic = (t, k, m) => 1 / (1 + Math.exp(-k * (t - m)));
-    const S = (t) => s * (0.86 - 1.6 * logistic(t, 3.6, 0));
-    const R = (t) => s * (0.86 - 1.6 * logistic(t, 3.6, 0.34));
-    const I = (t) => s * (0.86 - 2.5 * Math.exp(-6 * t * t));
-    for (const f of [S, R, I]) {
-      for (let i = 0; i < 18; i++) {
-        const a = -1 + (2 * i) / 18, b = -1 + (2 * (i + 1)) / 18;
-        p.line(X(a), f(a), X(b), f(b));
-      }
-    }
-    p.line(-s * 1.4, s * 0.86, s * 1.4, s * 0.86);      // time axis
-    p.dot(X(0), I(0), 3.4);                              // the peak
-  },
-
-  // Gene expression noise: a histogram of copy number across cells, with a
-  // long right tail, and the smooth curve of the Poisson it is not.
-  expression(p, s) {
-    const bars = [0.14, 0.42, 0.78, 1.0, 0.86, 0.58, 0.34, 0.18, 0.08];
-    const w = (s * 2.1) / bars.length;
-    const base = s * 0.86;
-    bars.forEach((h, i) => {
-      const x = -s * 1.05 + i * w;
-      p.line(x, base, x, base - h * s * 1.5);
+  solarsystem(p) {
+    const tilt = 0.34;
+    [0.5, 0.82, 1.14, 1.45].forEach((r, k) => {
+      p.dim(() => p.oval(0, 0, r, r * tilt));
+      const a = [2.6, 0.7, 3.9, 5.6][k];
+      p.dot(Math.cos(a) * r, Math.sin(a) * r * tilt, [0.06, 0.08, 0.12, 0.1][k]);
     });
-    // The Poisson of the same mean, narrower and peaked left of the tail.
-    const Y = (t) => base - s * 1.42 * Math.exp(-Math.pow((t + 0.18) / 0.42, 2));
-    for (let i = 0; i < 20; i++) {
-      const a = -1.05 + (2.1 * i) / 20, b = -1.05 + (2.1 * (i + 1)) / 20;
-      p.line(s * a, Y(a), s * b, Y(b));
-    }
-    p.line(-s * 1.05, base, s * 1.05, base);            // count axis
+    p.dot(0, 0, 0.21);
+    const a = 5.6;
+    p.oval(Math.cos(a) * 1.45, Math.sin(a) * 1.45 * tilt, 0.22, 0.06, 0, TAU, -0.35);
   },
 
-  // Natural selection: a logistic sweep from rare to fixed, with a finite
-  // population drifting either side of the deterministic curve.
-  selection(p, s) {
-    const X = (t) => s * t * 1.5;
-    const Y = (t) => s * (0.92 - 1.84 / (1 + Math.exp(-4.4 * t)));
-    for (let i = 0; i < 16; i++) {
-      const a = -1 + (2 * i) / 16, b = -1 + (2 * (i + 1)) / 16;
-      p.line(X(a), Y(a), X(b), Y(b));
-    }
-    p.line(-s * 1.5, s * 0.92, s * 1.5, s * 0.92);      // generation axis
-    p.line(-s * 1.5, s * 0.92, -s * 1.5, -s * 0.92);    // frequency axis
-    const drift = [[-0.72, -0.16], [-0.3, 0.2], [0.06, -0.22], [0.42, 0.18], [0.8, 0.12]];
-    for (const [t, dy] of drift) p.dot(X(t), Y(t) + s * dy, 3.2);
-  },
-
-  // Circuits: one loop, a cell on the left, a zigzag resistor across the top,
-  // and carriers drifting back along the return wire.
-  circuit(p, s) {
-    const zig = [[-0.46, -0.86], [-0.33, -1.16], [-0.11, -0.56],
-                 [0.11, -1.16], [0.33, -0.56], [0.46, -0.86]];
-    for (let i = 1; i < zig.length; i++) {
-      p.line(s * zig[i - 1][0], s * zig[i - 1][1], s * zig[i][0], s * zig[i][1]);
-    }
-    p.line(-s * 1.4, -s * 0.86, -s * 0.46, -s * 0.86);   // top rail, left of it
-    p.line(s * 0.46, -s * 0.86, s * 1.4, -s * 0.86);     // top rail, right of it
-    p.line(s * 1.4, -s * 0.86, s * 1.4, s * 0.86);       // far side
-    p.line(s * 1.4, s * 0.86, -s * 1.4, s * 0.86);       // return wire
-    p.line(-s * 1.4, -s * 0.86, -s * 1.4, -s * 0.24);    // up to the + plate
-    p.line(-s * 1.4, s * 0.24, -s * 1.4, s * 0.86);      // down from the − plate
-    p.line(-s * 1.7, -s * 0.24, -s * 1.1, -s * 0.24);    // long plate  (+)
-    p.line(-s * 1.56, s * 0.24, -s * 1.24, s * 0.24);    // short plate (−)
-    p.dot(-s * 0.6, s * 0.86, 3.2);
-    p.dot(s * 0.1, s * 0.86, 3.2);
-    p.dot(s * 0.8, s * 0.86, 3.2);
-  },
-
-  spectra(p, s) {
-    // Rungs bunch toward the top the way 1/n² levels do.
-    for (let n = 1; n <= 5; n++) {
-      const t = (1 - 1 / (n * n)) / (1 - 1 / 25);      // 0 at n=1, 1 at n=5
-      const y = s * (1.0 - 1.85 * t);
-      p.line(-s * 1.55, y, -s * 0.6, y);
-    }
-    // The electron dropping between two rungs.
-    p.line(-s * 1.07, -s * 0.5, -s * 1.07, s * 0.98);
-    p.dot(-s * 1.07, s * 0.98, 3.4);
-    // Emission lines of differing strength, standing on a baseline.
-    const lx = [0.2, 0.6, 1.0, 1.45];
-    const lh = [0.9, 0.55, 0.75, 0.4];
-    for (let i = 0; i < lx.length; i++) {
-      p.line(s * lx[i], s * (0.95 - lh[i] * 1.6), s * lx[i], s * 0.95);
-    }
-    p.line(s * 0.05, s * 0.95, s * 1.6, s * 0.95);
-  },
-
-  atom(p, s, ctx) {
-    // Bohr atom: nucleus dot + two tilted elliptical shells with electrons.
+  // The shadow, the disc in front of it, and the far side of the disc bent up
+  // over the top by the hole's own gravity.
+  blackhole(p, ctx) {
     ctx.save();
-    for (let k = 0; k < 2; k++) {
-      ctx.save();
-      ctx.rotate(k * Math.PI / 2 + 0.3);
-      ctx.strokeStyle = "rgba(150, 190, 255, 0.7)";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, s * 1.25, s * 0.5, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-    // Electrons on the shells
-    ctx.fillStyle = "rgba(140, 190, 255, 0.95)";
-    p.dot(Math.cos(0.3) * s * 1.25, Math.sin(0.3) * s * 0.5, 3.4);
-    p.dot(-Math.cos(1.87) * s * 0.5, -Math.sin(1.87) * s * 1.25, 3.4);
-    // Nucleus — a small red/grey cluster
-    ctx.fillStyle = "rgba(255, 107, 138, 0.95)";
-    p.dot(-2, -1, 4.5);
-    ctx.fillStyle = "rgba(154, 163, 189, 0.9)";
-    p.dot(3, 2, 4);
+    ctx.fillStyle = "#000";
+    ctx.beginPath(); ctx.arc(0, 0, 0.56, 0, TAU); ctx.fill();
+    ctx.restore();
+    p.heavy(() => p.arc(0, 0, 0.66, Math.PI * 1.03, TAU - Math.PI * 0.03), 2.2);
+    p.dim(() => p.arc(0, 0, 0.6, 0.1 * Math.PI, 0.9 * Math.PI));
+    p.heavy(() => p.oval(0, 0, 1.4, 0.2, -0.32, Math.PI + 0.32), 2.2);
+  },
+
+  // A lattice, with one electron loose in it and the hole it left going the
+  // other way.
+  semi(p) {
+    p.dim(() => {
+      for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) {
+        const x = -1.24 + i * 0.62, y = -0.62 + j * 0.62;
+        p.ring(x, y, 0.09);
+        if (i < 4) p.line(x + 0.12, y, x + 0.5, y);
+        if (j < 2) p.line(x, y + 0.12, x, y + 0.5);
+      }
+    });
+    p.dot(-0.62, -0.31, 0.15);
+    p.arrow(-0.42, -0.31, 0.14, -0.31);
+    p.ring(0.62, 0.31, 0.14);
+    p.arrow(0.44, 0.31, -0.12, 0.31);
+  },
+
+  diode(p, ctx) {
+    p.line(-1.45, 0, 1.45, 0);
+    ctx.beginPath();
+    ctx.moveTo(-0.55, -0.68); ctx.lineTo(0.5, 0); ctx.lineTo(-0.55, 0.68);
+    ctx.closePath(); ctx.fill();
+    p.heavy(() => p.line(0.5, -0.72, 0.5, 0.72), 1.7);
+  },
+
+  refraction(p, ctx) {
+    ctx.save();
+    ctx.globalAlpha *= 0.16;
+    ctx.fillRect(-1.5, 0, 3, 1.05);
+    ctx.restore();
+    p.line(-1.5, 0, 1.5, 0);
+    p.dashed(() => p.line(0, -1.02, 0, 1.02));
+    const i = 0.82, t = Math.asin(Math.sin(i) / 1.5);     // Snell, n = 1.5
+    p.line(-Math.sin(i) * 1.32, -Math.cos(i) * 1.32, 0, 0);
+    p.head(-Math.sin(i) * 0.56, -Math.cos(i) * 0.56, Math.PI / 2 - i);
+    p.arrow(0, 0, Math.sin(t) * 1.12, Math.cos(t) * 1.12);
+    p.dim(() => p.line(0, 0, Math.sin(i) * 1.32, -Math.cos(i) * 1.32));
+  },
+
+  // A bar magnet turning inside a coil.
+  generator(p, ctx) {
+    for (const x of [-0.84, -0.28, 0.28, 0.84]) p.oval(x, 0, 0.24, 0.92);
+    p.path([[-0.84, 0.92], [-1.45, 0.92]]);
+    p.path([[0.84, 0.92], [1.45, 0.92]]);
+    ctx.save();
+    ctx.rotate(-0.36);
+    ctx.fillRect(-0.72, -0.2, 0.72, 0.4);
+    ctx.strokeRect(0, -0.2, 0.72, 0.4);
     ctx.restore();
   },
 
-  generator(p, s, ctx) {
-    // Bar magnet (N red / S blue) inside an elliptical coil loop.
+  photoelectric(p) {
+    p.heavy(() => p.line(-0.2, -1, -0.2, 1), 2.4);
+    for (const y of [-0.55, 0.05, 0.65]) {
+      p.curve((x) => y + 0.11 * Math.sin((x + 1.45) * 14), -1.45, -0.6, 60);
+      p.head(-0.42, y, 0);
+    }
+    for (const [x, y] of [[0.5, -0.72], [1.25, -0.3], [0.72, 0.14], [1.18, 0.72]]) p.dot(x, y, 0.09);
+    p.dim(() => {
+      p.line(-0.05, -0.42, 0.36, -0.65); p.line(-0.05, -0.1, 1.08, -0.27);
+      p.line(-0.05, 0.05, 0.56, 0.13); p.line(-0.05, 0.28, 1.03, 0.67);
+    });
+  },
+
+  circuit(p) {
+    p.path([[-1.25, -0.2], [-1.25, -0.72], [-0.55, -0.72], [-0.44, -0.98], [-0.24, -0.46],
+            [-0.02, -0.98], [0.18, -0.46], [0.4, -0.98], [0.5, -0.72], [1.25, -0.72],
+            [1.25, 0.82], [-1.25, 0.82], [-1.25, 0.06]]);
+    p.line(-1.48, -0.2, -1.02, -0.2);
+    p.heavy(() => p.line(-1.38, 0.06, -1.12, 0.06), 1.8);
+    for (const x of [-0.55, 0.1, 0.75]) p.dot(x, 0.82, 0.09);
+  },
+
+  // Two slits: the fringes, and the single-slit envelope that holds them.
+  diffraction(p) {
+    const sinc = (v) => (Math.abs(v) < 1e-6 ? 1 : Math.sin(v) / v);
+    const env = (x) => sinc(x * 2.35) ** 2;
+    p.dim(() => p.line(-1.45, 0.9, 1.45, 0.9));
+    p.dashed(() => p.curve((x) => 0.9 - 1.75 * env(x), -1.45, 1.45));
+    p.curve((x) => 0.9 - 1.75 * env(x) * Math.cos(x * 9.6) ** 2, -1.45, 1.45, 260);
+  },
+
+  // Parallel in and through the far focus; through the centre and straight on.
+  // Where they cross is the image.
+  lens(p) {
+    p.dim(() => p.line(-1.5, 0, 1.5, 0));
+    p.oval(0, 0, 0.17, 1.02);
+    const f = 0.55, u = 1.25, h = 0.62, v = (u * f) / (u - f), hi = (h * v) / u;
+    p.heavy(() => { p.line(-u, 0, -u, -h); p.line(v, 0, v, hi); }, 1.6);
+    p.line(-u, -h, 0, -h); p.line(0, -h, 1.42, -h + (1.42 * h) / f);
+    p.line(-u, -h, 1.42, (1.42 * h) / u);
+    p.dot(f, 0, 0.06); p.dot(-f, 0, 0.06);
+  },
+
+  resonance(p) {
+    const z = 0.13, A = (r) => 1 / Math.hypot(1 - r * r, 2 * z * r);
+    const rp = Math.sqrt(1 - 2 * z * z), top = A(rp);
+    const X = (r) => -1.4 + r * 1.12;
+    p.axes();
+    p.dashed(() => p.line(X(1), 0.9, X(1), -0.95));
+    p.curve((x) => 0.9 - (1.75 * A((x + 1.4) / 1.12)) / top, -1.4, 1.45, 120);
+    p.dot(X(rp), 0.9 - 1.75, 0.09);
+  },
+
+  solar(p) {
+    [0.42, 0.7, 0.98].forEach((r, k) => {
+      p.dim(() => p.ring(0, 0, r));
+      const a = [0.9, 3.9, 5.7][k];
+      p.dot(Math.cos(a) * r, Math.sin(a) * r, [0.07, 0.09, 0.12][k]);
+    });
+    p.dot(0, 0, 0.18);
+    p.ring(1.32, 0.72, 0.13);
+    p.dashed(() => p.line(0.94, -0.5, 1.26, 0.52));
+  },
+
+  // Benzene, ball and stick.
+  molecule(p) {
+    const at = (k, r) => [Math.sin((k * TAU) / 6) * r, -Math.cos((k * TAU) / 6) * r];
+    for (let k = 0; k < 6; k++) {
+      const [x, y] = at(k, 0.56), [x2, y2] = at(k + 1, 0.56);
+      const [hx, hy] = at(k, 0.88), [ox, oy] = at(k, 0.96);
+      p.line(x, y, x2, y2);
+      if (k % 2 === 0) p.line(x * 0.76, y * 0.76, x2 * 0.76, y2 * 0.76);
+      p.line(x, y, hx, hy);
+      p.dot(x, y, 0.13);
+      p.dot(ox, oy, 0.075);
+    }
+  },
+
+  // One unit cell, with the atom in the middle of it.
+  crystal(p) {
+    const q = [[-0.8, -0.4], [0.35, -0.4], [0.35, 0.75], [-0.8, 0.75]];
+    const back = q.map(([x, y]) => [x + 0.5, y - 0.4]);
+    p.dim(() => {
+      p.path(back, true);
+      q.forEach(([x, y], i) => p.line(x, y, back[i][0], back[i][1]));
+    });
+    p.path(q, true);
+    for (const [x, y] of back) p.dot(x, y, 0.09);
+    for (const [x, y] of q) p.dot(x, y, 0.13);
+    p.dot(0.02, -0.02, 0.13);
+  },
+
+  titration(p, ctx) {
+    p.path([[-0.14, -1.05], [-0.14, -0.6], [0, -0.42], [0.14, -0.6], [0.14, -1.05]]);
+    p.dim(() => p.line(-0.14, -0.86, 0.14, -0.86));
+    p.dot(0, -0.24, 0.06);
     ctx.save();
-    ctx.strokeStyle = "rgba(255, 225, 74, 0.85)";
-    ctx.lineWidth = 2;
+    ctx.globalAlpha *= 0.34;
     ctx.beginPath();
-    ctx.ellipse(0, 0, s * 1.3, s * 0.72, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    // Magnet, tilted
-    ctx.rotate(-0.5);
-    const L = s * 1.5, w = s * 0.5;
-    ctx.fillStyle = "rgba(110, 168, 255, 0.9)";
-    ctx.fillRect(-L / 2, -w / 2, L / 2, w);
-    ctx.fillStyle = "rgba(255, 107, 138, 0.9)";
-    ctx.fillRect(0, -w / 2, L / 2, w);
+    ctx.moveTo(-0.46, 0.56); ctx.lineTo(0.46, 0.56); ctx.lineTo(0.74, 1); ctx.lineTo(-0.74, 1);
+    ctx.closePath(); ctx.fill();
     ctx.restore();
-    // A little rotation arrow
-    ctx.strokeStyle = "rgba(255,255,255,0.55)";
-    ctx.lineWidth = 1.6;
+    p.path([[-0.22, -0.08], [-0.22, 0.2], [-0.74, 1], [0.74, 1], [0.22, 0.2], [0.22, -0.08]]);
+    p.line(-0.32, -0.08, 0.32, -0.08);
+  },
+
+  gas(p) {
+    p.path([[0.95, -0.72], [-1.35, -0.72], [-1.35, 0.72], [0.95, 0.72]]);
+    p.heavy(() => p.line(0.42, -0.62, 0.42, 0.62), 2.6);
+    p.line(0.42, 0, 1.4, 0);
+    p.heavy(() => p.line(1.4, -0.26, 1.4, 0.26), 1.6);
+    for (const [x, y] of [[-1.05, -0.4], [-0.62, 0.02], [-0.98, 0.42], [-0.2, -0.36], [-0.16, 0.4],
+                          [0.12, 0.02]]) p.dot(x, y, 0.09);
+  },
+
+  decay(p) {
+    const T = 0.78, N = (x) => 0.9 - 1.75 * 2 ** (-(x + 1.4) / T);
+    p.axes();
+    p.curve(N, -1.4, 1.45);
+    for (let k = 1; k <= 3; k++) {
+      const x = -1.4 + k * T;
+      if (k < 3) p.dashed(() => p.path([[-1.4, N(x)], [x, N(x)], [x, 0.9]]));
+      p.dot(x, N(x), 0.09);
+    }
+  },
+
+  electrolysis(p) {
+    p.path([[-1.05, -0.42], [-1.05, 0.95], [1.05, 0.95], [1.05, -0.42]]);
+    p.dim(() => p.line(-1.05, -0.2, 1.05, -0.2));
+    p.path([[-0.48, 0], [-0.48, -0.95], [0.48, -0.95], [0.48, 0]]);
+    p.heavy(() => { p.line(-0.48, 0, -0.48, 0.72); p.line(0.48, 0, 0.48, 0.72); }, 2.2);
+    // Two of hydrogen for every one of oxygen.
+    for (const [x, y] of [[-0.7, 0.56], [-0.72, 0.24], [-0.68, -0.04], [-0.26, 0.42], [-0.28, 0.1],
+                          [-0.24, 0.68]]) p.dot(x, y, 0.06);
+    for (const [x, y] of [[0.7, 0.4], [0.72, 0.06], [0.26, 0.58]]) p.dot(x, y, 0.06);
+  },
+
+  redox(p) {
+    for (const s of [-1, 1]) {
+      const a = s * 0.22, b = s * 1.14;
+      p.path([[a, -0.18], [a, 0.95], [b, 0.95], [b, -0.18]]);
+      p.dim(() => p.line(a, 0.08, b, 0.08));
+      p.heavy(() => p.line((a + b) / 2, -0.5, (a + b) / 2, 0.68), 2.2);
+    }
+    p.path([[-0.68, -0.5], [-0.68, -0.95], [0.68, -0.95], [0.68, -0.5]]);
+    p.path([[-0.42, 0.4], [-0.42, -0.36], [0.42, -0.36], [0.42, 0.4]]);
+    p.dot(0, -0.95, 0.09);
+  },
+
+  // The barrier a collision has to clear.
+  kinetics(p) {
+    const E = (x) => 0.42 + 0.34 / (1 + Math.exp(-6 * x)) - 1.28 * Math.exp(-((x / 0.42) ** 2));
+    p.axes();
+    p.curve(E, -1.2, 1.3);
+    p.dashed(() => { p.line(-0.9, 0.42, 0.05, 0.42); });
+    p.arrow(0, 0.36, 0, E(0) + 0.14);
+    p.dot(-1.02, 0.24, 0.11); p.ring(-0.76, 0.24, 0.1);
+    p.dot(0.92, 0.58, 0.11); p.ring(1.14, 0.58, 0.1);
+  },
+
+  atom(p) {
+    for (const t of [-0.55, 0.55, Math.PI / 2]) p.oval(0, 0, 1.2, 0.42, 0, TAU, t);
+    for (const [t, a] of [[-0.55, 0.4], [0.55, 2.8], [Math.PI / 2, 5.9]]) {
+      const x = 1.2 * Math.cos(a), y = 0.42 * Math.sin(a);
+      p.dot(x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t), 0.09);
+    }
+    p.dot(0, 0, 0.18);
+  },
+
+  // Hydrogen's levels at -1/n², and the visible lines that fall between them.
+  spectra(p) {
+    const y = (n) => 0.95 - 1.9 * (1 - 1 / (n * n));
+    for (let n = 1; n <= 6; n++) p.line(-1.45, y(n), -0.45, y(n));
+    [3, 4, 5].forEach((n, i) => p.arrow(-1.22 + i * 0.27, y(n), -1.22 + i * 0.27, y(2) - 0.04, 0.12));
+    // Balmer wavelengths, 410 to 656 nm, spaced as they are measured.
+    for (const [nm, w] of [[656.3, 2.4], [486.1, 1.8], [434, 1.3], [410.2, 1]]) {
+      const x = -0.05 + ((nm - 400) / 262) * 1.4;
+      p.heavy(() => p.line(x, -0.95, x, 0.95), w);
+    }
+  },
+
+  // Volterra's equations, run: the prey leads and the predator follows.
+  lotka(p) {
+    const pts = run([2.2, 0.6], ([x, y]) => [x * (1 - y), y * (x - 1)], 0.05, 290);
+    const X = (i) => -1.4 + (i / 290) * 2.85, Y = (v) => 0.9 - v * 0.62;
+    p.axes();
+    p.path(pts.map(([x], i) => [X(i), Y(x)]));
+    p.dim(() => p.path(pts.map(([, y], i) => [X(i), Y(y)])));
+  },
+
+  // Kermack and McKendrick's three curves at R₀ = 3.
+  epidemic(p) {
+    const pts = run([0.995, 0.005, 0], ([s, i]) => [-3 * s * i, 3 * s * i - i, i], 0.05, 240);
+    const X = (i) => -1.4 + (i / 240) * 2.85, Y = (v) => 0.9 - v * 1.75;
+    p.axes();
+    p.dim(() => {
+      p.path(pts.map(([s], i) => [X(i), Y(s)]));
+      p.path(pts.map(([, , r], i) => [X(i), Y(r)]));
+    });
+    p.heavy(() => p.path(pts.map(([, v], i) => [X(i), Y(v)])), 1.5);
+  },
+
+  // Copy number across cells: wider than the Poisson of the same mean.
+  expression(p, ctx) {
+    const h = [0.1, 0.34, 0.66, 0.9, 0.98, 0.86, 0.66, 0.46, 0.3, 0.18, 0.1];
+    const w = 2.7 / h.length;
+    ctx.save();
+    ctx.globalAlpha *= 0.42;
+    h.forEach((v, i) => ctx.fillRect(-1.35 + i * w + 0.025, 0.9 - v * 1.35, w - 0.05, v * 1.35));
+    ctx.restore();
+    p.dim(() => p.line(-1.45, 0.9, 1.45, 0.9));
+    p.curve((x) => 0.9 - 1.75 * Math.exp(-(((x + 0.22) / 0.42) ** 2)), -1.35, 1.35);
+  },
+
+  diffusion(p) {
+    p.path([[-1.35, -0.85], [1.35, -0.85], [1.35, 0.85], [-1.35, 0.85]], true);
+    p.heavy(() => { p.line(0, -0.85, 0, -0.24); p.line(0, 0.24, 0, 0.85); }, 1.8);
+    for (const [x, y] of [[-1.08, -0.55], [-0.62, -0.62], [-0.86, -0.18], [-0.34, -0.3], [-1.12, 0.2],
+                          [-0.6, 0.24], [-0.94, 0.58], [-0.36, 0.6], [0.02, 0.02],
+                          [0.56, -0.4], [0.98, 0.34]]) p.dot(x, y, 0.08);
+  },
+
+  // Runs and tumbles, up a gradient the cell cannot see all of at once.
+  chemotaxis(p) {
+    p.dim(() => { for (let i = 0; i < 5; i++) p.line(1.42 - i * i * 0.13, -1, 1.42 - i * i * 0.13, 1); });
+    const pts = [[-1.4, 0.62], [-0.78, 0.18], [-0.98, -0.42], [-0.12, -0.6], [0.06, 0.12],
+                 [-0.24, 0.62], [0.62, 0.3], [1.12, -0.3]];
+    p.path(pts);
+    for (const [x, y] of pts.slice(1, -1)) p.dot(x, y, 0.06);
+    p.dot(1.12, -0.3, 0.13);
+  },
+
+  coalescent(p) {
+    const leaf = [-1.3, -0.72, -0.05, 0.55, 1.25];
+    const y0 = 0.92, a = 0.42, b = 0.1, c = -0.34, d = -0.92;
+    const join = (x1, y1, x2, y2, y) => {
+      p.path([[x1, y1], [x1, y], [x2, y], [x2, y2]]);
+      return (x1 + x2) / 2;
+    };
+    const m1 = join(leaf[2], y0, leaf[3], y0, a);
+    const m2 = join(leaf[0], y0, leaf[1], y0, b);
+    const m3 = join(m1, a, leaf[4], y0, c);
+    const m4 = join(m2, b, m3, c, d + 0.24);
+    p.line(m4, d + 0.24, m4, d);
+    for (const x of leaf) p.dot(x, y0, 0.09);
+    for (const [x, y] of [[m1, a], [m2, b], [m3, c], [m4, d + 0.24]]) p.dot(x, y, 0.06);
+  },
+
+  // The sweep an infinite population makes, and one that is not infinite.
+  selection(p) {
+    const f = (x) => 0.9 - 1.75 / (1 + Math.exp(-4.2 * x));
+    p.axes();
+    p.dashed(() => p.curve(f, -1.4, 1.45));
+    const wob = [0, 0.05, -0.03, 0.09, 0.2, 0.12, 0.26, 0.1, -0.12, 0.05, -0.15, -0.02, 0.1, 0.03, 0.06, 0, 0];
+    p.path(wob.map((w, i) => { const x = -1.4 + (i / 16) * 2.85; return [x, Math.min(0.9, f(x) + w)]; }));
+  },
+
+  enzyme(p) {
+    const Km = 0.55, X = (S) => -1.4 + S, V = (S) => 0.9 - (1.75 * S) / (Km + S);
+    p.axes();
+    p.curve((x) => V(x + 1.4), -1.4, 1.45);
+    p.dashed(() => { p.line(-1.4, -0.85, 1.45, -0.85); p.path([[-1.4, V(Km)], [X(Km), V(Km)], [X(Km), 0.9]]); });
+    p.dot(X(Km), V(Km), 0.09);
+  },
+
+  // The same Hodgkin–Huxley equations the page integrates, run here, so the
+  // figure is a spike rather than a drawing of one.
+  neuron(p) {
+    const ex = (V, c, k) => (Math.abs(V + c) < 1e-6 ? 1 : (V + c) / k / (1 - Math.exp(-(V + c) / k)));
+    let V = -65, m = 0.053, h = 0.596, n = 0.318;
+    const pts = [], dt = 0.01;
+    for (let i = 0; i < 2200; i++) {
+      const I = i * dt < 0.5 ? 25 : 0;
+      const am = ex(V, 40, 10), bm = 4 * Math.exp(-(V + 65) / 18);
+      const ah = 0.07 * Math.exp(-(V + 65) / 20), bh = 1 / (1 + Math.exp(-(V + 35) / 10));
+      const an = 0.1 * ex(V, 55, 10), bn = 0.125 * Math.exp(-(V + 65) / 80);
+      const dV = I - 120 * m ** 3 * h * (V - 50) - 36 * n ** 4 * (V + 77) - 0.3 * (V + 54.387);
+      m += (am * (1 - m) - bm * m) * dt;
+      h += (ah * (1 - h) - bh * h) * dt;
+      n += (an * (1 - n) - bn * n) * dt;
+      V += dV * dt;
+      if (i % 10 === 0) pts.push([-1.4 + (i / 2200) * 2.85, 0.75 - ((V + 80) / 125) * 1.6]);
+    }
+    p.axes();
+    p.dashed(() => p.line(-1.4, 0.75 - (15 / 125) * 1.6, 1.45, 0.75 - (15 / 125) * 1.6));
+    p.path(pts);
+  },
+
+  equilibrium(p) {
+    p.dot(-1.3, -0.24, 0.14); p.ring(-1.3, 0.24, 0.13);
+    p.dot(1.2, 0, 0.14); p.ring(1.46, 0, 0.13);
+    p.arrow(-0.92, -0.2, 0.86, -0.2, 0.24);
+    p.arrow(0.86, 0.2, -0.92, 0.2, 0.24);
+  },
+
+  standing(p) {
+    p.heavy(() => { p.line(-1.35, -0.95, -1.35, 0.95); p.line(1.35, -0.95, 1.35, 0.95); }, 1.7);
+    const mode = (n, a) => p.curve((x) => a * Math.sin((Math.PI * n * (x + 1.35)) / 2.7), -1.35, 1.35, 120);
+    p.dim(() => { mode(1, -0.8); mode(1, 0.8); });
+    mode(3, -0.62);
+    for (const x of [-0.45, 0.45]) p.dot(x, 0, 0.08);
+  },
+
+  reactor(p, ctx) {
+    const w = 0.84, top = -0.86, bot = 1.02;
     ctx.beginPath();
-    ctx.arc(0, 0, s * 0.95, -0.6, 0.8);
-    ctx.stroke();
+    ctx.moveTo(-w, -0.5);
+    ctx.quadraticCurveTo(-w, top, -0.4, top); ctx.lineTo(0.4, top);
+    ctx.quadraticCurveTo(w, top, w, -0.5); ctx.lineTo(w, 0.62);
+    ctx.quadraticCurveTo(w, bot, 0.36, bot); ctx.lineTo(-0.36, bot);
+    ctx.quadraticCurveTo(-w, bot, -w, 0.62);
+    ctx.closePath(); ctx.stroke();
+    p.dashed(() => p.line(-w, -0.4, w, -0.4));
+    p.dim(() => { for (let i = 0; i < 6; i++) p.line(-0.5 + i * 0.2, 0.02, -0.5 + i * 0.2, 0.66); });
+    p.heavy(() => { for (const x of [-0.4, 0, 0.4]) p.line(x, -1.05, x, 0.26); }, 1.7);
+  },
+
+  // The same particles twice. Only the temperature is different.
+  phases(p) {
+    [-0.62, 0, 0.62].forEach((y, r) => {
+      for (let c = 0; c < 3; c++) p.dot(-1.3 + c * 0.42 + (r % 2) * 0.21, y, 0.17);
+    });
+    p.dashed(() => p.line(0.06, -1, 0.06, 1));
+    for (const [x, y] of [[0.42, -0.72], [1.02, -0.42], [0.46, 0.1], [1.3, 0.24], [0.78, 0.76],
+                          [1.32, -0.88]]) p.ring(x, y, 0.15);
   },
 };
 
-export function drawMotif(ctx, kind, cx, cy, s) {
-  const render = RENDERERS[kind];
-  if (!render) return;
+/** Every figure there is, for the callers that check one exists. */
+export const MOTIFS = Object.freeze(Object.keys(FIGURES));
+
+/**
+ * Draw one figure centred on (cx, cy). `s` is its half-height, near enough:
+ * the drawing spans three of them across and two down.
+ */
+export function drawMotif(ctx, kind, cx, cy, s, ink = "#ffffff") {
+  const figure = FIGURES[kind];
+  if (!figure) return;
   ctx.save();
   ctx.translate(cx, cy);
-  ctx.strokeStyle = "rgba(255,255,255,0.78)";
-  ctx.fillStyle   = "rgba(255,255,255,0.92)";
-  ctx.lineWidth   = 1.8;
-  ctx.lineCap     = "round";
-  ctx.lineJoin    = "round";
-  ctx.shadowColor = "rgba(0,0,0,0.55)";
-  ctx.shadowBlur  = 8;
-  render(PRIMITIVES(ctx), s, ctx);
-  ctx.shadowBlur  = 0;
+  ctx.scale(s, s);
+  ctx.strokeStyle = ink;
+  ctx.fillStyle = ink;
+  ctx.lineWidth = LINE;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  figure(pen(ctx), ctx);
   ctx.restore();
+}
+
+/** Fit a figure to a canvas already laid out on the page, at its own pixels. */
+export function drawPlate(canvas, kind) {
+  const box = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.round(box.width * dpr);
+  canvas.height = Math.round(box.height * dpr);
+  // Three units by two, with a margin of the figure's own around it.
+  drawMotif(canvas.getContext("2d"), kind, canvas.width / 2, canvas.height / 2,
+    Math.min(canvas.width / 3.7, canvas.height / 2.7));
 }

@@ -224,20 +224,35 @@
   let dropTimer = 0;
 
   // ── Layout (logical px) ────────────────────────────────────────────────
-  // Apparatus occupies a fixed left strip; the graph flexes to the right.
+  // Apparatus occupies a fixed left strip; the graph flexes to the right. On
+  // a phone the apparatus goes on top at a smaller scale and the graph takes
+  // the width under it, instead of starting 288 pixels across a 350-pixel
+  // screen.
   const APP = { cx: 128, buretteTop: 26, buretteBot: 236, buretteW: 20,
                 tipY: 262, flaskTop: 292, flaskBot: 466, flaskHalf: 62, neckHalf: 15 };
-  const graphRect = () => ({ x0: 288, y0: 34, x1: W - 24, y1: H - 52 });
+  const view = { k: 1, ox: 0, oy: 0, graph: null };
+  /** A type size for the apparatus that is never under 11 px once drawn. */
+  const apparatusPx = (px) => Math.max(px, 11 / view.k);
+  function layout(width) {
+    if (width >= 560) {
+      Object.assign(view, { k: 1, ox: 0, oy: 0 });
+      view.graph = { x0: 288, y0: 34, x1: width - 24, y1: 468 };
+      return 520;
+    }
+    const k = 0.66;
+    Object.assign(view, { k, ox: width / 2 - APP.cx * k, oy: 2 });
+    const top = (APP.flaskBot + 22) * k + 48;
+    view.graph = { x0: 40, y0: top, x1: width - 16, y1: top + 230 };
+    return Math.round(top + 230 + 40);
+  }
+  const graphRect = () => view.graph;
 
   const vToX = (v, g) => g.x0 + ((g.x1 - g.x0) * v) / VMAX;
   const phToY = (ph, g) => g.y1 - ((g.y1 - g.y0) * ph) / 14;
 
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawBackground() {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#120a1e");
-    bg.addColorStop(1, "#1a0f28");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
   }
 
@@ -246,7 +261,7 @@
     const level = t + ((b - t) * vb) / VMAX;       // liquid surface sinks as vb grows
 
     // Titrant column (below the surface line, down to the stopcock)
-    ctx.fillStyle = "rgba(140, 183, 255, 0.55)";
+    ctx.fillStyle = "rgba(131, 189, 240, 0.55)";
     ctx.fillRect(cx - w / 2 + 1.5, level, w - 3, b - level);
 
     // Glass
@@ -255,8 +270,8 @@
     ctx.strokeRect(cx - w / 2, t, w, b - t);
 
     // Graduations every 10 mL (labels every 10)
-    ctx.fillStyle = "rgba(236, 240, 251, 0.55)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.55)";
+    ctx.font = `${apparatusPx(11)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = "left";
     for (let m = 0; m <= VMAX; m += 10) {
       const y = t + ((b - t) * m) / VMAX;
@@ -271,18 +286,18 @@
     ctx.moveTo(cx - w / 2, b); ctx.lineTo(cx - 2, APP.tipY);
     ctx.moveTo(cx + w / 2, b); ctx.lineTo(cx + 2, APP.tipY);
     ctx.stroke();
-    ctx.fillStyle = running ? "rgba(140, 183, 255, 0.9)" : "rgba(255, 255, 255, 0.35)";
+    ctx.fillStyle = running ? "rgba(131, 189, 240, 0.9)" : "rgba(255, 255, 255, 0.35)";
     ctx.fillRect(cx - 7, b + 6, 14, 5);
 
     // Label
-    ctx.fillStyle = "rgba(236, 240, 251, 0.85)";
-    ctx.font = "600 12px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.85)";
+    ctx.font = `600 ${apparatusPx(13)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.fillText(`NaOH ${p.Cb.toFixed(2)} M`, cx, t - 9);
     ctx.textAlign = "left";
 
     // Falling drops
-    ctx.fillStyle = "rgba(140, 183, 255, 0.9)";
+    ctx.fillStyle = "rgba(131, 189, 240, 0.9)";
     for (const d of drops) {
       ctx.beginPath();
       ctx.ellipse(cx, d.y, 2.6, 3.6, 0, 0, Math.PI * 2);
@@ -315,11 +330,11 @@
     ctx.save();
     flaskPath();
     ctx.clip();
-    ctx.fillStyle = "rgba(150, 185, 235, 0.20)";
+    ctx.fillStyle = "rgba(140, 189, 232, 0.20)";
     ctx.fillRect(cx - 70, liquidY, 140, b - liquidY);
     const pink = Math.min(Math.max((ph - 8.2) / 1.8, 0), 1);
     if (pink > 0) {
-      ctx.fillStyle = `rgba(242, 92, 190, ${0.62 * pink})`;
+      ctx.fillStyle = `rgba(201, 134, 172, ${0.62 * pink})`;
       ctx.fillRect(cx - 70, liquidY, 140, b - liquidY);
     }
     // Surface line
@@ -331,7 +346,7 @@
     ctx.save();
     ctx.translate(cx, b - 9);
     ctx.scale(Math.abs(Math.cos(stirAngle)) * 0.85 + 0.15, 1);
-    ctx.fillStyle = "rgba(236, 240, 251, 0.75)";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.75)";
     ctx.beginPath();
     ctx.roundRect(-16, -3.5, 32, 7, 3.5);
     ctx.fill();
@@ -345,8 +360,8 @@
     ctx.stroke();
 
     // Label
-    ctx.fillStyle = "rgba(236, 240, 251, 0.85)";
-    ctx.font = "600 12px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.85)";
+    ctx.font = `600 ${apparatusPx(13)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.fillText(`${ACIDS[acidKey].formula} ${p.Ca.toFixed(2)} M · ${p.Va} mL`, cx, b + 22);
     ctx.textAlign = "left";
@@ -358,28 +373,28 @@
     // Frame + grid
     ctx.strokeStyle = "rgba(255, 255, 255, 0.10)";
     ctx.lineWidth = 1;
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     for (let ph = 0; ph <= 14; ph += 2) {
       const y = phToY(ph, g);
       ctx.beginPath(); ctx.moveTo(g.x0, y); ctx.lineTo(g.x1, y); ctx.stroke();
-      ctx.fillStyle = "rgba(236, 240, 251, 0.5)";
+      ctx.fillStyle = "rgba(237, 241, 239, 0.5)";
       ctx.textAlign = "right";
       ctx.fillText(String(ph), g.x0 - 6, y + 3);
     }
     for (let v = 0; v <= VMAX; v += 10) {
       const x = vToX(v, g);
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();
-      ctx.fillStyle = "rgba(236, 240, 251, 0.5)";
+      ctx.fillStyle = "rgba(237, 241, 239, 0.5)";
       ctx.textAlign = "center";
       ctx.fillText(String(v), x, g.y1 + 14);
     }
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(236, 240, 251, 0.6)";
-    ctx.fillText("pH", g.x0 - 20, g.y0 - 8);
+    ctx.fillStyle = "rgba(237, 241, 239, 0.6)";
+    ctx.fillText("pH", g.x0 - 20, g.y0 - 14);
     ctx.fillText("V (mL)", g.x1 - 38, g.y1 + 28);
 
     // Phenolphthalein transition band (pH 8.2–10)
-    ctx.fillStyle = "rgba(242, 92, 190, 0.07)";
+    ctx.fillStyle = "rgba(201, 134, 172, 0.07)";
     ctx.fillRect(g.x0, phToY(10, g), g.x1 - g.x0, phToY(8.2, g) - phToY(10, g));
 
     // pH 7 reference
@@ -391,11 +406,12 @@
     const veq = (p.Ca * p.Va) / p.Cb;
     if (veq <= VMAX) {
       const x = vToX(veq, g);
-      ctx.strokeStyle = "rgba(255, 184, 107, 0.5)";
+      ctx.strokeStyle = "rgba(248, 187, 120, 0.5)";
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();
-      ctx.fillStyle = "rgba(255, 184, 107, 0.85)";
+      ctx.fillStyle = "rgba(248, 187, 120, 0.85)";
       ctx.textAlign = "center";
-      ctx.fillText("V_eq", x, g.y0 - 6);
+      const name = i18nText("titrationVeqMark", "equivalence"), half = ctx.measureText(name).width / 2;
+      ctx.fillText(name, Math.min(x, g.x1 - half), g.y0 - 8);
       ctx.textAlign = "left";
     }
     ctx.setLineDash([]);
@@ -414,7 +430,7 @@
 
     // Bright trace up to the current volume
     const upto = Math.floor((vb / VMAX) * CURVE_N);
-    ctx.strokeStyle = "rgba(196, 123, 255, 0.95)";
+    ctx.strokeStyle = "rgba(170, 150, 215, 0.95)";
     ctx.lineWidth = 2.2;
     ctx.lineJoin = "round";
     ctx.beginPath();
@@ -427,7 +443,7 @@
     ctx.stroke();
 
     // Current point
-    ctx.fillStyle = "#f2f5ff";
+    ctx.fillStyle = "#f2f6f4";
     ctx.beginPath();
     ctx.arc(vToX(vb, g), phToY(phNow, g), 4.5, 0, Math.PI * 2);
     ctx.fill();
@@ -534,8 +550,12 @@
     }
     wasPink = pink;
     drawBackground();
+    ctx.save();
+    ctx.translate(view.ox, view.oy);
+    ctx.scale(view.k, view.k);
     drawBurette(p);
     drawFlask(p, phNow);
+    ctx.restore();
     drawGraph(p, phNow);
     updateReadouts(p, phNow);
   }
@@ -557,7 +577,9 @@
   stage.addEventListener("pointerdown", (e) => {
     const rect = stage.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * W;
-    if (x < graphRect().x0 - 20) return;      // apparatus side: ignore
+    const y = ((e.clientY - rect.top) / rect.height) * H;
+    const g = graphRect();
+    if (x < g.x0 - 20 || y < g.y0 - 10) return;      // the apparatus: ignore
     scrubbing = true;
     running = false;
     syncStartBtn();
@@ -606,16 +628,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 520);
-    H = 520;
+    W = stage.clientWidth || 640;
+    H = layout(W);
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener("resize", resizeCanvas);

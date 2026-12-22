@@ -30,14 +30,16 @@
     (window.i18n && window.i18n.t(key)) || fallback;
 
   const ELEMENTS = {
-    H:  { color: '#e8ecf7', text: '#0b1024', radius: 0.32 },
-    C:  { color: '#454d6d', text: '#e8ecf7', radius: 0.65 },
-    N:  { color: '#3050f8', text: '#ffffff', radius: 0.58 },
-    O:  { color: '#ff5454', text: '#0b1024', radius: 0.55 },
-    F:  { color: '#90e050', text: '#0b1024', radius: 0.48 },
-    Cl: { color: '#1ff01f', text: '#0b1024', radius: 0.78 },
-    S:  { color: '#ffe14a', text: '#0b1024', radius: 0.72 },
-    P:  { color: '#ff8000', text: '#0b1024', radius: 0.7 },
+    // The colours chemists expect — grey carbon, red oxygen, blue nitrogen —
+    // at the strength the rest of the site draws in.
+    H:  { color: '#e6eae7', text: '#121716', radius: 0.32 },
+    C:  { color: '#5b625f', text: '#f2f5f3', radius: 0.65 },
+    N:  { color: '#4d74cf', text: '#ffffff', radius: 0.58 },
+    O:  { color: '#d9574c', text: '#121716', radius: 0.55 },
+    F:  { color: '#a5cf74', text: '#121716', radius: 0.48 },
+    Cl: { color: '#5fb85f', text: '#121716', radius: 0.78 },
+    S:  { color: '#e8cd58', text: '#121716', radius: 0.72 },
+    P:  { color: '#de8a3c', text: '#121716', radius: 0.7 },
   };
 
   const benzeneRing = () => {
@@ -301,7 +303,7 @@
       placed.push(it);
       if (it.rad < 7) continue;
       const info = elementInfo(it.el);
-      ctx2d.font = `700 ${Math.max(10, Math.min(20, it.rad * 0.95))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx2d.font = `700 ${Math.max(10, Math.min(20, it.rad * 0.95))}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
       ctx2d.fillStyle = info.text;
       ctx2d.fillText(it.el, it.x, it.y);
     }
@@ -415,7 +417,6 @@
     overlay,
     height: 500,
     minWidth: 260,
-    background: [0.039, 0.055, 0.125],
     fov: 40,
     pitch: 0.28,
   });

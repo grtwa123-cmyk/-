@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0b0f1e" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Hands-on physics simulations — projectile motion, pendulums, waves, diffraction and optics, gravity and orbits, circuits, semiconductors, electromagnetic induction, and a real-time black hole ray tracer." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Physics · Science Lab" />
@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <title data-i18n="physicsHubPageTitle">Physics · Science Lab</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%230b0f1e'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%236ea8ff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%236ea8ff'/&gt;&lt;/svg&gt;" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
   <script src="assets/theme.js"></script>
@@ -25,156 +25,137 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body data-theme="physics">
-  <div class="container">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </div>
-
-    <div class="subnav">
-      <a class="back-home" href="index.html" data-i18n="backHome">← Home</a>
-      <nav class="hub-tabs" aria-label="Category">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
         <a href="physics.html" class="hub-tab active" aria-current="page" data-i18n="categoryPhysics">Physics</a>
         <a href="chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
         <a href="biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
     </div>
+  </div>
 
+  <div class="container">
     <header class="site-header">
       <h1 data-i18n="physicsHubTitle">Physics</h1>
-      <p data-i18n="physicsHubSubtitle">Hands-on simulations for motion, forces, and waves.</p>
+      <p data-i18n="physicsHubSubtitle">Motion, waves, light, electricity and gravity, down to the nucleus.</p>
     </header>
 
     <main class="card-grid">
       <a class="card" href="experiments/projectile.html">
         <h2 data-i18n="projectileTitle">Projectile Motion</h2>
-        <p data-i18n="projectileDesc">Launch a projectile with adjustable velocity, angle, and gravity.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="projectileDesc">Newton’s second law with quadratic air drag, integrated with RK4. Range and apex are measured off the flight, not read from a formula — with no air they land on v₀²sin2θ/g to one part in 10¹³. Sweep the angle and the best one comes out 45° in vacuum and slides below it as the air thickens.</p>
       </a>
 
       <a class="card" href="experiments/pendulum.html">
         <h2 data-i18n="pendulumTitle">Pendulums</h2>
-        <p data-i18n="pendulumDesc">Three pendulums in one: a wave pendulum built from slightly different periods, Foucault&rsquo;s pendulum turning with the Earth, and Newton&rsquo;s cradle passing a collision through a row of balls.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="pendulumDesc">Three pendulums in one: a wave pendulum built from slightly different periods, Foucault's pendulum turning with the Earth, and Newton's cradle passing a collision through a row of balls.</p>
       </a>
 
       <a class="card" href="experiments/semiconductor.html">
         <h2 data-i18n="semiTitle">Semiconductors &amp; Battery</h2>
         <p data-i18n="semiDesc">Compare intrinsic, n-type, and p-type semiconductors under the same battery and flip the polarity.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/reactor.html">
-        <h2 data-i18n="reactorTitle">Nuclear Reactor &mdash; Criticality to Meltdown</h2>
+        <h2 data-i18n="reactorTitle">Nuclear Reactor — Criticality to Meltdown</h2>
         <p data-i18n="reactorDesc">Six delayed-neutron groups, Doppler and moderator feedback, thirteen decay-heat groups and zircaloy oxidation: the period matches the inhour equation, and pulling the pumps boils the core dry.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/diode.html">
         <h2 data-i18n="diodeTitle">PN Junction Diode</h2>
         <p data-i18n="diodeDesc">Watch the depletion region grow and shrink as you switch between forward and reverse bias.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/cannon.html">
         <h2 data-i18n="cannonTitle">Newton's Cannon</h2>
-        <p data-i18n="cannonDesc">Newton's classic thought experiment: fire a cannonball horizontally and find the speed that turns falling into orbiting.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="cannonDesc">Newton's classic thought experiment, with the answer measured rather than printed: five bound shots, five measured apogees, and one straight line whose two ends are the circular and escape speeds — both landing within a part per million of √(GM/r) and √(2GM/r).</p>
       </a>
 
       <a class="card" href="experiments/orbit.html">
         <h2 data-i18n="orbitsTitle">Gravity &amp; Orbits</h2>
-        <p data-i18n="orbitsDesc">Drag on the canvas to place planets and set their initial velocity around a central star.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="orbitsDesc">Kepler's three laws, fitted to planets you launch by hand. Every orbit that closes drops a point on a log–log chart of period against size, and the line through them comes out at slope 1.5 to a few parts in 10⁷ — with an intercept that weighs the star to under a part per million.</p>
       </a>
 
       <a class="card" href="experiments/impact.html">
         <h2 data-i18n="impactTitle">Impulse &amp; Force (Egg Drop)</h2>
-        <p data-i18n="impactDesc">Drop an egg onto floors of different cushioning and watch how peak force, average force and impulse compare on a live force-time graph.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="impactDesc">Drop an egg onto three cushions and integrate the contact. The force is produced by a real contact law, not drawn from a formula, and the area under the curve comes out equal to the momentum removed to under a part per million — while the peak force changes by a factor of seventeen.</p>
       </a>
 
       <a class="card" href="experiments/solarsystem.html">
-        <h2 data-i18n="solarSystemTitle">Solar System Tour (3D)</h2>
+        <h2 data-i18n="solarSystemTitle">Solar System Tour</h2>
         <p data-i18n="solarSystemDesc">A cinematic 3D tour: procedurally generated planet surfaces, atmospheric glow, Saturn and Uranus rings, the asteroid belt, and tap-to-inspect observation cards.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/solar.html">
         <h2 data-i18n="solarTitle">Solar System &amp; Black Holes</h2>
         <p data-i18n="solarDesc">Watch the eight planets orbit the Sun, then tap to summon a black hole and see how the planets respond.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/blackhole.html">
-        <h2 data-i18n="bhTitle">Black Hole Lensing (WebGL)</h2>
+        <h2 data-i18n="bhTitle">Black Hole Lensing</h2>
         <p data-i18n="bhDesc">A real-time Schwarzschild black hole: the GPU integrates photon geodesics per pixel, bending starlight into an Einstein ring around a Doppler-boosted accretion disk.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/wave.html">
         <h2 data-i18n="waveTitle">Wave Interference</h2>
-        <p data-i18n="waveDesc">Two coherent point sources radiate circular waves — adjust spacing, wavelength, and amplitudes to see constructive and destructive fringes shift across the field.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="waveDesc">Two point sources add; the fringes are then located as peaks in the measured intensity, and the measured spacing is printed against the exact hyperbola and against the small-angle λL/d.</p>
       </a>
 
       <a class="card" href="experiments/doppler.html">
         <h2 data-i18n="dopplerTitle">Doppler Effect</h2>
-        <p data-i18n="dopplerDesc">A moving source emits circular wavefronts; watch them compress ahead and stretch behind, and form a Mach cone past the sound barrier.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="dopplerDesc">A moving source emits circular wavefronts, and the Doppler shift is then read off the picture rather than evaluated: where consecutive rings cross the axis is where the wavefronts are, and the gap between those crossings is the wavelength — matching (c − v)/f ahead and (c + v)/f behind exactly, and giving a Mach cone whose measured half-angle agrees with arcsin(1/M) to fourteen decimal places.</p>
       </a>
 
       <a class="card" href="experiments/refraction.html">
         <h2 data-i18n="refractionTitle">Refraction &amp; Total Internal Reflection</h2>
-        <p data-i18n="refractionDesc">Bend a ray of light across an interface by Snell's law, and watch it reflect entirely once it passes the critical angle.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="refractionDesc">Grow Huygens wavelets from the interface, search for the line they are all tangent to, and read Snell’s law off the result.</p>
       </a>
 
       <a class="card" href="experiments/generator.html">
         <h2 data-i18n="generatorTitle">Electromagnetic Generator</h2>
-        <p data-i18n="generatorDesc">A water wheel spins a bar magnet inside a coil, inducing an AC voltage by Faraday's law — EMF = N·B·A·ω·sin(ωt) — that lights a bulb.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="generatorDesc">Integrate the flux through a coil cell by cell, differentiate it in time, and let the AC sine wave and its scalings be what comes out.</p>
       </a>
 
       <a class="card" href="experiments/photoelectric.html">
         <h2 data-i18n="peTitle">Photoelectric Effect</h2>
         <p data-i18n="peDesc">Turn red light all the way up and nothing happens; a faint violet beam ejects electrons at once. The slope of KE against frequency is Planck’s constant.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/diffraction.html">
         <h2 data-i18n="diffTitle">Double-Slit Interference &amp; Diffraction</h2>
-        <p data-i18n="diffDesc">Evenly spaced fringes from the slit separation, riding inside a broader envelope set by the slit width &mdash; and where the two coincide, an order vanishes. Count the photons one at a time and the pattern rebuilds itself.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="diffDesc">Every point of every slit is added up as a phasor; the fringes are then located as peaks in that sum, and the grating equation is read off the peaks the search returned.</p>
       </a>
 
       <a class="card" href="experiments/lens.html">
         <h2 data-i18n="lensTitle">Lenses &amp; Image Formation</h2>
-        <p data-i18n="lensDesc">A whole fan of rays leaves the object, each bent by the same one-line rule, and where they cross is the image &mdash; real or virtual, upright or inverted. Slide the object to the focal point and watch them stop converging.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="lensDesc">A whole fan of rays leaves the object, each bent by the same one-line rule, and where they cross is the image — real or virtual, upright or inverted. Slide the object to the focal point and watch them stop converging.</p>
       </a>
 
       <a class="card" href="experiments/resonance.html">
         <h2 data-i18n="resTitle">Driven Oscillation &amp; Resonance</h2>
         <p data-i18n="resDesc">Drive a damped oscillator and sweep the frequency. The mass is integrated from its equation of motion, and the amplitude it settles at is measured back out of the motion and checked against the closed form.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/circuit.html">
         <h2 data-i18n="circuitTitle">Ohm’s Law — Series &amp; Parallel</h2>
         <p data-i18n="circuitDesc">Wire three resistors end to end or side by side. In series the current is shared and the voltage divides; in parallel it is the other way round, and the carriers move at the speed of the real current.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
       </a>
 
       <a class="card" href="experiments/string.html">
         <h2 data-i18n="swTitle">Standing Waves &amp; Harmonics</h2>
-        <p data-i18n="swDesc">A string integrated straight from the wave equation with both ends pinned. No harmonic is put in &mdash; the whole-number series falls out of the boundary, and where you pluck decides which harmonics exist at all.</p>
-        <span class="tag" data-i18n="tagOpen">Open</span>
+        <p data-i18n="swDesc">A string integrated straight from the wave equation with both ends pinned. No harmonic is put in — the whole-number series falls out of the boundary, and where you pluck decides which harmonics exist at all.</p>
       </a>
     </main>
   </div>
 
   <script src="i18n.js" defer></script>
+  <script type="module" src="assets/index/plates.js"></script>
 </body>
 </html>

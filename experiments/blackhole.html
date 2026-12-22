@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#04060d" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#f4f6fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
   <meta name="description" content="Real-time Schwarzschild black hole — the GPU integrates photon geodesics per pixel, bending starlight into an Einstein ring around a Doppler-boosted accretion disk." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Black Hole · Schwarzschild Lensing" />
@@ -16,137 +16,15 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='12' fill='%2304060d'/&gt;&lt;circle cx='32' cy='32' r='12' fill='%23000'/&gt;&lt;ellipse cx='32' cy='34' rx='22' ry='6' fill='none' stroke='%23e08a4a' stroke-width='2'/&gt;&lt;/svg&gt;" />
-  <title data-i18n="bhPageTitle">Black Hole · Schwarzschild Lensing</title>
-  <style>
-  /* Pretendard (SIL OFL 1.1) — see assets/fonts/OFL.txt and the note in
-     styles.css. Self-hosted and subset so the Korean face is the same one
-     on every platform, and cut in two along the Hangul blocks so a reader who
-     renders no Hangul fetches 59 KB instead of 459 KB. */
-  @font-face {
-    font-family: "Pretendard Variable";
-    font-weight: 45 920;
-    font-style: normal;
-    font-display: swap;
-    src: url("../assets/fonts/PretendardVariable.latin.woff2") format("woff2-variations");
-    unicode-range: U+0-10FF, U+1200-312F, U+3190-A95F, U+A980-ABFF, U+D800-10FFFF;
-  }
-  @font-face {
-    font-family: "Pretendard Variable";
-    font-weight: 45 920;
-    font-style: normal;
-    font-display: swap;
-    src: url("../assets/fonts/PretendardVariable.hangul.woff2") format("woff2-variations");
-    unicode-range: U+1100-11FF, U+3130-318F, U+A960-A97F, U+AC00-D7FF;
-  }
-
-    :root {
-      --panel-bg: rgba(10, 12, 20, 0.72);
-      --panel-border: rgba(255, 255, 255, 0.14);
-      --text: #e8ecf4;
-      --muted: #93a0b4;
-      --accent: #7aa7ff;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
-    body { font-family: "Pretendard Variable",Pretendard,system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; color: var(--text); }
-    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-
-    .overlay { position: fixed; z-index: 10; }
-
-    /* z-index 100 puts this above the CDN-failure notice (z 99): a message
-       the reader cannot translate, on a page they cannot leave, is no use. */
-    .top-left { top: 12px; left: 14px; z-index: 100; display: flex; align-items: center; gap: 0.6rem; }
-    .top-left a { color: var(--accent); text-decoration: none; font-size: 0.95rem; }
-    .top-left a:hover { text-decoration: underline; }
-    /* Full-bleed page, so the shared .lang-switch in styles.css cannot be
-       used. It rides in the top-left row: the readout owns the right edge and
-       the controls bar spans the top-centre, both of which would cover it. */
-    .lang-switch { display: flex; gap: 0.3rem; margin-left: 0.2rem; }
-    .lang-switch .lang-btn {
-      padding: 0.16rem 0.5rem; font-size: 0.68rem; letter-spacing: 0.04em;
-      color: var(--muted); background: var(--panel-bg);
-      border: 1px solid var(--panel-border); border-radius: 999px; cursor: pointer;
-      font-family: ui-monospace, monospace;
-    }
-    .lang-switch .lang-btn:hover { color: var(--text); }
-    .lang-switch .lang-btn.active { color: #0b1020; background: var(--accent); border-color: var(--accent); }
-
-    .method-tag {
-      padding: 0.14rem 0.5rem; font-size: 0.68rem; font-weight: 600;
-      border-radius: 999px; border: 1px solid rgba(90,150,230,0.32);
-      color: #8fc0f5; background: rgba(90,150,230,0.14);
-      letter-spacing: 0.02em; cursor: help;
-    }
-
-    .version-tag {
-      padding: 0.1rem 0.5rem; font-size: 0.72rem; font-weight: 600;
-      color: var(--muted); background: var(--panel-bg);
-      border: 1px solid var(--panel-border); border-radius: 999px;
-      font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
-    }
-
-    .controls {
-      top: 12px; left: 50%; transform: translateX(-50%);
-      display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; align-items: center;
-      padding: 0.55rem 0.95rem; max-width: min(92vw, 880px);
-      background: var(--panel-bg); border: 1px solid var(--panel-border);
-      border-radius: 12px; backdrop-filter: blur(8px);
-    }
-    .ctrl { display: flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
-    /* 24px is the target, not the track — see the note beside the same
-       rule in styles.css, which this page does not link. */
-    .ctrl input[type="range"] { width: 90px; height: 24px; accent-color: var(--accent); }
-    .ctrl .val { color: var(--text); font-variant-numeric: tabular-nums; min-width: 2.4em; text-align: right; }
-    .ctrl button, .ctrl select {
-      background: rgba(255,255,255,0.08); color: var(--text);
-      border: 1px solid var(--panel-border); border-radius: 8px;
-      padding: 0.25rem 0.6rem; font-size: 0.8rem; cursor: pointer;
-    }
-    .ctrl button:hover { background: rgba(255,255,255,0.15); }
-
-    .readout {
-      top: 50%; right: 14px; transform: translateY(-50%);
-      display: flex; flex-direction: column; gap: 0.5rem;
-      padding: 0.7rem 0.9rem; background: var(--panel-bg);
-      border: 1px solid var(--panel-border); border-radius: 12px;
-      backdrop-filter: blur(8px); text-align: right;
-    }
-    .readout .label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .readout .num { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-
-    .hint {
-      bottom: 12px; left: 50%; transform: translateX(-50%);
-      font-size: 0.75rem; color: var(--muted);
-      background: var(--panel-bg); border: 1px solid var(--panel-border);
-      border-radius: 999px; padding: 0.3rem 0.9rem; backdrop-filter: blur(8px);
-    }
-    @media (max-width: 760px) {
-      .controls { max-width: 94vw; gap: 0.3rem 0.7rem; }
-      .ctrl input[type="range"] { width: 64px; }
-      .hint { display: none; }
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='10' fill='%23121716' stroke='white' stroke-width='3'/&gt;&lt;ellipse cx='32' cy='33' rx='23' ry='6' fill='none' stroke='white' stroke-width='3'/&gt;&lt;/svg&gt;" />
+  <title data-i18n="bhPageTitle">Black Hole Lensing · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
   <script src="../assets/theme.js"></script>
   <script src="../assets/offline.js" defer></script>
+  <link rel="stylesheet" href="../styles.css" />
 </head>
-<body>
-  <noscript>
-    <style>
-      .noscript-note {
-        position: relative; z-index: 99; margin: 0; padding: 1rem 1.2rem;
-        background: #151a2e; color: #ecf0fb; border-bottom: 1px solid #2a3150;
-        font: 15px/1.6 system-ui, sans-serif;
-      }
-      .noscript-note a { color: #6ea8ff; }
-    </style>
-    <p class="noscript-note">This page is rendered with WebGL and driven by
-      JavaScript; with JavaScript switched off there is nothing to see here.
-      <a href="../index.html">The rest of the site</a> lists the other
-      experiments, and most of them read without it.</p>
-  </noscript>
+<body class="full" data-theme="physics">
   <!--
     ════════════════════════════════════════════════════════════════════
     슈바르츠실트 블랙홀 실시간 렌더러
@@ -170,38 +48,85 @@
     ════════════════════════════════════════════════════════════════════
   -->
 
-  <div class="overlay top-left">
-    <a href="../physics.html" data-i18n="backToHub">&larr; Back</a>
-    <span class="version-tag">v1.4.0</span><span class="method-tag" data-method="integrated" data-i18n="methodIntegrated" data-i18n-title="methodIntegratedWhy" title="">Integrated</span><span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
-    <span class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
-    </span>
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab active" aria-current="true" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
   </div>
 
-  <div class="overlay controls">
-    <label class="ctrl" for="ui-mass"><span data-i18n="bhMass">Mass M</span> <input type="range" id="ui-mass" min="0.5" max="2.0" step="0.05" value="1.0" /><span class="val" id="ui-mass-val">1.00</span></label>
-    <label class="ctrl" for="ui-disk"><span data-i18n="bhDisk">Disk</span> <input type="range" id="ui-disk" min="0" max="3" step="0.05" value="1.0" /><span class="val" id="ui-disk-val">1.00</span></label>
-    <label class="ctrl" for="ui-glow"><span data-i18n="bhGlow">Glow</span> <input type="range" id="ui-glow" min="0" max="1.5" step="0.05" value="0.8" /><span class="val" id="ui-glow-val">0.80</span></label>
-    <span class="ctrl"><label><input type="checkbox" id="ui-doppler-on" checked /> <span data-i18n="bhDoppler">Doppler</span></label>
-      <input type="range" id="ui-doppler" min="0" max="1" step="0.05" value="1.0" aria-label="Doppler strength" data-i18n-aria="bhDopplerAria" /><span class="val" id="ui-doppler-val">1.00</span></span>
-    <span class="ctrl"><button type="button" id="ui-spin">Spin: CCW</button></span>
-    <span class="ctrl"><span data-i18n="bhQuality">Quality</span>
-      <select id="ui-quality" aria-label="Quality" data-i18n-aria="bhQuality">
-        <option value="low" data-i18n="bhLow">Low</option>
-        <option value="medium" selected data-i18n="bhMedium">Medium</option>
-        <option value="high" data-i18n="bhHigh">High</option>
-        <option value="ultra" data-i18n="bhUltra">Ultra</option>
-      </select></span>
-  </div>
+  <main class="scene-page">
+    <section class="scene" id="scene" aria-label="Simulation" data-i18n-aria="ariaStage">
+      <div class="scene-status" id="bhFail" role="status" hidden>
+        <p><strong data-i18n="bhFailTitle">The WebGL renderer could not load</strong></p>
+        <p data-i18n="bhFailBody">three.js did not arrive from the CDN, or WebGL is unavailable.</p>
+      </div>
+      <p class="hint-3d" data-i18n="bhHint">Drag to orbit. Scroll or pinch to zoom.</p>
+    </section>
 
-  <div class="overlay readout">
-    <div><div class="label" data-i18n="bhDistance">Camera distance</div><div class="num"><span id="ui-dist">30.0</span> M</div></div>
-    <div><div class="label" data-i18n="bhFps">FPS</div><div class="num" id="ui-fps">—</div></div>
-  </div>
+    <section class="scene-side">
+      <h1 data-i18n="bhTitle">Black Hole Lensing</h1>
+      <div class="page-meta">
+        <span class="method-tag" data-method="integrated" data-i18n="methodIntegrated" data-i18n-title="methodIntegratedWhy" title="The equations of motion are stepped forward in time. What you see is where they go.">Integrated</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v1.5.0</span>
+      </div>
+      <p class="intro" data-i18n="bhIntro">Each pixel follows one photon backwards through curved spacetime. The dark circle is not the hole but its shadow, 2.6 times as wide, and the arch over it is the far side of the disk, bent up into view.</p>
+      <noscript>
+        <p class="noscript-note">This scene is drawn with WebGL by a script, so with
+          JavaScript switched off there is nothing in it to see.
+          <a href="../index.html">The rest of the site</a> lists the other experiments,
+          and most of them read without it.</p>
+      </noscript>
 
-  <div class="overlay hint" data-i18n="bhHint">Drag to orbit · Scroll / pinch to zoom</div>
+      <div class="control">
+        <label for="ui-mass" data-i18n="bhMass">Mass M</label>
+        <span class="value" id="ui-mass-val">1.00</span>
+        <input type="range" id="ui-mass" min="0.5" max="2.0" step="0.05" value="1.0" />
+      </div>
+      <div class="control">
+        <label for="ui-disk" data-i18n="bhDisk">Disk brightness</label>
+        <span class="value" id="ui-disk-val">1.00</span>
+        <input type="range" id="ui-disk" min="0" max="3" step="0.05" value="1.0" />
+      </div>
+      <div class="control">
+        <label for="ui-glow" data-i18n="bhGlow">Glow</label>
+        <span class="value" id="ui-glow-val">0.80</span>
+        <input type="range" id="ui-glow" min="0" max="1.5" step="0.05" value="0.8" />
+      </div>
+      <div class="control">
+        <label><input type="checkbox" id="ui-doppler-on" checked /> <span data-i18n="bhDoppler">Doppler beaming</span></label>
+        <span class="value" id="ui-doppler-val">1.00</span>
+        <input type="range" id="ui-doppler" min="0" max="1" step="0.05" value="1.0" aria-label="Doppler strength" data-i18n-aria="bhDopplerAria" />
+      </div>
+      <div class="control">
+        <label for="ui-quality" data-i18n="bhQuality">Quality</label>
+        <select id="ui-quality">
+          <option value="low" data-i18n="bhLow">Low</option>
+          <option value="medium" selected data-i18n="bhMedium">Medium</option>
+          <option value="high" data-i18n="bhHigh">High</option>
+          <option value="ultra" data-i18n="bhUltra">Ultra</option>
+        </select>
+      </div>
+      <div class="buttons">
+        <button type="button" class="secondary" id="ui-spin" data-i18n="bhSpinCCW">Spin: counter-clockwise</button>
+      </div>
+
+      <div class="property-list">
+        <div class="property"><span class="property-label" data-i18n="bhDistance">Camera distance</span><span class="property-value"><span id="ui-dist">30.0</span> M</span></div>
+        <div class="property"><span class="property-label" data-i18n="bhFps">Frames per second</span><span class="property-value" id="ui-fps">—</span></div>
+      </div>
+    </section>
+  </main>
 
   <!-- ════════════ 프래그먼트 셰이더: 모든 물리 계산 ════════════ -->
   <script id="frag" type="x-shader/x-fragment">
@@ -475,28 +400,10 @@
      * The renderer needs three.js from a CDN. When the CDN is blocked the
      * module below simply never runs: no canvas appears, no error surfaces,
      * and the controls sit there looking functional while doing nothing.
-     * Fail loudly instead, and give the reader a way out.
+     * Say so instead. The bar at the top is the way out.
      */
     setTimeout(function () {
-      if (document.querySelector("canvas")) return;
-      var d = document.createElement("div");
-      d.setAttribute("role", "status");
-      d.style.cssText =
-        "position:fixed;inset:0;display:flex;align-items:center;justify-content:center;" +
-        "background:#05060b;color:#e8ecf8;z-index:99;font:14px/1.7 system-ui,sans-serif;text-align:center";
-      var t = function (k, fallback) {
-        return (window.i18n && window.i18n.t(k)) || fallback;
-      };
-      d.innerHTML =
-        '<div><div style="font-size:15px;margin-bottom:10px" data-i18n="bhFailTitle">' +
-          t("bhFailTitle", "The WebGL renderer could not load") + "</div>" +
-        '<div style="font-size:12px;opacity:.7;margin-bottom:14px" data-i18n="bhFailBody">' +
-          t("bhFailBody", "three.js did not arrive from the CDN, or WebGL is unavailable.") + "</div>" +
-        '<div style="display:flex;gap:14px;justify-content:center;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">' +
-        '<a href="../physics.html" style="color:#8cbaff" data-i18n="physicsHubTitle">' + t("physicsHubTitle", "Physics") + "</a>" +
-        '<a href="../index.html" style="color:#8cbaff" data-i18n="ssNavHome">' + t("ssNavHome", "Home") + "</a>" +
-        "</div></div>";
-      document.body.appendChild(d);
+      if (!document.querySelector("#scene canvas")) document.getElementById("bhFail").hidden = false;
     }, 8000);
   </script>
   <script type="module">
@@ -522,7 +429,8 @@
     };
 
     const renderer = new THREE.WebGLRenderer({ antialias: false });
-    document.body.appendChild(renderer.domElement);
+    const host = document.getElementById("scene");
+    host.prepend(renderer.domElement);
 
     const scene  = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); // 풀스크린 쿼드용 더미
@@ -654,7 +562,7 @@
     const T = (k, fallback) => (window.i18n && window.i18n.t(k)) || fallback;
     function paintSpin() {
       $("ui-spin").textContent = uniforms.uSpin.value > 0
-        ? T("bhSpinCCW", "Spin: CCW") : T("bhSpinCW", "Spin: CW");
+        ? T("bhSpinCCW", "Spin: counter-clockwise") : T("bhSpinCW", "Spin: clockwise");
     }
     document.addEventListener("langchange", paintSpin);
     paintSpin();
@@ -686,15 +594,16 @@
       onResize();
     }
 
+    // The scene is whatever the bar and the column leave, not the window.
     function onResize() {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      composer.setSize(window.innerWidth, window.innerHeight);
+      const w = host.clientWidth || innerWidth, h = host.clientHeight || innerHeight;
+      renderer.setSize(w, h);
+      composer.setSize(w, h);
       const dpr = renderer.getPixelRatio();
-      uniforms.uRes.value.set(window.innerWidth * dpr, window.innerHeight * dpr);
-      fxaaPass.material.uniforms.resolution.value.set(
-        1 / (window.innerWidth * dpr), 1 / (window.innerHeight * dpr));
+      uniforms.uRes.value.set(w * dpr, h * dpr);
+      fxaaPass.material.uniforms.resolution.value.set(1 / (w * dpr), 1 / (h * dpr));
     }
-    window.addEventListener("resize", onResize);
+    new ResizeObserver(onResize).observe(host);
     applyPreset("medium");
 
     /*
@@ -778,7 +687,7 @@
   <script src="../assets/sfx.js" defer></script>
   <script>
     // A subterranean gravitational rumble, started on the first gesture and
-    // mutable via the 🔊 toggle.
+    // muted from the button in the bar.
     window.addEventListener("pointerdown", function () {
       if (window.SFX && !window.__ambientDrone) {
         window.__ambientDrone = new window.SFX.Drone({ type: "sine", freq: 42, gain: 0.03, partials: 1 });

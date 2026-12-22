@@ -125,7 +125,7 @@
   };
   // Photons outside the visible band still have to be drawn as something.
   const invisibleTint = (nm) =>
-    nm < 380 ? "rgba(170, 140, 255, " : "rgba(255, 140, 110, ";
+    nm < 380 ? "rgba(170, 151, 215, " : "rgba(237, 153, 113, ";
 
   // ── State ──────────────────────────────────────────────────────────────
   let n = 1;                    // current shell
@@ -154,7 +154,7 @@
       ladderX: 44,
       ladderW,
       top: 36,
-      bottom: H - 158,
+      bottom: H - 170,                      // clear of the wavelengths over the strip
       specX: 44,
       specW: W - 88,
       specY: H - 116,
@@ -238,10 +238,7 @@
 
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawBackground() {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0b0a1c");
-    bg.addColorStop(1, "#140b22");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
   }
 
@@ -257,12 +254,12 @@
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(x0, yInf); ctx.lineTo(x1, yInf); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "rgba(236, 240, 251, 0.6)";
-    ctx.font = "11px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.6)";
+    ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText("n = ∞   0 eV", x0 + 4, yInf - 7);
-    ctx.fillStyle = "rgba(200, 220, 255, 0.38)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(216, 220, 218, 0.38)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.fillText(i18nText("spectraIonised", "ionised — electron free"), x0 + 4, yInf - 19);
 
     // Draw from the ground state upward and skip any label that would land on
@@ -272,14 +269,14 @@
     for (let k = 1; k <= N_MAX; k++) {
       const y = yOfN(k);
       const active = highlight === "all" || SERIES[k] === highlight;
-      ctx.strokeStyle = active ? "rgba(160, 200, 255, 0.75)" : "rgba(160, 200, 255, 0.22)";
+      ctx.strokeStyle = active ? "rgba(149, 204, 252, 0.75)" : "rgba(149, 204, 252, 0.22)";
       ctx.lineWidth = k === 1 ? 2 : 1.4;
       ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
 
       if (lastLabelY - y < 13) continue;
       lastLabelY = y;
-      ctx.fillStyle = active ? "rgba(236, 240, 251, 0.9)" : "rgba(236, 240, 251, 0.45)";
-      ctx.font = "600 11px ui-monospace, monospace";
+      ctx.fillStyle = active ? "rgba(237, 241, 239, 0.9)" : "rgba(237, 241, 239, 0.45)";
+      ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
       ctx.textAlign = "right";
       ctx.fillText("n=" + k, x0 - 6, y + 4);
       ctx.textAlign = "left";
@@ -307,40 +304,36 @@
       ? yOfN(n) + (yOfN(target) - yOfN(n)) * Math.min(anim, 1)
       : yOfN(n);
     const xE = x0 + L.ladderW * 0.5;
-    ctx.save();
-    ctx.shadowColor = "rgba(110, 168, 255, 0.9)";
-    ctx.shadowBlur = 12;
-    ctx.fillStyle = "#6ea8ff";
+    ctx.fillStyle = "#74aee0";
     ctx.beginPath(); ctx.arc(xE, yE, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = "rgba(255,255,255,0.9)";
-    ctx.font = "700 9px ui-monospace, monospace";
-    ctx.textAlign = "center";
-    ctx.fillText("e⁻", xE, yE + 3);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.textAlign = "right";
+    ctx.fillText("e⁻", xE - 9, yE - 5);
 
     // The huge n=1 → n=2 gap is the single most important number on the
-    // diagram, and it is otherwise just empty canvas — label it.
+    // diagram, and it is otherwise just empty canvas — label it. Beside the
+    // line, not on it: every jump to the ground state is drawn down that line.
     const yGapMid = (yOfN(1) + yOfN(2)) / 2;
     const gapEV = energyOf(2) - energyOf(1);
-    ctx.strokeStyle = "rgba(160, 200, 255, 0.20)";
+    ctx.strokeStyle = "rgba(149, 204, 252, 0.20)";
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 5]);
     const xg = x0 + L.ladderW * 0.5;
     ctx.beginPath();
-    ctx.moveTo(xg, yOfN(2) + 8); ctx.lineTo(xg, yGapMid - 20);
-    ctx.moveTo(xg, yGapMid + 20); ctx.lineTo(xg, yOfN(1) - 8);
+    ctx.moveTo(xg, yOfN(2) + 8); ctx.lineTo(xg, yOfN(1) - 8);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "rgba(200, 220, 255, 0.75)";
-    ctx.font = "700 12px ui-monospace, monospace";
-    ctx.textAlign = "center";
-    ctx.fillText(gapEV.toFixed(2) + " eV", xg, yGapMid - 4);
-    ctx.fillStyle = "rgba(200, 220, 255, 0.45)";
-    ctx.font = "10px ui-monospace, monospace";
-    ctx.fillText(i18nText("spectraGapNote", "ground-state gap"), xg, yGapMid + 12);
+    ctx.fillStyle = "rgba(216, 220, 218, 0.75)";
+    ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(gapEV.toFixed(2) + " eV", xg + 12, yGapMid - 4);
+    ctx.fillStyle = "rgba(216, 220, 218, 0.6)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.fillText(i18nText("spectraGapNote", "ground-state gap"), xg + 12, yGapMid + 12);
 
-    ctx.fillStyle = "rgba(236, 240, 251, 0.55)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.55)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText(i18nText("spectraLabelLevels", "energy levels"), x0, L.top - 8);
   }
@@ -373,21 +366,22 @@
       ctx.fillStyle = rgbCss(nm, 0.16);
       ctx.fillRect(x + i, y, 1, h);
     }
-    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.18)";
     ctx.lineWidth = 1;
     ctx.strokeRect(x, y, w, h);
 
     // Wavelength axis.
-    ctx.fillStyle = "rgba(236,240,251,0.55)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239,0.55)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     for (let nm = 400; nm <= 700; nm += 100) {
       const px = x + ((nm - SPEC_MIN) / (SPEC_MAX - SPEC_MIN)) * w;
       ctx.fillRect(px, y + h, 1, 4);
       ctx.fillText(nm + "", px, y + h + 16);
     }
-    ctx.textAlign = "left";
-    ctx.fillText(i18nText("spectraLabelSpectrum", "emission spectrum"), x, y - 8);
+    // Named underneath. Above the strip is where each line's wavelength goes,
+    // and the violet end of the Balmer series landed on the title.
+    ctx.fillText(i18nText("spectraLabelSpectrum", "emission spectrum"), x + w / 2, y + h + 32);
     ctx.textAlign = "right";
     ctx.fillText("nm", x + w, y + h + 16);
 
@@ -407,7 +401,7 @@
         ctx.translate(px, y - 12);
         ctx.rotate(-Math.PI / 2.4);
         ctx.fillStyle = rgbCss(rec.nm, 0.95);
-        ctx.font = "600 10px ui-monospace, monospace";
+        ctx.font = "600 11px Pretendard Variable, Pretendard, system-ui, sans-serif";
         ctx.textAlign = "left";
         ctx.fillText(rec.nm.toFixed(1), 0, 0);
         ctx.restore();
@@ -415,16 +409,16 @@
     }
 
     // Lines that fall off either end still have to be accounted for.
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     if (uv) {
-      ctx.fillStyle = "rgba(180, 150, 255, 0.9)";
+      ctx.fillStyle = "rgba(179, 159, 224, 0.9)";
       ctx.textAlign = "left";
-      ctx.fillText("← UV " + uv, x + 3, y + h + 30);
+      ctx.fillText("← UV " + uv, x, y + h + 32);
     }
     if (ir) {
-      ctx.fillStyle = "rgba(255, 150, 120, 0.9)";
+      ctx.fillStyle = "rgba(243, 159, 118, 0.9)";
       ctx.textAlign = "right";
-      ctx.fillText("IR " + ir + " →", x + w - 3, y + h + 30);
+      ctx.fillText("IR " + ir + " →", x + w, y + h + 32);
     }
   }
 
@@ -450,8 +444,10 @@
       out.wavelength.textContent = nm.toFixed(1);
       out.frequency.textContent = (C_LIGHT / (nm * 1e-9) / 1e12).toFixed(0);
       out.series.textContent = seriesName(n1);
-      out.wavelength.style.color =
-        nm >= 380 && nm <= 780 ? rgbCss(nm, 1) : "";
+      // The line's own colour, as a chip beside the figure rather than as
+      // the figure: 580 nm yellow on a white page cannot be read.
+      out.wavelength.toggleAttribute("data-swatch", nm >= 380 && nm <= 780);
+      out.wavelength.style.setProperty("--swatch", rgbCss(nm, 1));
     }
     let total = 0;
     for (const r of lines.values()) total += r.count;
@@ -527,16 +523,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 260);
+    W = stage.clientWidth || 640;
     H = 520;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     computeLayout();
   }

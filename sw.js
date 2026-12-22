@@ -30,7 +30,7 @@
 // Bumped with the package version; tests/offline.test.mjs fails if the two
 // disagree. The name is the whole invalidation story — a new version is a new
 // cache, and activate deletes every older one.
-const VERSION = "1.66.0";
+const VERSION = "1.67.0";
 const CACHE = `science-lab-v${VERSION}`;
 
 // The one page that has to be there before it is ever requested: it is what a
@@ -38,10 +38,20 @@ const CACHE = `science-lab-v${VERSION}`;
 // been. Everything else is cached because it was fetched.
 const FALLBACK = new URL("offline.html", self.registration.scope).href;
 
+// And what that page is made of. Someone whose only visit was to the landing
+// page has never fetched styles.css, so without this the page that explains
+// there is no network arrives as bare text, in English whatever they read.
+const FALLBACK_PARTS = ["styles.css", "i18n.js", "assets/theme.js", "assets/offline.js",
+  "i18n/pages/en/offline.js", "i18n/pages/ko/offline.js", "i18n/pages/zh/offline.js"]
+  .map((f) => new URL(f, self.registration.scope).href);
+
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.add(new Request(FALLBACK, { cache: "reload" })).catch(() => {});
+    // One at a time and each allowed to fail: a part that will not load is a
+    // plainer page, and must not cost the reader the page itself.
+    await Promise.all([FALLBACK, ...FALLBACK_PARTS].map((href) =>
+      cache.add(new Request(href, { cache: "reload" })).catch(() => {})));
     // Take over as soon as the new worker is ready rather than waiting for
     // every tab to close. Safe here because the worker holds no state a page
     // depends on, and the alternative is a reader stuck on an old worker for

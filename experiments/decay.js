@@ -135,10 +135,27 @@
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────
-  const GRID = { x: 20, y: 20, w: 300, h: H - 40 };
+  const GRID = { x: 20, y: 20, w: 300, h: 420 };
+  const graph = { x0: 360, y0: 30, x1: 640, y1: 414 };
+
+  /*
+   * The sample beside its curve, or above it where there is no room for both.
+   * The canvas used to be held at 520 pixels wide, so a phone showed the
+   * nuclei and the first third of the curve they are supposed to follow.
+   */
+  function place(width) {
+    if (width >= 560) {
+      Object.assign(GRID, { x: 20, y: 20, w: Math.min(300, width * 0.4), h: 420 });
+      Object.assign(graph, { x0: 366, y0: 44, x1: width - 24, y1: 408 });
+      return 460;
+    }
+    Object.assign(GRID, { x: 12, y: 12, w: width - 24, h: Math.round((width - 24) * 0.6) });
+    const top = GRID.y + GRID.h + 46;
+    Object.assign(graph, { x0: 48, y0: top, x1: width - 18, y1: top + 220 });
+    return top + 262;
+  }
 
   function layout() {
-    GRID.h = H - 40;
     const n = nuclei.length;
     const cols = Math.ceil(Math.sqrt(n * GRID.w / GRID.h));
     const rows = Math.ceil(n / cols);
@@ -153,18 +170,14 @@
       const cx = GRID.x + col * cw + cw / 2;
       const cy = GRID.y + row * ch + ch / 2;
       if (nuclei[i].alive) {
-        ctx.fillStyle = "#6effc6";
-        ctx.shadowColor = "rgba(110, 255, 198, 0.6)";
-        ctx.shadowBlur = 4;
+        ctx.fillStyle = "#9bd8af";
       } else {
-        ctx.fillStyle = "rgba(150, 120, 90, 0.55)";  // stable daughter
-        ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(149, 120, 90, 0.55)";  // stable daughter
       }
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.shadowBlur = 0;
 
     // Decay flashes: a brief amber burst where a nucleus just popped.
     const nowS = performance.now() / 1000;
@@ -176,7 +189,7 @@
       const col = i % cols, row = Math.floor(i / cols);
       const cx = GRID.x + col * cw + cw / 2;
       const cy = GRID.y + row * ch + ch / 2;
-      ctx.strokeStyle = `rgba(255, 200, 110, ${0.9 * (1 - k)})`;
+      ctx.strokeStyle = `rgba(244, 205, 118, ${0.9 * (1 - k)})`;
       ctx.lineWidth = 1.6 * (1 - k * 0.5);
       ctx.beginPath();
       ctx.arc(cx, cy, r + 1 + k * 14, 0, Math.PI * 2);
@@ -185,16 +198,15 @@
   }
 
   function drawGraph() {
-    const g = { x0: 360, y0: 30, x1: W - 24, y1: H - 46 };
-    if (g.x1 <= g.x0) return;
+    const g = graph;
     const tMax = Math.max(halfLife * 7, t * 1.05);
     const vToX = (tt) => g.x0 + (tt / tMax) * (g.x1 - g.x0);
     const nToY = (n) => g.y1 - (n / N0) * (g.y1 - g.y0);
 
     // Grid: horizontal at N0·2^-k, vertical at k·T½
-    ctx.strokeStyle = "rgba(255,255,255,0.08)";
-    ctx.fillStyle = "rgba(236,240,251,0.5)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.08)";
+    ctx.fillStyle = "rgba(237, 241, 239,0.5)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.lineWidth = 1;
     for (let k = 0; k <= 4; k++) {
       const n = N0 / Math.pow(2, k);
@@ -203,22 +215,25 @@
       ctx.textAlign = "right";
       ctx.fillText(k === 0 ? "N₀" : "N₀/" + Math.pow(2, k), g.x0 - 6, y + 3);
     }
-    for (let k = 0; k * halfLife <= tMax; k++) {
+    // Every half-life while they fit, then every second, fifth, tenth: the
+    // axis grows with the run, and on a long one the marks ran together.
+    const apart = ctx.measureText("10·T½").width + 12;
+    const every = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
+      .find((n) => vToX(n * halfLife) - g.x0 >= apart) || 5000;
+    for (let k = 0; k * halfLife <= tMax; k += every) {
       const x = vToX(k * halfLife);
-      ctx.strokeStyle = k === 0 ? "rgba(255,255,255,0.08)" : "rgba(255,184,107,0.25)";
+      ctx.strokeStyle = k === 0 ? "rgba(255, 255, 255,0.08)" : "rgba(248, 187, 120,0.25)";
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();
-      ctx.fillStyle = "rgba(255,184,107,0.7)";
+      ctx.fillStyle = "rgba(248, 187, 120,0.7)";
       ctx.textAlign = "center";
-      if (k > 0) ctx.fillText(k + "·T½", x, g.y1 + 14);
+      if (k > 0 && x < g.x1 - 12) ctx.fillText(k + "·T½", x, g.y1 + 14);
     }
-    ctx.fillStyle = "rgba(236,240,251,0.6)";
-    ctx.textAlign = "left";
-    ctx.fillText("N", g.x0 - 20, g.y0 - 6);
+    ctx.fillStyle = "rgba(237, 241, 239,0.6)";
     ctx.textAlign = "right";
-    ctx.fillText(i18nText("decayAxisTime", "time"), g.x1, g.y1 + 26);
+    ctx.fillText(i18nText("decayAxisTime", "time"), g.x1, g.y1 + 31);
 
     // Theoretical exponential
-    ctx.strokeStyle = "rgba(255,255,255,0.30)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.30)";
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     for (let i = 0; i <= 120; i++) {
@@ -230,7 +245,7 @@
     ctx.stroke();
 
     // Live stochastic count
-    ctx.strokeStyle = "#6effc6";
+    ctx.strokeStyle = "#9bd8af";
     ctx.lineWidth = 2;
     ctx.beginPath();
     for (let i = 0; i < history.length; i++) {
@@ -242,26 +257,28 @@
     // Current point
     const cur = history[history.length - 1];
     if (cur) {
-      ctx.fillStyle = "#f2f5ff";
+      ctx.fillStyle = "#f2f6f4";
       ctx.beginPath();
       ctx.arc(vToX(cur.t), nToY(cur.n), 4, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // Legend
-    ctx.font = "11px ui-monospace, monospace";
+    // The key stands over the graph. Inside it, both curves start in the
+    // corner it was printed in.
+    ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(255,255,255,0.5)";
-    ctx.fillText(i18nText("decayTheory", "N₀·2^(−t/T½)"), g.x0 + 8, g.y0 + 12);
-    ctx.fillStyle = "#6effc6";
-    ctx.fillText(i18nText("decayMeasured", "measured"), g.x0 + 8, g.y0 + 28);
+    let kx = g.x0;
+    for (const [label, colour] of [[i18nText("decayMeasured", "measured"), "#9bd8af"],
+                                   [i18nText("decayTheory", "half every T½"), "#9ea2a0"]]) {
+      ctx.fillStyle = colour;
+      ctx.fillRect(kx, g.y0 - 20, 14, 2);
+      ctx.fillText(label, kx + 20, g.y0 - 15);
+      kx += 20 + ctx.measureText(label).width + 18;
+    }
   }
 
   function drawBackground() {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a1810");
-    bg.addColorStop(1, "#0e1220");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
   }
 
@@ -339,18 +356,13 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 520);
-    H = 460;
+    W = stage.clientWidth || 640;
+    H = place(W);
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    GRID.w = Math.min(300, W * 0.4);
   }
   window.addEventListener("resize", resizeCanvas);
 

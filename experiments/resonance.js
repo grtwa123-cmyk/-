@@ -144,33 +144,30 @@
   function computeLayout() {
     const narrow = W < 560;
     const oscBot = narrow ? 96 : 112;
-    const traceBot = narrow ? 240 : 300;
+    const traceBot = narrow ? 268 : 326;
     L = {
       narrow,
       fs: narrow ? 10 : 11,
-      fsv: narrow ? 9 : 10,
+      fsv: 10,
       padL: narrow ? 34 : 46,
       padR: narrow ? 40 : 52,
       oscTop: 12, oscBot,
-      traceTop: oscBot + 16, traceBot,
-      curveTop: traceBot + (narrow ? 26 : 30),
-      curveBot: H - (narrow ? 26 : 30),
+      traceTop: oscBot + 42, traceBot,
+      curveTop: traceBot + 34,
+      curveBot: H - 42,
     };
   }
 
   const text = (str, x2, y, colour, size, align, bold) => {
     ctx.fillStyle = colour;
-    ctx.font = `${bold ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${bold ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "left";
     ctx.fillText(str, x2, y);
   };
 
   // ── Render ─────────────────────────────────────────────────────────────
   function render(p) {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a0d18");
-    bg.addColorStop(1, "#0d1122");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
     const { fs, fsv, padL, padR, narrow } = L;
@@ -190,12 +187,12 @@
       const cmPx = Math.min(room / Math.max(scaleMax * p.X0, 0.5), 46);
       const mx = restX + x * cmPx;
 
-      ctx.strokeStyle = "rgba(150,170,210,0.8)";
+      ctx.strokeStyle = "rgba(167, 171, 169,0.8)";
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(wallX, cy - 26); ctx.lineTo(wallX, cy + 26); ctx.stroke();
 
       // Spring, drawn with a coil count that keeps its pitch sane as it stretches.
-      ctx.strokeStyle = "rgba(140,190,255,0.75)";
+      ctx.strokeStyle = "rgba(135, 193, 245,0.75)";
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       const coils = 12, span = mx - 16 - wallX;
@@ -207,13 +204,13 @@
       ctx.lineTo(mx - 16, cy);
       ctx.stroke();
 
-      ctx.fillStyle = "rgba(255,138,163,0.92)";
-      ctx.strokeStyle = "rgba(255,255,255,0.5)";
+      ctx.fillStyle = "rgba(246, 146, 128,0.92)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.5)";
       ctx.lineWidth = 1.3;
       ctx.beginPath(); ctx.rect(mx - 16, cy - 16, 32, 32); ctx.fill(); ctx.stroke();
 
       // Equilibrium marker, so the displacement is readable as a displacement.
-      ctx.strokeStyle = "rgba(226,234,248,0.25)";
+      ctx.strokeStyle = "rgba(231, 235, 233,0.25)";
       ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(restX, cy - 30); ctx.lineTo(restX, cy + 30); ctx.stroke();
       ctx.setLineDash([]);
@@ -223,8 +220,8 @@
       const drive = Math.cos(p.w * t);
       const fx = mx, fy = cy + 30;
       const len = drive * 34;
-      ctx.strokeStyle = "rgba(255,225,74,0.9)";
-      ctx.fillStyle = "rgba(255,225,74,0.9)";
+      ctx.strokeStyle = "rgba(249, 210, 123,0.9)";
+      ctx.fillStyle = "rgba(249, 210, 123,0.9)";
       ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + len, fy); ctx.stroke();
       if (Math.abs(len) > 5) {
@@ -236,9 +233,9 @@
         ctx.closePath(); ctx.fill();
       }
       text(i18nText("resDriveForce", "driving force"), padL, L.oscBot - 2,
-        "rgba(255,225,74,0.6)", fsv, "left");
+        "rgba(249, 210, 123,0.6)", fsv, "left");
       text(`x = ${x.toFixed(3)} cm`, W - padR, L.oscTop + 12,
-        "rgba(255,138,163,0.8)", fsv, "right");
+        "rgba(246, 146, 128,0.8)", fsv, "right");
     }
 
     // ── Displacement against time, with the analytic envelope over it.
@@ -249,12 +246,12 @@
       const X = (tt) => padL + ((tt - (t - win)) / win) * (W - padL - padR);
       const Y = (xx) => cy - (xx / yMax) * ((bot - top) / 2);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.09)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.09)";
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(W - padR, cy); ctx.stroke();
 
       // The amplitude the theory says it will settle at.
-      ctx.strokeStyle = "rgba(110, 230, 190, 0.45)";
+      ctx.strokeStyle = "rgba(155, 216, 175, 0.45)";
       ctx.setLineDash([5, 4]);
       for (const sgn of [-1, 1]) {
         ctx.beginPath();
@@ -263,10 +260,10 @@
       }
       ctx.setLineDash([]);
       text(`±A = ${A.toFixed(2)} cm`, W - padR - 6, Y(A) - 5,
-        "rgba(110,230,190,0.8)", fsv, "right");
+        "rgba(155, 216, 175,0.8)", fsv, "right");
 
       // The drive, faint, so the lag between them is directly visible.
-      ctx.strokeStyle = "rgba(255,225,74,0.32)";
+      ctx.strokeStyle = "rgba(249, 210, 123,0.32)";
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       for (let px = padL; px <= W - padR; px++) {
@@ -276,7 +273,7 @@
       }
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(255, 138, 163, 0.95)";
+      ctx.strokeStyle = "rgba(246, 146, 128, 0.95)";
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       let started = false;
@@ -289,11 +286,11 @@
       ctx.stroke();
 
       text(i18nText("resTraceLabel", "displacement over time"), padL, top - 6,
-        "rgba(226,234,248,0.55)", fsv, "left");
+        "rgba(231, 235, 233,0.55)", fsv, "left");
       const s = settled(p);
       if (s < 0.999) {
         text(`${i18nText("resSettling", "transient still dying away")} · ${(s * 100).toFixed(0)}%`,
-          W - padR, top - 6, "rgba(255,225,74,0.8)", fsv, "right");
+          W - padR, top - 6, "rgba(249, 210, 123,0.8)", fsv, "right");
       }
     }
 
@@ -305,24 +302,24 @@
       const Y = (g) => bot - (g / scaleMax) * (bot - top);
       const YP = (deg) => bot - (deg / 180) * (bot - top);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.08)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.08)";
       ctx.lineWidth = 1;
       for (let k = 0; k <= 3; k++) {
         const gx = X(k);
         ctx.beginPath(); ctx.moveTo(gx, top); ctx.lineTo(gx, bot); ctx.stroke();
-        text(String(k), gx, bot + 14, "rgba(226,234,248,0.45)", fsv, "center");
+        text(String(k), gx, bot + 14, "rgba(231, 235, 233,0.45)", fsv, "center");
       }
       ctx.beginPath(); ctx.moveTo(padL, bot + 0.5); ctx.lineTo(W - padR, bot + 0.5); ctx.stroke();
       for (const g of [scaleMax * 0.5, scaleMax]) {
         ctx.beginPath(); ctx.moveTo(padL, Y(g)); ctx.lineTo(W - padR, Y(g)); ctx.stroke();
-        text(g.toFixed(1), padL - 6, Y(g) + 3.5, "rgba(110,230,190,0.6)", fsv, "right");
+        text(g.toFixed(1), padL - 6, Y(g) + 3.5, "rgba(155, 216, 175,0.6)", fsv, "right");
       }
       for (const d of [90, 180]) {
-        text(`${d}°`, W - padR + 4, YP(d) + 3.5, "rgba(180,160,255,0.55)", fsv, "left");
+        text(`${d}°`, W - padR + 4, YP(d) + 3.5, "rgba(184, 164, 230,0.55)", fsv, "left");
       }
 
       // Phase first, so the amplitude curve sits on top of it.
-      ctx.strokeStyle = "rgba(180, 160, 255, 0.65)";
+      ctx.strokeStyle = "rgba(184, 164, 230, 0.65)";
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       for (let px = padL; px <= W - padR; px++) {
@@ -332,7 +329,7 @@
       }
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(110, 230, 190, 0.95)";
+      ctx.strokeStyle = "rgba(155, 216, 175, 0.95)";
       ctx.lineWidth = 2;
       ctx.beginPath();
       for (let px = padL; px <= W - padR; px++) {
@@ -343,43 +340,48 @@
       ctx.stroke();
 
       // r = 1 is where the phase crosses 90°, whatever the damping.
-      ctx.strokeStyle = "rgba(226,234,248,0.3)";
+      ctx.strokeStyle = "rgba(231, 235, 233,0.3)";
       ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(X(1), top); ctx.lineTo(X(1), bot); ctx.stroke();
       ctx.setLineDash([]);
-      text("f₀", X(1), top - 4, "rgba(226,234,248,0.5)", fsv, "center");
+      text("f₀", X(1), top - 4, "rgba(231, 235, 233,0.5)", fsv, "center");
 
       // The amplitude peak, which is not there.
       const pr = peakRatio(p.z);
       if (Number.isFinite(pr)) {
-        ctx.fillStyle = "rgba(110,230,190,0.9)";
+        ctx.fillStyle = "rgba(155, 216, 175,0.9)";
         ctx.beginPath(); ctx.arc(X(pr), Y(peakGain(p.z)), 3.4, 0, Math.PI * 2); ctx.fill();
       } else {
         text(i18nText("resNoPeak", "ζ ≥ 1/√2 — no resonant peak at all"),
-          W - padR, top + 16, "rgba(255,180,120,0.85)", fsv, "right");
+          W - padR, top + 16, "rgba(246, 185, 118,0.85)", fsv, "right");
       }
 
       // Where the drive currently sits on that curve.
       const gx = X(Math.min(r, R_MAX));
-      ctx.strokeStyle = "rgba(255,225,74,0.9)";
+      ctx.strokeStyle = "rgba(249, 210, 123,0.9)";
       ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(gx, top); ctx.lineTo(gx, bot); ctx.stroke();
-      ctx.fillStyle = "rgba(255,225,74,1)";
+      ctx.fillStyle = "rgba(249, 210, 123,1)";
       ctx.beginPath();
       ctx.arc(gx, Y(Math.min(gain(r, p.z), scaleMax)), 4.2, 0, Math.PI * 2);
       ctx.fill();
 
       text(i18nText("resCurveLabel", "amplitude A/X₀"), padL, top - 4,
-        "rgba(110,230,190,0.75)", fsv, "left");
+        "rgba(155, 216, 175,0.75)", fsv, "left");
       // Clear of the 180° tick, which sits at exactly this height on the
       // right-hand phase scale.
       text(i18nText("resPhaseLabel", "phase lag"), W - padR - 34, top - 4,
-        "rgba(180,160,255,0.7)", fsv, "right");
+        "rgba(184, 164, 230,0.7)", fsv, "right");
 
-      text(i18nText("resRatioLabel", "f / f₀"), (padL + W - padR) / 2, bot + (narrow ? 25 : 27),
-        "rgba(226,234,248,0.5)", fsv, "center");
-      text(`φ = ${((phi * 180) / Math.PI).toFixed(1)}°`, gx + 6, top + 12,
-        "rgba(255,225,74,0.9)", fsv, "left");
+      text(i18nText("resRatioLabel", "f / f₀"), (padL + W - padR) / 2, bot + 31,
+        "rgba(231, 235, 233,0.5)", fsv, "center");
+      // The lag, on a plate at the foot of its line. At the top of it the
+      // figure was printed across the resonance peak it was next to.
+      const lag = `φ = ${((phi * 180) / Math.PI).toFixed(1)}°`;
+      const lagW = ctx.measureText(lag).width, flip = gx + lagW + 14 > W - padR;
+      ctx.fillStyle = "rgba(18, 23, 22, 0.9)";
+      ctx.fillRect(flip ? gx - lagW - 11 : gx + 3, bot - 21, lagW + 8, 16);
+      text(lag, flip ? gx - 7 : gx + 7, bot - 9, "rgba(249, 210, 123,0.95)", fsv, flip ? "right" : "left");
     }
   }
 
@@ -498,16 +500,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 260);
-    H = W < 560 ? 470 : 560;
+    W = stage.clientWidth || 640;
+    H = W < 560 ? 528 : 612;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     computeLayout();
   }

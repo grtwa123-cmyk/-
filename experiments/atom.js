@@ -61,7 +61,7 @@
 
   const MAX = { p: 10, n: 12, e: 10 };
   const SHELL_CAP = [2, 8];
-  const COLOR = { p: "#ff6b8a", n: "#9aa3bd", e: "#6ea8ff" };
+  const COLOR = { p: "#e88573", n: "#a1a5a3", e: "#74aee0" };
 
   // ── State ──────────────────────────────────────────────────────────────
   const protons = [];    // { x, y }
@@ -216,30 +216,23 @@
 
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawBackground() {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0c1020");
-    bg.addColorStop(1, "#140b1e");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
   }
 
   function drawParticle(p, kind, r) {
     const col = COLOR[kind];
     ctx.fillStyle = col;
-    ctx.shadowColor = col;
-    ctx.shadowBlur = 6;
     ctx.beginPath();
     ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.shadowBlur = 0;
-    // Highlight + sign
-    ctx.fillStyle = "rgba(255,255,255,0.55)";
-    ctx.beginPath();
-    ctx.arc(p.x - r * 0.32, p.y - r * 0.34, r * 0.3, 0, Math.PI * 2);
-    ctx.fill();
+    // Nucleons are packed closer than they are wide, so each needs an edge.
+    ctx.strokeStyle = "#121716";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
     if (kind !== "n") {
-      ctx.fillStyle = "rgba(255,255,255,0.95)";
-      ctx.font = `700 ${Math.round(r * 1.05)}px ui-monospace, monospace`;
+      ctx.fillStyle = "#121716";
+      ctx.font = `700 ${Math.round(r * 1.05)}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(kind === "p" ? "+" : "−", p.x, p.y + 0.5);
@@ -265,9 +258,9 @@
         const outer = R + sd * 2.4;
         const g = ctx.createRadialGradient(cx, cy, inner, cx, cy, outer);
         const a = 0.05 + 0.17 * fill;
-        g.addColorStop(0, "rgba(110, 168, 255, 0)");
-        g.addColorStop(0.5, `rgba(110, 168, 255, ${a.toFixed(3)})`);
-        g.addColorStop(1, "rgba(110, 168, 255, 0)");
+        g.addColorStop(0, "rgba(116, 174, 224, 0)");
+        g.addColorStop(0.5, `rgba(116, 174, 224, ${a.toFixed(3)})`);
+        g.addColorStop(1, "rgba(116, 174, 224, 0)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(cx, cy, outer, 0, Math.PI * 2);
@@ -282,7 +275,7 @@
           const r = R + p.dr * sd;
           if (r < nucleusRadius() + 6) continue;
           const ang = p.a + spin;
-          ctx.fillStyle = `rgba(150, 195, 255, ${(0.10 + 0.22 * p.w * fill).toFixed(3)})`;
+          ctx.fillStyle = `rgba(140, 199, 250, ${(0.10 + 0.22 * p.w * fill).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, 1.5 * p.w + 0.6, 0, Math.PI * 2);
           ctx.fill();
@@ -295,7 +288,7 @@
     let need = 0, acc = 0;
     for (let s = 0; s < SHELL_R.length; s++) { if (acc < e) need = s + 1; acc += SHELL_CAP[s] || 8; }
     for (let s = 0; s < need; s++) {
-      ctx.strokeStyle = "rgba(150, 190, 255, 0.22)";
+      ctx.strokeStyle = "rgba(137, 195, 247, 0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx, cy, SHELL_R[s], 0, Math.PI * 2);
@@ -306,8 +299,8 @@
   function drawBucket(kind, label) {
     const b = bucket[kind];
     // Tray
-    ctx.fillStyle = "rgba(255,255,255,0.05)";
-    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.fillStyle = "rgba(255, 255, 255,0.05)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.18)";
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.ellipse(b.x, b.y + 12, B_R, 16, 0, 0, Math.PI * 2);
@@ -320,8 +313,8 @@
     for (let i = 0; i < Math.min(rem, spots.length); i++) {
       drawParticle({ x: b.x + spots[i][0], y: b.y + spots[i][1] - 4 }, kind, r);
     }
-    ctx.fillStyle = "rgba(236,240,251,0.85)";
-    ctx.font = "600 12px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239,0.85)";
+    ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(label + "  " + rem, b.x, b.y + 40);
   }
@@ -330,32 +323,22 @@
   // clear of the nucleus — the symbol used to sit on top of the nucleons,
   // where the packed particles made it unreadable.
   function drawSymbolTile() {
-    if (!showSymbol) return;
     const p = protons.length;
     const el = ELEMENTS[p];
+    if (!showSymbol || !el) return;
     const size = narrow ? 74 : 90;
     const x = 14, y = 14;
     ctx.save();
-    roundRectPath(x, y, size, size, 12);
-    ctx.fillStyle = el ? "rgba(18, 24, 44, 0.82)" : "rgba(18, 24, 44, 0.4)";
+    roundRectPath(x, y, size, size, 3);
+    ctx.fillStyle = "#1b2120";
     ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = el ? "rgba(150, 190, 255, 0.55)" : "rgba(255, 255, 255, 0.12)";
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.35)";
     ctx.stroke();
 
-    if (!el) {
-      ctx.fillStyle = "rgba(236, 240, 251, 0.28)";
-      ctx.font = `700 ${Math.round(size * 0.42)}px -apple-system, "Segoe UI", sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("?", x + size / 2, y + size / 2);
-      ctx.restore();
-      return;
-    }
-
     // Atomic number (top-left) and mass number (top-right).
-    ctx.fillStyle = "rgba(236, 240, 251, 0.7)";
-    ctx.font = `700 ${narrow ? 11 : 12}px ui-monospace, monospace`;
+    ctx.fillStyle = "rgba(237, 241, 239, 0.7)";
+    ctx.font = `600 ${narrow ? 12 : 13}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textBaseline = "top";
     ctx.textAlign = "left";
     ctx.fillText(String(p), x + 8, y + 7);
@@ -363,23 +346,45 @@
     ctx.fillText(String(p + neutrons.length), x + size - 8, y + 7);
 
     // Symbol, large and centred.
-    ctx.fillStyle = "#eaf0ff";
-    ctx.font = `800 ${narrow ? 30 : 38}px -apple-system, "Segoe UI", sans-serif`;
+    ctx.fillStyle = "#edf1ef";
+    ctx.font = `600 ${narrow ? 30 : 38}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(el.sym, x + size / 2, y + size / 2 + 2);
 
     // Element name across the foot of the tile.
-    ctx.fillStyle = "rgba(150, 190, 255, 0.9)";
-    ctx.font = `600 ${narrow ? 10 : 11}px -apple-system, "Segoe UI", sans-serif`;
+    ctx.fillStyle = "rgba(237, 241, 239, 0.7)";
+    ctx.font = `500 ${narrow ? 11 : 12}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textBaseline = "bottom";
     ctx.textAlign = "center";
     ctx.fillText(i18nText(el.key, el.sym), x + size / 2, y + size - 6);
     ctx.restore();
   }
 
+  /*
+   * Until something has been put there the stage is empty, and an empty black
+   * rectangle with three trays under it does not say what it is for.
+   */
+  function drawInvitation() {
+    if (protons.length || neutrons.length || electrons.length || drag) return;
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.35)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 5]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, 30, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(237, 241, 239, 0.75)";
+    ctx.font = "500 14px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.textAlign = "center";
+    const hint = i18nText("atomHint", "Drag particles up here to build an atom");
+    const lines = window.i18n ? window.i18n.wrap(ctx, hint, W - 40) : [hint];
+    lines.forEach((line, i) => ctx.fillText(line, cx, cy + 60 + i * 20));
+  }
+
   function render() {
     drawBackground();
+    drawInvitation();
     drawShellsOrCloud();
 
     // Nucleons (behind the symbol badge)
@@ -450,7 +455,7 @@
 
     const q = p - e;
     out.charge.textContent = q === 0 ? "0" : (q > 0 ? "+" : "−") + Math.abs(q);
-    out.charge.style.color = q === 0 ? "" : (q > 0 ? "#ff9f6b" : "#6ea8ff");
+    out.charge.dataset.tone = q === 0 ? "" : (q > 0 ? "warm" : "cool");
     out.mass.textContent = String(p + n);
 
     out.state.textContent = p + n + e === 0 ? "—"
@@ -460,13 +465,13 @@
 
     if (p === 0) {
       out.stability.textContent = "—";
-      out.stability.style.color = "";
+      out.stability.dataset.tone = "";
     } else if (isStable(p, n)) {
       out.stability.textContent = i18nText("atomStable", "Stable");
-      out.stability.style.color = "#6effc6";
+      out.stability.dataset.tone = "good";
     } else {
       out.stability.textContent = i18nText("atomUnstable", "Unstable");
-      out.stability.style.color = "#ff6b8a";
+      out.stability.dataset.tone = "bad";
     }
   }
 
@@ -593,18 +598,14 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     // Fill the container width (down to a small floor so it never overflows a
     // phone) and give the portrait layout extra height for the buckets.
-    W = Math.max(Math.round(rect.width), 260);
+    W = stage.clientWidth || 640;
     H = W < 560 ? 600 : 540;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     computeLayout();
   }
