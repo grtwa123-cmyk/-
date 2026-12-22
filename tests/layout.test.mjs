@@ -215,8 +215,9 @@ function hook() {
   /** Shapes, edges, and words that ought to be on one line. */
   window.__fit = () => {
     const bad = [];
-    const page = document.documentElement;
-    if (page.scrollWidth > innerWidth + 1) bad.push(`the page is ${page.scrollWidth} px wide in ${innerWidth}`);
+    // Not innerWidth, which on a phone grows to whatever overflowed.
+    const page = document.documentElement, wide = page.clientWidth;
+    if (page.scrollWidth > wide + 1) bad.push(`the page is ${page.scrollWidth} px wide in ${wide}`);
     for (const c of document.querySelectorAll("canvas")) {
       const b = c.getBoundingClientRect();
       if (b.width < 2 || c.width < 2) continue;
@@ -241,11 +242,18 @@ function hook() {
       }
       const box = el.getBoundingClientRect();
       if (rects.some((r) => r.right > box.right + 1.5 || r.left < box.left - 1.5)) bad.push(`"${words}" runs out of its button`);
-      if (box.right > innerWidth + 1) bad.push(`"${words}" runs off the page`);
+      if (box.right > wide + 1) bad.push(`"${words}" runs off the page`);
     }
     return bad;
   };
 }
+
+/*
+ * States a page reaches only by luck, brought about. The decay run ends with
+ * its last nucleus, so how far the time axis has to stretch is chance, and it
+ * is a long run whose marks crowd: one visit in six would have shown it.
+ */
+const LUCK = { decay: () => { Math.random = () => 1 - 1e-12; } };
 
 const START = "#start-btn, #launch-btn, #excite-btn, #fire-btn, #drop-btn, #system-btn, #sweep-btn";
 const texts = [], shapes = [], nameless = [], broke = [], wound = [];
@@ -310,6 +318,7 @@ await Promise.all(Array.from({ length: 3 }, async () => {
       await look("running");
       const walk = await page.evaluate((f) => window.__walk(f), FLOOR);
       moves += walk.steps;
+      if (LUCK[name]) await page.evaluate(LUCK[name]);
       const run = await page.evaluate((f) => window.__run(f), FLOOR);
       wound.push([name, run.frames]);
       for (const b of [...walk.found, ...run.found]) texts.push(`${at}: ${b}`);
@@ -335,6 +344,36 @@ await Promise.all(Array.from({ length: 3 }, async () => {
     await ctx.close();
   }
 }));
+
+// ── The pages that are only words ────────────────────────────────────────
+/*
+ * The landing page's table, the three hubs and the two pages nobody means to
+ * visit. Nothing is painted on them, but the names they list are the longest
+ * strings on the site, in cards two to a row on a phone.
+ */
+if (!ONLY.length) {
+  const queue = ["index.html", "physics.html", "chemistry.html", "biology.html", "404.html", "offline.html"];
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    const ctx = await browser.newContext({ viewport: { width: 320, height: 700 }, isMobile: true, hasTouch: true });
+    await ctx.addInitScript(() => { try { localStorage.setItem("ui-mode", "table"); } catch (e) { /* */ } });
+    await ctx.addInitScript(hook);
+    const page = await ctx.newPage();
+    while (queue.length) {
+      const file = queue.shift();
+      await page.goto(url(file));
+      for (const lang of LANGS) {
+        await page.evaluate((x) => window.i18n.applyLang(x), lang);
+        await page.waitForFunction((x) => document.documentElement.lang === x, lang, { timeout: 15000 });
+        for (const width of [320, 390, 760, 1280]) {
+          await page.setViewportSize({ width, height: 800 });
+          await page.waitForTimeout(60);
+          for (const b of await page.evaluate(() => window.__fit())) shapes.push(`${file} ${width} ${lang}: ${b}`);
+        }
+      }
+    }
+    await ctx.close();
+  }));
+}
 
 /** One line per fault, however many control positions showed it. */
 const brief = (list) => {

@@ -95,7 +95,10 @@ for (const [locale, want] of [['en-US','en'],['ko-KR','ko'],['zh-CN','zh']]) {
   // Asked as "would rerunning it change anything", not against git's index:
   // the question is whether the files match the script, which is true or false
   // regardless of what has been staged.
-  const before = snapshot();
+  const html = ['', 'experiments/'].flatMap((dir) => fs.readdirSync(path.join(ROOT, dir))
+    .filter((f) => f.endsWith('.html')).map((f) => dir + f));
+  const markup = () => new Map(html.map((f) => [f, fs.readFileSync(path.join(ROOT, f), 'utf8')]));
+  const before = snapshot(), wrote = markup();
   let ran = true, err = '';
   try {
     execFileSync('python3', [path.join(ROOT, 'tools', 'split-i18n.py')],
@@ -109,6 +112,17 @@ for (const [locale, want] of [['en-US','en'],['ko-KR','ko'],['zh-CN','zh']]) {
   chk(`and the ${after.size} chunks on disk are the ones it writes`,
       changed.length === 0,
       changed.length ? `stale: ${changed.slice(0, 6).join(', ')} — rerun tools/split-i18n.py` : '');
+
+  /*
+   * The same script writes the dictionary's English into the pages, for a
+   * crawler and for a reader with scripts off. That copy had been kept by
+   * hand, and one string in sixteen no longer said what the page did.
+   */
+  const now = markup();
+  const drifted = html.filter((f) => wrote.get(f) !== now.get(f));
+  chk(`and so is the English in the markup of all ${html.length} pages`,
+      drifted.length === 0,
+      drifted.length ? `differs: ${drifted.slice(0, 6).join(', ')} — rerun tools/split-i18n.py` : '');
 
   const man = JSON.parse(fs.readFileSync(
     path.join(ROOT, 'i18n', 'pages', 'manifest.json'), 'utf8'));
@@ -140,21 +154,26 @@ for (const [locale, want] of [['en-US','en'],['ko-KR','ko'],['zh-CN','zh']]) {
   const pages = ['index.html', 'physics.html', 'chemistry.html', 'biology.html']
     .concat(fs.readdirSync(path.join(ROOT, 'experiments'))
               .filter((f) => f.endsWith('.html')).map((f) => `experiments/${f}`));
-  const short = [];
-  for (const pg of pages) {
-    const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
-    const page = await ctx.newPage();
-    const full = fullHits(page);
-    await page.goto(url(pg), { waitUntil: 'networkidle', timeout: 30000 });
-    await page.waitForTimeout(400);
-    for (const l of ['ko', 'zh', 'en']) {
-      await page.evaluate((x) => window.i18n.applyLang(x), l);
-      await page.waitForTimeout(350);
+  const short = [], queue = pages.slice();
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    while (queue.length) {
+      const pg = queue.shift();
+      const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
+      const page = await ctx.newPage();
+      const full = fullHits(page);
+      await page.goto(url(pg), { waitUntil: 'networkidle', timeout: 30000 });
+      await page.waitForTimeout(400);
+      for (const l of ['ko', 'zh', 'en']) {
+        await page.evaluate((x) => window.i18n.applyLang(x), l);
+        await page.waitForFunction((x) => document.documentElement.lang === x, l, { timeout: 15000 });
+        // A miss is recorded as the page paints, and fetched a moment later.
+        await page.waitForTimeout(250);
+      }
+      const miss = await page.evaluate(() => window.__i18nMisses || []);
+      await ctx.close();
+      if (miss.length || full.length) short.push(`${pg}: ${miss.slice(0, 4).join(' ') || full.join(' ')}`);
     }
-    const miss = await page.evaluate(() => window.__i18nMisses || []);
-    await ctx.close();
-    if (miss.length || full.length) short.push(`${pg}: ${miss.slice(0, 4).join(' ') || full.join(' ')}`);
-  }
+  }));
   chk(`every page's chunk carries every key it paints — ${pages.length} pages, three languages each`,
       short.length === 0,
       short.length ? `${short.slice(0, 4).join(' | ')} — rerun tools/split-i18n.py` : '');
@@ -295,6 +314,47 @@ for (const [locale, want] of [['en-US','en'],['ko-KR','ko'],['zh-CN','zh']]) {
     await page.evaluate(()=>window.i18n.t('__nope__')===undefined));
   chk('i18n.languages() still lists all three',
     JSON.stringify(await page.evaluate(()=>window.i18n.languages()))==='["en","ko","zh"]');
+  await ctx.close();
+}
+
+// ── A hint broken over lines on a canvas ─────────────────────────────────
+{
+  /*
+   * The browser wraps markup and does not wrap fillText, so i18n.wrap() does.
+   * Three things it can get wrong: lose a word, leave a line too wide, or in
+   * Chinese, which has no spaces to break at, start a line with a full stop.
+   */
+  const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 1100, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(`${B}/experiments/solar.html`, { waitUntil: 'networkidle' });
+  const bad = [];
+  let broken = 0;
+  for (const l of ['en', 'ko', 'zh']) {
+    await page.evaluate((x) => window.i18n.applyLang(x), l);
+    await page.waitForFunction((x) => document.documentElement.lang === x, l);
+    const r = await page.evaluate((lang) => {
+      const c = document.createElement('canvas').getContext('2d');
+      c.font = '500 15px Pretendard Variable, Pretendard, sans-serif';
+      const text = { en: 'Drag on the canvas to launch a planet. The longer the drag, the faster it leaves.',
+                     ko: '화면을 끌어 행성을 쏘아 보세요. 길게 끌수록 더 빠르게 떠납니다.',
+                     zh: '在画面上拖动即可发射行星，拖得越长，它离开得越快。松开手指，它就出发。' }[lang];
+      return [100, 130, 160, 200, 260, 2000].map((w) => {
+        const lines = window.i18n.wrap(c, text, w);
+        return { w, lines, whole: lines.join(lang === 'zh' ? '' : ' ') === text,
+                 widest: Math.max(...lines.map((s) => c.measureText(s).width)) };
+      });
+    }, l);
+    for (const x of r) {
+      if (!x.whole) bad.push(`${l} at ${x.w}: text changed`);
+      // A mark that may not start a line hangs over the end of the last one.
+      if (x.widest > x.w + (l === 'zh' ? 15 : 0)) bad.push(`${l} at ${x.w}: ${x.widest.toFixed(0)} px wide`);
+      if (x.lines.some((s) => /^[，。、；：！？）》”]/.test(s))) bad.push(`${l} at ${x.w}: a line starts with a mark`);
+      if (x.lines.length > 1) broken++;
+      if (x.w === 2000 && x.lines.length !== 1) bad.push(`${l}: broken where it fits`);
+    }
+  }
+  chk('a canvas hint is broken to the width it is given, and nothing is lost',
+      bad.length === 0 && broken >= 12, bad.slice(0, 4).join(' | ') || `only ${broken} were broken`);
   await ctx.close();
 }
 
