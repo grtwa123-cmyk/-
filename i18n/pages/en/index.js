@@ -26,7 +26,7 @@ window.i18nRegister("en", {
   "dfTitle": "Diffusion Across a Membrane",
   "diffDesc": "Every point of every slit is added up as a phasor; the fringes are then located as peaks in that sum, and the grating equation is read off the peaks the search returned.",
   "diffTitle": "Double-Slit Interference & Diffraction",
-  "diodeDesc": "Watch the depletion region grow and shrink as you switch between forward and reverse bias.",
+  "diodeDesc": "Solve the field, the electrons and the holes together: a built-in voltage, a current that runs one way only, and a solar cell when light falls on it.",
   "diodeTitle": "PN Junction Diode",
   "dnaDesc": "Type a 5'→3' DNA sequence and the antiparallel complement, hydrogen bonds, and a rotating B-form helix snap into place. GC content, melting temperature, and an mRNA transcript update live.",
   "dnaTitle": "DNA Double Helix",
