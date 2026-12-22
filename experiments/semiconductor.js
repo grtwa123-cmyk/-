@@ -604,7 +604,7 @@
     put("out-gap", `${f ? `${f.gap.toFixed(3)} ± ${f.error.toFixed(3)}` : "—"} / ${GAP.toFixed(3)}`);
     put("out-hall", c.B && enough ? r.map((s) => num(s.hall * 1000, (v) => signed(v, 1))).join(" / ") : "—");
     // One kind of carrier, from the current and the voltage it raised: n = 3π/8 · IB/(qtV).
-    const dens = (s) => (s.dhall < 0.2 * Math.abs(s.hall) ? 3 * Math.PI / 8 * s.I * c.B / (Q * DEEP * 1e-6 * s.hall) * 1e-20 : NaN);
+    const dens = (s) => (s.dhall < 0.3 * Math.abs(s.hall) ? 3 * Math.PI / 8 * s.I * c.B / (Q * DEEP * 1e-6 * s.hall) * 1e-20 : NaN);
     put("out-hall-n", c.B && c.V && c.dope && enough ? r.slice(1).map((s) => num(dens(s), (v) => `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(2)} ± ${Math.abs(v * s.dhall / s.hall).toFixed(2)}`)).join(" / ") : "—");
   }
 
@@ -719,7 +719,7 @@
     /** A twin of its own, run for so many picoseconds of the crystal's time, and what it has to say. */
     measure(cfg, ps) {
       const c = { dope: 0, T: 300, V: 0.4, B: 0, ...cfg }, g = gauge(c.dope, c.T, c.V, c.B);
-      do run(g, 0); while (g.seen.time < ps);
+      do run(g, 0); while (!g.settled || g.seen.time < ps);
       return { ...reading(g), born: g.s.born, met: g.s.met, t: g.s.t, crossed: [g.s.e.crossed, g.s.h.crossed] };
     },
     /** Run the twins for so many ms each, now rather than over the next half minute, and read them. */

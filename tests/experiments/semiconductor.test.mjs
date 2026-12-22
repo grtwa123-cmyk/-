@@ -66,6 +66,7 @@ const measure = (p, cfg, ps) => p.evaluate(([c, t]) => window.__semi.measure(c, 
 const t0 = Date.now();
 const [page, b, c, d] = await Promise.all([open(), open(), open(), open()]);
 // Four pages at once, each with its own share of crystals to run.
+const claims = [];
 const still = page.evaluate(() => {
   const S = window.__semi, out = {};
   for (const [k, dope] of [['e', 480], ['h', -480]]) {
@@ -78,7 +79,7 @@ const still = page.evaluate(() => {
     out[k] = { v2: sum / n * 1e12, odd: s.e.n - s.h.n - dope };
   }
   return out;
-});
+}).then(async (r) => { for (let k = 0; k < 16; k++) claims.push(await measure(page, { dope: -240, V: 0.4, B: 0.5 }, 690)); return r; });
 const [heat, [pure, low, high, back], [n300, p300, n360, hot, n270], [hallN, hallP]] = await Promise.all([
   still,
   (async () => { const o = []; for (const [T, V, t] of [[300, 0.2, 3000], [280, 0.2, 3000], [370, 0.2, 1200], [330, 0.2, 2000]]) o.push(await measure(b, { T, V }, t)); return o; })(),
@@ -140,6 +141,11 @@ const spent = ((Date.now() - t0) / 1000).toFixed(0);
   chk("the electrons' Hall voltage is the one the integral gives, to 9%", near(hallN.hall, want[0], 0.09), `${pct(hallN.hall, want[0])} of ${(want[0] * 1000).toFixed(2)} mV`);
   chk("and the holes', to 15%", near(hallP.hall, want[1], 0.15), `${pct(hallP.hall, want[1])} of ${(want[1] * 1000).toFixed(2)} mV`);
   chk('with no magnet there is none', n300.hall === 0, `${n300.hall}`);
+  // The edges remember themselves for 23 ps. Sixteen short readings scatter as
+  // widely as each says it might, 1.15 times in 160 trials; taking neighbouring
+  // blocks for strangers, each claims less than half of it.
+  const m = claims.reduce((s, r) => s + r.hall, 0) / 16, scatter = Math.sqrt(claims.reduce((s, r) => s + (r.hall - m) ** 2, 0) / 15), said = Math.sqrt(claims.reduce((s, r) => s + r.dhall ** 2, 0) / 16);
+  chk('and a reading is as uncertain as it says it is', said > 0.62 * scatter && said < 2.6 * scatter, `says ${(said * 1000).toFixed(2)} mV, scatters by ${(scatter * 1000).toFixed(2)}`);
 }
 {
   const src = fs.readFileSync(path.join(ROOT, 'experiments/semiconductor.js'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/ .*$/gm, '');
@@ -193,6 +199,9 @@ const controls = async () => {
     // 2.03 of each were put in. The formula it uses has one kind of carrier and
     // a weak magnet, which reads the electrons 8% high here and the holes 15%.
     chk('with the magnet on it names the carriers by sign and counts them', h[1] < 0 && h[2] > 0 && Math.abs(-n - 2.19) < 4 * dn + 0.1 && Math.abs(p - 2.33) < 4 * dp + 0.1, `${t.hall} | ${t['hall-n']}`);
+    await page.evaluate(() => { document.getElementById('voltage').value = 0.2; document.getElementById('voltage').dispatchEvent(new Event('input')); });
+    const hasty = await page.evaluate(() => window.__semi.settle(0).twins.map((r) => r.time)), fill = (k) => 16 * 8.8541878128e-12 / (100 * sigma(k, 300)) * 1e12;
+    chk('asked in a hurry, a Hall voltage still waits for thirty time constants of its own edges', [0, 240, -240].every((k, i) => hasty[i] > 29.9 * fill(k)), `${hasty.map((v) => v.toFixed(0))} ps`);
     await page.click('#pause-btn');
     const a = await page.evaluate(() => window.__semi.read().shown[1].t);
     await page.waitForTimeout(300);
