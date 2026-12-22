@@ -140,10 +140,10 @@ for (const file of text) {
 // ── 3. no theme colours on a canvas ───────────────────────────────────────
 /*
  * The experiment stages paint on a ground that stays dark in both themes, so
- * ink taken from the document's palette is only right in one of them. Four of
- * these variables flip: --text goes #ecf0fb → #141829, --muted #97a0bf →
- * #566080, and --border and --accent likewise. A canvas drawing with them
- * gives a light-theme reader dark ink on a dark ground.
+ * ink taken from the document's palette is only right in one of them. Every
+ * one of these variables flips: --text goes from near-white to near-black,
+ * and --muted, --line and --accent likewise. A canvas drawing with them gives
+ * a light-theme reader dark ink on a dark ground.
  *
  * This is not hypothetical and it is not once. The galvanic cell shipped with
  * it and was caught by eye; a hunt afterwards found the same fault on three
@@ -157,7 +157,8 @@ for (const file of text) {
  * wrong rule and should be changed deliberately rather than worked around.
  */
 {
-  const FLIPPING = ["--text", "--muted", "--border", "--accent"];
+  const FLIPPING = ["--text", "--muted", "--line", "--line-strong", "--accent",
+    "--bg", "--panel", "--sunken", "--good", "--warm", "--cool", "--danger"];
   const pages = fs.readdirSync(path.join(root, "experiments"))
     .filter((f) => f.endsWith(".js") || f.endsWith(".html"));
   for (const file of pages) {

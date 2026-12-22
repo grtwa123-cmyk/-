@@ -66,7 +66,7 @@ for (const e of EXPERIMENTS) {
 }
 check(`every catalogue entry has a card on its own hub — ${EXPERIMENTS.length} experiments`,
   offHub.length === 0, offHub.slice(0, 4).join("; "));
-check("and a link in the landing page's screen-reader navigation",
+check("and a link on the landing page",
   offIndex.length === 0, offIndex.slice(0, 4).join(", "));
 
 const known = new Set(EXPERIMENTS.map((e) => e.url));
@@ -83,23 +83,23 @@ check("and no hub carries a card the catalogue does not",
   strays.length === 0, strays.slice(0, 4).join("; "));
 
 /*
- * And the fourth copy, which nothing was watching: the <noscript> list on the
- * landing page. The index is drawn with WebGL, so without JavaScript that
- * list IS the site — and it had gone stale. Five experiments were missing
- * from it, all five added in the last fortnight, and the impact page was
- * still under a title it had outgrown. The screen-reader check above did not
- * see it because that one reads the <nav>.
+ * And the list of links on the landing page. It is three things at once: what
+ * a crawler and a screen reader get instead of a WebGL canvas, what the
+ * keyboard turns the wall with, and the whole page when no script runs. There
+ * used to be two of it, one for the screen reader and one in a <noscript>, and
+ * the second had gone stale: five experiments were missing and the impact page
+ * was still under a title it had outgrown.
  *
  * Held to the catalogue in both directions, and to the English dictionary for
  * the words, since a link a reader cannot recognise is only half a link.
  */
 {
-  const ns = (indexText.match(/<noscript>[\s\S]*?<\/noscript>/) || [""])[0];
-  const listed = new Map([...ns.matchAll(/href="(experiments\/[a-z0-9]+\.html)">([^<]*)<\/a>/g)]
+  const nav = (indexText.match(/<nav class="wall-links"[\s\S]*?<\/nav>/) || [""])[0];
+  const listed = new Map([...nav.matchAll(/href="(experiments\/[a-z0-9]+\.html)"[^>]*>([^<]*)<\/a>/g)]
     .map((m) => [m[1], m[2]]));
   const missing = EXPERIMENTS.filter((e) => !listed.has(e.url)).map((e) => e.url);
   const stray = [...listed.keys()].filter((u) => !known.has(u));
-  check(`the no-JavaScript list is the catalogue — ${EXPERIMENTS.length} experiments, both ways`,
+  check(`the landing page's list of links is the catalogue — ${EXPERIMENTS.length} experiments, both ways`,
     missing.length === 0 && stray.length === 0,
     [...missing.map((u) => `missing ${u}`), ...stray.map((u) => `stray ${u}`)].slice(0, 5).join(", "));
 
@@ -124,9 +124,7 @@ check("and no hub carries a card the catalogue does not",
  * in the markup and stays readable, so each page now says so.
  *
  * Checked as source rather than in a browser: it is markup being present, and
- * a page added without it should fail before anything is launched. The two
- * full-bleed 3D pages do not link styles.css, so theirs carry their own
- * declarations; both spellings are accepted, an empty <noscript> is not.
+ * a page added without it should fail before anything is launched.
  */
 {
   const naked = [];
@@ -183,19 +181,6 @@ for (const [cat, hub] of Object.entries(hubs)) {
 check("every experiment is linked from its category hub",
   unlinked.length === 0, unlinked.join(", "));
 
-// The landing page's canvas wall is drawn from the catalogue, so it grows on
-// its own — but the screen-reader nav beside it is hand-written markup, and
-// the README promises it links every experiment. It sat at 36 links while the
-// catalogue held 38: the two newest pages existed for sighted readers only.
-{
-  const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
-  const nav = (idx.match(/<nav class="sr-only"[\s\S]*?<\/nav>/) || [""])[0];
-  const missing = EXPERIMENTS.filter((e) => !nav.includes(`href="${e.url}"`));
-  check("the screen-reader nav links every experiment in the catalogue",
-    nav.length > 0 && missing.length === 0,
-    missing.map((e) => e.url).join(", ") || "no sr-only nav found");
-}
-
 // ── SEO assets ────────────────────────────────────────────────────────────
 // sitemap.xml is generated from the catalogue by tools/build-seo.mjs. A
 // catalogue that grows and a sitemap that does not is the usual way these
@@ -229,8 +214,8 @@ check("every experiment is linked from its category hub",
     const wrong = [];
     for (const f of ["index.html", "package.json", "README.md"]) {
       const text = fs.readFileSync(path.join(root, f), "utf8");
-      for (const m of text.matchAll(/(\d+) (?:hands-on|experiments)\b/g)) {
-        if (Number(m[1]) !== EXPERIMENTS.length) wrong.push(`${f}: "${m[0]}"`);
+      for (const m of text.matchAll(/(\d+) (?:hands-on|experiments|physics, chemistry)\b|badge\/experiments-(\d+)/g)) {
+        if (Number(m[1] || m[2]) !== EXPERIMENTS.length) wrong.push(`${f}: "${m[0]}"`);
       }
     }
     check("every sentence that counts the experiments counts the ones there are",
@@ -247,7 +232,7 @@ check("every experiment is linked from its category hub",
   // anywhere in the script that draws it.
   {
     const src = fs.readFileSync(path.join(root, "tools/build-seo.mjs"), "utf8");
-    const literal = src.match(/[0-9]+ (?:hands-on|experiments)\b/g) || [];
+    const literal = src.match(/[0-9]+ (?:hands-on|experiments|physics, chemistry)\b/g) || [];
     check("no count is hand-written in the script that draws the social card",
       literal.length === 0,
       `${literal.join(", ")} — use EXPERIMENTS.length`);
@@ -324,6 +309,26 @@ if (!chromiumPath || !fs.existsSync(chromiumPath)) {
       await page.close();
       check(`${rel} loads with no console errors`, errors.length === 0 && title.length > 0,
         errors.slice(0, 2).join(" | ") || `title="${title}"`);
+    }
+
+    /*
+     * With no script at all the landing page is its list of links. The wall is
+     * WebGL, the table is built in the browser, and what is left has to be the
+     * whole site rather than a bar over an empty page.
+     */
+    {
+      const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1100, height: 900 } });
+      const page = await ctx.newPage();
+      await page.goto(`${base}/index.html`, { waitUntil: "load" });
+      const links = page.locator('.wall-links a');
+      let shown = 0;
+      for (let i = 0; i < await links.count(); i++) {
+        const box = await links.nth(i).boundingBox();
+        if (box && box.width > 20 && box.height > 10) shown++;
+      }
+      check("with JavaScript off the landing page shows every experiment as a link",
+        shown === EXPERIMENTS.length, `${shown} of ${EXPERIMENTS.length} on the page`);
+      await ctx.close();
     }
 
     // On a phone the whole point of the page — the experiment — sat below

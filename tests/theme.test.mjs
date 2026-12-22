@@ -240,26 +240,24 @@ const CONTRAST = `
 `;
 
 /*
+ * Every page, in both themes. It used to be three of them, and the readouts
+ * that were painted in a canvas's inks — "0.820" in #9bd8af on a light page,
+ * 1.6 : 1 — were on six others.
+ *
  * index.html is here as the *table* view, which is the one the theme has to
  * carry: the wall is a WebGL scene with no HTML text in it, while the table is
- * the whole catalogue as words on the page. Reaching it means what a reader
- * does — the choice lives in localStorage, there is no ?view= parameter.
+ * the whole catalogue as words on the page. The CDN is refused, so the two 3D
+ * pages show their notices, which are text like any other. An experiment is
+ * started first where it has a button for it, because the colours that went
+ * wrong were the ones a running page puts on.
  */
-for (const [mode, page] of [["light", "physics.html"], ["dark", "physics.html"],
-                            ["light", "experiments/lens.html"], ["dark", "experiments/lens.html"],
-                            ["light", "index.html"], ["dark", "index.html"]]) {
-  const ctx = await browser.newContext();
-  const p = await ctx.newPage();
-  await p.addInitScript((m) => {
-    try { localStorage.setItem("theme", m); localStorage.setItem("ui-mode", "table"); }
-    catch (e) { /* */ }
-  }, mode);
-  await p.goto(url(page), { waitUntil: "networkidle" });
-  await p.waitForTimeout(300);
-  if (page === "index.html") await p.waitForSelector(".tv-table tbody tr", { timeout: 20000 });
-
-  const worst = await p.evaluate(new Function(`${CONTRAST}
+{
+  const PAGES = [...fs.readdirSync(ROOT).filter((f) => f.endsWith(".html")),
+    ...fs.readdirSync(path.join(ROOT, "experiments")).filter((f) => f.endsWith(".html"))
+      .map((f) => `experiments/${f}`)];
+  const SCAN = new Function(`${CONTRAST}
     const out = [];
+    let n = 0;
     /*
      * Everything that paints a text node, rather than a list of selectors.
      *
@@ -273,10 +271,12 @@ for (const [mode, page] of [["light", "physics.html"], ["dark", "physics.html"],
      * 3.01:1 in light mode and this file did not see it.
      *
      * Walking every element and keeping the ones that render a text node has
-     * no list to keep up to date.
+     * no list to keep up to date. Two are left out because what they sit on is
+     * not in the DOM: the links behind the wall, which are clipped away, and
+     * the hint laid over a WebGL canvas.
      */
     for (const el of document.querySelectorAll('*')) {
-      if (el.closest('.sr-only, noscript')) continue;
+      if (el.closest('.wall-links, .stage-3d .hint-3d, noscript')) continue;
       const st = getComputedStyle(el);
       if (st.display === 'none' || st.visibility === 'hidden' || !el.offsetParent) continue;
       // Only leaf-ish text, so a wrapper's colour is not judged against text
@@ -284,23 +284,46 @@ for (const [mode, page] of [["light", "physics.html"], ["dark", "physics.html"],
       const text = [...el.childNodes]
         .filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join('');
       if (!text) continue;
+      n++;
       const size = parseFloat(st.fontSize);
       const bold = parseInt(st.fontWeight, 10) >= 700;
       // WCAG AA: 3.0 for large text (>=24px, or >=18.66px bold), else 4.5.
       const need = (size >= 24 || (bold && size >= 18.66)) ? 3.0 : 4.5;
       const r = ratio(el);
       if (r < need) out.push({ tag: el.tagName.toLowerCase()
-        + (el.className ? '.' + String(el.className).trim().split(/\s+/)[0] : ''),
+        + (el.className ? '.' + String(el.className).trim().split(/\\s+/)[0] : ''),
         text: text.slice(0, 34), r: +r.toFixed(2), need });
     }
-    return out;`));
+    return { out, n };`);
 
-  chk(`${page} in ${mode}: every piece of text clears WCAG AA against what it sits on`,
-      worst.length === 0,
-      worst.length
-        ? worst.slice(0, 6).map((w) => `${w.tag} "${w.text}" ${w.r}:1 (needs ${w.need})`).join(" | ")
-        : "all pass");
-  await ctx.close();
+  for (const mode of ["light", "dark"]) {
+    const queue = PAGES.slice(), worst = [];
+    let seen = 0;
+    await Promise.all(Array.from({ length: 3 }, async () => {
+      const ctx = await browser.newContext();
+      await ctx.route("**://{cdn.jsdelivr.net,cdnjs.cloudflare.com}/**", (r) => r.abort());
+      await ctx.addInitScript((m) => {
+        try { localStorage.setItem("theme", m); localStorage.setItem("ui-mode", "table"); }
+        catch (e) { /* */ }
+      }, mode);
+      const p = await ctx.newPage();
+      while (queue.length) {
+        const f = queue.shift();
+        await p.goto(url(f), { waitUntil: "load" });
+        if (f === "index.html") await p.waitForSelector(".tv-table tbody tr", { timeout: 20000 });
+        await p.waitForTimeout(250);
+        const go = p.locator("#start-btn, #launch-btn, #excite-btn, #fire-btn, #drop-btn").first();
+        if (await go.count() && await go.isEnabled()) { await go.click(); await p.waitForTimeout(300); }
+        const r = await p.evaluate(SCAN);
+        seen += r.n;
+        for (const w of r.out) worst.push(`${f} ${w.tag} "${w.text}" ${w.r}:1 (needs ${w.need})`);
+      }
+      await ctx.close();
+    }));
+    chk(`${mode}: every piece of text on all ${PAGES.length} pages clears WCAG AA against what it sits on`,
+        worst.length === 0 && seen > 2500,
+        worst.length ? worst.slice(0, 6).join(" | ") : `only ${seen} pieces of text found`);
+  }
 }
 
 // ── The canvases stay dark, and are framed for it ────────────────────
@@ -312,11 +335,15 @@ for (const [mode, page] of [["light", "physics.html"], ["dark", "physics.html"],
   await p.waitForTimeout(500);
   const frame = await p.$eval(".stage canvas", (c) => {
     const s = getComputedStyle(c);
-    return { border: s.borderTopWidth, shadow: s.boxShadow };
+    return { border: parseFloat(s.borderTopWidth), shadow: s.boxShadow };
   });
-  chk("in light mode the dark canvas gets a border so it reads as an instrument",
-      parseFloat(frame.border) > 0 && frame.shadow !== "none",
-      `${frame.border} border`);
+  chk("in light mode the dark canvas has an edge, so it reads as an instrument",
+      / 1px( |$)/.test(frame.shadow), frame.shadow);
+  // The edge is a ring outside the box. A border inside it is counted by
+  // getBoundingClientRect, which is what the pages size their buffers from,
+  // and every canvas was drawn two pixels wider than it was shown.
+  chk("and that edge takes nothing from the picture inside it",
+      frame.border === 0, `${frame.border}px border`);
   await ctx.close();
 }
 
@@ -330,15 +357,15 @@ for (const [mode, page] of [["light", "physics.html"], ["dark", "physics.html"],
   await p.waitForTimeout(3000);
 
   /*
-   * Sample a corner of the wall, which the clear colour and fog own. Reading
-   * the WebGL canvas with drawImage returns black regardless of what is on
-   * screen — the context has no preserveDrawingBuffer, so its buffer is gone
-   * by the time script can look at it. A screenshot goes through the
-   * compositor instead and sees what the reader sees; it is then handed back
-   * into the page to be averaged.
+   * How much of the scene is the page's own colour. Reading the WebGL canvas
+   * with drawImage returns black regardless of what is on screen — the context
+   * has no preserveDrawingBuffer, so its buffer is gone by the time script can
+   * look at it. A screenshot goes through the compositor instead and sees what
+   * the reader sees; it is then handed back into the page to be counted.
    */
-  const shot = await p.screenshot({ clip: { x: 6, y: 6, width: 40, height: 40 } });
-  const corner = await p.evaluate(async (b64) => {
+  const box = await p.locator("#scene").boundingBox();
+  const shot = await p.screenshot({ clip: box });
+  const share = await p.evaluate(async (b64) => {
     const img = new Image();
     img.src = "data:image/png;base64," + b64;
     await img.decode();
@@ -347,26 +374,53 @@ for (const [mode, page] of [["light", "physics.html"], ["dark", "physics.html"],
     const x = g.getContext("2d");
     x.drawImage(img, 0, 0);
     const d = x.getImageData(0, 0, g.width, g.height).data;
-    let sum = 0;
-    for (let i = 0; i < d.length; i += 4) sum += (d[i] + d[i + 1] + d[i + 2]) / 3;
-    return sum / (d.length / 4);
+    const page = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) {
+      if ([0, 1, 2].every((c) => Math.abs(d[i + c] - page[c]) <= 3)) n++;
+    }
+    return n / (d.length / 4);
   }, shot.toString("base64"));
-  chk("the wall clears to a light colour, not black, in light mode",
-      corner !== null && corner > 170, `mean corner brightness ${corner?.toFixed(0)}`);
+  chk("the wall hangs on the page's own light colour, not on black",
+      share > 0.08, `${(share * 100).toFixed(1)}% of the scene is the page colour`);
 
   const themed = await p.evaluate(() => document.documentElement.dataset.themeMode);
   chk("and the landing page is in light mode at all", themed === "light", String(themed));
 
-  chk("the toggle is styled on the landing page too, not left bare",
-      await p.$eval(".theme-btn", (b) => {
-        const s = getComputedStyle(b);
-        return parseFloat(s.borderRadius) > 8 && s.backgroundColor !== "rgba(0, 0, 0, 0)";
-      }));
+  // The bar is the same bar everywhere. The landing page had its own, with the
+  // same buttons drawn another way in other colours.
+  const look = (pg) => pg.$eval(".theme-btn", (b) => {
+    const s = getComputedStyle(b);
+    return [s.color, s.fontSize, s.padding, s.borderRadius, s.minHeight].join(" ");
+  });
+  const here = await look(p);
+  await p.goto(url("physics.html"), { waitUntil: "networkidle" });
+  const there = await look(p);
+  await p.goto(url("index.html"), { waitUntil: "networkidle" });
+  chk("the theme button is the same button on the landing page and on a hub",
+      here === there, `${here} vs ${there}`);
 
   const over = await p.evaluate(() =>
     document.documentElement.scrollWidth - document.documentElement.clientWidth);
   chk("no horizontal overflow on the light landing page", over <= 1, `${over}px`);
   await ctx.close();
+}
+
+// ── One colour per subject, said in two places ───────────────────────
+{
+  // The hubs paint a plate from --plate before any script has run; the wall,
+  // the table and the social card take theirs from the catalogue module.
+  const { PLATE } = await import(new URL("../assets/index/experiments.js", import.meta.url).href);
+  const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+  const of = (sel) => {
+    const block = css.slice(css.indexOf(sel)).match(/\{([^}]*)\}/)[1];
+    return (block.match(/--plate:\s*(#[0-9a-f]{6})/i) || [])[1];
+  };
+  const inCss = { Physics: of("\n:root {"), Chemistry: of('\nbody[data-theme="chemistry"]'),
+                  Biology: of('\nbody[data-theme="biology"]') };
+  chk("the subjects' colours are the same in the stylesheet and in the catalogue",
+      Object.keys(PLATE).every((k) => PLATE[k] === inCss[k]),
+      `${JSON.stringify(PLATE)} vs ${JSON.stringify(inCss)}`);
 }
 
 // ── The toggle speaks the page's language ────────────────────────────

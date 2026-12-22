@@ -254,8 +254,8 @@ const hangul = [...ko].filter((c) => c >= "가" && c <= "힣");
    * by design, which the check above already asserts.
    */
   const sweep = () => {
-    const sel = ".theme-btn, .lang-btn, .method-tag, .method-verified, .crumbs,"
-      + " .version-tag, .hub-tab, .site-header h1, .tv-cat, .tv-tags";
+    const sel = ".theme-btn, .lang-btn, .method-tag, .method-verified, .method-mark,"
+      + " .version-tag, .hub-tab, .site-header h1, .tv-cat, .tv-meta";
     const chars = new Set();
     for (const el of document.querySelectorAll(sel)) {
       for (const ch of el.textContent) {
@@ -307,14 +307,24 @@ const hangul = [...ko].filter((c) => c >= "가" && c <= "힣");
 
 // ── The pages actually ask for them ──────────────────────────────────
 //
-// Four files declare the pair by hand, and none of them can see the other
-// three or the build script. These read all four and hold them to one shape.
-const DECLARERS = [
-  ["styles.css", "assets/fonts"],
-  ["assets/index/index.css", "assets/fonts"],
-  ["experiments/solarsystem.html", "assets/fonts"],
-  ["experiments/blackhole.html", "assets/fonts"],
-];
+// One file declares the pair by hand and cannot see the build script, so this
+// holds the two together. There were four: the landing page and the two 3D
+// pages each carried a copy, and every page links the one stylesheet now.
+const DECLARERS = [["styles.css", "assets/fonts"]];
+
+{
+  const pages = [...fs.readdirSync(ROOT).filter((f) => f.endsWith(".html")),
+    ...fs.readdirSync(path.join(ROOT, "experiments")).filter((f) => f.endsWith(".html"))
+      .map((f) => `experiments/${f}`)];
+  const bare = pages.filter((f) => {
+    const s = fs.readFileSync(path.join(ROOT, f), "utf8");
+    return !/<link rel="stylesheet" href="(\.\.\/|\/|\.\/)?(-\/)?styles\.css"/.test(s);
+  });
+  chk(`all ${pages.length} pages link the stylesheet that declares the font`,
+      bare.length === 0, bare.slice(0, 4).join(", "));
+  const extra = pages.filter((f) => /@font-face/.test(fs.readFileSync(path.join(ROOT, f), "utf8")));
+  chk("and none declares a copy of its own", extra.length === 0, extra.join(", "));
+}
 
 /** The @font-face blocks in `text`, as { url, range } in source order. */
 function faceBlocks(text) {
@@ -374,7 +384,7 @@ function faceBlocks(text) {
         drifted.push(`${f} ${w.file}: declares ${b.range || "(none)"}, built as ${w.unicodeRange}`);
     }
   }
-  chk("and all four declarations carry that exact range, in that order",
+  chk("and the declaration carries that exact range, in that order",
       drifted.length === 0, drifted.join(" | "));
 
   // The two ranges have to leave no gap between them, or a character in the
