@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,40 +60,46 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="velocity" data-i18n="initialSpeedLabel">Launch speed</label>
-          <span class="value"><span id="velocity-value">5.00</span></span>
-          <input type="range" id="velocity" min="0" max="14" step="0.05" value="5.00" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="time-scale" data-i18n="timeScaleLabel">Time scale</label>
-          <span class="value"><span id="time-scale-value">10</span>×</span>
-          <input type="range" id="time-scale" min="1" max="100" step="1" value="10" />
-        </div>
+          <div class="control">
+            <label for="velocity" data-i18n="initialSpeedLabel">Launch speed</label>
+            <span class="value"><span id="velocity-value">5.00</span></span>
+            <input type="range" id="velocity" min="0" max="14" step="0.05" value="5.00" />
+          </div>
 
-        <div class="buttons">
-          <button id="fire-btn" type="button" data-i18n="fireBtn">Fire</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
+          <div class="control">
+            <label for="time-scale" data-i18n="timeScaleLabel">Time scale</label>
+            <span class="value"><span id="time-scale-value">10</span>×</span>
+            <input type="range" id="time-scale" min="1" max="100" step="1" value="10" />
+          </div>
 
-        <div class="property-list">
-          <div class="property"><span class="property-label" data-i18n="outcome">Outcome</span><span class="property-value" id="prop-outcome">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="currentSpeed">Current speed</span><span class="property-value" id="prop-speed">0.00</span></div>
-          <div class="property"><span class="property-label" data-i18n="cannonApsides">Perigee / apogee altitude, measured</span><span class="property-value" id="prop-apsides">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="cannonEcc">Eccentricity, measured</span><span class="property-value" id="prop-ecc">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="cannonPeriod">Period, measured / 2π√(a³/GM)</span><span class="property-value" id="prop-period">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="cannonVCirc">Circular speed, measured / √(GM/r)</span><span class="property-value" id="prop-vcirc">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="cannonVEsc">Escape speed, measured / √(2GM/r)</span><span class="property-value" id="prop-vesc">—</span></div>
-        </div>
-      </section>
+          <div class="buttons">
+            <button id="fire-btn" type="button" data-i18n="fireBtn">Fire</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="700" aria-label="The Earth with a cannon on a mountain top, and the paths of the balls fired from it" data-i18n-aria="altCannon"></canvas>
-      </section>
+          <div class="property-list">
+            <div class="property"><span class="property-label" data-i18n="outcome">Outcome</span><span class="property-value" id="prop-outcome">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="currentSpeed">Current speed</span><span class="property-value" id="prop-speed">0.00</span></div>
+            <div class="property"><span class="property-label" data-i18n="cannonApsides">Perigee / apogee altitude, measured</span><span class="property-value" id="prop-apsides">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="cannonEcc">Eccentricity, measured</span><span class="property-value" id="prop-ecc">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="cannonPeriod">Period, measured / 2π√(a³/GM)</span><span class="property-value" id="prop-period">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="cannonVCirc">Circular speed, measured / √(GM/r)</span><span class="property-value" id="prop-vcirc">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="cannonVEsc">Escape speed, measured / √(2GM/r)</span><span class="property-value" id="prop-vesc">—</span></div>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="700" aria-label="The Earth with a cannon on a mountain top, and the paths of the balls fired from it" data-i18n-aria="altCannon"></canvas>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -116,5 +122,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="cannon.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/cannon.js" defer></script>
 </body>
 </html>

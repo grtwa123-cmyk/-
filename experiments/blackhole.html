@@ -78,7 +78,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="integrated" data-i18n="methodIntegrated" data-i18n-title="methodIntegratedWhy" title="The equations of motion are stepped forward in time. What you see is where they go.">Integrated</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.5.0</span>
+        <span class="version-tag">v1.6.0</span>
       </div>
       <p class="intro" data-i18n="bhIntro">Each pixel follows one photon backwards through curved spacetime. The dark circle is not the hole but its shadow, 2.6 times as wide, and the arch over it is the far side of the disk, bent up into view.</p>
       <noscript>
@@ -87,6 +87,10 @@
           <a href="../index.html">The rest of the site</a> lists the other experiments,
           and most of them read without it.</p>
       </noscript>
+
+      <section class="try" aria-labelledby="try-title">
+        <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+      </section>
 
       <div class="control">
         <label for="ui-mass" data-i18n="bhMass">Mass M</label>
@@ -624,6 +628,50 @@
         tanHalfFov: uniforms.uTanHalfFov.value,
       }),
       /**
+       * How wide the shadow looks from here, in degrees. One frame is drawn
+       * with the disk edge-on and without the glow, neither of which is part
+       * of the shadow, and the row across the middle of it is walked outwards
+       * from the centre to the first pixel with any light in it.
+       */
+      shadow() {
+        const { pitch } = cam, glow = bloomPass.enabled;
+        cam.pitch = 0; bloomPass.enabled = false; updateCamera();
+        const { width, height, lum } = this.scanRow();
+        cam.pitch = pitch; bloomPass.enabled = glow; updateCamera();
+        const edge = (way) => {
+          let i = Math.round((width - 1) / 2);
+          while (i > 0 && i < width - 1 && lum[i] < 0.03) i += way;
+          return i;
+        };
+        const half = (edge(1) - edge(-1)) / height * uniforms.uTanHalfFov.value;
+        return 2 * Math.atan(half) * 180 / Math.PI;
+      },
+      /**
+       * The light along that row from the half of the disk that comes towards
+       * the camera and from the half that goes away. Which is which is worked
+       * out from the way the disk turns, not from which one is brighter.
+       *
+       * Streaks in the disk and stars behind it make the halves of any one
+       * view differ by a sixth without any Doppler effect. Seen from four
+       * sides, each of them has been in both halves, and what is left is 1%.
+       */
+      sides() {
+        const { yaw } = cam, sum = { left: 0, right: 0 };
+        for (let k = 0; k < 4; k++) {
+          cam.yaw = yaw + k * Math.PI / 2; updateCamera();
+          const { width, lum } = this.scanRow(), middle = width >> 1;
+          for (let i = 0; i < width; i++) {
+            if (i < middle) sum.left += lum[i] / (4 * middle);
+            else sum.right += lum[i] / (4 * (width - middle));
+          }
+        }
+        cam.yaw = yaw; updateCamera();
+        const at = uniforms.uCamRight.value, eye = uniforms.uCamPos.value;
+        const { left, right } = sum;
+        return uniforms.uSpin.value * (-at.z * eye.x + at.x * eye.z) > 0
+          ? { towards: right, away: left } : { towards: left, away: right };
+      },
+      /**
        * Render one frame and return the row of luminance across the middle
        * of it, left to right, along with the size of the buffer it came
        * from. Read straight after the draw and in the same task, so the
@@ -684,6 +732,8 @@
     });
   </script>
   <script src="../assets/url-state.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/blackhole.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script>
     // A subterranean gravitational rumble, started on the first gesture and

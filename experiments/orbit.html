@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,48 +60,54 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="star-mass" data-i18n="starMassLabel">Star mass</label>
-          <span class="value"><span id="star-mass-value">1.00</span>×</span>
-          <input type="range" id="star-mass" min="0.2" max="20" step="0.1" value="1.00" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="time-scale" data-i18n="timeScaleLabel">Time scale</label>
-          <span class="value"><span id="time-scale-value">10</span>×</span>
-          <input type="range" id="time-scale" min="1" max="100" step="1" value="10" />
-        </div>
+          <div class="control">
+            <label for="star-mass" data-i18n="starMassLabel">Star mass</label>
+            <span class="value"><span id="star-mass-value">1.00</span>×</span>
+            <input type="range" id="star-mass" min="0.2" max="20" step="0.1" value="1.00" />
+          </div>
 
-        <p class="panel-hint" data-i18n="addPlanetHint">Drag on the canvas to launch a planet</p>
+          <div class="control">
+            <label for="time-scale" data-i18n="timeScaleLabel">Time scale</label>
+            <span class="value"><span id="time-scale-value">10</span>×</span>
+            <input type="range" id="time-scale" min="1" max="100" step="1" value="10" />
+          </div>
 
-        <div class="buttons">
-          <button id="system-btn" type="button" data-i18n="orbitsSystemBtn">Launch a system</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
+          <p class="panel-hint" data-i18n="addPlanetHint">Drag on the canvas to launch a planet</p>
 
-        <div class="property-list">
-          <div class="property"><span class="property-label" data-i18n="planetCount">Planets, in flight / measured</span><span class="property-value" id="prop-count">0 / 0</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsSlope">Slope of log T vs log a, measured / 3⁄2</span><span class="property-value" id="prop-slope">&mdash;</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsGM">GM from the intercept, measured / set</span><span class="property-value" id="prop-gm">&mdash;</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsResid">Fit residual, max |Δ log T|</span><span class="property-value" id="prop-resid">&mdash;</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsAxis">Selected planet: semi-major axis</span><span class="property-value" id="prop-axis">&mdash;</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsEcc">Eccentricity, measured</span><span class="property-value" id="prop-ecc">&mdash;</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsPeriod">Period, measured / 2π√(a³/GM)</span><span class="property-value" id="prop-period">&mdash;</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsDrift">Perihelion drift, rad per orbit</span><span class="property-value" id="prop-drift">&mdash;</span></div>
-        </div>
+          <div class="buttons">
+            <button id="system-btn" type="button" data-i18n="orbitsSystemBtn">Launch a system</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
 
-        <figure class="plot-figure">
-          <canvas id="kepler-plot" width="560" height="400" role="img" aria-label="A log–log plot of orbital period against semi-major axis, one point for each orbit completed" data-i18n-aria="altOrbitplot"></canvas>
-          <figcaption data-i18n="orbitsPlotCaption">Every closed orbit, plotted. A power law is a straight line on log axes, and its slope is the exponent.</figcaption>
-        </figure>
-      </section>
+          <div class="property-list">
+            <div class="property"><span class="property-label" data-i18n="planetCount">Planets, in flight / measured</span><span class="property-value" id="prop-count">0 / 0</span></div>
+            <div class="property"><span class="property-label" data-i18n="orbitsSlope">Slope of log T vs log a, measured / 3⁄2</span><span class="property-value" id="prop-slope">&mdash;</span></div>
+            <div class="property"><span class="property-label" data-i18n="orbitsGM">GM from the intercept, measured / set</span><span class="property-value" id="prop-gm">&mdash;</span></div>
+            <div class="property"><span class="property-label" data-i18n="orbitsResid">Fit residual, max |Δ log T|</span><span class="property-value" id="prop-resid">&mdash;</span></div>
+            <div class="property"><span class="property-label" data-i18n="orbitsAxis">Selected planet: semi-major axis</span><span class="property-value" id="prop-axis">&mdash;</span></div>
+            <div class="property"><span class="property-label" data-i18n="orbitsEcc">Eccentricity, measured</span><span class="property-value" id="prop-ecc">&mdash;</span></div>
+            <div class="property"><span class="property-label" data-i18n="orbitsPeriod">Period, measured / 2π√(a³/GM)</span><span class="property-value" id="prop-period">&mdash;</span></div>
+            <div class="property"><span class="property-label" data-i18n="orbitsDrift">Perihelion drift, rad per orbit</span><span class="property-value" id="prop-drift">&mdash;</span></div>
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="640" aria-label="A star with the planets launched around it and the paths they leave" data-i18n-aria="altOrbit"></canvas>
-      </section>
+          <figure class="plot-figure">
+            <canvas id="kepler-plot" width="560" height="400" role="img" aria-label="A log–log plot of orbital period against semi-major axis, one point for each orbit completed" data-i18n-aria="altOrbitplot"></canvas>
+            <figcaption data-i18n="orbitsPlotCaption">Every closed orbit, plotted. A power law is a straight line on log axes, and its slope is the exponent.</figcaption>
+          </figure>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="640" aria-label="A star with the planets launched around it and the paths they leave" data-i18n-aria="altOrbit"></canvas>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -124,5 +130,7 @@
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
   <script src="orbit.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/orbit.js" defer></script>
 </body>
 </html>

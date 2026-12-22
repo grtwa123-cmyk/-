@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,80 +60,86 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control solo">
-          <label data-i18n="resPreset">Damping</label>
-        </div>
-        <div class="molecule-list two" id="preset-list">
-          <button type="button" class="mol-btn" data-key="light" aria-pressed="false"><span data-i18n="resPresetLight">Very light</span><small>&zeta; = 0.03</small></button>
-          <button type="button" class="mol-btn active" data-key="moderate" aria-pressed="true"><span data-i18n="resPresetModerate">Moderate</span><small>&zeta; = 0.15</small></button>
-          <button type="button" class="mol-btn" data-key="heavy" aria-pressed="false"><span data-i18n="resPresetHeavy">Heavy</span><small>&zeta; = 0.60</small></button>
-          <button type="button" class="mol-btn" data-key="critical" aria-pressed="false"><span data-i18n="resPresetCritical">Critical</span><small>&zeta; = 1.00</small></button>
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="natural" data-i18n="resNaturalLabel">Natural frequency f₀</label>
-          <span class="value"><span id="natural-value">1.00</span> Hz</span>
-          <input type="range" id="natural" min="0.3" max="2" step="0.01" value="1" />
-        </div>
-
-        <div class="control">
-          <label for="drive" data-i18n="resDriveLabel">Drive frequency f</label>
-          <span class="value"><span id="drive-value">0.60</span> Hz</span>
-          <input type="range" id="drive" min="0.05" max="5" step="0.01" value="0.6" />
-        </div>
-
-        <div class="control">
-          <label for="zeta" data-i18n="resZetaLabel">Damping ratio ζ</label>
-          <span class="value"><span id="zeta-value">0.15</span></span>
-          <input type="range" id="zeta" min="0.02" max="1.5" step="0.01" value="0.15" />
-        </div>
-
-        <div class="control">
-          <label for="static" data-i18n="resStaticLabel">Static deflection X₀</label>
-          <span class="value"><span id="static-value">1.0</span> cm</span>
-          <input type="range" id="static" min="0.2" max="3" step="0.1" value="1" />
-        </div>
-
-        <div class="buttons">
-          <button id="tune-btn" type="button" data-i18n="resTuneBtn">Tune to resonance</button>
-          <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="560" style="touch-action: none;" aria-label="A driven mass on a spring, its displacement over time, and the curve of amplitude against drive frequency" data-i18n-aria="altResonance"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="resOutAmp">Amplitude A / X₀</div>
-            <div class="num" id="out-amp">&mdash;</div>
+          <div class="control solo">
+            <label data-i18n="resPreset">Damping</label>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="resOutMeasured">Measured from the motion</div>
-            <div class="num" id="out-measured">&mdash;</div>
+          <div class="molecule-list two" id="preset-list">
+            <button type="button" class="mol-btn" data-key="light" aria-pressed="false"><span data-i18n="resPresetLight">Very light</span><small>&zeta; = 0.03</small></button>
+            <button type="button" class="mol-btn active" data-key="moderate" aria-pressed="true"><span data-i18n="resPresetModerate">Moderate</span><small>&zeta; = 0.15</small></button>
+            <button type="button" class="mol-btn" data-key="heavy" aria-pressed="false"><span data-i18n="resPresetHeavy">Heavy</span><small>&zeta; = 0.60</small></button>
+            <button type="button" class="mol-btn" data-key="critical" aria-pressed="false"><span data-i18n="resPresetCritical">Critical</span><small>&zeta; = 1.00</small></button>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="resOutPhase">Phase lag φ</div>
-            <div class="num"><span id="out-phase">&mdash;</span>&deg;</div>
+
+          <div class="control">
+            <label for="natural" data-i18n="resNaturalLabel">Natural frequency f₀</label>
+            <span class="value"><span id="natural-value">1.00</span> Hz</span>
+            <input type="range" id="natural" min="0.3" max="2" step="0.01" value="1" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="resOutQ">Quality factor Q</div>
-            <div class="num" id="out-q">&mdash;</div>
+
+          <div class="control">
+            <label for="drive" data-i18n="resDriveLabel">Drive frequency f</label>
+            <span class="value"><span id="drive-value">0.60</span> Hz</span>
+            <input type="range" id="drive" min="0.05" max="5" step="0.01" value="0.6" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="resOutPeak">Resonant frequency</div>
-            <div class="num"><span id="out-peak">&mdash;</span> Hz</div>
+
+          <div class="control">
+            <label for="zeta" data-i18n="resZetaLabel">Damping ratio ζ</label>
+            <span class="value"><span id="zeta-value">0.15</span></span>
+            <input type="range" id="zeta" min="0.02" max="1.5" step="0.01" value="0.15" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="resOutError">Measured vs theory</div>
-            <div class="num" id="out-error">&mdash;</div>
+
+          <div class="control">
+            <label for="static" data-i18n="resStaticLabel">Static deflection X₀</label>
+            <span class="value"><span id="static-value">1.0</span> cm</span>
+            <input type="range" id="static" min="0.2" max="3" step="0.1" value="1" />
           </div>
-        </div>
-      </section>
+
+          <div class="buttons">
+            <button id="tune-btn" type="button" data-i18n="resTuneBtn">Tune to resonance</button>
+            <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="560" style="touch-action: none;" aria-label="A driven mass on a spring, its displacement over time, and the curve of amplitude against drive frequency" data-i18n-aria="altResonance"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="resOutAmp">Amplitude A / X₀</div>
+              <div class="num" id="out-amp">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="resOutMeasured">Measured from the motion</div>
+              <div class="num" id="out-measured">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="resOutPhase">Phase lag φ</div>
+              <div class="num"><span id="out-phase">&mdash;</span>&deg;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="resOutQ">Quality factor Q</div>
+              <div class="num" id="out-q">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="resOutPeak">Resonant frequency</div>
+              <div class="num"><span id="out-peak">&mdash;</span> Hz</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="resOutError">Measured vs theory</div>
+              <div class="num" id="out-error">&mdash;</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -166,5 +172,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="resonance.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/resonance.js" defer></script>
 </body>
 </html>

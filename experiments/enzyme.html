@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,91 +60,97 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="substrate" data-i18n="mmSubstrateLabel">Substrate [S]</label>
-          <span class="value"><span id="substrate-value">25</span> &micro;M</span>
-          <input type="range" id="substrate" min="2" max="250" step="1" value="25" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="km" data-i18n="mmKmLabel">Michaelis constant Kₘ</label>
-          <span class="value"><span id="km-value">25</span> &micro;M</span>
-          <input type="range" id="km" min="10" max="100" step="1" value="25" />
-        </div>
-
-        <div class="control">
-          <label for="kcat" data-i18n="mmKcatLabel">Turnover number kcat</label>
-          <span class="value"><span id="kcat-value">20</span> s&#8315;&sup1;</span>
-          <input type="range" id="kcat" min="5" max="40" step="1" value="20" />
-        </div>
-
-        <div class="control">
-          <label for="enzymes" data-i18n="mmEnzymesLabel">Enzyme molecules</label>
-          <span class="value"><span id="enzymes-value">12</span></span>
-          <input type="range" id="enzymes" min="2" max="24" step="1" value="12" />
-        </div>
-
-        <div class="control solo">
-          <label data-i18n="mmInhibitor">Inhibitor</label>
-        </div>
-        <div class="molecule-list two" id="inhibitor-list">
-          <button type="button" class="mol-btn active" data-key="none" aria-pressed="true"><span data-i18n="mmInhNone">None</span></button>
-          <button type="button" class="mol-btn" data-key="competitive" aria-pressed="false"><span data-i18n="mmInhComp">Competitive</span><small data-i18n="mmInhCompSub">binds free E</small></button>
-          <button type="button" class="mol-btn" data-key="noncompetitive" aria-pressed="false"><span data-i18n="mmInhNon">Non-competitive</span><small data-i18n="mmInhNonSub">binds E and ES</small></button>
-          <button type="button" class="mol-btn" data-key="uncompetitive" aria-pressed="false"><span data-i18n="mmInhUn">Uncompetitive</span><small data-i18n="mmInhUnSub">binds ES only</small></button>
-        </div>
-
-        <div class="control" id="ratio-control">
-          <label for="iratio" data-i18n="mmRatioLabel">Inhibitor [I]/Kᵢ</label>
-          <span class="value"><span id="iratio-value">2.0</span></span>
-          <input type="range" id="iratio" min="0" max="5" step="0.1" value="2" />
-        </div>
-
-        <div class="control">
-          <label for="lb-on" data-i18n="mmLineweaver">Lineweaver–Burk plot</label>
-          <span class="value"><input type="checkbox" id="lb-on" /></span>
-        </div>
-
-        <div class="buttons">
-          <button id="sweep-btn" type="button" data-i18n="mmSweepBtn">Run assay series</button>
-          <button id="record-btn" type="button" class="secondary" data-i18n="mmRecordBtn">Record this point</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="560" style="touch-action: none;" aria-label="Enzyme molecules changing state as they bind substrate and release product, above a plot of reaction rate against substrate concentration" data-i18n-aria="altEnzyme"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="mmOutRate">Rate v, counted</div>
-            <div class="num"><span id="out-rate">&mdash;</span> &micro;M/s</div>
+          <div class="control">
+            <label for="substrate" data-i18n="mmSubstrateLabel">Substrate [S]</label>
+            <span class="value"><span id="substrate-value">25</span> &micro;M</span>
+            <input type="range" id="substrate" min="2" max="250" step="1" value="25" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mmOutPredicted">Michaelis–Menten</div>
-            <div class="num"><span id="out-predicted">&mdash;</span> &micro;M/s</div>
+
+          <div class="control">
+            <label for="km" data-i18n="mmKmLabel">Michaelis constant Kₘ</label>
+            <span class="value"><span id="km-value">25</span> &micro;M</span>
+            <input type="range" id="km" min="10" max="100" step="1" value="25" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mmOutTurnovers">Turnovers counted</div>
-            <div class="num" id="out-turnovers">&mdash;</div>
+
+          <div class="control">
+            <label for="kcat" data-i18n="mmKcatLabel">Turnover number kcat</label>
+            <span class="value"><span id="kcat-value">20</span> s&#8315;&sup1;</span>
+            <input type="range" id="kcat" min="5" max="40" step="1" value="20" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mmOutVmax">Vmax apparent</div>
-            <div class="num"><span id="out-vmax">&mdash;</span> &micro;M/s</div>
+
+          <div class="control">
+            <label for="enzymes" data-i18n="mmEnzymesLabel">Enzyme molecules</label>
+            <span class="value"><span id="enzymes-value">12</span></span>
+            <input type="range" id="enzymes" min="2" max="24" step="1" value="12" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mmOutKm">Kₘ apparent</div>
-            <div class="num"><span id="out-km">&mdash;</span> &micro;M</div>
+
+          <div class="control solo">
+            <label data-i18n="mmInhibitor">Inhibitor</label>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mmOutFit">Fitted from the points</div>
-            <div class="num" id="out-fit">&mdash;</div>
+          <div class="molecule-list two" id="inhibitor-list">
+            <button type="button" class="mol-btn active" data-key="none" aria-pressed="true"><span data-i18n="mmInhNone">None</span></button>
+            <button type="button" class="mol-btn" data-key="competitive" aria-pressed="false"><span data-i18n="mmInhComp">Competitive</span><small data-i18n="mmInhCompSub">binds free E</small></button>
+            <button type="button" class="mol-btn" data-key="noncompetitive" aria-pressed="false"><span data-i18n="mmInhNon">Non-competitive</span><small data-i18n="mmInhNonSub">binds E and ES</small></button>
+            <button type="button" class="mol-btn" data-key="uncompetitive" aria-pressed="false"><span data-i18n="mmInhUn">Uncompetitive</span><small data-i18n="mmInhUnSub">binds ES only</small></button>
           </div>
-        </div>
-      </section>
+
+          <div class="control" id="ratio-control">
+            <label for="iratio" data-i18n="mmRatioLabel">Inhibitor [I]/Kᵢ</label>
+            <span class="value"><span id="iratio-value">2.0</span></span>
+            <input type="range" id="iratio" min="0" max="5" step="0.1" value="2" />
+          </div>
+
+          <div class="control">
+            <label for="lb-on" data-i18n="mmLineweaver">Lineweaver–Burk plot</label>
+            <span class="value"><input type="checkbox" id="lb-on" /></span>
+          </div>
+
+          <div class="buttons">
+            <button id="sweep-btn" type="button" data-i18n="mmSweepBtn">Run assay series</button>
+            <button id="record-btn" type="button" class="secondary" data-i18n="mmRecordBtn">Record this point</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="560" style="touch-action: none;" aria-label="Enzyme molecules changing state as they bind substrate and release product, above a plot of reaction rate against substrate concentration" data-i18n-aria="altEnzyme"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="mmOutRate">Rate v, counted</div>
+              <div class="num"><span id="out-rate">&mdash;</span> &micro;M/s</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mmOutPredicted">Michaelis–Menten</div>
+              <div class="num"><span id="out-predicted">&mdash;</span> &micro;M/s</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mmOutTurnovers">Turnovers counted</div>
+              <div class="num" id="out-turnovers">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mmOutVmax">Vmax apparent</div>
+              <div class="num"><span id="out-vmax">&mdash;</span> &micro;M/s</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mmOutKm">Kₘ apparent</div>
+              <div class="num"><span id="out-km">&mdash;</span> &micro;M</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mmOutFit">Fitted from the points</div>
+              <div class="num" id="out-fit">&mdash;</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -178,5 +184,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="enzyme.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/enzyme.js" defer></script>
 </body>
 </html>

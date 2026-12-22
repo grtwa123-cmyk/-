@@ -505,6 +505,8 @@
     /** Closed pressure windows — simulated progress, not elapsed seconds. */
     windows: () => nWindows,
     particles: () => parts,
+    /** A gas already at home at these settings, rather than on its way there. */
+    fresh: () => { pMeas = 0; impulseAcc = 0; windowT = 0; reseed(); },
     setRunning: (v) => { paused = !v; },
   };
 })();

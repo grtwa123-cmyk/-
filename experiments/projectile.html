@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,79 +60,85 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="velocity" data-i18n="velocityLabel">Initial velocity v₀</label>
-          <span class="value"><span id="velocity-value">30</span> m/s</span>
-          <input type="range" id="velocity" min="1" max="100" step="1" value="30" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="angle" data-i18n="angleLabel">Launch angle θ</label>
-          <span class="value"><span id="angle-value">45</span>&deg;</span>
-          <input type="range" id="angle" min="0" max="90" step="1" value="45" />
-        </div>
+          <div class="control">
+            <label for="velocity" data-i18n="velocityLabel">Initial velocity v₀</label>
+            <span class="value"><span id="velocity-value">30</span> m/s</span>
+            <input type="range" id="velocity" min="1" max="100" step="1" value="30" />
+          </div>
 
-        <div class="control">
-          <label for="gravity" data-i18n="gravityLabel">Gravity g</label>
-          <span class="value"><span id="gravity-value">9.81</span> m/s&sup2;</span>
-          <input type="range" id="gravity" min="1" max="25" step="0.01" value="9.81" />
-        </div>
+          <div class="control">
+            <label for="angle" data-i18n="angleLabel">Launch angle θ</label>
+            <span class="value"><span id="angle-value">45</span>&deg;</span>
+            <input type="range" id="angle" min="0" max="90" step="1" value="45" />
+          </div>
 
-        <div class="control">
-          <label for="drag" data-i18n="projDragLabel">Air drag b</label>
-          <span class="value"><span id="drag-value">0.0000</span> m&#8315;&sup1;</span>
-          <input type="range" id="drag" min="0" max="0.02" step="0.0005" value="0" />
-        </div>
+          <div class="control">
+            <label for="gravity" data-i18n="gravityLabel">Gravity g</label>
+            <span class="value"><span id="gravity-value">9.81</span> m/s&sup2;</span>
+            <input type="range" id="gravity" min="1" max="25" step="0.01" value="9.81" />
+          </div>
 
-        <div class="buttons">
-          <button id="launch-btn" type="button" data-i18n="launchBtn">Launch</button>
-          <button id="sweep-btn" type="button" class="secondary" data-i18n="projSweepBtn">Find best angle</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-          <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="drag" data-i18n="projDragLabel">Air drag b</label>
+            <span class="value"><span id="drag-value">0.0000</span> m&#8315;&sup1;</span>
+            <input type="range" id="drag" min="0" max="0.02" step="0.0005" value="0" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="460" aria-label="The path of a projectile through the air, above a plot of its range against the launch angle" data-i18n-aria="altProjectile"></canvas>
+          <div class="buttons">
+            <button id="launch-btn" type="button" data-i18n="launchBtn">Launch</button>
+            <button id="sweep-btn" type="button" class="secondary" data-i18n="projSweepBtn">Find best angle</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="projOutRange">Range, measured</div>
-            <div class="num"><span id="out-range">0.00</span> m</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="460" aria-label="The path of a projectile through the air, above a plot of its range against the launch angle" data-i18n-aria="altProjectile"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="projOutRange">Range, measured</div>
+              <div class="num"><span id="out-range">0.00</span> m</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="projOutVacuum">v₀²sin2θ/g</div>
+              <div class="num"><span id="out-vacuum">0.00</span> m</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="projOutResidual">Measured − formula</div>
+              <div class="num"><span id="out-residual">0</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outHeight">Max height</div>
+              <div class="num"><span id="out-height">0.00</span> m</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outTime">Time of flight</div>
+              <div class="num"><span id="out-time">0.00</span> s</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="projOutLandAngle">Landing angle</div>
+              <div class="num"><span id="out-land-angle">0.0</span>&deg;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="projOutBest">Best angle, measured</div>
+              <div class="num" id="out-best">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outSpeed">Speed</div>
+              <div class="num"><span id="out-speed">0.00</span> m/s</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="projOutVacuum">v₀²sin2θ/g</div>
-            <div class="num"><span id="out-vacuum">0.00</span> m</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="projOutResidual">Measured − formula</div>
-            <div class="num"><span id="out-residual">0</span></div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outHeight">Max height</div>
-            <div class="num"><span id="out-height">0.00</span> m</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outTime">Time of flight</div>
-            <div class="num"><span id="out-time">0.00</span> s</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="projOutLandAngle">Landing angle</div>
-            <div class="num"><span id="out-land-angle">0.0</span>&deg;</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="projOutBest">Best angle, measured</div>
-            <div class="num" id="out-best">&mdash;</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outSpeed">Speed</div>
-            <div class="num"><span id="out-speed">0.00</span> m/s</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -165,5 +171,7 @@
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="../assets/csv.js" defer></script>
   <script src="projectile.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/projectile.js" defer></script>
 </body>
 </html>

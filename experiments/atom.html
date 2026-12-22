@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.2.0</span>
+        <span class="version-tag">v1.3.0</span>
       </div>
     </header>
 
@@ -60,63 +60,69 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control solo">
-          <label data-i18n="atomElectronModel">Electron model</label>
-        </div>
-        <div class="molecule-list two" id="model-list">
-          <button type="button" class="mol-btn active" data-key="shells"><span data-i18n="atomModelShells">Orbits (Bohr)</span></button>
-          <button type="button" class="mol-btn" data-key="cloud"><span data-i18n="atomModelCloud">Cloud</span></button>
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="symbol-toggle" data-i18n="atomShowSymbol">Show element symbol</label>
-          <span class="value"><input type="checkbox" id="symbol-toggle" checked /></span>
-        </div>
+          <div class="control solo">
+            <label data-i18n="atomElectronModel">Electron model</label>
+          </div>
+          <div class="molecule-list two" id="model-list">
+            <button type="button" class="mol-btn active" data-key="shells"><span data-i18n="atomModelShells">Orbits (Bohr)</span></button>
+            <button type="button" class="mol-btn" data-key="cloud"><span data-i18n="atomModelCloud">Cloud</span></button>
+          </div>
 
-        <div class="buttons">
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
+          <div class="control">
+            <label for="symbol-toggle" data-i18n="atomShowSymbol">Show element symbol</label>
+            <span class="value"><input type="checkbox" id="symbol-toggle" checked /></span>
+          </div>
 
-        <div class="property-list">
-          <div class="property"><span class="property-label" data-i18n="atomProtons">Protons (Z)</span><span class="property-value" id="prop-protons">0</span></div>
-          <div class="property"><span class="property-label" data-i18n="atomNeutrons">Neutrons</span><span class="property-value" id="prop-neutrons">0</span></div>
-          <div class="property"><span class="property-label" data-i18n="atomElectrons">Electrons</span><span class="property-value" id="prop-electrons">0</span></div>
-        </div>
-      </section>
+          <div class="buttons">
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="540" style="touch-action: none;" aria-label="Protons, neutrons and electrons waiting in three trays, and the atom they are dragged together into" data-i18n-aria="altAtom"></canvas>
+          <div class="property-list">
+            <div class="property"><span class="property-label" data-i18n="atomProtons">Protons (Z)</span><span class="property-value" id="prop-protons">0</span></div>
+            <div class="property"><span class="property-label" data-i18n="atomNeutrons">Neutrons</span><span class="property-value" id="prop-neutrons">0</span></div>
+            <div class="property"><span class="property-label" data-i18n="atomElectrons">Electrons</span><span class="property-value" id="prop-electrons">0</span></div>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="atomOutElement">Element</div>
-            <div class="num" id="out-element">—</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="540" style="touch-action: none;" aria-label="Protons, neutrons and electrons waiting in three trays, and the atom they are dragged together into" data-i18n-aria="altAtom"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="atomOutElement">Element</div>
+              <div class="num" id="out-element">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="atomOutIsotope">Isotope</div>
+              <div class="num" id="out-isotope">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="atomOutCharge">Net charge</div>
+              <div class="num" id="out-charge">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="atomOutMass">Mass number A</div>
+              <div class="num" id="out-mass">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="atomOutState">Charge state</div>
+              <div class="num" id="out-state">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="atomOutStability">Nucleus</div>
+              <div class="num" id="out-stability">—</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="atomOutIsotope">Isotope</div>
-            <div class="num" id="out-isotope">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="atomOutCharge">Net charge</div>
-            <div class="num" id="out-charge">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="atomOutMass">Mass number A</div>
-            <div class="num" id="out-mass">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="atomOutState">Charge state</div>
-            <div class="num" id="out-state">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="atomOutStability">Nucleus</div>
-            <div class="num" id="out-stability">—</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -147,5 +153,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="atom.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/atom.js" defer></script>
 </body>
 </html>

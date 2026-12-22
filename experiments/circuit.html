@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="solved" data-i18n="methodSolved" data-i18n-title="methodSolvedWhy" title="The governing equation is solved numerically, rather than pieced together from special cases.">Solved</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,86 +60,92 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control solo">
-          <label data-i18n="circuitWiring">Wiring</label>
-        </div>
-        <div class="molecule-list two" id="mode-list">
-          <button type="button" class="mol-btn active" data-key="series" aria-pressed="true"><span data-i18n="circuitSeries">Series</span></button>
-          <button type="button" class="mol-btn" data-key="parallel" aria-pressed="false"><span data-i18n="circuitParallel">Parallel</span></button>
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="emf" data-i18n="circuitEmfLabel">Cell voltage</label>
-          <span class="value"><span id="emf-value">6.0</span> V</span>
-          <input type="range" id="emf" min="0" max="12" step="0.1" value="6" />
-        </div>
-
-        <div class="control">
-          <label for="r1" data-i18n="circuitR1Label">R₁</label>
-          <span class="value"><span id="r1-value">100</span> &Omega;</span>
-          <input type="range" id="r1" min="10" max="1000" step="10" value="100" />
-        </div>
-
-        <div class="control">
-          <label for="r2" data-i18n="circuitR2Label">R₂</label>
-          <span class="value"><span id="r2-value">220</span> &Omega;</span>
-          <input type="range" id="r2" min="10" max="1000" step="10" value="220" />
-        </div>
-
-        <div class="control">
-          <label for="r3" data-i18n="circuitR3Label">R₃</label>
-          <span class="value"><span id="r3-value">330</span> &Omega;</span>
-          <input type="range" id="r3" min="10" max="1000" step="10" value="330" />
-        </div>
-
-        <div class="control">
-          <label for="r3-on" data-i18n="circuitR3On">Include R₃</label>
-          <span class="value"><input type="checkbox" id="r3-on" checked /></span>
-        </div>
-
-        <div class="control">
-          <label for="switch-on" data-i18n="circuitSwitch">Switch closed</label>
-          <span class="value"><input type="checkbox" id="switch-on" checked /></span>
-        </div>
-
-        <div class="buttons">
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="480" style="touch-action: none;" aria-label="A battery driving up to three resistors in series or in parallel, with the charge carriers moving along the wires" data-i18n-aria="altCircuit"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="circuitOutTotalR">Total resistance</div>
-            <div class="num"><span id="out-rtotal">&mdash;</span> &Omega;</div>
+          <div class="control solo">
+            <label data-i18n="circuitWiring">Wiring</label>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="circuitOutCurrent">Cell current</div>
-            <div class="num"><span id="out-current">&mdash;</span> mA</div>
+          <div class="molecule-list two" id="mode-list">
+            <button type="button" class="mol-btn active" data-key="series" aria-pressed="true"><span data-i18n="circuitSeries">Series</span></button>
+            <button type="button" class="mol-btn" data-key="parallel" aria-pressed="false"><span data-i18n="circuitParallel">Parallel</span></button>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="circuitOutPower">Total power</div>
-            <div class="num"><span id="out-power">&mdash;</span> mW</div>
+
+          <div class="control">
+            <label for="emf" data-i18n="circuitEmfLabel">Cell voltage</label>
+            <span class="value"><span id="emf-value">6.0</span> V</span>
+            <input type="range" id="emf" min="0" max="12" step="0.1" value="6" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="circuitOutR1">R₁ current · drop</div>
-            <div class="num" id="out-r1">&mdash;</div>
+
+          <div class="control">
+            <label for="r1" data-i18n="circuitR1Label">R₁</label>
+            <span class="value"><span id="r1-value">100</span> &Omega;</span>
+            <input type="range" id="r1" min="10" max="1000" step="10" value="100" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="circuitOutR2">R₂ current · drop</div>
-            <div class="num" id="out-r2">&mdash;</div>
+
+          <div class="control">
+            <label for="r2" data-i18n="circuitR2Label">R₂</label>
+            <span class="value"><span id="r2-value">220</span> &Omega;</span>
+            <input type="range" id="r2" min="10" max="1000" step="10" value="220" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="circuitOutR3">R₃ current · drop</div>
-            <div class="num" id="out-r3">&mdash;</div>
+
+          <div class="control">
+            <label for="r3" data-i18n="circuitR3Label">R₃</label>
+            <span class="value"><span id="r3-value">330</span> &Omega;</span>
+            <input type="range" id="r3" min="10" max="1000" step="10" value="330" />
           </div>
-        </div>
-      </section>
+
+          <div class="control">
+            <label for="r3-on" data-i18n="circuitR3On">Include R₃</label>
+            <span class="value"><input type="checkbox" id="r3-on" checked /></span>
+          </div>
+
+          <div class="control">
+            <label for="switch-on" data-i18n="circuitSwitch">Switch closed</label>
+            <span class="value"><input type="checkbox" id="switch-on" checked /></span>
+          </div>
+
+          <div class="buttons">
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="480" style="touch-action: none;" aria-label="A battery driving up to three resistors in series or in parallel, with the charge carriers moving along the wires" data-i18n-aria="altCircuit"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="circuitOutTotalR">Total resistance</div>
+              <div class="num"><span id="out-rtotal">&mdash;</span> &Omega;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="circuitOutCurrent">Cell current</div>
+              <div class="num"><span id="out-current">&mdash;</span> mA</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="circuitOutPower">Total power</div>
+              <div class="num"><span id="out-power">&mdash;</span> mW</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="circuitOutR1">R₁ current · drop</div>
+              <div class="num" id="out-r1">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="circuitOutR2">R₂ current · drop</div>
+              <div class="num" id="out-r2">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="circuitOutR3">R₃ current · drop</div>
+              <div class="num" id="out-r3">&mdash;</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -171,5 +177,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="circuit.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/circuit.js" defer></script>
 </body>
 </html>

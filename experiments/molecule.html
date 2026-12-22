@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,48 +60,54 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="selectMolecule">Molecule</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="molecule-list" id="molecule-list" role="listbox"></div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="selectMolecule">Molecule</h2>
 
-        <div class="control">
-          <label for="rotate-toggle" data-i18n="rotateLabel">Auto rotate</label>
-          <span class="value">
-            <input type="checkbox" id="rotate-toggle" checked />
-          </span>
-        </div>
+          <div class="molecule-list" id="molecule-list" role="listbox"></div>
 
-        <div class="control">
-          <label for="rotate-speed" data-i18n="rotationSpeed">Rotation</label>
-          <span class="value"><span id="rotate-speed-value">0.40</span></span>
-          <input type="range" id="rotate-speed" min="0" max="2" step="0.05" value="0.40" />
-        </div>
+          <div class="control">
+            <label for="rotate-toggle" data-i18n="rotateLabel">Auto rotate</label>
+            <span class="value">
+              <input type="checkbox" id="rotate-toggle" checked />
+            </span>
+          </div>
 
-        <div class="control">
-          <label for="labels-toggle" data-i18n="showLabelsLabel">Show element symbols</label>
-          <span class="value">
-            <input type="checkbox" id="labels-toggle" checked />
-          </span>
-        </div>
+          <div class="control">
+            <label for="rotate-speed" data-i18n="rotationSpeed">Rotation</label>
+            <span class="value"><span id="rotate-speed-value">0.40</span></span>
+            <input type="range" id="rotate-speed" min="0" max="2" step="0.05" value="0.40" />
+          </div>
 
-        <div class="property-list">
-          <div class="property"><span class="property-label" data-i18n="propertyName">Name</span><span class="property-value" id="prop-name">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propertyFormula">Formula</span><span class="property-value" id="prop-formula">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propertyGeometry">Geometry</span><span class="property-value" id="prop-geometry">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propertyBondAngle">Bond angle</span><span class="property-value" id="prop-angle">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propertyHybridization">Hybridization</span><span class="property-value" id="prop-hybrid">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propertyAtomCount">Atom count</span><span class="property-value" id="prop-count">—</span></div>
-        </div>
-      </section>
+          <div class="control">
+            <label for="labels-toggle" data-i18n="showLabelsLabel">Show element symbols</label>
+            <span class="value">
+              <input type="checkbox" id="labels-toggle" checked />
+            </span>
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <div class="stage-3d">
-          <canvas role="img" id="stage" width="800" height="500" aria-label="A 3D model of the chosen molecule, which turns when dragged and zooms when scrolled" data-i18n-aria="altMolecule"></canvas>
-          <canvas id="overlay" class="overlay-2d" aria-hidden="true"></canvas>
-          <p class="hint-3d" data-i18n="hint3d">Drag or arrow keys to rotate · scroll to zoom</p>
-        </div>
-      </section>
+          <div class="property-list">
+            <div class="property"><span class="property-label" data-i18n="propertyName">Name</span><span class="property-value" id="prop-name">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propertyFormula">Formula</span><span class="property-value" id="prop-formula">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propertyGeometry">Geometry</span><span class="property-value" id="prop-geometry">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propertyBondAngle">Bond angle</span><span class="property-value" id="prop-angle">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propertyHybridization">Hybridization</span><span class="property-value" id="prop-hybrid">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propertyAtomCount">Atom count</span><span class="property-value" id="prop-count">—</span></div>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <div class="stage-3d">
+            <canvas role="img" id="stage" width="800" height="500" aria-label="A 3D model of the chosen molecule, which turns when dragged and zooms when scrolled" data-i18n-aria="altMolecule"></canvas>
+            <canvas id="overlay" class="overlay-2d" aria-hidden="true"></canvas>
+            <p class="hint-3d" data-i18n="hint3d">Drag or arrow keys to rotate · scroll to zoom</p>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -118,5 +124,7 @@
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
   <script src="molecule.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/molecule.js" defer></script>
 </body>
 </html>

@@ -19,6 +19,11 @@ slider and the address bar follows, paste that address somewhere and the page
 comes back running it. Only the settings you changed are in there, so a link
 carries the point and nothing else.
 
+And every experiment asks two or three questions, for a reader who does not yet
+know which slider is the interesting one. Say what you expect, press *Measure*,
+and the page is run at the settings the question is about. Its answer is
+whatever those runs measured: the questions do not carry one.
+
 The landing page offers two ways in, remembered between visits. **Wall** hangs every experiment as a card on the inside of a cylinder: drag, swipe or turn the wheel to go round it, press a card to open it, or tab through them. **Table** is one ordinary table of every experiment, filterable by subject: no WebGL, no CDN, no gesture, and it doubles as the fallback if the wall cannot start. Each experiment has one line drawing of what it does, in white on its subject's colour, and the wall, the table, the three subject pages and the social card all draw from the same set. Each row also says how its numbers are produced, with a mark that differs in **shape** (`●` measured, `∫` integrated, `≈` solved, `◆` real data) so that nobody has to tell colours apart.
 
 ---
@@ -175,6 +180,7 @@ port to collide with `npm run serve`.
 | `fonts` | The self-hosted Pretendard subset. Every Korean syllable, Latin character and symbol the three dictionaries can put on screen must be in the shipped font, or the check names the ones that fell out and points at `tools/build-font.py`. It also holds the site to `assets/fonts/coverage.json` — the characters Pretendard genuinely lacks and that therefore fall back — in both directions, so neither the font nor the note about it can drift. It also takes the non-ASCII glyphs off the *rendered* chrome rather than out of the dictionaries — the theme toggle picks its icon in JavaScript, so no dictionary ever sees it — and confirms the font costs no third-party request. |
 | `audio`, `quality`, `csv-export` | That no page opens an `AudioContext` before a gesture; that the finer time step changes the sampling and no answer; and that an exported file says what the page does, value for value and at full precision. |
 | `method-badges` | The badge each page shows about itself. The method on the page must match the catalogue, **Verified** must match what is actually in `tests/experiments/`, and anything badged **Measured** must expose a hook a measurement can be read from — so the claim can never outrun the evidence. |
+| `try-*` | The questions every page asks. `try-physics`, `try-scenes`, `try-chemistry` and `try-biology` work through all of them as a reader does, click by click, and hold what each page concluded to the textbook's answer, which is written in the suites and nowhere on the site. Then they hand the page readings it did not take and want a different conclusion, because one that was typed in would have passed too. `try` is about the box itself: that a run moves the page's own dials and is dropped when a reader moves one, that it works from a keyboard, folds on a phone, and never opens under a hand that is holding a slider. |
 | `url-state` | That a link carries a setup. A moved slider appears in the query string and a default one does not, a shared URL brings the *model* back and not merely the slider positions, Reset empties it, and eight slider moves add nothing to the back button. And that the query string is treated as the untrusted input it is: out of range, off the step grid, not a number, longer than any real value, an id that is not a control — nine malformed values, all refused, none of them reaching the page. |
 | `bespoke3d` | The two pages that draw with Three.js, the Solar System tour and the black-hole renderer, each checked both with three.js delivered and with the CDN blocked — because a reader behind a corporate proxy gets the second one. |
 
@@ -212,6 +218,7 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 │   ├── sfx.js                  Procedural Web Audio SFX engine + mute toggle
 │   ├── reset-defaults.js       One meaning for Reset, snapshotted per page
 │   ├── url-state.js            The query string mirrors the controls
+│   ├── try.js                  Something to try: asks, runs the page, reads it
 │   └── index/                  Landing-page modules
 │       ├── index.css           What only the landing page has
 │       ├── main.js             Scene, camera, input, scroll, transitions
@@ -222,7 +229,8 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 │       ├── plates.js           Puts them on the subject pages
 │       └── experiments.js      Frozen catalogue of experiments
 └── experiments/                <name>.html and <name>.js for each experiment;
-                                blackhole.html carries its own script and shader
+    │                           blackhole.html carries its own script and shader
+    └── try/<name>.js           The questions that page asks
 ```
 
 ---

@@ -44,6 +44,20 @@ page.on('pageerror', (e) => errs.push('PE: ' + e.message));
 await page.goto(B, { waitUntil: 'networkidle' });
 chk('page loads without console errors', errs.length === 0, errs.slice(0, 2).join(' | '));
 
+/*
+ * As a reader has it, with nothing driven. Every check below goes through
+ * advance() or settle(), which write the readouts themselves, and all of them
+ * passed while the page on its own never wrote one: the frame left that to
+ * the sliders, and just after a slider has moved there are no rings to
+ * measure. The dashes stayed there for good.
+ */
+{
+  const forward = () => page.evaluate(() => document.getElementById('out-forward').textContent);
+  await page.waitForFunction(() => /^\d/.test(document.getElementById('out-forward').textContent), null, { timeout: 15000 }).catch(() => {});
+  const [measured, wanted] = (await forward()).split(' / ').map(Number);
+  chk('left alone, the page shows what it has measured', Math.abs(measured / wanted - 1) < 0.01, await forward());
+}
+
 const n = (x, d = 3) => (Number.isFinite(x) ? x.toFixed(d) : String(x));
 const ex = (x, d = 2) => (Number.isFinite(x) ? x.toExponential(d) : String(x));
 

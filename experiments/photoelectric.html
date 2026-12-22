@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,84 +60,90 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="wavelength" data-i18n="peWavelengthLabel">Wavelength λ</label>
-          <span class="value"><span id="wavelength-value">400</span> nm</span>
-          <input type="range" id="wavelength" min="180" max="700" step="1" value="400" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="intensity" data-i18n="peIntensityLabel">Intensity</label>
-          <span class="value"><span id="intensity-value">60</span> %</span>
-          <input type="range" id="intensity" min="0" max="100" step="1" value="60" />
-        </div>
+          <div class="control">
+            <label for="wavelength" data-i18n="peWavelengthLabel">Wavelength λ</label>
+            <span class="value"><span id="wavelength-value">400</span> nm</span>
+            <input type="range" id="wavelength" min="180" max="700" step="1" value="400" />
+          </div>
 
-        <div class="control">
-          <label for="voltage" data-i18n="peVoltageLabel">Collector voltage</label>
-          <span class="value"><span id="voltage-value">0.0</span> V</span>
-          <input type="range" id="voltage" min="-8" max="4" step="0.1" value="0" />
-        </div>
+          <div class="control">
+            <label for="intensity" data-i18n="peIntensityLabel">Intensity</label>
+            <span class="value"><span id="intensity-value">60</span> %</span>
+            <input type="range" id="intensity" min="0" max="100" step="1" value="60" />
+          </div>
 
-        <div class="control solo">
-          <label data-i18n="peMetal">Target metal</label>
-        </div>
-        <div class="molecule-list two" id="metal-list">
-          <button type="button" class="mol-btn active" data-key="Na"><span data-i18n="metalNa">Sodium</span><small>2.28 eV</small></button>
-          <button type="button" class="mol-btn" data-key="Ag"><span data-i18n="metalAg">Silver</span><small>4.26 eV</small></button>
-          <button type="button" class="mol-btn" data-key="Zn"><span data-i18n="metalZn">Zinc</span><small>4.33 eV</small></button>
-          <button type="button" class="mol-btn" data-key="Cu"><span data-i18n="metalCu">Copper</span><small>4.65 eV</small></button>
-          <button type="button" class="mol-btn" data-key="Pt"><span data-i18n="metalPt">Platinum</span><small>6.35 eV</small></button>
-        </div>
+          <div class="control">
+            <label for="voltage" data-i18n="peVoltageLabel">Collector voltage</label>
+            <span class="value"><span id="voltage-value">0.0</span> V</span>
+            <input type="range" id="voltage" min="-8" max="4" step="0.1" value="0" />
+          </div>
 
-        <div class="buttons">
-          <button id="measure-btn" type="button" data-i18n="peMeasureBtn">Measure h</button>
-          <button id="clear-btn" type="button" class="secondary" data-i18n="peClearBtn">Clear graph</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-          <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
-        </div>
-      </section>
+          <div class="control solo">
+            <label data-i18n="peMetal">Target metal</label>
+          </div>
+          <div class="molecule-list two" id="metal-list">
+            <button type="button" class="mol-btn active" data-key="Na"><span data-i18n="metalNa">Sodium</span><small>2.28 eV</small></button>
+            <button type="button" class="mol-btn" data-key="Ag"><span data-i18n="metalAg">Silver</span><small>4.26 eV</small></button>
+            <button type="button" class="mol-btn" data-key="Zn"><span data-i18n="metalZn">Zinc</span><small>4.33 eV</small></button>
+            <button type="button" class="mol-btn" data-key="Cu"><span data-i18n="metalCu">Copper</span><small>4.65 eV</small></button>
+            <button type="button" class="mol-btn" data-key="Pt"><span data-i18n="metalPt">Platinum</span><small>6.35 eV</small></button>
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="540" style="touch-action: none;" aria-label="Light striking a metal plate and knocking electrons across to a collector, above a graph of their greatest energy against frequency" data-i18n-aria="altPhotoelectric"></canvas>
+          <div class="buttons">
+            <button id="measure-btn" type="button" data-i18n="peMeasureBtn">Measure h</button>
+            <button id="clear-btn" type="button" class="secondary" data-i18n="peClearBtn">Clear graph</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="peOutPhoton">Photon energy</div>
-            <div class="num"><span id="out-photon">&mdash;</span> eV</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="540" style="touch-action: none;" aria-label="Light striking a metal plate and knocking electrons across to a collector, above a graph of their greatest energy against frequency" data-i18n-aria="altPhotoelectric"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="peOutPhoton">Photon energy</div>
+              <div class="num"><span id="out-photon">&mdash;</span> eV</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="peOutWork">Work function φ</div>
+              <div class="num"><span id="out-work">&mdash;</span> eV</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="peOutKE">Max kinetic energy</div>
+              <div class="num"><span id="out-ke">&mdash;</span> eV</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="peOutStoppingMeasured">Stopping voltage, measured</div>
+              <div class="num"><span id="out-stopping">&mdash;</span> V</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="peOutThreshold">Threshold λ₀</div>
+              <div class="num"><span id="out-threshold">&mdash;</span> nm</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="peOutCurrent">Photocurrent</div>
+              <div class="num" id="out-current">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="peOutPlanck">Planck's constant, fitted</div>
+              <div class="num"><span id="out-planck">&mdash;</span> eV&middot;s</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="peOutPhiFit">Work function, fitted</div>
+              <div class="num"><span id="out-phi-fit">&mdash;</span> eV</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="peOutWork">Work function φ</div>
-            <div class="num"><span id="out-work">&mdash;</span> eV</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="peOutKE">Max kinetic energy</div>
-            <div class="num"><span id="out-ke">&mdash;</span> eV</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="peOutStoppingMeasured">Stopping voltage, measured</div>
-            <div class="num"><span id="out-stopping">&mdash;</span> V</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="peOutThreshold">Threshold λ₀</div>
-            <div class="num"><span id="out-threshold">&mdash;</span> nm</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="peOutCurrent">Photocurrent</div>
-            <div class="num" id="out-current">&mdash;</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="peOutPlanck">Planck's constant, fitted</div>
-            <div class="num"><span id="out-planck">&mdash;</span> eV&middot;s</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="peOutPhiFit">Work function, fitted</div>
-            <div class="num"><span id="out-phi-fit">&mdash;</span> eV</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -169,5 +175,7 @@
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="../assets/csv.js" defer></script>
   <script src="photoelectric.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/photoelectric.js" defer></script>
 </body>
 </html>

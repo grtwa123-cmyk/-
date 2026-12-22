@@ -362,7 +362,13 @@
     const dt = Math.max(0, Math.min((ts - lastTs) / 1000, 0.05));
     lastTs = ts;
     const p = readParams();
-    if (!paused) step(dt, p);
+    if (!paused) {
+      step(dt, p);
+      // The measurement comes from the rings, and the rings come from here.
+      // This was left to the controls for a long time, and a control that has
+      // just moved has no rings yet: the page never showed what it measured.
+      updateReadouts(p);
+    }
     render(p);
     updateDrone(p);
   }

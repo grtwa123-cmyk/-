@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,92 +60,98 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="temp" data-i18n="mdTempLabel">Temperature T*</label>
-          <span class="value"><span id="temp-value">0.30</span></span>
-          <input type="range" id="temp" min="0.05" max="4" step="0.05" value="0.3" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="density" data-i18n="mdDensityLabel">Density ρ*</label>
-          <span class="value"><span id="density-value">0.80</span></span>
-          <input type="range" id="density" min="0.05" max="1" step="0.01" value="0.8" />
-        </div>
-
-        <div class="control">
-          <label for="count" data-i18n="mdCountLabel">Particles</label>
-          <span class="value"><span id="count-value">100</span></span>
-          <input type="range" id="count" min="8" max="14" step="1" value="10" />
-        </div>
-
-        <div class="control">
-          <label for="speed" data-i18n="mdSpeedLabel">Steps per frame</label>
-          <span class="value"><span id="speed-value">12</span></span>
-          <input type="range" id="speed" min="1" max="40" step="1" value="12" />
-        </div>
-
-        <div class="control">
-          <label for="thermostat" data-i18n="mdThermostatLabel">Thermostat</label>
-          <span class="value"><input type="checkbox" id="thermostat" checked /></span>
-        </div>
-
-        <div class="control">
-          <label for="trails" data-i18n="mdTrailsLabel">Show paths</label>
-          <span class="value"><input type="checkbox" id="trails" /></span>
-        </div>
-
-        <div class="control solo">
-          <label data-i18n="mdPresets">Presets</label>
-        </div>
-        <div class="molecule-list two" id="preset-list">
-          <button type="button" class="mol-btn active" data-key="solid"><span data-i18n="mdPresetSolid">Solid</span><small>&rho;* 0.80 · T* 0.15</small></button>
-          <button type="button" class="mol-btn" data-key="melting"><span data-i18n="mdPresetMelting">Melting</span><small>&rho;* 0.80 · T* 0.45</small></button>
-          <button type="button" class="mol-btn" data-key="liquid"><span data-i18n="mdPresetLiquid">Liquid</span><small>&rho;* 0.80 · T* 0.80</small></button>
-          <button type="button" class="mol-btn" data-key="droplet"><span data-i18n="mdPresetDroplet">Droplet</span><small>&rho;* 0.12 · T* 0.35</small></button>
-          <button type="button" class="mol-btn" data-key="gas"><span data-i18n="mdPresetGas">Gas</span><small>&rho;* 0.12 · T* 1.50</small></button>
-          <button type="button" class="mol-btn" data-key="hot"><span data-i18n="mdPresetHot">Hot dense</span><small>&rho;* 0.80 · T* 3.00</small></button>
-        </div>
-
-        <div class="buttons">
-          <button id="quench-btn" type="button" data-i18n="mdQuenchBtn">Quench</button>
-          <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="680" style="touch-action: none;" aria-label="A box of particles that attract and repel each other, above their pair distribution and a histogram of their speeds" data-i18n-aria="altPhases"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="mdOutT">Temperature, measured</div>
-            <div class="num" id="out-t">&mdash;</div>
+          <div class="control">
+            <label for="temp" data-i18n="mdTempLabel">Temperature T*</label>
+            <span class="value"><span id="temp-value">0.30</span></span>
+            <input type="range" id="temp" min="0.05" max="4" step="0.05" value="0.3" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mdOutP">Pressure P*</div>
-            <div class="num" id="out-p">&mdash;</div>
+
+          <div class="control">
+            <label for="density" data-i18n="mdDensityLabel">Density ρ*</label>
+            <span class="value"><span id="density-value">0.80</span></span>
+            <input type="range" id="density" min="0.05" max="1" step="0.01" value="0.8" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mdOutPsi">Order ψ₆</div>
-            <div class="num" id="out-psi">&mdash;</div>
+
+          <div class="control">
+            <label for="count" data-i18n="mdCountLabel">Particles</label>
+            <span class="value"><span id="count-value">100</span></span>
+            <input type="range" id="count" min="8" max="14" step="1" value="10" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mdOutD">Diffusion D*</div>
-            <div class="num" id="out-d">&mdash;</div>
+
+          <div class="control">
+            <label for="speed" data-i18n="mdSpeedLabel">Steps per frame</label>
+            <span class="value"><span id="speed-value">12</span></span>
+            <input type="range" id="speed" min="1" max="40" step="1" value="12" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mdOutE">Energy per particle</div>
-            <div class="num" id="out-e">&mdash;</div>
+
+          <div class="control">
+            <label for="thermostat" data-i18n="mdThermostatLabel">Thermostat</label>
+            <span class="value"><input type="checkbox" id="thermostat" checked /></span>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="mdOutPhase">Phase</div>
-            <div class="num" id="out-phase">&mdash;</div>
+
+          <div class="control">
+            <label for="trails" data-i18n="mdTrailsLabel">Show paths</label>
+            <span class="value"><input type="checkbox" id="trails" /></span>
           </div>
-        </div>
-      </section>
+
+          <div class="control solo">
+            <label data-i18n="mdPresets">Presets</label>
+          </div>
+          <div class="molecule-list two" id="preset-list">
+            <button type="button" class="mol-btn active" data-key="solid"><span data-i18n="mdPresetSolid">Solid</span><small>&rho;* 0.80 · T* 0.15</small></button>
+            <button type="button" class="mol-btn" data-key="melting"><span data-i18n="mdPresetMelting">Melting</span><small>&rho;* 0.80 · T* 0.45</small></button>
+            <button type="button" class="mol-btn" data-key="liquid"><span data-i18n="mdPresetLiquid">Liquid</span><small>&rho;* 0.80 · T* 0.80</small></button>
+            <button type="button" class="mol-btn" data-key="droplet"><span data-i18n="mdPresetDroplet">Droplet</span><small>&rho;* 0.12 · T* 0.35</small></button>
+            <button type="button" class="mol-btn" data-key="gas"><span data-i18n="mdPresetGas">Gas</span><small>&rho;* 0.12 · T* 1.50</small></button>
+            <button type="button" class="mol-btn" data-key="hot"><span data-i18n="mdPresetHot">Hot dense</span><small>&rho;* 0.80 · T* 3.00</small></button>
+          </div>
+
+          <div class="buttons">
+            <button id="quench-btn" type="button" data-i18n="mdQuenchBtn">Quench</button>
+            <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="680" style="touch-action: none;" aria-label="A box of particles that attract and repel each other, above their pair distribution and a histogram of their speeds" data-i18n-aria="altPhases"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="mdOutT">Temperature, measured</div>
+              <div class="num" id="out-t">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mdOutP">Pressure P*</div>
+              <div class="num" id="out-p">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mdOutPsi">Order ψ₆</div>
+              <div class="num" id="out-psi">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mdOutD">Diffusion D*</div>
+              <div class="num" id="out-d">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mdOutE">Energy per particle</div>
+              <div class="num" id="out-e">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="mdOutPhase">Phase</div>
+              <div class="num" id="out-phase">&mdash;</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -178,5 +184,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="phases.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/phases.js" defer></script>
 </body>
 </html>

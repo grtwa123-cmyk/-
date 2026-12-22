@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,86 +60,92 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="selectAcid">Acid in the flask</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="molecule-list two" id="acid-list">
-          <button type="button" class="mol-btn active" data-key="hcl"><span data-i18n="acidHCl">Hydrochloric acid</span><small>HCl</small></button>
-          <button type="button" class="mol-btn" data-key="acetic"><span data-i18n="acidAcetic">Acetic acid</span><small>CH&#8323;COOH</small></button>
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="selectAcid">Acid in the flask</h2>
 
-        <div class="control">
-          <label for="acid-conc" data-i18n="acidConcLabel">Acid concentration Cₐ</label>
-          <span class="value"><span id="acid-conc-value">0.10</span> M</span>
-          <input type="range" id="acid-conc" min="0.05" max="0.20" step="0.01" value="0.10" />
-        </div>
+          <div class="molecule-list two" id="acid-list">
+            <button type="button" class="mol-btn active" data-key="hcl"><span data-i18n="acidHCl">Hydrochloric acid</span><small>HCl</small></button>
+            <button type="button" class="mol-btn" data-key="acetic"><span data-i18n="acidAcetic">Acetic acid</span><small>CH&#8323;COOH</small></button>
+          </div>
 
-        <div class="control">
-          <label for="acid-vol" data-i18n="acidVolLabel">Sample volume Vₐ</label>
-          <span class="value"><span id="acid-vol-value">25</span> mL</span>
-          <input type="range" id="acid-vol" min="10" max="40" step="1" value="25" />
-        </div>
+          <div class="control">
+            <label for="acid-conc" data-i18n="acidConcLabel">Acid concentration Cₐ</label>
+            <span class="value"><span id="acid-conc-value">0.10</span> M</span>
+            <input type="range" id="acid-conc" min="0.05" max="0.20" step="0.01" value="0.10" />
+          </div>
 
-        <div class="control">
-          <label for="base-conc" data-i18n="baseConcLabel">NaOH concentration</label>
-          <span class="value"><span id="base-conc-value">0.10</span> M</span>
-          <input type="range" id="base-conc" min="0.05" max="0.20" step="0.01" value="0.10" />
-        </div>
+          <div class="control">
+            <label for="acid-vol" data-i18n="acidVolLabel">Sample volume Vₐ</label>
+            <span class="value"><span id="acid-vol-value">25</span> mL</span>
+            <input type="range" id="acid-vol" min="10" max="40" step="1" value="25" />
+          </div>
 
-        <div class="control">
-          <label for="rate" data-i18n="dripRateLabel">Titration rate</label>
-          <span class="value"><span id="rate-value">1.0</span> mL/s</span>
-          <input type="range" id="rate" min="0.2" max="3" step="0.1" value="1.0" />
-        </div>
+          <div class="control">
+            <label for="base-conc" data-i18n="baseConcLabel">NaOH concentration</label>
+            <span class="value"><span id="base-conc-value">0.10</span> M</span>
+            <input type="range" id="base-conc" min="0.05" max="0.20" step="0.01" value="0.10" />
+          </div>
 
-        <div class="buttons">
-          <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="rate" data-i18n="dripRateLabel">Titration rate</label>
+            <span class="value"><span id="rate-value">1.0</span> mL/s</span>
+            <input type="range" id="rate" min="0.2" max="3" step="0.1" value="1.0" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="520" style="touch-action: none;" aria-label="A burette dripping sodium hydroxide into a flask of acid, beside a graph of pH against the volume added" data-i18n-aria="altTitration"></canvas>
+          <div class="buttons">
+            <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="outPH">pH</div>
-            <div class="num" id="out-ph">—</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="520" style="touch-action: none;" aria-label="A burette dripping sodium hydroxide into a flask of acid, beside a graph of pH against the volume added" data-i18n-aria="altTitration"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="outPH">pH</div>
+              <div class="num" id="out-ph">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outVb">Volume added</div>
+              <div class="num"><span id="out-vb">0.0</span> mL</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outVeq">Equivalence volume, located / calculated</div>
+              <div class="num"><span id="out-veq">25.00 / 25.00</span> mL</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outSlope">Steepness at equivalence, pH/mL</div>
+              <div class="num" id="out-slope">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outHalfPH">pH at half equivalence / pKa</div>
+              <div class="num" id="out-half-ph">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outEqPH">pH at equivalence / hydrolysis</div>
+              <div class="num" id="out-eq-ph">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outHplus">[H⁺]</div>
+              <div class="num" id="out-h">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outPct">Progress</div>
+              <div class="num"><span id="out-pct">0</span> %</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outRegion">Region</div>
+              <div class="num" id="out-region">—</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="outVb">Volume added</div>
-            <div class="num"><span id="out-vb">0.0</span> mL</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outVeq">Equivalence volume, located / calculated</div>
-            <div class="num"><span id="out-veq">25.00 / 25.00</span> mL</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outSlope">Steepness at equivalence, pH/mL</div>
-            <div class="num" id="out-slope">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outHalfPH">pH at half equivalence / pKa</div>
-            <div class="num" id="out-half-ph">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outEqPH">pH at equivalence / hydrolysis</div>
-            <div class="num" id="out-eq-ph">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outHplus">[H⁺]</div>
-            <div class="num" id="out-h">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outPct">Progress</div>
-            <div class="num"><span id="out-pct">0</span> %</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outRegion">Region</div>
-            <div class="num" id="out-region">—</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -170,5 +176,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="titration.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/titration.js" defer></script>
 </body>
 </html>

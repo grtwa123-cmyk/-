@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,83 +60,89 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="alpha" data-i18n="lotkaAlphaLabel">Prey growth α</label>
-          <span class="value"><span id="alpha-value">1.10</span></span>
-          <input type="range" id="alpha" min="0.2" max="2" step="0.05" value="1.1" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="beta" data-i18n="lotkaBetaLabel">Predation β</label>
-          <span class="value"><span id="beta-value">0.40</span></span>
-          <input type="range" id="beta" min="0.1" max="1" step="0.05" value="0.4" />
-        </div>
+          <div class="control">
+            <label for="alpha" data-i18n="lotkaAlphaLabel">Prey growth α</label>
+            <span class="value"><span id="alpha-value">1.10</span></span>
+            <input type="range" id="alpha" min="0.2" max="2" step="0.05" value="1.1" />
+          </div>
 
-        <div class="control">
-          <label for="delta" data-i18n="lotkaDeltaLabel">Predator gain δ</label>
-          <span class="value"><span id="delta-value">0.100</span></span>
-          <input type="range" id="delta" min="0.02" max="0.3" step="0.005" value="0.1" />
-        </div>
+          <div class="control">
+            <label for="beta" data-i18n="lotkaBetaLabel">Predation β</label>
+            <span class="value"><span id="beta-value">0.40</span></span>
+            <input type="range" id="beta" min="0.1" max="1" step="0.05" value="0.4" />
+          </div>
 
-        <div class="control">
-          <label for="gamma" data-i18n="lotkaGammaLabel">Predator death γ</label>
-          <span class="value"><span id="gamma-value">0.40</span></span>
-          <input type="range" id="gamma" min="0.1" max="1" step="0.05" value="0.4" />
-        </div>
+          <div class="control">
+            <label for="delta" data-i18n="lotkaDeltaLabel">Predator gain δ</label>
+            <span class="value"><span id="delta-value">0.100</span></span>
+            <input type="range" id="delta" min="0.02" max="0.3" step="0.005" value="0.1" />
+          </div>
 
-        <div class="control">
-          <label for="rate" data-i18n="lotkaRateLabel">Speed</label>
-          <span class="value"><span id="rate-value">1.0</span>×</span>
-          <input type="range" id="rate" min="0.2" max="4" step="0.1" value="1.0" />
-        </div>
+          <div class="control">
+            <label for="gamma" data-i18n="lotkaGammaLabel">Predator death γ</label>
+            <span class="value"><span id="gamma-value">0.40</span></span>
+            <input type="range" id="gamma" min="0.1" max="1" step="0.05" value="0.4" />
+          </div>
 
-        <div class="buttons">
-          <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="rate" data-i18n="lotkaRateLabel">Speed</label>
+            <span class="value"><span id="rate-value">1.0</span>×</span>
+            <input type="range" id="rate" min="0.2" max="4" step="0.1" value="1.0" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="460" aria-label="Predator and prey numbers rising and falling over time, beside the loop they trace when plotted against each other" data-i18n-aria="altLotka"></canvas>
+          <div class="buttons">
+            <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="lotkaOutPrey">Prey now</div>
-            <div class="num" id="out-prey">—</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="460" aria-label="Predator and prey numbers rising and falling over time, beside the loop they trace when plotted against each other" data-i18n-aria="altLotka"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="lotkaOutPrey">Prey now</div>
+              <div class="num" id="out-prey">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lotkaOutPredator">Predators now</div>
+              <div class="num" id="out-predator">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lotkaOutPreyEq">Mean prey over a cycle / γ/δ</div>
+              <div class="num" id="out-prey-eq">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lotkaOutPredEq">Mean predators over a cycle / α/β</div>
+              <div class="num" id="out-pred-eq">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lotkaOutPeriod">Cycle period, measured / 2π/√(αγ)</div>
+              <div class="num" id="out-period">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lotkaOutLag">Predator lag, in cycles / ¼</div>
+              <div class="num" id="out-lag">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lotkaOutInvariant">Invariant V</div>
+              <div class="num" id="out-invariant">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lotkaOutDrift">V drift, relative</div>
+              <div class="num" id="out-drift">—</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="lotkaOutPredator">Predators now</div>
-            <div class="num" id="out-predator">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="lotkaOutPreyEq">Mean prey over a cycle / γ/δ</div>
-            <div class="num" id="out-prey-eq">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="lotkaOutPredEq">Mean predators over a cycle / α/β</div>
-            <div class="num" id="out-pred-eq">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="lotkaOutPeriod">Cycle period, measured / 2π/√(αγ)</div>
-            <div class="num" id="out-period">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="lotkaOutLag">Predator lag, in cycles / ¼</div>
-            <div class="num" id="out-lag">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="lotkaOutInvariant">Invariant V</div>
-            <div class="num" id="out-invariant">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="lotkaOutDrift">V drift, relative</div>
-            <div class="num" id="out-drift">—</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -168,5 +174,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="lotka.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/lotka.js" defer></script>
 </body>
 </html>

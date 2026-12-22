@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,92 +60,98 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="pop" data-i18n="epiPopLabel">Population</label>
-          <span class="value"><span id="pop-value">1200</span></span>
-          <input type="range" id="pop" min="300" max="3000" step="100" value="1200" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="contact" data-i18n="epiContactLabel">Contacts per day</label>
-          <span class="value"><span id="contact-value">4.0</span></span>
-          <input type="range" id="contact" min="0.5" max="10" step="0.5" value="4" />
-        </div>
+          <div class="control">
+            <label for="pop" data-i18n="epiPopLabel">Population</label>
+            <span class="value"><span id="pop-value">1200</span></span>
+            <input type="range" id="pop" min="300" max="3000" step="100" value="1200" />
+          </div>
 
-        <div class="control">
-          <label for="transmit" data-i18n="epiTransmitLabel">Chance a contact infects</label>
-          <span class="value"><span id="transmit-value">0.50</span></span>
-          <input type="range" id="transmit" min="0.05" max="1" step="0.05" value="0.5" />
-        </div>
+          <div class="control">
+            <label for="contact" data-i18n="epiContactLabel">Contacts per day</label>
+            <span class="value"><span id="contact-value">4.0</span></span>
+            <input type="range" id="contact" min="0.5" max="10" step="0.5" value="4" />
+          </div>
 
-        <div class="control">
-          <label for="recover" data-i18n="epiRecoverLabel">Recovery rate γ</label>
-          <span class="value"><span id="recover-value">1.00</span></span>
-          <input type="range" id="recover" min="0.25" max="3" step="0.05" value="1" />
-        </div>
+          <div class="control">
+            <label for="transmit" data-i18n="epiTransmitLabel">Chance a contact infects</label>
+            <span class="value"><span id="transmit-value">0.50</span></span>
+            <input type="range" id="transmit" min="0.05" max="1" step="0.05" value="0.5" />
+          </div>
 
-        <div class="control">
-          <label for="speed" data-i18n="epiSpeedLabel">Steps per frame</label>
-          <span class="value"><span id="speed-value">4</span></span>
-          <input type="range" id="speed" min="1" max="20" step="1" value="4" />
-        </div>
+          <div class="control">
+            <label for="recover" data-i18n="epiRecoverLabel">Recovery rate γ</label>
+            <span class="value"><span id="recover-value">1.00</span></span>
+            <input type="range" id="recover" min="0.25" max="3" step="0.05" value="1" />
+          </div>
 
-        <div class="buttons">
-          <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-          <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="speed" data-i18n="epiSpeedLabel">Steps per frame</label>
+            <span class="value"><span id="speed-value">4</span></span>
+            <input type="range" id="speed" min="1" max="20" step="1" value="4" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="860" height="440" aria-label="A population of dots turning from susceptible to infectious to recovered, beside the three counts plotted against time" data-i18n-aria="altEpidemic"></canvas>
+          <div class="buttons">
+            <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="epiOutS">Susceptible</div>
-            <div class="num" id="out-s">—</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="860" height="440" aria-label="A population of dots turning from susceptible to infectious to recovered, beside the three counts plotted against time" data-i18n-aria="altEpidemic"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="epiOutS">Susceptible</div>
+              <div class="num" id="out-s">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="epiOutI">Infectious</div>
+              <div class="num" id="out-i">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="epiOutR">Recovered</div>
+              <div class="num" id="out-r">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="epiOutBeta">Transmission rate β, counted</div>
+              <div class="num" id="out-beta">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="epiOutPeriod">Infectious period, measured</div>
+              <div class="num" id="out-period">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="epiOutR0">R₀ = β × period</div>
+              <div class="num" id="out-r0">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="epiOutFinal">Ever infected / r = 1 − exp(−R₀r)</div>
+              <div class="num"><span id="out-final">—</span> / <span id="out-final-theory">—</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="epiOutPeak">Peak infectious / theory</div>
+              <div class="num"><span id="out-peak">—</span> / <span id="out-peak-theory">—</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="epiOutVerdict">This outbreak</div>
+              <div class="num" id="out-verdict">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="epiOutTime">Days elapsed</div>
+              <div class="num" id="out-time">0.0</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="epiOutI">Infectious</div>
-            <div class="num" id="out-i">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="epiOutR">Recovered</div>
-            <div class="num" id="out-r">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="epiOutBeta">Transmission rate β, counted</div>
-            <div class="num" id="out-beta">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="epiOutPeriod">Infectious period, measured</div>
-            <div class="num" id="out-period">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="epiOutR0">R₀ = β × period</div>
-            <div class="num" id="out-r0">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="epiOutFinal">Ever infected / r = 1 − exp(−R₀r)</div>
-            <div class="num"><span id="out-final">—</span> / <span id="out-final-theory">—</span></div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="epiOutPeak">Peak infectious / theory</div>
-            <div class="num"><span id="out-peak">—</span> / <span id="out-peak-theory">—</span></div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="epiOutVerdict">This outbreak</div>
-            <div class="num" id="out-verdict">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="epiOutTime">Days elapsed</div>
-            <div class="num" id="out-time">0.0</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -179,5 +185,7 @@
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="../assets/quality.js" defer></script>
   <script src="epidemic.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/epidemic.js" defer></script>
 </body>
 </html>

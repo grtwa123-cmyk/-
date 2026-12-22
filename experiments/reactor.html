@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.3.0</span>
+        <span class="version-tag">v1.4.0</span>
       </div>
     </header>
 
@@ -60,108 +60,114 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="rod" data-i18n="nrRodLabel">Control rod reactivity (pcm)</label>
-          <span class="value"><span id="rod-value">0</span></span>
-          <input type="range" id="rod" min="-800" max="300" step="10" value="0" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="feed" data-i18n="nrFeedLabel">Steam generator heat sink (%)</label>
-          <span class="value"><span id="feed-value">100</span></span>
-          <input type="range" id="feed" min="0" max="100" step="5" value="100" />
-        </div>
+          <div class="control">
+            <label for="rod" data-i18n="nrRodLabel">Control rod reactivity (pcm)</label>
+            <span class="value"><span id="rod-value">0</span></span>
+            <input type="range" id="rod" min="-800" max="300" step="10" value="0" />
+          </div>
 
-        <div class="control">
-          <label for="eccs" data-i18n="nrEccsLabel">Emergency injection (kg/s)</label>
-          <span class="value"><span id="eccs-value">0</span></span>
-          <input type="range" id="eccs" min="0" max="60" step="2" value="0" />
-        </div>
+          <div class="control">
+            <label for="feed" data-i18n="nrFeedLabel">Steam generator heat sink (%)</label>
+            <span class="value"><span id="feed-value">100</span></span>
+            <input type="range" id="feed" min="0" max="100" step="5" value="100" />
+          </div>
 
-        <div class="control">
-          <label for="speed" data-i18n="nrSpeedLabel">Plant steps per frame</label>
-          <span class="value"><span id="speed-value">20</span></span>
-          <input type="range" id="speed" min="1" max="2000" step="1" value="20" />
-        </div>
+          <div class="control">
+            <label for="eccs" data-i18n="nrEccsLabel">Emergency injection (kg/s)</label>
+            <span class="value"><span id="eccs-value">0</span></span>
+            <input type="range" id="eccs" min="0" max="60" step="2" value="0" />
+          </div>
 
-        <div class="buttons">
-          <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
-          <button id="scram-btn" type="button" class="secondary" data-i18n="nrScramBtn">Scram</button>
-          <button id="sbo-btn" type="button" class="secondary" data-i18n="nrSboBtn">Station blackout</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-          <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="speed" data-i18n="nrSpeedLabel">Plant steps per frame</label>
+            <span class="value"><span id="speed-value">20</span></span>
+            <input type="range" id="speed" min="1" max="2000" step="1" value="20" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="860" height="440" aria-label="A cutaway of the reactor vessel showing the water level, the fuel rods coloured by temperature and the control rods, beside charts of power, temperature and reactivity against time" data-i18n-aria="altReactor"></canvas>
+          <div class="buttons">
+            <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
+            <button id="scram-btn" type="button" class="secondary" data-i18n="nrScramBtn">Scram</button>
+            <button id="sbo-btn" type="button" class="secondary" data-i18n="nrSboBtn">Station blackout</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="nrOutPower">Fission power</div>
-            <div class="num" id="out-power">—</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="860" height="440" aria-label="A cutaway of the reactor vessel showing the water level, the fuel rods coloured by temperature and the control rods, beside charts of power, temperature and reactivity against time" data-i18n-aria="altReactor"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="nrOutPower">Fission power</div>
+              <div class="num" id="out-power">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutDecay">Decay heat / Way–Wigner</div>
+              <div class="num"><span id="out-decay">—</span> / <span id="out-decay-ww">—</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutPeriod">Period, measured / inhour</div>
+              <div class="num"><span id="out-period">—</span> / <span id="out-period-theory">—</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutRho">Reactivity</div>
+              <div class="num" id="out-rho">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutParts">Rod / Doppler / moderator / Δxenon</div>
+              <div class="num" id="out-rho-parts">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutTf">Peak fuel temperature</div>
+              <div class="num" id="out-tf">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutTl">Peak cladding temperature</div>
+              <div class="num" id="out-tl">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutTc">Coolant temperature</div>
+              <div class="num" id="out-tc">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutTs">Lower head temperature</div>
+              <div class="num" id="out-ts">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutLevel">Water inventory</div>
+              <div class="num" id="out-level">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutOx">Cladding oxidised</div>
+              <div class="num" id="out-ox">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutH2">Hydrogen produced</div>
+              <div class="num" id="out-h2">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutXe">Xe-135 worth</div>
+              <div class="num" id="out-xe">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutState">Condition</div>
+              <div class="num" id="out-state">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nrOutClock">Plant time</div>
+              <div class="num" id="out-clock">0.0 s</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutDecay">Decay heat / Way–Wigner</div>
-            <div class="num"><span id="out-decay">—</span> / <span id="out-decay-ww">—</span></div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutPeriod">Period, measured / inhour</div>
-            <div class="num"><span id="out-period">—</span> / <span id="out-period-theory">—</span></div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutRho">Reactivity</div>
-            <div class="num" id="out-rho">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutParts">Rod / Doppler / moderator / Δxenon</div>
-            <div class="num" id="out-rho-parts">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutTf">Peak fuel temperature</div>
-            <div class="num" id="out-tf">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutTl">Peak cladding temperature</div>
-            <div class="num" id="out-tl">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutTc">Coolant temperature</div>
-            <div class="num" id="out-tc">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutTs">Lower head temperature</div>
-            <div class="num" id="out-ts">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutLevel">Water inventory</div>
-            <div class="num" id="out-level">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutOx">Cladding oxidised</div>
-            <div class="num" id="out-ox">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutH2">Hydrogen produced</div>
-            <div class="num" id="out-h2">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutXe">Xe-135 worth</div>
-            <div class="num" id="out-xe">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutState">Condition</div>
-            <div class="num" id="out-state">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="nrOutClock">Plant time</div>
-            <div class="num" id="out-clock">0.0 s</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -201,5 +207,7 @@
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="../assets/quality.js" defer></script>
   <script src="reactor.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/reactor.js" defer></script>
 </body>
 </html>

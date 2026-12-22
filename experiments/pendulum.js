@@ -182,6 +182,7 @@
   }
 
   function initCradle(n, k, theta0) {
+    forget();
     cradle = [];
     const pull = -Math.abs(theta0);
     for (let i = 0; i < n; i++) cradle.push({ theta: i < k ? pull : 0, omega: 0 });
@@ -232,6 +233,25 @@
   function smallAnglePeriod(L, g) {
     const safeG = g > 0 ? g : 0.0001;
     return 2 * Math.PI * Math.sqrt(L / safeG);
+  }
+
+  /*
+   * The period, timed off the first bob rather than worked out for it: from
+   * one pass through a mark, on the way in from where it was let go, to the
+   * next pass the same way. The mark is the bottom for a pendulum. A cradle's
+   * first ball stands at the bottom for half of every cycle, so there the mark
+   * is half way down.
+   */
+  let timed = { T: NaN, last: NaN };
+  const forget = () => { timed = { T: NaN, last: NaN }; };
+
+  function timePass(before, after, from, mark, t, h) {
+    const side = Math.sign(from) || 1;
+    const a = before * side - mark, b = after * side - mark;
+    if (!(a > 0 && b <= 0)) return;
+    const when = t + h * a / (a - b);
+    if (when > timed.last) timed.T = when - timed.last;
+    timed.last = when;
   }
 
   let pendulums = [];
@@ -457,9 +477,9 @@
 
   // ── Readouts ───────────────────────────────────────────────────────────
   const LABELS = {
-    wave:     ['outPeriod', 'outAngle', 'outAngVel', 'outElapsedTime', null, null],
+    wave:     ['penOutPeriod', 'outAngle', 'outAngVel', 'outElapsedTime', null, null],
     foucault: ['outPeriod', 'penOutPlane', 'penOutPrecession', 'penOutSimTime', 'penOutLatitude', 'penOutPegs'],
-    newton:   ['outPeriod', 'penOutEnergy', 'penOutDrift', 'outElapsedTime', 'penOutMoving', 'penOutCollisions'],
+    newton:   ['penOutPeriod', 'penOutEnergy', 'penOutDrift', 'outElapsedTime', 'penOutMoving', 'penOutCollisions'],
   };
   const UNITS = {
     wave:     ['s', '°', '°/s', 's', '', ''],
@@ -479,7 +499,9 @@
   }
 
   function updateReadouts(Lbase, g) {
-    out.period.textContent = fmt(smallAnglePeriod(Lbase, g));
+    const small = fmt(smallAnglePeriod(Lbase, g));
+    out.period.textContent = mode === 'foucault' ? small
+      : `${Number.isFinite(timed.T) ? timed.T.toFixed(2) : '—'} / ${small}`;
     if (mode === 'foucault') {
       out.angle.textContent = fmt(toDeg(foucault.planeAngle(fouT)), 1);
       const Tp = foucault.precessionPeriod();
@@ -507,6 +529,7 @@
   }
 
   function initPendulums(N, Lbase, theta0) {
+    forget();
     pendulums = [];
     for (let i = 0; i < N; i++) {
       pendulums.push({
@@ -601,6 +624,7 @@
 
         pen.theta = theta + (h / 6) * (k1x + 2 * k2x + 2 * k3x + k4x);
         pen.omega = omega + (h / 6) * (k1v + 2 * k2v + 2 * k3v + k4v);
+        if (i === 0) timePass(theta, pen.theta, activeParams.theta0, 0, elapsed + s * h, h);
       }
     }
   }
@@ -623,8 +647,10 @@
       const sub = 90;
       const h = dt / sub;
       for (let s = 0; s < sub; s++) {
+        const was = cradle[0].theta;
         stepPendulums(cradle, h, activeParams.g, activeParams.b, activeParams.L);
         resolveContacts(activeParams.L);
+        timePass(was, cradle[0].theta, -1, Math.abs(activeParams.theta0) / 2, elapsed + s * h, h);
       }
       elapsed += dt;
     } else {
@@ -716,6 +742,7 @@
       if (running) {
         activeParams.L = v;
         syncLengths(pendulums.length, v);
+        forget();
       } else {
         renderStatic();
       }
@@ -723,7 +750,7 @@
     inputs.gravity.addEventListener('input', () => {
       const v = parseFloat(inputs.gravity.value);
       inputValues.gravity.textContent = v.toFixed(2);
-      if (running) activeParams.g = v;
+      if (running) { activeParams.g = v; forget(); }
       else renderStatic();
     });
     inputs.angle.addEventListener('input', () => {
@@ -838,6 +865,8 @@
     cradleState: () => cradle.map((b) => ({ theta: b.theta, omega: b.omega })),
     cradleEnergy, collisions: () => collisions,
     fouTime: () => fouT, smallAnglePeriod,
+    /** The period as timed off the first bob, and the clock it was timed by. */
+    period: () => timed.T, elapsed: () => elapsed,
   };
 
   wireInputs();

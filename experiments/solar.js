@@ -50,6 +50,7 @@
   let blackHoles = [];
   let effects = [];
   let addedCount = 0;
+  let days = 0;          // simulated, since the orbits were last reset
   let animId = null;
   let lastTs = 0;
 
@@ -139,8 +140,21 @@
   function resetAll() {
     blackHoles = [];
     effects = [];
+    days = 0;
     initPlanets();
     updateCounts();
+  }
+
+  /**
+   * The Sun, crushed into a black hole: the same mass, in the same place, moving
+   * the same way. All that has changed for the planets is how big it is.
+   */
+  function crushSun() {
+    if (!sun.alive) return;
+    sun.alive = false;
+    sun.draining = null;
+    spawnBlackHole(sun.x, sun.y, sun.mass);
+    Object.assign(blackHoles[blackHoles.length - 1], { vx: sun.vx, vy: sun.vy });
   }
 
   function spawnBlackHole(x, y, mass) {
@@ -187,6 +201,7 @@
   // ---- physics ----
   function step(dt) {
     const simDt = dt * timeScale; // days
+    days += simDt;
     const sub = Math.min(800, Math.max(6, Math.ceil(simDt / 0.25)));
     const h = simDt / sub;
     let countDirty = false;
@@ -721,6 +736,7 @@
       btn.addEventListener('click', () => selectMode(btn.dataset.key));
     });
     clearBhBtn.addEventListener('click', clearBlackHoles);
+    document.getElementById('crush-btn').addEventListener('click', crushSun);
     resetBtn.addEventListener('click', resetAll);
 
     canvas.addEventListener('mousedown', (e) => { const p = canvasPoint(e.clientX, e.clientY); onDown(p.x, p.y); });
@@ -819,6 +835,8 @@
       timeScale = before;
     },
     circularVelocityAround: (x, y) => circularVelocityAround(sun, x, y),
+    /** A black hole at a place on the canvas, as a tap there would put it. */
+    place: (x, y, mass) => spawnBlackHole(x, y, mass),
     setPlanets(list) {
       planets = list.map((q, i) => ({
         key: `probe${i}`, nameKey: null, color: '#74aee0', radiusKm: EARTH_RADIUS_KM,
@@ -828,7 +846,9 @@
     },
     state: () => ({
       sun: { x: sun.x, y: sun.y, mass: sun.mass, alive: sun.alive, r: sunR() },
+      holes: blackHoles.map((b) => ({ x: b.x, y: b.y, mass: b.mass })),
       mu: MU_SUN,
+      days,
       // `r` is the drawn radius in px and `guideR` the orbit's radius; a
       // planet carries no radiusKm of its own, which an earlier draft of this
       // hook assumed and got NaN for every one of them.

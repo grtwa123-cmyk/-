@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,93 +60,99 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control solo">
-          <label data-i18n="nsPreset">Scenario</label>
-        </div>
-        <div class="molecule-list two" id="preset-list">
-          <button type="button" class="mol-btn active" data-key="neutral" aria-pressed="true"><span data-i18n="nsPresetNeutral">No selection</span><small>1 · 1 · 1</small></button>
-          <button type="button" class="mol-btn" data-key="directional" aria-pressed="false"><span data-i18n="nsPresetDirectional">Directional</span><small>1 · 0.95 · 0.90</small></button>
-          <button type="button" class="mol-btn" data-key="recessive" aria-pressed="false"><span data-i18n="nsPresetRecessive">Recessive lethal</span><small>1 · 1 · 0</small></button>
-          <button type="button" class="mol-btn" data-key="over" aria-pressed="false"><span data-i18n="nsPresetOver">Heterozygote advantage</span><small>0.80 · 1 · 0.70</small></button>
-          <button type="button" class="mol-btn" data-key="under" aria-pressed="false"><span data-i18n="nsPresetUnder">Underdominance</span><small>1 · 0.70 · 0.90</small></button>
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="waa" data-i18n="nsWAALabel">Fitness of AA</label>
-          <span class="value"><span id="waa-value">1.00</span></span>
-          <input type="range" id="waa" min="0" max="1" step="0.01" value="1" />
-        </div>
-
-        <div class="control">
-          <label for="wab" data-i18n="nsWAaLabel">Fitness of Aa</label>
-          <span class="value"><span id="wab-value">1.00</span></span>
-          <input type="range" id="wab" min="0" max="1" step="0.01" value="1" />
-        </div>
-
-        <div class="control">
-          <label for="wbb" data-i18n="nsWaaLabel">Fitness of aa</label>
-          <span class="value"><span id="wbb-value">1.00</span></span>
-          <input type="range" id="wbb" min="0" max="1" step="0.01" value="1" />
-        </div>
-
-        <div class="control">
-          <label for="p0" data-i18n="nsP0Label">Starting frequency of A</label>
-          <span class="value"><span id="p0-value">0.50</span></span>
-          <input type="range" id="p0" min="0.01" max="0.99" step="0.01" value="0.5" />
-        </div>
-
-        <div class="control">
-          <label for="popn" data-i18n="nsNLabel">Population size N</label>
-          <span class="value"><span id="popn-value">200</span></span>
-          <input type="range" id="popn" min="10" max="500" step="10" value="200" />
-        </div>
-
-        <div class="control">
-          <label for="speed" data-i18n="nsSpeedLabel">Generations per second</label>
-          <span class="value"><span id="speed-value">6</span></span>
-          <input type="range" id="speed" min="1" max="30" step="1" value="6" />
-        </div>
-
-        <div class="buttons">
-          <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
-          <button id="step-btn" type="button" class="secondary" data-i18n="nsStepBtn">Step</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="560" style="touch-action: none;" aria-label="A population of individuals coloured by genotype, with the observed and expected proportions, above a graph of allele frequency against generation" data-i18n-aria="altSelection"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="nsOutGen">Generation</div>
-            <div class="num" id="out-gen">&mdash;</div>
+          <div class="control solo">
+            <label data-i18n="nsPreset">Scenario</label>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="nsOutP">Frequency of A (population)</div>
-            <div class="num" id="out-p">&mdash;</div>
+          <div class="molecule-list two" id="preset-list">
+            <button type="button" class="mol-btn active" data-key="neutral" aria-pressed="true"><span data-i18n="nsPresetNeutral">No selection</span><small>1 · 1 · 1</small></button>
+            <button type="button" class="mol-btn" data-key="directional" aria-pressed="false"><span data-i18n="nsPresetDirectional">Directional</span><small>1 · 0.95 · 0.90</small></button>
+            <button type="button" class="mol-btn" data-key="recessive" aria-pressed="false"><span data-i18n="nsPresetRecessive">Recessive lethal</span><small>1 · 1 · 0</small></button>
+            <button type="button" class="mol-btn" data-key="over" aria-pressed="false"><span data-i18n="nsPresetOver">Heterozygote advantage</span><small>0.80 · 1 · 0.70</small></button>
+            <button type="button" class="mol-btn" data-key="under" aria-pressed="false"><span data-i18n="nsPresetUnder">Underdominance</span><small>1 · 0.70 · 0.90</small></button>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="nsOutPDet">Frequency of A (infinite N)</div>
-            <div class="num" id="out-pdet">&mdash;</div>
+
+          <div class="control">
+            <label for="waa" data-i18n="nsWAALabel">Fitness of AA</label>
+            <span class="value"><span id="waa-value">1.00</span></span>
+            <input type="range" id="waa" min="0" max="1" step="0.01" value="1" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="nsOutGeno">Observed AA · Aa · aa</div>
-            <div class="num" id="out-geno">&mdash;</div>
+
+          <div class="control">
+            <label for="wab" data-i18n="nsWAaLabel">Fitness of Aa</label>
+            <span class="value"><span id="wab-value">1.00</span></span>
+            <input type="range" id="wab" min="0" max="1" step="0.01" value="1" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="nsOutHW">Hardy–Weinberg expected</div>
-            <div class="num" id="out-hw">&mdash;</div>
+
+          <div class="control">
+            <label for="wbb" data-i18n="nsWaaLabel">Fitness of aa</label>
+            <span class="value"><span id="wbb-value">1.00</span></span>
+            <input type="range" id="wbb" min="0" max="1" step="0.01" value="1" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="nsOutWbar">Mean fitness w̄</div>
-            <div class="num" id="out-wbar">&mdash;</div>
+
+          <div class="control">
+            <label for="p0" data-i18n="nsP0Label">Starting frequency of A</label>
+            <span class="value"><span id="p0-value">0.50</span></span>
+            <input type="range" id="p0" min="0.01" max="0.99" step="0.01" value="0.5" />
           </div>
-        </div>
-      </section>
+
+          <div class="control">
+            <label for="popn" data-i18n="nsNLabel">Population size N</label>
+            <span class="value"><span id="popn-value">200</span></span>
+            <input type="range" id="popn" min="10" max="500" step="10" value="200" />
+          </div>
+
+          <div class="control">
+            <label for="speed" data-i18n="nsSpeedLabel">Generations per second</label>
+            <span class="value"><span id="speed-value">6</span></span>
+            <input type="range" id="speed" min="1" max="30" step="1" value="6" />
+          </div>
+
+          <div class="buttons">
+            <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
+            <button id="step-btn" type="button" class="secondary" data-i18n="nsStepBtn">Step</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="560" style="touch-action: none;" aria-label="A population of individuals coloured by genotype, with the observed and expected proportions, above a graph of allele frequency against generation" data-i18n-aria="altSelection"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="nsOutGen">Generation</div>
+              <div class="num" id="out-gen">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nsOutP">Frequency of A (population)</div>
+              <div class="num" id="out-p">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nsOutPDet">Frequency of A (infinite N)</div>
+              <div class="num" id="out-pdet">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nsOutGeno">Observed AA · Aa · aa</div>
+              <div class="num" id="out-geno">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nsOutHW">Hardy–Weinberg expected</div>
+              <div class="num" id="out-hw">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="nsOutWbar">Mean fitness w̄</div>
+              <div class="num" id="out-wbar">&mdash;</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -179,5 +185,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="selection.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/selection.js" defer></script>
 </body>
 </html>

@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,108 +60,114 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control solo">
-          <label data-i18n="penMode">Pendulum</label>
-        </div>
-        <div class="molecule-list one" id="mode-list" data-reset="keep">
-          <button type="button" class="mol-btn active" data-key="wave" aria-pressed="true"><span data-i18n="penModeWave">Simple &amp; wave pendulum</span><small data-i18n="penModeWaveSub">θ″ = −(g/L)·sin θ</small></button>
-          <button type="button" class="mol-btn" data-key="foucault" aria-pressed="false"><span data-i18n="penModeFoucault">Foucault's pendulum</span><small data-i18n="penModeFoucaultSub">the ground turns beneath it</small></button>
-          <button type="button" class="mol-btn" data-key="newton" aria-pressed="false"><span data-i18n="penModeNewton">Newton's cradle</span><small data-i18n="penModeNewtonSub">elastic collisions in a row</small></button>
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control" data-modes="wave foucault newton">
-          <label for="length" data-i18n="lengthLabel">Length L</label>
-          <span class="value"><span id="length-value">1.50</span> m</span>
-          <input type="range" id="length" min="0.30" max="3.00" step="0.01" value="1.50" />
-        </div>
-
-        <div class="control" data-modes="wave foucault newton">
-          <label for="gravity" data-i18n="gravityLabel">Gravity g</label>
-          <span class="value"><span id="gravity-value">9.81</span> m/s&sup2;</span>
-          <input type="range" id="gravity" min="1" max="25" step="0.01" value="9.81" />
-        </div>
-
-        <div class="control" data-modes="wave foucault newton">
-          <label for="angle" id="angle-label" data-i18n="initialAngleLabel">Initial angle θ₀</label>
-          <span class="value"><span id="angle-value">30</span>&deg;</span>
-          <input type="range" id="angle" min="-90" max="90" step="1" value="30" />
-        </div>
-
-        <div class="control" data-modes="wave newton">
-          <label for="damping" data-i18n="dampingLabel">Damping b</label>
-          <span class="value"><span id="damping-value">0.00</span></span>
-          <input type="range" id="damping" min="0" max="1" step="0.01" value="0.00" />
-        </div>
-
-        <div class="control" data-modes="wave">
-          <label for="count" data-i18n="countLabel">Number of pendulums N</label>
-          <span class="value"><span id="count-value">15</span></span>
-          <input type="range" id="count" min="1" max="20" step="1" value="15" />
-        </div>
-
-        <div class="control" data-modes="foucault">
-          <label for="latitude" data-i18n="penLatitudeLabel">Latitude φ</label>
-          <span class="value"><span id="latitude-value">37.6</span>&deg;</span>
-          <input type="range" id="latitude" min="-90" max="90" step="0.1" value="37.6" />
-        </div>
-
-        <div class="control" data-modes="foucault">
-          <label for="timescale" data-i18n="penTimescaleLabel">Time acceleration</label>
-          <span class="value">&times;<span id="timescale-value">1800</span></span>
-          <input type="range" id="timescale" min="1" max="7200" step="1" value="1800" />
-        </div>
-
-        <div class="control" data-modes="newton">
-          <label for="balls" data-i18n="penBallsLabel">Number of balls</label>
-          <span class="value"><span id="balls-value">5</span></span>
-          <input type="range" id="balls" min="3" max="7" step="1" value="5" />
-        </div>
-
-        <div class="control" data-modes="newton">
-          <label for="pulled" data-i18n="penPulledLabel">Balls pulled back</label>
-          <span class="value"><span id="pulled-value">1</span></span>
-          <input type="range" id="pulled" min="1" max="6" step="1" value="1" />
-        </div>
-
-        <div class="buttons">
-          <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="400" aria-label="A row of pendulums swinging, or a Foucault pendulum seen from above, or a Newton's cradle" data-i18n-aria="altPendulum"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" id="lab-period" data-i18n="outPeriod">Period</div>
-            <div class="num"><span id="out-period">0.00</span> <span id="unit-period">s</span></div>
+          <div class="control solo">
+            <label data-i18n="penMode">Pendulum</label>
           </div>
-          <div class="readout">
-            <div class="label" id="lab-angle" data-i18n="outAngle">Angle</div>
-            <div class="num"><span id="out-angle">0.00</span> <span id="unit-angle">&deg;</span></div>
+          <div class="molecule-list one" id="mode-list" data-reset="keep">
+            <button type="button" class="mol-btn active" data-key="wave" aria-pressed="true"><span data-i18n="penModeWave">Simple &amp; wave pendulum</span><small data-i18n="penModeWaveSub">θ″ = −(g/L)·sin θ</small></button>
+            <button type="button" class="mol-btn" data-key="foucault" aria-pressed="false"><span data-i18n="penModeFoucault">Foucault's pendulum</span><small data-i18n="penModeFoucaultSub">the ground turns beneath it</small></button>
+            <button type="button" class="mol-btn" data-key="newton" aria-pressed="false"><span data-i18n="penModeNewton">Newton's cradle</span><small data-i18n="penModeNewtonSub">elastic collisions in a row</small></button>
           </div>
-          <div class="readout">
-            <div class="label" id="lab-angvel" data-i18n="outAngVel">Angular velocity</div>
-            <div class="num"><span id="out-angvel">0.00</span> <span id="unit-angvel">&deg;/s</span></div>
+
+          <div class="control" data-modes="wave foucault newton">
+            <label for="length" data-i18n="lengthLabel">Length L</label>
+            <span class="value"><span id="length-value">1.50</span> m</span>
+            <input type="range" id="length" min="0.30" max="3.00" step="0.01" value="1.50" />
           </div>
-          <div class="readout">
-            <div class="label" id="lab-time" data-i18n="outElapsedTime">Elapsed time</div>
-            <div class="num"><span id="out-time">0.00</span> <span id="unit-time">s</span></div>
+
+          <div class="control" data-modes="wave foucault newton">
+            <label for="gravity" data-i18n="gravityLabel">Gravity g</label>
+            <span class="value"><span id="gravity-value">9.81</span> m/s&sup2;</span>
+            <input type="range" id="gravity" min="1" max="25" step="0.01" value="9.81" />
           </div>
-          <div class="readout" id="slot-x1" hidden>
-            <div class="label" id="lab-x1">&mdash;</div>
-            <div class="num"><span id="out-x1">&mdash;</span> <span id="unit-x1"></span></div>
+
+          <div class="control" data-modes="wave foucault newton">
+            <label for="angle" id="angle-label" data-i18n="initialAngleLabel">Initial angle θ₀</label>
+            <span class="value"><span id="angle-value">30</span>&deg;</span>
+            <input type="range" id="angle" min="-90" max="90" step="1" value="30" />
           </div>
-          <div class="readout" id="slot-x2" hidden>
-            <div class="label" id="lab-x2">&mdash;</div>
-            <div class="num"><span id="out-x2">&mdash;</span> <span id="unit-x2"></span></div>
+
+          <div class="control" data-modes="wave newton">
+            <label for="damping" data-i18n="dampingLabel">Damping b</label>
+            <span class="value"><span id="damping-value">0.00</span></span>
+            <input type="range" id="damping" min="0" max="1" step="0.01" value="0.00" />
           </div>
-        </div>
-      </section>
+
+          <div class="control" data-modes="wave">
+            <label for="count" data-i18n="countLabel">Number of pendulums N</label>
+            <span class="value"><span id="count-value">15</span></span>
+            <input type="range" id="count" min="1" max="20" step="1" value="15" />
+          </div>
+
+          <div class="control" data-modes="foucault">
+            <label for="latitude" data-i18n="penLatitudeLabel">Latitude φ</label>
+            <span class="value"><span id="latitude-value">37.6</span>&deg;</span>
+            <input type="range" id="latitude" min="-90" max="90" step="0.1" value="37.6" />
+          </div>
+
+          <div class="control" data-modes="foucault">
+            <label for="timescale" data-i18n="penTimescaleLabel">Time acceleration</label>
+            <span class="value">&times;<span id="timescale-value">1800</span></span>
+            <input type="range" id="timescale" min="1" max="7200" step="1" value="1800" />
+          </div>
+
+          <div class="control" data-modes="newton">
+            <label for="balls" data-i18n="penBallsLabel">Number of balls</label>
+            <span class="value"><span id="balls-value">5</span></span>
+            <input type="range" id="balls" min="3" max="7" step="1" value="5" />
+          </div>
+
+          <div class="control" data-modes="newton">
+            <label for="pulled" data-i18n="penPulledLabel">Balls pulled back</label>
+            <span class="value"><span id="pulled-value">1</span></span>
+            <input type="range" id="pulled" min="1" max="6" step="1" value="1" />
+          </div>
+
+          <div class="buttons">
+            <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="400" aria-label="A row of pendulums swinging, or a Foucault pendulum seen from above, or a Newton's cradle" data-i18n-aria="altPendulum"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" id="lab-period" data-i18n="outPeriod">Period</div>
+              <div class="num"><span id="out-period">0.00</span> <span id="unit-period">s</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" id="lab-angle" data-i18n="outAngle">Angle</div>
+              <div class="num"><span id="out-angle">0.00</span> <span id="unit-angle">&deg;</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" id="lab-angvel" data-i18n="outAngVel">Angular velocity</div>
+              <div class="num"><span id="out-angvel">0.00</span> <span id="unit-angvel">&deg;/s</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" id="lab-time" data-i18n="outElapsedTime">Elapsed time</div>
+              <div class="num"><span id="out-time">0.00</span> <span id="unit-time">s</span></div>
+            </div>
+            <div class="readout" id="slot-x1" hidden>
+              <div class="label" id="lab-x1">&mdash;</div>
+              <div class="num"><span id="out-x1">&mdash;</span> <span id="unit-x1"></span></div>
+            </div>
+            <div class="readout" id="slot-x2" hidden>
+              <div class="label" id="lab-x2">&mdash;</div>
+              <div class="num"><span id="out-x2">&mdash;</span> <span id="unit-x2"></span></div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open id="notes-wave">
@@ -210,5 +216,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="pendulum.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/pendulum.js" defer></script>
 </body>
 </html>

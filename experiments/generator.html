@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,86 +60,92 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="flow" data-i18n="genFlowLabel">Water flow</label>
-          <span class="value"><span id="flow-value">60</span> %</span>
-          <input type="range" id="flow" min="0" max="100" step="1" value="60" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="loops" data-i18n="genLoopsLabel">Coil loops N</label>
-          <span class="value"><span id="loops-value">4</span></span>
-          <input type="range" id="loops" min="1" max="8" step="1" value="4" />
-        </div>
-
-        <div class="control">
-          <label for="area" data-i18n="genAreaLabel">Loop area A</label>
-          <span class="value"><span id="area-value">1.00</span></span>
-          <input type="range" id="area" min="0.5" max="1.6" step="0.05" value="1.0" />
-        </div>
-
-        <div class="control">
-          <label for="strength" data-i18n="genStrengthLabel">Magnet strength B</label>
-          <span class="value"><span id="strength-value">1.00</span></span>
-          <input type="range" id="strength" min="0.3" max="1.8" step="0.05" value="1.0" />
-        </div>
-
-        <div class="buttons">
-          <button id="flip-btn" type="button" data-i18n="genFlipBtn">Flip poles</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-
-        <div class="control solo">
-          <label data-i18n="genMeter">Meter</label>
-        </div>
-        <div class="molecule-list two" id="meter-list">
-          <button type="button" class="mol-btn active" data-key="bulb"><span data-i18n="genMeterBulb">Light bulb</span></button>
-          <button type="button" class="mol-btn" data-key="volt"><span data-i18n="genMeterVoltmeter">Voltmeter</span></button>
-        </div>
-
-        <div class="control">
-          <label for="field-toggle" data-i18n="genShowField">Show magnetic field</label>
-          <span class="value"><input type="checkbox" id="field-toggle" checked /></span>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="500" style="touch-action: none;" aria-label="A water wheel turning a magnet inside a coil wired to a light bulb, above a trace of the flux through the coil and the voltage it induces" data-i18n-aria="altGenerator"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="genOutEmf">Induced EMF</div>
-            <div class="num"><span id="out-emf">0.00</span> V</div>
+          <div class="control">
+            <label for="flow" data-i18n="genFlowLabel">Water flow</label>
+            <span class="value"><span id="flow-value">60</span> %</span>
+            <input type="range" id="flow" min="0" max="100" step="1" value="60" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="genOutFaraday">−dΦ/dt, off the trace</div>
-            <div class="num"><span id="out-faraday">&mdash;</span> V</div>
+
+          <div class="control">
+            <label for="loops" data-i18n="genLoopsLabel">Coil loops N</label>
+            <span class="value"><span id="loops-value">4</span></span>
+            <input type="range" id="loops" min="1" max="8" step="1" value="4" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="genOutRpm">Rotation</div>
-            <div class="num"><span id="out-rpm">0</span> rpm</div>
+
+          <div class="control">
+            <label for="area" data-i18n="genAreaLabel">Loop area A</label>
+            <span class="value"><span id="area-value">1.00</span></span>
+            <input type="range" id="area" min="0.5" max="1.6" step="0.05" value="1.0" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="genOutPeak">Peak EMF, last turn</div>
-            <div class="num"><span id="out-peak">&mdash;</span> V</div>
+
+          <div class="control">
+            <label for="strength" data-i18n="genStrengthLabel">Magnet strength B</label>
+            <span class="value"><span id="strength-value">1.00</span></span>
+            <input type="range" id="strength" min="0.3" max="1.8" step="0.05" value="1.0" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="genOutFreq">Frequency</div>
-            <div class="num"><span id="out-freq">0.00</span> Hz</div>
+
+          <div class="buttons">
+            <button id="flip-btn" type="button" data-i18n="genFlipBtn">Flip poles</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="genOutFlux">Flux Φ</div>
-            <div class="num" id="out-flux">0.00</div>
+
+          <div class="control solo">
+            <label data-i18n="genMeter">Meter</label>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="genOutPower">Bulb power</div>
-            <div class="num"><span id="out-power">0</span> %</div>
+          <div class="molecule-list two" id="meter-list">
+            <button type="button" class="mol-btn active" data-key="bulb"><span data-i18n="genMeterBulb">Light bulb</span></button>
+            <button type="button" class="mol-btn" data-key="volt"><span data-i18n="genMeterVoltmeter">Voltmeter</span></button>
           </div>
-        </div>
-      </section>
+
+          <div class="control">
+            <label for="field-toggle" data-i18n="genShowField">Show magnetic field</label>
+            <span class="value"><input type="checkbox" id="field-toggle" checked /></span>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="500" style="touch-action: none;" aria-label="A water wheel turning a magnet inside a coil wired to a light bulb, above a trace of the flux through the coil and the voltage it induces" data-i18n-aria="altGenerator"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="genOutEmf">Induced EMF</div>
+              <div class="num"><span id="out-emf">0.00</span> V</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="genOutFaraday">−dΦ/dt, off the trace</div>
+              <div class="num"><span id="out-faraday">&mdash;</span> V</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="genOutRpm">Rotation</div>
+              <div class="num"><span id="out-rpm">0</span> rpm</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="genOutPeak">Peak EMF, last turn</div>
+              <div class="num"><span id="out-peak">&mdash;</span> V</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="genOutFreq">Frequency</div>
+              <div class="num"><span id="out-freq">0.00</span> Hz</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="genOutFlux">Flux Φ</div>
+              <div class="num" id="out-flux">0.00</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="genOutPower">Bulb power</div>
+              <div class="num"><span id="out-power">0</span> %</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -172,5 +178,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="generator.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/generator.js" defer></script>
 </body>
 </html>

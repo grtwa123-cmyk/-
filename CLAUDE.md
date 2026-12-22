@@ -156,6 +156,30 @@ through it is how the wall is turned from a keyboard. A new experiment needs a
 row there, a card on its hub and a row in the README's tables;
 `tests/smoke.mjs` will say which is missing.
 
+**Every page asks two or three questions, and none of them knows its answer.**
+`assets/try.js` is the box, `experiments/try/<page>.js` the questions. One
+carries its settings, a function that reads the page, and `say`, from the
+readings to one of the answers on offer. Never write the answer into it: the
+textbook's is in `tests/try-<subject>.test.mjs`, which is the only place it may
+be. A new page needs the box in its markup, a file of questions, their strings
+in three languages (keys begin with `try`) and a row in that table. Predictions
+come first and the target to reach comes last.
+
+**The picture stays where it can be seen.** The questions and the dials together
+are taller than a laptop's window, so `.stage` is sticky: without that, 1% of the
+pendulum was left on the screen by the time the last of its dials was. A picture
+taller than the window is let up to its foot, which is what `--rest` is. It is
+held by the box it stands in and **not by its grid row**: with the notes in the
+same grid it slid 450 px over them, and on a phone over the dials, while every
+check that looked only at the top of the page was green. Hence `.bench`, which
+ends where the notes begin.
+
+**What is on the page just after a dial has moved belongs to the dial before.**
+The gas read 1.7 times the pressure at half the volume, because the gas was
+still on its way there, and a page's own counters go on counting from the last
+run. A question gets a clean sheet for every run (`since`, `average`), and
+where a page needs time to forget it has a hook that starts it afresh.
+
 ---
 
 **A dictionary value is text, not markup.** `i18n.js` paints with
@@ -196,7 +220,7 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   mirroring the fixed canvas colours they explain, and five belong to the two
   3D scenes, whose ground is dark in both themes. Count before writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  1720 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  2171 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
   line for a long time, and so passed over the seven that share one; it runs
   them now.
 - **Every canvas says what it shows**, `role="img"` with a label in three
@@ -364,6 +388,19 @@ list would let a genuinely lost devicePixelRatio hide behind the same number
 forever, so the check asserts the reason instead: Medium is dpr × 0.8, High
 is the full dpr, Ultra exceeds High. An exception you cannot state as a
 positive claim is a hole.
+
+**A suite that drives the hook does not see what the reader sees.** The Doppler
+page never showed its measurement: the frame drew the picture and left the
+readouts to the sliders, and a slider that has just moved has no waves yet. Its
+suite was green for months, because `advance()` updates the readouts and the
+frame did not. The pendulum, badged Measured, printed 2π√(L/g) as its period
+whatever the swing was. Both came out the first time anything pressed the
+page's own buttons and read the page's own numbers. Let at least one check in
+every suite do that.
+
+**And a reader is not as tidy as a suite.** The questions were all worked through
+in order, from a page just opened, and all came out right. With the dials spun,
+the page paused and the last row pressed first, two of them waited for ever.
 
 **There is no property of a number that says whether it is a count.** Twice
 the Reset sweep tried to infer which readouts are tallies — "opens empty and

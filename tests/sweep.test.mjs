@@ -161,6 +161,14 @@ function urlProbe(name) {
         if (ids.length) await climbed(mid);
         const filled = await tallies(page, ids);
         await btn.click();
+        // The counts are written with the next frame, and on a busy machine that
+        // can be more than the 300 ms this used to give it: decay once read 13,
+        // the last thing it had counted before the press.
+        if (ids.length) {
+          await page.waitForFunction(([keys, was]) => keys.every((id) =>
+            !(parseFloat(document.getElementById(id).textContent.replace(/[^0-9.eE+-]/g, '')) >= was[id])),
+            [ids, filled], { timeout: 8000 }).catch(() => {});
+        }
         await page.waitForTimeout(300);
         const after = await controlState(page);
         const moved = Object.keys(opened).filter((k) => opened[k] !== after[k]);
@@ -451,7 +459,7 @@ function urlProbe(name) {
  * motion. A bug was holding a check up.
  */
 {
-  const moving = [], broke = [];
+  const moving = [], broke = [], mute = [];
   let checked = 0;
   await eachPage({ viewport: { width: 1280, height: 1000 } }, async (page, name) => {
     try {
@@ -480,6 +488,7 @@ function urlProbe(name) {
         (await page.screenshot({ clip, timeout: 25000 })).toString('base64');
 
       await btn.click();
+      if (await btn.evaluate((b) => b.textContent.trim() !== window.i18n.t('waveResumeBtn'))) mute.push(name);
       await page.waitForTimeout(500);
       checked++;
       const a = await shot();
@@ -491,6 +500,8 @@ function urlProbe(name) {
   });
   chk(`Pause stops the picture, not only the clock — ${checked} pages with the button`,
       moving.length === 0, moving.slice(0, 5).join(', '));
+  // A question that is run on a paused page looks for this word (assets/try.js).
+  chk('and the button then offers to go on', mute.length === 0, mute.join(', '));
   chk('and every one of them could be photographed paused',
       broke.length === 0, broke.slice(0, 3).join(' | '));
 }

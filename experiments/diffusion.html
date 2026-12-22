@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,98 +60,104 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="count" data-i18n="dfCountLabel">Walkers</label>
-          <span class="value" id="count-value">400</span>
-          <input type="range" id="count" min="100" max="800" step="50" value="400" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="share" data-i18n="dfShareLabel">Starting share on the left</label>
-          <span class="value"><span id="share-value">100</span> %</span>
-          <input type="range" id="share" min="50" max="100" step="5" value="100" />
-        </div>
+          <div class="control">
+            <label for="count" data-i18n="dfCountLabel">Walkers</label>
+            <span class="value" id="count-value">400</span>
+            <input type="range" id="count" min="100" max="800" step="50" value="400" />
+          </div>
 
-        <div class="control">
-          <label for="pore-height" data-i18n="dfPoreLabel">Hole size</label>
-          <span class="value" id="pore-height-value">60</span>
-          <input type="range" id="pore-height" min="0" max="160" step="10" value="60" />
-        </div>
+          <div class="control">
+            <label for="share" data-i18n="dfShareLabel">Starting share on the left</label>
+            <span class="value"><span id="share-value">100</span> %</span>
+            <input type="range" id="share" min="50" max="100" step="5" value="100" />
+          </div>
 
-        <div class="control">
-          <label for="pores" data-i18n="dfPoresLabel">How many holes</label>
-          <span class="value" id="pores-value">1</span>
-          <input type="range" id="pores" min="1" max="4" step="1" value="1" />
-        </div>
+          <div class="control">
+            <label for="pore-height" data-i18n="dfPoreLabel">Hole size</label>
+            <span class="value" id="pore-height-value">60</span>
+            <input type="range" id="pore-height" min="0" max="160" step="10" value="60" />
+          </div>
 
-        <div class="control">
-          <label for="step" data-i18n="dfStepLabel">Jump length</label>
-          <span class="value" id="step-value">9</span>
-          <input type="range" id="step" min="3" max="15" step="1" value="9" />
-        </div>
+          <div class="control">
+            <label for="pores" data-i18n="dfPoresLabel">How many holes</label>
+            <span class="value" id="pores-value">1</span>
+            <input type="range" id="pores" min="1" max="4" step="1" value="1" />
+          </div>
 
-        <div class="control">
-          <label for="speed" data-i18n="dfSpeedLabel">Simulation speed</label>
-          <span class="value" id="speed-value">×4</span>
-          <input type="range" id="speed" min="1" max="8" step="1" value="4" />
-        </div>
+          <div class="control">
+            <label for="step" data-i18n="dfStepLabel">Jump length</label>
+            <span class="value" id="step-value">9</span>
+            <input type="range" id="step" min="3" max="15" step="1" value="9" />
+          </div>
 
-        <div class="buttons">
-          <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-          <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="speed" data-i18n="dfSpeedLabel">Simulation speed</label>
+            <span class="value" id="speed-value">×4</span>
+            <input type="range" id="speed" min="1" max="8" step="1" value="4" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="430" aria-label="A box divided by a membrane with holes, particles wandering across it, and a graph of how many are on each side" data-i18n-aria="altDiffusion"></canvas>
+          <div class="buttons">
+            <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="dfOutLeft">On the left</div>
-            <div class="num" id="out-left">400</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="430" aria-label="A box divided by a membrane with holes, particles wandering across it, and a graph of how many are on each side" data-i18n-aria="altDiffusion"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="dfOutLeft">On the left</div>
+              <div class="num" id="out-left">400</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dfOutRight">On the right</div>
+              <div class="num" id="out-right">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dfOutDelta">Difference ΔN</div>
+              <div class="num" id="out-delta">400</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dfOutOut">Crossing right, per second</div>
+              <div class="num" id="out-out">0.0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dfOutBack">Crossing left, per second</div>
+              <div class="num" id="out-back">0.0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dfOutNet">Net flow, per second</div>
+              <div class="num" id="out-net">0.00</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dfOutD">Measured D, ⟨r²⟩/4t</div>
+              <div class="num" id="out-d">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dfOutDExpected">L²/4h says</div>
+              <div class="num" id="out-d-expected">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dfOutTime">Elapsed</div>
+              <div class="num"><span id="out-time">0.0</span> s</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dfOutState">State</div>
+              <div class="num" id="out-state">—</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="dfOutRight">On the right</div>
-            <div class="num" id="out-right">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dfOutDelta">Difference ΔN</div>
-            <div class="num" id="out-delta">400</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dfOutOut">Crossing right, per second</div>
-            <div class="num" id="out-out">0.0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dfOutBack">Crossing left, per second</div>
-            <div class="num" id="out-back">0.0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dfOutNet">Net flow, per second</div>
-            <div class="num" id="out-net">0.00</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dfOutD">Measured D, ⟨r²⟩/4t</div>
-            <div class="num" id="out-d">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dfOutDExpected">L²/4h says</div>
-            <div class="num" id="out-d-expected">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dfOutTime">Elapsed</div>
-            <div class="num"><span id="out-time">0.0</span> s</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dfOutState">State</div>
-            <div class="num" id="out-state">—</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -184,5 +190,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="diffusion.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/diffusion.js" defer></script>
 </body>
 </html>

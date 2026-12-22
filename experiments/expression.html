@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,86 +60,92 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="cells" data-i18n="exprCellsLabel">Cells</label>
-          <span class="value"><span id="cells-value">800</span></span>
-          <input type="range" id="cells" min="200" max="2000" step="100" value="800" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="rate" data-i18n="exprRateLabel">Transcription rate while on</label>
-          <span class="value"><span id="rate-value">20</span></span>
-          <input type="range" id="rate" min="5" max="60" step="1" value="20" />
-        </div>
-
-        <div class="control">
-          <label for="kon" data-i18n="exprKonLabel">Gene switches on</label>
-          <span class="value"><span id="kon-value">1.0</span></span>
-          <input type="range" id="kon" min="0.1" max="5" step="0.1" value="1" />
-        </div>
-
-        <div class="control">
-          <label for="koff" data-i18n="exprKoffLabel">Gene switches off</label>
-          <span class="value"><span id="koff-value">never</span></span>
-          <input type="range" id="koff" min="0" max="5" step="0.1" value="0" />
-        </div>
-
-        <div class="control">
-          <label for="decay" data-i18n="exprDecayLabel">mRNA decay rate γ</label>
-          <span class="value"><span id="decay-value">1.00</span></span>
-          <input type="range" id="decay" min="0.25" max="2" step="0.05" value="1" />
-        </div>
-
-        <div class="control">
-          <label for="speed" data-i18n="exprSpeedLabel">Steps per frame</label>
-          <span class="value"><span id="speed-value">10</span></span>
-          <input type="range" id="speed" min="1" max="40" step="1" value="10" />
-        </div>
-
-        <div class="buttons">
-          <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-          <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="860" height="430" aria-label="A field of cells, each shaded by how many mRNA molecules it holds, beside a histogram of those counts with a Poisson curve of the same mean drawn over it" data-i18n-aria="altExpression"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="exprOutMean">Mean mRNA per cell / theory</div>
-            <div class="num"><span id="out-mean">—</span> / <span id="out-mean-theory">—</span></div>
+          <div class="control">
+            <label for="cells" data-i18n="exprCellsLabel">Cells</label>
+            <span class="value"><span id="cells-value">800</span></span>
+            <input type="range" id="cells" min="200" max="2000" step="100" value="800" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="exprOutVariance">Variance across cells</div>
-            <div class="num" id="out-variance">—</div>
+
+          <div class="control">
+            <label for="rate" data-i18n="exprRateLabel">Transcription rate while on</label>
+            <span class="value"><span id="rate-value">20</span></span>
+            <input type="range" id="rate" min="5" max="60" step="1" value="20" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="exprOutFano">Fano = variance / mean, counted / theory</div>
-            <div class="num"><span id="out-fano">—</span> / <span id="out-fano-theory">—</span></div>
+
+          <div class="control">
+            <label for="kon" data-i18n="exprKonLabel">Gene switches on</label>
+            <span class="value"><span id="kon-value">1.0</span></span>
+            <input type="range" id="kon" min="0.1" max="5" step="0.1" value="1" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="exprOutShape">What the width says</div>
-            <div class="num" id="out-shape">—</div>
+
+          <div class="control">
+            <label for="koff" data-i18n="exprKoffLabel">Gene switches off</label>
+            <span class="value"><span id="koff-value">never</span></span>
+            <input type="range" id="koff" min="0" max="5" step="0.1" value="0" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="exprOutDuty">Genes on right now / theory</div>
-            <div class="num"><span id="out-duty">—</span> / <span id="out-duty-theory">—</span></div>
+
+          <div class="control">
+            <label for="decay" data-i18n="exprDecayLabel">mRNA decay rate γ</label>
+            <span class="value"><span id="decay-value">1.00</span></span>
+            <input type="range" id="decay" min="0.25" max="2" step="0.05" value="1" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="exprOutSilent">Cells holding nothing</div>
-            <div class="num" id="out-silent">—</div>
+
+          <div class="control">
+            <label for="speed" data-i18n="exprSpeedLabel">Steps per frame</label>
+            <span class="value"><span id="speed-value">10</span></span>
+            <input type="range" id="speed" min="1" max="40" step="1" value="10" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="exprOutTime">Minutes elapsed</div>
-            <div class="num" id="out-time">0.0</div>
+
+          <div class="buttons">
+            <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="860" height="430" aria-label="A field of cells, each shaded by how many mRNA molecules it holds, beside a histogram of those counts with a Poisson curve of the same mean drawn over it" data-i18n-aria="altExpression"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="exprOutMean">Mean mRNA per cell / theory</div>
+              <div class="num"><span id="out-mean">—</span> / <span id="out-mean-theory">—</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="exprOutVariance">Variance across cells</div>
+              <div class="num" id="out-variance">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="exprOutFano">Fano = variance / mean, counted / theory</div>
+              <div class="num"><span id="out-fano">—</span> / <span id="out-fano-theory">—</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="exprOutShape">What the width says</div>
+              <div class="num" id="out-shape">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="exprOutDuty">Genes on right now / theory</div>
+              <div class="num"><span id="out-duty">—</span> / <span id="out-duty-theory">—</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="exprOutSilent">Cells holding nothing</div>
+              <div class="num" id="out-silent">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="exprOutTime">Minutes elapsed</div>
+              <div class="num" id="out-time">0.0</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -174,5 +180,7 @@
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="../assets/quality.js" defer></script>
   <script src="expression.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/expression.js" defer></script>
 </body>
 </html>

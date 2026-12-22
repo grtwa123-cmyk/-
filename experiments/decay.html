@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,63 +60,69 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="count" data-i18n="decayCountLabel">Initial nuclei N₀</label>
-          <span class="value"><span id="count-value">200</span></span>
-          <input type="range" id="count" min="50" max="600" step="10" value="200" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="halflife" data-i18n="decayHalfLifeLabel">Half-life T½</label>
-          <span class="value"><span id="halflife-value">4.0</span> s</span>
-          <input type="range" id="halflife" min="1" max="10" step="0.5" value="4" />
-        </div>
+          <div class="control">
+            <label for="count" data-i18n="decayCountLabel">Initial nuclei N₀</label>
+            <span class="value"><span id="count-value">200</span></span>
+            <input type="range" id="count" min="50" max="600" step="10" value="200" />
+          </div>
 
-        <div class="control">
-          <label for="rate" data-i18n="decayRateLabel">Playback rate</label>
-          <span class="value"><span id="rate-value">1.0</span>×</span>
-          <input type="range" id="rate" min="0.2" max="4" step="0.1" value="1.0" />
-        </div>
+          <div class="control">
+            <label for="halflife" data-i18n="decayHalfLifeLabel">Half-life T½</label>
+            <span class="value"><span id="halflife-value">4.0</span> s</span>
+            <input type="range" id="halflife" min="1" max="10" step="0.5" value="4" />
+          </div>
 
-        <div class="buttons">
-          <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="rate" data-i18n="decayRateLabel">Playback rate</label>
+            <span class="value"><span id="rate-value">1.0</span>×</span>
+            <input type="range" id="rate" min="0.2" max="4" step="0.1" value="1.0" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="460" aria-label="A grid of nuclei decaying one by one, beside the count left plotted against time" data-i18n-aria="altDecay"></canvas>
+          <div class="buttons">
+            <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="decayOutRemaining">Remaining</div>
-            <div class="num" id="out-remaining">—</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="460" aria-label="A grid of nuclei decaying one by one, beside the count left plotted against time" data-i18n-aria="altDecay"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="decayOutRemaining">Remaining</div>
+              <div class="num" id="out-remaining">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="decayOutDecayed">Decayed</div>
+              <div class="num" id="out-decayed">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="decayOutFraction">Fraction left</div>
+              <div class="num" id="out-fraction">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="decayOutActivity">Activity A</div>
+              <div class="num" id="out-activity">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="decayOutElapsed">Elapsed time</div>
+              <div class="num"><span id="out-elapsed">0.0</span> s</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="decayOutHalves">Half-lives</div>
+              <div class="num" id="out-halves">0.00</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="decayOutDecayed">Decayed</div>
-            <div class="num" id="out-decayed">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="decayOutFraction">Fraction left</div>
-            <div class="num" id="out-fraction">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="decayOutActivity">Activity A</div>
-            <div class="num" id="out-activity">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="decayOutElapsed">Elapsed time</div>
-            <div class="num"><span id="out-elapsed">0.0</span> s</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="decayOutHalves">Half-lives</div>
-            <div class="num" id="out-halves">0.00</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -148,5 +154,7 @@
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="../assets/quality.js" defer></script>
   <script src="decay.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/decay.js" defer></script>
 </body>
 </html>

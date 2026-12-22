@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,55 +60,61 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="voltage" data-i18n="voltageLabel">Voltage</label>
-          <span class="value"><span id="voltage-value">2.50</span> V</span>
-          <input type="range" id="voltage" min="0" max="5" step="0.05" value="2.5" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="buttons">
-          <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="voltage" data-i18n="voltageLabel">Voltage</label>
+            <span class="value"><span id="voltage-value">2.50</span> V</span>
+            <input type="range" id="voltage" min="0" max="5" step="0.05" value="2.5" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="470" aria-label="Two electrodes in a beaker of water, with hydrogen and oxygen collecting in upturned tubes above them" data-i18n-aria="altElectrolysis"></canvas>
+          <div class="buttons">
+            <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="elOutCurrent">Current</div>
-            <div class="num"><span id="out-current">0.00</span> A</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="470" aria-label="Two electrodes in a beaker of water, with hydrogen and oxygen collecting in upturned tubes above them" data-i18n-aria="altElectrolysis"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="elOutCurrent">Current</div>
+              <div class="num"><span id="out-current">0.00</span> A</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="elOutCharge">Charge passed Q</div>
+              <div class="num"><span id="out-charge">0.0</span> C</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="elOutH2">n(H₂)</div>
+              <div class="num"><span id="out-h2">0.000</span> mmol</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="elOutO2">n(O₂)</div>
+              <div class="num"><span id="out-o2">0.000</span> mmol</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="elOutRatio">Volume ratio H₂:O₂</div>
+              <div class="num" id="out-ratio">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="elOutFaraday">Faraday predicts, n(H₂)</div>
+              <div class="num"><span id="out-faraday">0.000</span> mmol</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="elOutState">State</div>
+              <div class="num" id="out-state">—</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="elOutCharge">Charge passed Q</div>
-            <div class="num"><span id="out-charge">0.0</span> C</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="elOutH2">n(H₂)</div>
-            <div class="num"><span id="out-h2">0.000</span> mmol</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="elOutO2">n(O₂)</div>
-            <div class="num"><span id="out-o2">0.000</span> mmol</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="elOutRatio">Volume ratio H₂:O₂</div>
-            <div class="num" id="out-ratio">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="elOutFaraday">Faraday predicts, n(H₂)</div>
-            <div class="num"><span id="out-faraday">0.000</span> mmol</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="elOutState">State</div>
-            <div class="num" id="out-state">—</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -139,5 +145,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="electrolysis.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/electrolysis.js" defer></script>
 </body>
 </html>

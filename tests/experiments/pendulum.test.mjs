@@ -146,13 +146,58 @@ const txt = id => page.evaluate(i=>document.getElementById(i)?.textContent.trim(
   await page.waitForTimeout(300);
   await setV('length', 1.0); await setV('gravity', 9.81);
   await page.waitForTimeout(250);
-  const T = parseFloat(await txt('out-period'));
-  chk('wave mode: period still 2π√(L/g)', Math.abs(T - 2*Math.PI*Math.sqrt(1/9.81)) < 0.02, String(T));
+  const shown = await txt('out-period');
+  chk('wave mode: nothing timed yet, and 2π√(L/g) beside the gap', shown === `— / ${(2*Math.PI*Math.sqrt(1/9.81)).toFixed(2)}`, shown);
   const vis = await page.evaluate(()=>({
     count: !document.querySelector('.control[data-modes="wave"]').hidden,
     lat: document.querySelector('.control[data-modes="foucault"]').hidden,
     balls: document.querySelector('.control[data-modes="newton"]').hidden }));
   chk('controls show/hide per mode', vis.count && vis.lat && vis.balls, JSON.stringify(vis));
+}
+
+// ── The period is timed off the swing, not worked out ──────────────────
+/*
+ * The page printed 2π√(L/g) as its period for as long as it existed, at any
+ * angle, under a badge that says Measured and a header that says the period
+ * lengthens past 30°. The swing did lengthen; nothing on the page said so.
+ *
+ * The exact period of a wide swing is 2π√(L/g) over the arithmetic-geometric
+ * mean of 1 and cos(θ₀/2), and the page has never heard of it.
+ */
+{
+  const agm = (a, b) => { while (Math.abs(a - b) > 1e-13) [a, b] = [(a + b) / 2, Math.sqrt(a * b)]; return a; };
+  const small = (L) => 2 * Math.PI * Math.sqrt(L / 9.81);
+  const exact = (L, deg) => small(L) / agm(1, Math.cos(deg * Math.PI / 360));
+  const time = async (mode, L, deg, more = {}) => {
+    await page.click('#reset-btn');
+    await page.click(`#mode-list .mol-btn[data-key="${mode}"]`);
+    for (const [id, v] of Object.entries({ length: L, angle: deg, count: 1, ...more })) await setV(id, v);
+    await page.click('#start-btn');
+    await page.waitForFunction(() => window.__pen.period() > 0, null, { timeout: 30000 });
+    // The panel is written once a frame, so let one go by before reading it.
+    await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+    return { T: await page.evaluate(() => window.__pen.period()), shown: await txt('out-period') };
+  };
+  const at = {};
+  for (const deg of [5, 30, 80]) at[deg] = await time('wave', 1, deg);
+  chk('a small swing takes 2π√(L/g), timed off the bob', Math.abs(at[5].T / small(1) - 1) < 1e-3, `${at[5].T} against ${small(1)}`);
+  const off = [5, 30, 80].map((d) => Math.abs(at[d].T / exact(1, d) - 1));
+  chk('and a wide one takes longer, by the elliptic integral', off.every((e) => e < 1e-4),
+      [5, 30, 80].map((d) => `${d}°: ${at[d].T.toFixed(5)} against ${exact(1, d).toFixed(5)}`).join(', '));
+  chk('the page prints the timing beside the formula', at[80].shown === `${at[80].T.toFixed(2)} / ${small(1).toFixed(2)}`
+    && at[80].T.toFixed(2) !== small(1).toFixed(2), at[80].shown);
+
+  await setV('length', 2);
+  await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+  chk('a new length has not been timed yet', (await txt('out-period')).startsWith('— / '), await txt('out-period'));
+
+  // A cradle keeps the time of one ball, and then some: the balls rest 4 mm
+  // apart, and the strike has to cross all four gaps, there and back.
+  const row = await time('newton', 1, 30);
+  const strike = 2 * 4 * 0.004 / Math.sqrt(2 * 9.81 * (1 - Math.cos(Math.PI / 6)));
+  chk('a cradle takes one swing, and the time its strike needs to cross the gaps',
+      Math.abs(row.T / (exact(1, 30) + strike) - 1) < 2e-3, `${row.T} against ${exact(1, 30)} + ${strike}`);
+  await page.click('#reset-btn');
 }
 
 // ── i18n + mobile ──────────────────────────────────────────────────────

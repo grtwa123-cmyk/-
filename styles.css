@@ -464,24 +464,39 @@ p { text-wrap: pretty; }
    inside the 320px control column, which set them twenty characters to a
    line and left the other two thirds of the page empty beside them. */
 
-.experiment {
+.bench {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
+  /* The picture stands beside two boxes, and what it has over the pair of
+     them belongs under the second one. */
+  grid-template-rows: auto 1fr;
   column-gap: 1.4rem;
 }
 
-.experiment > noscript { grid-column: 1 / -1; grid-row: 1; }
-.stage { grid-column: 1; grid-row: 2; min-width: 0; }
+/* It stays in view while the column beside it is worked down, which with the
+   questions and the dials in it is taller than a laptop's window. --rest is from
+   assets/try.js: a picture taller than the window is let up to its foot. What
+   holds it is the bench, and not the row it is in, so the notes are outside. */
+.stage {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-width: 0;
+  align-self: start;
+  position: sticky;
+  top: var(--rest, 1rem);
+}
+.try { grid-column: 2; grid-row: 1; }
 .panel { grid-column: 2; grid-row: 2; align-self: start; }
-.notes { grid-column: 1 / -1; grid-row: 3; }
 
 @media (max-width: 860px) {
   /* The experiment first, the dials second. Nobody adjusts a control they
-     cannot see the effect of, and in source order the panel wins. */
-  .experiment { grid-template-columns: minmax(0, 1fr); }
-  .stage { grid-row: 2; }
+     cannot see the effect of, and in source order the panel wins. What there
+     is to try goes over the picture, folded to its question: under it, the
+     button that starts a run would be a screen away from the run. */
+  .bench { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .try { grid-column: 1; }
+  .stage { grid-row: 2; position: static; }
   .panel { grid-column: 1; grid-row: 3; margin-top: 1.4rem; }
-  .notes { grid-row: 4; }
 }
 
 /* Every stage is computed in the browser, so with JavaScript off the reader
@@ -497,7 +512,8 @@ p { text-wrap: pretty; }
   font-size: 0.92rem;
 }
 
-.panel {
+.panel,
+.try {
   padding: 1.1rem 1.15rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -678,6 +694,72 @@ button.secondary:hover { background: var(--sunken); }
   background: var(--accent-soft);
   font-weight: 650;
 }
+
+/* ── Something to try ────────────────────────────────────────────────
+   One question at a time, from assets/try.js. The rows of a question are
+   the rows of any other list of values here. */
+
+.try { position: relative; margin-bottom: 1.1rem; }
+/* The box is in the page before its question is, and the dials under it would
+   be pushed down when that arrived. */
+.try:not([data-ready]) { min-height: 5.9rem; }
+@media (min-width: 861px) { .bench .try:not([data-ready]) { min-height: 17rem; } }
+@media (scripting: none) { .try { display: none; } }
+
+.try summary { cursor: pointer; }
+.try summary::marker { color: var(--muted); font-size: 0.8em; }
+.try h2 { display: inline; margin: 0; font-size: 1rem; font-weight: 650; }
+.try-ask { display: block; margin-top: 0.6rem; font-size: 0.98rem; line-height: 1.6; }
+
+.try-nav { position: absolute; top: 1.05rem; right: 0.9rem; display: flex; gap: 0.2rem; }
+.try-nav button {
+  min-width: 1.75rem;
+  padding: 0.15rem 0.3rem;
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+.try-nav button:hover { background: var(--sunken); }
+.try-nav button[data-done] { color: var(--accent); }
+.try-nav button[aria-current] { border-color: var(--line-strong); color: var(--text); }
+
+.try-picks { display: grid; gap: 0.4rem; margin-top: 0.85rem; }
+.try-pick {
+  padding: 0.45rem 0.75rem;
+  border-color: var(--line-strong);
+  background: none;
+  color: var(--text);
+  font-weight: 500;
+  text-align: left;
+}
+.try-pick:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.try-guess { margin: 0.7rem 0 0.6rem; color: var(--muted); font-size: 0.92rem; }
+.try-change {
+  margin-left: 0.35rem;
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.try-change:hover { background: none; color: var(--text); }
+
+.try-runs { border-top: 1px solid var(--line); }
+.try-lines > .try-runs:first-child { margin-top: 0.85rem; }
+.try-runs .property { align-items: center; min-height: 3rem; }
+/* The reading stays on its line and the setting beside it gives way. */
+.try-runs .property-value { flex: none; max-width: 62%; }
+.try-runs button { padding: 0.28rem 0.8rem; font-size: 0.87rem; }
+.try-runs button[aria-disabled] { border-color: transparent; background: none; color: var(--muted); cursor: default; }
+
+.try-news p { margin: 0.75rem 0 0; font-size: 0.92rem; line-height: 1.65; }
+.try-news p:first-child { font-weight: 650; }
+.try-news p:only-child { color: var(--muted); font-weight: 400; }
 
 /* ── Values a page reads out ─────────────────────────────────────────── */
 

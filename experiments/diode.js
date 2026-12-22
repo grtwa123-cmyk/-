@@ -978,8 +978,9 @@
     requestAnimationFrame(tick);
     const dt = last ? Math.min(0.05, Math.max(0, (ts - last) / 1000)) : 0;
     last = ts;
-    // The sweep is a measurement and not a motion: it finishes whatever the clock does.
-    const until = performance.now() + 7;
+    // The sweep is a measurement and not a motion: it finishes whatever the clock
+    // does, and all the sooner where there is no motion for it to hold up.
+    const until = performance.now() + (still() ? 60 : 7);
     if (!dark.done) sweepOn(dark, until);
     if (lit && !lit.done) sweepOn(lit, until);
     if (dt > 0 && !paused) {
