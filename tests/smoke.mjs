@@ -349,14 +349,16 @@ if (!chromiumPath || !fs.existsSync(chromiumPath)) {
       const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1100, height: 900 } });
       const page = await ctx.newPage();
       await page.goto(`${base}/index.html`, { waitUntil: "load" });
-      const links = page.locator('.wall-links a');
-      let shown = 0;
-      for (let i = 0; i < await links.count(); i++) {
-        const box = await links.nth(i).boundingBox();
-        if (box && box.width > 20 && box.height > 10) shown++;
-      }
+      // Found under the point where it is drawn. A link that is clipped away
+      // still has a size and a place, which is what was asked for at first,
+      // and the check passed on a page that showed nothing.
+      const shown = await page.evaluate(() => [...document.querySelectorAll(".wall-links a")].filter((a) => {
+        a.scrollIntoView({ block: "center" });
+        const b = a.getClientRects()[0];          // its first line, if it has two
+        return b && document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === a;
+      }).length);
       check("with JavaScript off the landing page shows every experiment as a link",
-        shown === EXPERIMENTS.length, `${shown} of ${EXPERIMENTS.length} on the page`);
+        shown === EXPERIMENTS.length, `${shown} of ${EXPERIMENTS.length}`);
       await ctx.close();
     }
 

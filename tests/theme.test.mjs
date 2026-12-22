@@ -241,8 +241,8 @@ const CONTRAST = `
 
 /*
  * Every page, in both themes. It used to be three of them, and the readouts
- * that were painted in a canvas's inks — "0.820" in #9bd8af on a light page,
- * 1.6 : 1 — were on six others.
+ * that were painted in a canvas's inks — "stable" in mint on a light page, at
+ * 1.2 : 1 — were on six others.
  *
  * index.html is here as the *table* view, which is the one the theme has to
  * carry: the wall is a WebGL scene with no HTML text in it, while the table is

@@ -91,9 +91,9 @@ pattern outright now. Opaque, not translucent: some checks count pixels at
 alpha ≥ 200, and 55% ink is 140.
 
 **And a canvas's inks stay on the canvas.** They were chosen against a dark
-ground, so a readout in the page painted in one is light-on-light: `0.820` in
-the chart's own green stood at 1.6:1 on six pages. A readout that takes a
-side — passed, failed, warmer, cooler — says so with `data-tone`, and the
+ground, so a readout in the page painted in one is light-on-light: "stable" in
+the nuclide chart's own mint stood at 1.2:1 on a light page, and five other
+pages did the same. A readout that takes a side — passed, failed, warmer, cooler — says so with `data-tone`, and the
 stylesheet has a value for each theme.
 
 **A canvas is drawn at the size it is shown.** Width from `clientWidth`,
@@ -239,9 +239,10 @@ never runs. Korean is usually safe: the Hangul half carries all 2 350 KS X
 suite before shipping any page with new prose in it.
 
 **The Hangul half of the font is 400 KB, and one word can fetch it.** The
-language button reads `한국어` on every page, so every English and Chinese
-visit downloaded a font it never otherwise used. That button takes a system
-face unless the page is in Korean. The `fonts` suite weighs a first visit.
+language button reads `한국어` on every page. The day it was first set in the
+site's own face, every English and Chinese visit downloaded a font it never
+otherwise used. That button takes a system face unless the page is in Korean,
+and the `fonts` suite, which weighs a first visit, is what noticed.
 
 **The picture can be tested, and nothing was testing it.** The pages' suites
 read the model through its hook, so a label could run off the canvas, land on

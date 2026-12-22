@@ -225,9 +225,10 @@ const settle = (p) => p.waitForFunction(() => window.__wall.still(), null, { tim
   await p.waitForFunction(() => document.body.classList.contains('plain'), null,
                           { timeout: 20000 }).catch(() => {});
   const seen = await p.evaluate(() => {
-    const as = [...document.querySelectorAll('#wallLinks a')];
-    return { shown: as.filter((a) => { const b = a.getBoundingClientRect();
-               return b.width > 20 && b.height > 10 && getComputedStyle(a).visibility === 'visible'; }).length,
+    // Found under the point where it is drawn: a clipped link has a size too.
+    const seen = (a) => { a.scrollIntoView({ block: 'center' }); const b = a.getClientRects()[0];
+      return b && document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2) === a; };
+    return { shown: [...document.querySelectorAll('#wallLinks a')].filter(seen).length,
              loading: document.getElementById('loader').getClientRects().length > 0 };
   });
   chk('without the page\'s own script it falls back to the plain list of every experiment',
