@@ -202,7 +202,11 @@ const controls = async () => {
     await page.evaluate(() => { document.getElementById('voltage').value = 0.2; document.getElementById('voltage').dispatchEvent(new Event('input')); });
     const hasty = await page.evaluate(() => window.__semi.settle(0).twins.map((r) => r.time)), fill = (k) => 16 * 8.8541878128e-12 / (100 * sigma(k, 300)) * 1e12;
     chk('asked in a hurry, a Hall voltage still waits for thirty time constants of its own edges', [0, 240, -240].every((k, i) => hasty[i] > 29.9 * fill(k)), `${hasty.map((v) => v.toFixed(0))} ps`);
+    // Fresh twins with nearly everything still to learn, or there would be nothing to hold.
+    await drag(page, 'magnet', 0);
+    await page.waitForFunction(() => !window.__semi.text().current.includes('—'), null, { timeout: 150000 });
     await page.click('#pause-btn');
+    await page.waitForTimeout(200);
     const held = () => page.evaluate(() => JSON.stringify([window.__semi.read().shown.map((s) => s.t), window.__semi.text()])), a = await held();
     await page.waitForTimeout(500);
     chk('Pause stops the picture, figures and all', await held() === a, a);
