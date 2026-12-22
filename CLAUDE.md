@@ -196,7 +196,7 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   mirroring the fixed canvas colours they explain, and five belong to the two
   3D scenes, whose ground is dark in both themes. Count before writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  1656 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  1646 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
   line for a long time, and so passed over the seven that share one; it runs
   them now.
 - **Every canvas says what it shows**, `role="img"` with a label in three

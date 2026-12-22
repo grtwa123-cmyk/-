@@ -132,6 +132,11 @@ for (const [locale, want] of [['en-US','en'],['ko-KR','ko'],['zh-CN','zh']]) {
          + 'process.stdout.write(JSON.stringify(d));'
          + `require(${JSON.stringify(path.join(ROOT, 'i18n', 'en.js'))});`],
     { encoding: 'utf8' })));
+  // A string no page carries is one nobody reads and three people keep
+  // translated. Ten had gathered, one of them left over from the last redesign.
+  const carried = new Set(Object.values(man.pages).flat());
+  const orphans = full.filter((k) => !carried.has(k));
+  chk('and every string in it is on some page', orphans.length === 0, orphans.slice(0, 6).join(', '));
   chk(`no page carries more than a tenth of the dictionary — ${full.length} keys, `
       + `worst page ${counts[counts.length - 1]}`,
       counts[counts.length - 1] < full.length / 10,
