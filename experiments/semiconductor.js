@@ -301,6 +301,8 @@
     for (let i = 0; i < c.n; i++) if (!Number.isNaN(c.far[i])) { sum += c.far[i] ** 2; k++; }
     return k ? sum / k : 0;
   }
+  /** A Hall voltage says nothing, not even its sign, until it has been watched for thirty of its own time constants. */
+  const full = (g) => g.settled && g.seen.time >= 30 * g.memory;
   /** What a twin has to say. */
   function reading(g) {
     const { seen, s, V, B, race } = g, m = (i) => seen.mean(i), field = V / (LONG * 1e-6), area = TALL * DEEP * 1e-8;
@@ -312,7 +314,7 @@
       sigma: V ? m(I) / V * LONG * 1e-4 / area : NaN,                          // S/cm
       dsigma: V ? seen.error(I) / Math.abs(V) * LONG * 1e-4 / area : NaN,
       D: race[1] ? race[0] / race[1] / 12 * 1e4 : NaN,                         // cm²/s: half of ⟨z²⟩ gained, per time
-      hall: g.settled ? m(EY) * TALL * 1e-6 : NaN, dhall: seen.error(EY) * TALL * 1e-6,          // V, lower edge against upper
+      hall: full(g) ? m(EY) * TALL * 1e-6 : NaN, dhall: seen.error(EY) * TALL * 1e-6,          // V, lower edge against upper
     };
   }
   /** Straight line through ln σ against 1/T, each point counting for as much as it is good. Its slope is −gap/2k. */
@@ -347,7 +349,7 @@
   // nothing may move, which goes for the figures in the picture as well.
   const ENOUGH = 2500, A_STOP = [260, 70, 70], A_GLANCE = 150;
   /** Long enough, and with something to show for it: a slow machine takes longer and does not go without. */
-  const ripe = (g, ms) => g.spent >= ms && g.settled && g.seen.blocks.length >= 16 && g.seen.time >= 30 * g.memory;
+  const ripe = (g, ms) => g.spent >= ms && g.seen.blocks.length >= 16 && full(g);
 
   let shown = [], twins = [], points = SORTS.map(() => new Map());
   let sweep = null;                       // { k, home } while the temperature is being climbed
@@ -508,19 +510,22 @@
     ctx.restore();
 
     // The charge the magnet has piled up, one mark for each electron's worth.
-    const heap = Math.round(EPS * Math.abs(s.charge) * LONG * DEEP * 1e-12 / Q);
+    // From the twin once it knows: a piece this small trembles by 4 mV of its
+    // own heat, which at a fifth of a volt is as much as the magnet does.
+    const told = reading(g), across = Number.isFinite(told.hall) ? told.hall / (TALL * 1e-6) : s.charge;
+    const heap = Math.round(EPS * Math.abs(across) * LONG * DEEP * 1e-12 / Q);
     if (c.B && heap) {
-      for (const [edge, sign] of [[y + h - 4, s.charge], [y + 4, -s.charge]]) {
+      for (const [edge, sign] of [[y + h - 4, across], [y + 4, -across]]) {
         stroke(sign > 0 ? AMBER : BLUE, 1.7, [], () => {
           for (let i = 0; i < heap; i++) { const X = x0 + (i + 0.5) / heap * (x1 - x0); ctx.moveTo(X - 3, edge); ctx.lineTo(X + 3, edge); if (sign > 0) { ctx.moveTo(X, edge - 3); ctx.lineTo(X, edge + 3); } }
         });
       }
     }
 
-    const r = reading(g), good = Number.isFinite(r.dI), name = names()[k];
+    const good = Number.isFinite(told.dI), name = names()[k];
     const w = text(name, x0, y - 8, TONE[k], 13, "left", 600);
     if (ions && !narrow) text(`${up ? i18nText("dopantPhosphorus", "phosphorus") : i18nText("dopantBoron", "boron")} ${ions}`, x0 + w + 10, y - 8, MUTED, 12);
-    text(good ? amps(r.I) : "—", x1, y - 8, INK, 14, "right", 600);
+    text(good ? amps(told.I) : "—", x1, y - 8, INK, 14, "right", 600);
     const mid = y + h / 2, ax = x1 + (narrow ? 22 : 34), rad = narrow ? 9 : 12;
     ctx.fillStyle = "#121716"; ctx.beginPath(); ctx.arc(ax, mid, rad, 0, 7); ctx.fill();
     stroke(MUTED, 1.5, [], () => ctx.arc(ax, mid, rad, 0, 7));
@@ -531,7 +536,7 @@
     }
     const foot = y + h + 17, a = text(`${i18nText("carrierElectrons", "electrons")} ${s.e.n}`, x0, foot, BLUE, 12);
     text(`${i18nText("carrierHoles", "holes")} ${s.h.n}`, x0 + a + 14, foot, RED, 12);
-    if (c.B && Number.isFinite(r.hall) && good) text(`${i18nText("smcHall", "Hall")} ${signed(r.hall * 1000, 1)} mV`, x1, foot, YELLOW, 12, "right", 600);
+    if (c.B && Number.isFinite(told.hall) && good) text(`${i18nText("smcHall", "Hall")} ${signed(told.hall * 1000, 1)} mV`, x1, foot, YELLOW, 12, "right", 600);
   }
 
   /** Conductivity against temperature, spaced as 1/T so that a gap draws a straight line. */
