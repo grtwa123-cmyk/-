@@ -466,16 +466,12 @@
   });
 
   function resizeCanvas() {
-    canvas.style.removeProperty('width');
-    canvas.style.removeProperty('height');
-    const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    CW = Math.max(Math.round(rect.width), 320);
+    CW = canvas.clientWidth || 640;
     CH = 460;
     canvas.width = Math.round(CW * dpr);
     canvas.height = Math.round(CH * dpr);
-    canvas.style.setProperty('width', CW + 'px', 'important');
-    canvas.style.setProperty('height', CH + 'px', 'important');
+    canvas.style.height = CH + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     layout();
   }

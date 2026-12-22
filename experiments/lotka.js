@@ -244,12 +244,17 @@
 
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawBackground() {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#111614");
-    bg.addColorStop(1, "#0c100f");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
   }
+
+  /*
+   * Too narrow for the two plots side by side, so the orbit goes underneath.
+   * It used to be skipped, on a canvas that was held at 520 pixels wide — so
+   * a phone showed most of one plot and none of the other, and the page is
+   * about how the two are the same thing.
+   */
+  const narrow = () => W < 560;
 
   function seriesMax() {
     let m = 1;
@@ -258,7 +263,9 @@
   }
 
   function drawTimeSeries(p) {
-    const g = { x0: 52, y0: 26, x1: Math.max(W * 0.62, 320), y1: H - 42 };
+    const g = narrow()
+      ? { x0: 40, y0: 28, x1: W - 16, y1: 270 }
+      : { x0: 52, y0: 26, x1: W * 0.62, y1: H - 42 };
     const yMax = seriesMax();
     const tToX = (tt) => g.x1 - ((t - tt) / WINDOW) * (g.x1 - g.x0);
     const nToY = (n) => g.y1 - (n / yMax) * (g.y1 - g.y0);
@@ -345,10 +352,9 @@
   }
 
   function drawPhasePortrait(p) {
-    const size = Math.min(H - 60, W * 0.3);
-    const px0 = W - size - 24, py0 = 30;
+    const size = narrow() ? Math.min(W - 96, 250) : Math.min(H - 60, W * 0.3);
+    const px0 = narrow() ? (W - size) / 2 + 8 : W - size - 24, py0 = narrow() ? 326 : 30;
     const g = { x0: px0, y0: py0, x1: px0 + size, y1: py0 + size };
-    if (g.x0 < W * 0.6) return;   // too narrow: skip on small screens
 
     let mx = p.gamma / p.delta * 2.2, my = p.alpha / p.beta * 2.2;
     for (const o of orbit) { if (o.x > mx) mx = o.x * 1.1; if (o.y > my) my = o.y * 1.1; }
@@ -493,16 +499,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 520);
-    H = 460;
+    W = stage.clientWidth || 640;
+    H = narrow() ? 326 + Math.min(W - 96, 250) + 32 : 460;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener("resize", resizeCanvas);

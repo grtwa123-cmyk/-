@@ -87,8 +87,6 @@
   /** The sub-step. tau, D and the drift all follow from this. */
   const H_STEP = 1 / 120;
   const DISH = { x: 42, y: 50, w: 716, h: 244 };
-  const PROF = { y: 320, h: 44 };
-  const PLOT = { x: 96, y: 396, w: 620, h: 86 };
   const NBIN = 16;
   const NCOS = 12;
 
@@ -272,13 +270,35 @@
   }
 
   // ── drawing ─────────────────────────────────────────────────────────────
-  const CW = () => canvas.width / (window.devicePixelRatio || 1);
-  const CH = () => canvas.height / (window.devicePixelRatio || 1);
+  /*
+   * The dish is 716 units wide however wide the page is — the swimming speed,
+   * the spreading and the decay length are all in those units — so it is shown
+   * at a scale, equal in both directions. The two charts under it are only
+   * charts, and take whatever width there is.
+   */
+  const PAD = 16;
+  const view = { w: 0, h: 0, k: 1, dishY: 32 };
+  const PROF = { x: PAD, y: 0, w: 0, h: 48 };
+  const PLOT = { x: PAD, y: 0, w: 0, h: 112 };
+
+  function layout(width) {
+    view.w = width;
+    view.k = (width - 2 * PAD) / DISH.w;
+    PROF.w = PLOT.w = width - 2 * PAD;
+    PROF.y = view.dishY + DISH.h * view.k + 28;
+    PLOT.y = PROF.y + PROF.h + 30;
+    view.h = Math.round(PLOT.y + PLOT.h + 24);
+  }
 
   function draw() {
-    const st = state, w = CW(), h = CH();
-    ctx.fillStyle = '#101413';
+    const st = state, { w, h, k } = view;
+    ctx.fillStyle = '#121716';
     ctx.fillRect(0, 0, w, h);
+
+    // The dish, in dish units.
+    ctx.save();
+    ctx.translate(PAD - DISH.x * k, view.dishY - DISH.y * k);
+    ctx.scale(k, k);
 
     // The attractant itself, painted as the ramp it is.
     const g = ctx.createLinearGradient(DISH.x, 0, DISH.x + DISH.w, 0);
@@ -287,32 +307,34 @@
     ctx.fillStyle = g;
     ctx.fillRect(DISH.x, DISH.y, DISH.w, DISH.h);
     ctx.strokeStyle = LINE;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.5 / k;
     ctx.strokeRect(DISH.x, DISH.y, DISH.w, DISH.h);
 
-    ctx.textAlign = 'left';
-    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
-    ctx.fillStyle = DIM;
-    ctx.fillText(i18nText('ctLowCap', 'no attractant'), DISH.x, DISH.y - 12);
-    ctx.textAlign = 'right';
-    ctx.fillText(i18nText('ctHighCap', 'most attractant'), DISH.x + DISH.w, DISH.y - 12);
-
     // Cells. A short tail shows the heading, because a run is the point.
+    const body = Math.max(1.5, 2.2 * Math.sqrt(k)) / k, tail = 3.2 * body;
     for (const q of st.cells) {
       ctx.strokeStyle = q.up ? CELL_UP : CELL;
       ctx.globalAlpha = q.up ? 0.85 : 0.5;
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 0.7 * body;
       ctx.beginPath();
       ctx.moveTo(q.x, q.y);
-      ctx.lineTo(q.x - 7 * Math.cos(q.th), q.y - 7 * Math.sin(q.th));
+      ctx.lineTo(q.x - tail * Math.cos(q.th), q.y - tail * Math.sin(q.th));
       ctx.stroke();
       ctx.fillStyle = q.up ? CELL_UP : CELL;
       ctx.globalAlpha = q.up ? 0.95 : 0.7;
       ctx.beginPath();
-      ctx.arc(q.x, q.y, 2.2, 0, Math.PI * 2);
+      ctx.arc(q.x, q.y, body, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
+
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
+    ctx.fillStyle = DIM;
+    ctx.textAlign = 'left';
+    ctx.fillText(i18nText('ctLowCap', 'no attractant'), PAD, view.dishY - 10);
+    ctx.textAlign = 'right';
+    ctx.fillText(i18nText('ctHighCap', 'most attractant'), w - PAD, view.dishY - 10);
 
     drawProfile(st);
     drawPlot(st);
@@ -322,21 +344,21 @@
     const y1 = PROF.y + PROF.h;
     ctx.strokeStyle = LINE;
     ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(DISH.x, y1); ctx.lineTo(DISH.x + DISH.w, y1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(PROF.x, y1); ctx.lineTo(PROF.x + PROF.w, y1); ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
     ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('ctProfileCap', 'where the cells are, averaged over the run'),
-                 DISH.x, PROF.y - 4);
+                 PROF.x, PROF.y - 6);
     if (!st.profN) return;
     let peak = 1;
     for (const v of st.prof) peak = Math.max(peak, v / st.profN);
-    const bw = DISH.w / NBIN;
+    const bw = PROF.w / NBIN;
     for (let i = 0; i < NBIN; i++) {
       const v = st.prof[i] / st.profN / peak;
       ctx.fillStyle = BAR;
       ctx.globalAlpha = 0.25 + 0.5 * v;
-      ctx.fillRect(DISH.x + i * bw + 1, y1 - v * PROF.h, bw - 2, v * PROF.h);
+      ctx.fillRect(PROF.x + i * bw + 1, y1 - v * PROF.h, bw - 2, v * PROF.h);
     }
     ctx.globalAlpha = 1;
     // The exponential the drift and the spreading agree on.
@@ -349,7 +371,7 @@
       ctx.setLineDash([4, 3]);
       ctx.beginPath();
       for (let i = 0; i < NBIN; i++) {
-        const px = DISH.x + (i + 0.5) * bw;
+        const px = PROF.x + (i + 0.5) * bw;
         const py = y1 - (Math.exp((DISH.w * (i + 0.5) / NBIN) / l) / norm) * PROF.h;
         if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
@@ -369,7 +391,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
     ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
-    ctx.fillText(i18nText('ctPlotCap', 'how far, against how long — both axes logarithmic'), x0, y0 - 5);
+    ctx.fillText(i18nText('ctPlotCap', 'how far, against how long — both axes logarithmic'), x0, y0 - 8);
 
     const tMin = H_STEP * 12, tMax = Math.max(st.t, tMin * 100);
     const rMin = st.v * st.v * tMin * tMin * 0.5;
@@ -533,9 +555,10 @@
 
   function resize() {
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(800 * dpr);
-    canvas.height = Math.round(500 * dpr);
-    canvas.style.height = '500px';
+    layout(canvas.clientWidth || 640);
+    canvas.width = Math.round(view.w * dpr);
+    canvas.height = Math.round(view.h * dpr);
+    canvas.style.height = `${view.h}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (state) draw();
   }

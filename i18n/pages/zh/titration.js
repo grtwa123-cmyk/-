@@ -59,5 +59,6 @@ window.i18nRegister("zh", {
   "titrationNotes": "说明",
   "titrationPageTitle": "酸碱滴定 · 化学",
   "titrationTitle": "酸碱滴定",
+  "titrationVeqMark": "当量点",
   "wavePauseBtn": "暂停"
 });

@@ -58,7 +58,27 @@
   const PISTON_W = 10;
   const ROD_LEN = 34;
   const R = 3;                              // particle radius (drawing + walls)
-  const graphRect = () => ({ x0: 336, y0: 40, x1: W - 24, y1: H - 56 });
+
+  /*
+   * Where the two halves are shown. The chamber is the same 200 by 368 units
+   * on every screen, because the pressure read off its walls is per unit of
+   * them; a phone shows it smaller, with the graph underneath. The canvas used
+   * to have a floor of 520 pixels and a phone showed the left 350 of them: the
+   * graph this page is about was off the edge of the screen.
+   */
+  const view = { k: 1, ox: 0, oy: 0, graph: null };
+  function layout(width) {
+    if (width >= 560) {
+      Object.assign(view, { k: 1, ox: 0, oy: 0 });
+      view.graph = { x0: 336, y0: 40, x1: width - 24, y1: 464 };
+      return 520;
+    }
+    const k = 0.7;
+    Object.assign(view, { k, ox: width / 2 - 165 * k, oy: 14 - BOX.y0 * k });
+    const top = 14 + boxH() * k + 72;
+    view.graph = { x0: 46, y0: top, x1: width - 18, y1: top + 200 };
+    return Math.round(top + 200 + 42);
+  }
 
   // ── Sim units ──────────────────────────────────────────────────────────
   const SPEED2 = 25;                        // px²/s² per unit temperature
@@ -224,13 +244,13 @@
 
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawChamber(p) {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0f1412");
-    bg.addColorStop(1, "#141917");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
     const px = pistonX(p.fr);
+    ctx.save();
+    ctx.translate(view.ox, view.oy);
+    ctx.scale(view.k, view.k);
 
     // Gas fill — brightness hints at density
     const dens = Math.min(p.N / areaPx(p.fr) * 900, 0.3);
@@ -272,16 +292,18 @@
     ctx.moveTo(px + PISTON_W + ROD_LEN, midY - 16);
     ctx.lineTo(px + PISTON_W + ROD_LEN, midY + 16);
     ctx.stroke();
+    ctx.restore();
 
     ctx.fillStyle = "rgba(237, 241, 239, 0.7)";
     ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(`V = ${(p.fr * 100).toFixed(0)}%`, (BOX.x0 + px) / 2, BOX.y1 + 20);
+    ctx.fillText(`V = ${(p.fr * 100).toFixed(0)}%`, view.ox + ((BOX.x0 + px) / 2) * view.k,
+                 view.oy + BOX.y1 * view.k + 20);
     ctx.textAlign = "left";
   }
 
   function drawGraph(p) {
-    const g = graphRect();
+    const g = view.graph;
     const pMaxU = 1.15 * toU((p.N * p.T) / areaPx(FR_MIN) * SPEED2);
     const vToX = (fr) => g.x0 + ((fr - 0.25) / (1.05 - 0.25)) * (g.x1 - g.x0);
     const pToY = (u) => g.y1 - (u / pMaxU) * (g.y1 - g.y0);
@@ -381,12 +403,12 @@
   let draggingPiston = false;
   function canvasX(clientX) {
     const rect = stage.getBoundingClientRect();
-    return ((clientX - rect.left) / rect.width) * W;
+    return (((clientX - rect.left) / rect.width) * W - view.ox) / view.k;
   }
   stage.addEventListener("pointerdown", (e) => {
     const x = canvasX(e.clientX);
     const rect = stage.getBoundingClientRect();
-    const y = ((e.clientY - rect.top) / rect.height) * H;
+    const y = (((e.clientY - rect.top) / rect.height) * H - view.oy) / view.k;
     const px = pistonX(readParams().fr);
     if (Math.abs(x - (px + PISTON_W / 2)) < 26 + ROD_LEN && y > BOX.y0 - 10 && y < BOX.y1 + 10) {
       draggingPiston = true;
@@ -454,16 +476,12 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 520);
-    H = 520;
+    W = stage.clientWidth || 640;
+    H = layout(W);
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener("resize", resizeCanvas);

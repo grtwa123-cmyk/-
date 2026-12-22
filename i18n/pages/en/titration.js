@@ -59,5 +59,6 @@ window.i18nRegister("en", {
   "titrationNotes": "Notes",
   "titrationPageTitle": "Acid–Base Titration · Chemistry",
   "titrationTitle": "Acid–Base Titration",
+  "titrationVeqMark": "equivalence",
   "wavePauseBtn": "Pause"
 });

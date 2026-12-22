@@ -54,10 +54,15 @@
   function computeLayout() {
     const margin = 18;
     const batteryH = 130;
-    const rowsArea = CH - batteryH - margin * 2;
+    // A gap under the last row as well: the crystal used to run off the
+    // bottom edge with the wires still going.
+    const rowsArea = CH - batteryH - margin * 3;
     const rowH = Math.floor(rowsArea / TYPES.length);
-    const left = 180;
-    const right = CW - 40;
+    // The names stand to the left of the rows where there is room for them,
+    // and above on a phone, where a 180px margin left the crystal 130 wide.
+    const narrow = CW < 560;
+    const left = narrow ? 36 : 180;
+    const right = CW - (narrow ? 36 : 40);
     return {
       margin,
       batteryTop: margin,
@@ -65,6 +70,8 @@
       rowH,
       left,
       right,
+      narrow,
+      labelH: narrow ? 26 : 0,
       rowsTop: batteryH + margin * 2,
     };
   }
@@ -78,7 +85,7 @@
   }
 
   function rowBounds(idx) {
-    const top = layout.rowsTop + idx * layout.rowH + 18;
+    const top = layout.rowsTop + idx * layout.rowH + 18 + layout.labelH;
     const bottom = layout.rowsTop + (idx + 1) * layout.rowH - 12;
     const left = layout.left + 8;
     const right = layout.right - 8;
@@ -192,12 +199,12 @@
     ctx.moveTo(bx + 36, wireY);
     ctx.lineTo(bx + 36, wireBottom - 30);
     ctx.lineTo(semiLeft, wireBottom - 30);
-    ctx.lineTo(semiLeft, layout.rowsTop + layout.rowH * TYPES.length);
+    ctx.lineTo(semiLeft, layout.rowsTop + layout.rowH * TYPES.length - 14);
     // Right wire from battery to semi-right
     ctx.moveTo(bx + bW - 36, wireY);
     ctx.lineTo(bx + bW - 36, wireBottom - 30);
     ctx.lineTo(semiRight, wireBottom - 30);
-    ctx.lineTo(semiRight, layout.rowsTop + layout.rowH * TYPES.length);
+    ctx.lineTo(semiRight, layout.rowsTop + layout.rowH * TYPES.length - 14);
     ctx.stroke();
 
     // Current flows out of + terminal, through both wires, into - terminal.
@@ -233,7 +240,7 @@
 
   function drawRowBackground(row, idx) {
     const b = row.bounds;
-    const top = layout.rowsTop + idx * layout.rowH + 10;
+    const top = layout.rowsTop + idx * layout.rowH + 10 + layout.labelH;
     const bottom = layout.rowsTop + (idx + 1) * layout.rowH - 5;
 
     ctx.save();
@@ -247,12 +254,18 @@
 
     // Row label (further left so it doesn't crowd the polarity marker)
     ctx.fillStyle = COLOR.rowLabel;
-    ctx.font = `700 20px ${FONT}`;
-    ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
     const label = i18nText(row.type.labelKey, row.type.key);
     const midY = (top + bottom) / 2;
-    ctx.fillText(label, layout.left - 36, midY);
+    if (layout.narrow) {
+      ctx.font = `600 15px ${FONT}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(label, layout.left + 2, top - 14);
+    } else {
+      ctx.font = `600 18px ${FONT}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(label, layout.left - 36, midY);
+    }
 
     // Terminal markers on row sides (mirrors battery polarity)
     const leftLabel = polarity === 1 ? '−' : '+';
@@ -432,22 +445,15 @@
   document.addEventListener('langchange', updateReadouts);
 
   function resizeCanvas() {
-    // Un-pin the inline size from the previous pass before measuring —
-    // otherwise the canvas can never grow back when the window widens
-    // (it would keep re-measuring its own pinned width forever).
-    canvas.style.removeProperty('width');
-    canvas.style.removeProperty('height');
-    const rect = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    const newCW = Math.max(Math.round(rect.width), 320);
+    const newCW = canvas.clientWidth || 640;
     const newCH = 840;
-    if (newCW === CW && newCH === CH && rows.length) return;
+    if (newCW === CW && canvas.width === Math.round(newCW * dpr) && rows.length) return;
     CW = newCW;
     CH = newCH;
     canvas.width = Math.round(CW * dpr);
     canvas.height = Math.round(CH * dpr);
-    canvas.style.setProperty('width', CW + 'px', 'important');
-    canvas.style.setProperty('height', CH + 'px', 'important');
+    canvas.style.height = CH + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';

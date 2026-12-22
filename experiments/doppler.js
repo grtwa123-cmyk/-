@@ -231,10 +231,7 @@
   // ── Render ─────────────────────────────────────────────────────────────
   function render(p) {
     // Background gradient (kept subtle, the rings are the stars).
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0c100f");
-    bg.addColorStop(1, "#121615");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
     // Horizon line
@@ -428,10 +425,9 @@
   });
 
   function resizeCanvas() {
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 300);
-    H = Math.max(Math.round(rect.height), 240);
+    W = stage.clientWidth || 640;
+    H = stage.clientHeight || 400;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

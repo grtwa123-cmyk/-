@@ -59,5 +59,6 @@ window.i18nRegister("ko", {
   "titrationNotes": "설명",
   "titrationPageTitle": "산-염기 적정 · 화학",
   "titrationTitle": "산-염기 적정",
+  "titrationVeqMark": "당량점",
   "wavePauseBtn": "일시정지"
 });

@@ -2507,6 +2507,7 @@
       "nrFormulaInhour",
       "nrFormulaJump",
       "nrFormulaPK",
+      "nrHeadLabel",
       "nrIntro",
       "nrLegClad",
       "nrLegCoolant",
@@ -2556,6 +2557,7 @@
       "nrStateZr",
       "nrTitle",
       "nrVesselLabel",
+      "nrWaterLabel",
       "pageTitle",
       "pauseBtn",
       "qualityFine",
@@ -3278,6 +3280,7 @@
       "titrationNotes",
       "titrationPageTitle",
       "titrationTitle",
+      "titrationVeqMark",
       "wavePauseBtn"
     ],
     "wave": [

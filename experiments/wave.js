@@ -60,10 +60,9 @@
   let imageData, px;
 
   function resizeCanvas() {
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 300);
-    H = Math.max(Math.round(rect.height), 240);
+    W = stage.clientWidth || 640;
+    H = stage.clientHeight || 400;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
     sctx.setTransform(dpr, 0, 0, dpr, 0, 0);

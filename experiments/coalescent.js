@@ -86,9 +86,32 @@
    * four times longer than a generation is tall and the picture reads as
    * horizontal stripes. At 372 px it reads as lineages descending.
    */
-  const TREE = { x: 42, y: 48, w: 372, h: 300 };
-  const SPEC = { x: 470, y: 48, w: 288, h: 300 };
-  const HIST = { x: 42, y: 400, w: 716, h: 104 };
+  /*
+   * Three panels, placed for the width there is: the pedigree beside its
+   * level times where both fit, and one above the other on a phone. Nothing
+   * in them is a length the model knows about — generations and individuals
+   * are counts — so they can be any size.
+   */
+  const TREE = { x: 0, y: 0, w: 0, h: 0 };
+  const SPEC = { x: 0, y: 0, w: 0, h: 0 };
+  const HIST = { x: 0, y: 0, w: 0, h: 0 };
+  const view = { w: 0, h: 0 };
+
+  function layout(width) {
+    const M = 16;
+    view.w = width;
+    if (width >= 560) {
+      const split = Math.round(width * 0.55);
+      Object.assign(TREE, { x: 36, y: 32, w: split - 36, h: 300 });
+      Object.assign(SPEC, { x: split + 28, y: 32, w: width - split - 28 - M, h: 292 });
+      Object.assign(HIST, { x: M, y: 392, w: width - 2 * M, h: 96 });
+    } else {
+      Object.assign(TREE, { x: 32, y: 32, w: width - 32 - M, h: 250 });
+      Object.assign(SPEC, { x: M, y: 340, w: width - 2 * M, h: 150 });
+      Object.assign(HIST, { x: M, y: 548, w: width - 2 * M, h: 84 });
+    }
+    view.h = HIST.y + HIST.h + 16;
+  }
   const NBIN = 28;
 
   let paused = false, state = null, animId = null, lastTs = 0, acc = 0;
@@ -262,13 +285,10 @@
   }
 
   // ── drawing ─────────────────────────────────────────────────────────────
-  const CW = () => canvas.width / (window.devicePixelRatio || 1);
-  const CH = () => canvas.height / (window.devicePixelRatio || 1);
-
   function draw() {
-    const st = state, w = CW(), h = CH();
-    ctx.fillStyle = '#101413';
-    ctx.fillRect(0, 0, w, h);
+    const st = state;
+    ctx.fillStyle = '#121716';
+    ctx.fillRect(0, 0, view.w, view.h);
 
     // The frame the pedigree lives in. The present is the bottom edge.
     ctx.strokeStyle = LINE;
@@ -281,7 +301,6 @@
     ctx.fillStyle = DIM;
     ctx.textAlign = 'left';
     ctx.fillText(i18nText('clPastCap', 'the past'), TREE.x, TREE.y - 8);
-    ctx.textAlign = 'right';
     ctx.textAlign = 'right';
     ctx.fillText(i18nText('clNowCap', 'today'), TREE.x + TREE.w, TREE.y + TREE.h + 15);
 
@@ -438,7 +457,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
     ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
-    ctx.fillText(i18nText('clHistCap', 'how deep each tree turned out to be'), HIST.x, HIST.y - 5);
+    ctx.fillText(i18nText('clHistCap', 'how deep each tree turned out to be'), HIST.x, HIST.y - 9);
     if (!t.trees) return;
 
     // A fixed axis in units of the exact prediction, so the spread is
@@ -558,9 +577,10 @@
 
   function resize() {
     const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.round(800 * dpr);
-    canvas.height = Math.round(540 * dpr);
-    canvas.style.height = '540px';
+    layout(canvas.clientWidth || 640);
+    canvas.width = Math.round(view.w * dpr);
+    canvas.height = Math.round(view.h * dpr);
+    canvas.style.height = `${view.h}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (state) draw();
   }

@@ -227,57 +227,88 @@
   const COL = { s: "#74aee0", i: "#e88573", r: "#95dad5" };
 
   /*
-   * The drawing's own coordinate space, fixed. The backing store is this
-   * times the display's pixel ratio; every other stage on the site does the
-   * same and this one did not, so on a 2× display it was handing the
-   * compositor 860 px to stretch over 1316 and everything came out soft —
-   * measured at 1.31× where the rest of the catalogue is 2.00×. The numbers
-   * below are the ones the markup already declared, so nothing about the
-   * picture moves; only how many device pixels it is painted into.
+   * Two panels, sized for the page: the crowd beside its curves, or above
+   * them where there is no room for both. The backing store is the panel
+   * layout times the display's pixel ratio. It has been wrong twice — once
+   * ignoring the ratio, which came out soft, and once fixed at 860 wide and
+   * left for the stylesheet to squash, which came out thin.
    */
-  const VIEW_W = 860, VIEW_H = 440;
+  const M = 16;
+  const view = { w: 0, h: 0, dpr: 0, box: null, plot: null };
 
   function fitCanvas() {
     const dpr = window.devicePixelRatio || 1;
-    const w = Math.round(VIEW_W * dpr), h = Math.round(VIEW_H * dpr);
-    if (canvas.width === w && canvas.height === h) return;
-    canvas.width = w;
-    canvas.height = h;
+    const w = canvas.clientWidth || 640;
+    if (view.w === w && view.dpr === dpr) return;
+    view.w = w;
+    view.dpr = dpr;
+    if (w >= 560) {
+      const half = Math.round(w * 0.46);
+      view.box = { x: M, y: M, w: half - M, h: 340 };
+      view.plot = { x: half + 50, y: 46, w: w - half - 50 - M, h: 284 };
+      view.h = 384;
+    } else {
+      view.box = { x: M, y: M, w: w - 2 * M, h: 210 };
+      view.plot = { x: 52, y: 270, w: w - 52 - M, h: 190 };
+      view.h = 494;
+    }
+    canvas.style.height = `${view.h}px`;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(view.h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  /** A round step that puts four to seven marks on an axis this long. */
+  function niceStep(span) {
+    const raw = span / 5, mag = 10 ** Math.floor(Math.log10(raw));
+    return mag * [1, 2, 5, 10].find((m) => m * mag >= raw);
   }
 
   function draw() {
     fitCanvas();
-    const w = VIEW_W, h = VIEW_H;
-    const css = getComputedStyle(document.body);
-    ctx.clearRect(0, 0, w, h);
+    const { w, h, box, plot } = view;
+    ctx.fillStyle = "#121716";
+    ctx.fillRect(0, 0, w, h);
     if (!st) return;
 
-    const boxW = Math.round(w * 0.46);
     // ── the population, as dots ──
     ctx.save();
-    ctx.beginPath(); ctx.rect(8, 8, boxW - 16, h - 16); ctx.clip();
+    ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
+    const r = Math.min(2.6, Math.max(1.4, Math.sqrt((box.w * box.h) / st.N) * 0.17));
     for (let k = 0; k < st.N; k++) {
       ctx.fillStyle = st.state[k] === S ? COL.s : st.state[k] === I ? COL.i : COL.r;
       ctx.globalAlpha = st.state[k] === R ? 0.45 : 0.95;
-      const px = 8 + st.x[k] * (boxW - 16);
-      const py = 8 + st.y[k] * (h - 16);
       ctx.beginPath();
-      ctx.arc(px, py, st.N > 400 ? 1.8 : 2.6, 0, Math.PI * 2);
+      ctx.arc(box.x + st.x[k] * box.w, box.y + st.y[k] * box.h,
+              st.state[k] === I ? r * 1.5 : r, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = "rgba(237, 241, 239, 0.14)";   // a hairline, deliberately faint
-    ctx.strokeRect(8, 8, boxW - 16, h - 16);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.20)";
+    ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1);
 
     // ── S, I and R against time ──
-    const gx = boxW + 18, gy = 18, gw = w - gx - 16, gh = h - 40;
-    ctx.strokeRect(gx, gy, gw, gh);
+    const { x: gx, y: gy, w: gw, h: gh } = plot;
     const tMax = Math.max(20, st.t);
     const px = (t) => gx + (t / tMax) * gw;
     const py = (v) => gy + gh - (v / st.N) * gh;
-    for (const [key, col] of [["s", COL.s], ["i", COL.i], ["r", COL.r]]) {
+
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.10)";
+    ctx.fillStyle = INK_MUTED;
+    ctx.textAlign = "right";
+    for (const f of [0, 0.25, 0.5, 0.75, 1]) {
+      const y = Math.round(gy + gh - f * gh) + 0.5;
+      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
+      ctx.fillText(`${f * 100}%`, gx - 8, y + 4);
+    }
+    ctx.textAlign = "center";
+    const dt = niceStep(tMax);
+    for (let t = 0; t <= tMax + 1e-9; t += dt) ctx.fillText(String(t), px(t), gy + gh + 17);
+
+    for (const [key, col] of [["s", COL.s], ["r", COL.r], ["i", COL.i]]) {
       ctx.beginPath();
       ctx.strokeStyle = col;
       ctx.lineWidth = 2;
@@ -285,9 +316,20 @@
       ctx.stroke();
     }
     ctx.lineWidth = 1;
-    ctx.fillStyle = INK_MUTED;
+
+    // Which line is which. The three colours had no key anywhere on the page.
     ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
-    ctx.fillText(`t = ${st.t.toFixed(1)}`, gx + 6, gy + gh + 16);
+    ctx.textAlign = "left";
+    let lx = gx;
+    for (const [label, col] of [[i18nText("epiOutS", "Susceptible"), COL.s],
+                                [i18nText("epiOutI", "Infectious"), COL.i],
+                                [i18nText("epiOutR", "Recovered"), COL.r]]) {
+      ctx.fillStyle = col;
+      ctx.beginPath(); ctx.arc(lx + 4, gy - 20, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = INK_MUTED;
+      ctx.fillText(label, lx + 13, gy - 16);
+      lx += 13 + ctx.measureText(label).width + 16;
+    }
   }
 
   // ── Readouts ───────────────────────────────────────────────────────────

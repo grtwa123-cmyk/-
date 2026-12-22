@@ -66,7 +66,7 @@
   const INK = "#edf1ef", INK_MUTED = "#9ea2a0", GRID = "#2a2f2d";
   const C_FIS = "#f9d27b", C_DEC = "#f5a078", C_RHO = "#95dad5";
   const C_TF = "#e88573", C_TL = "#f5b875", C_TC = "#74aee0";
-  const C_XE = "#bba7e9", C_WATER = "#17507b", C_STEAM = "#484b4a";
+  const C_XE = "#bba7e9", C_WATER = "#2b5872", C_STEAM = "#484b4a";
   const C_VESSEL = "#929594", C_ROD = "#bfc3c1", C_WARN = "#e88573";
 
   const i18nText = (key, fallback) =>
@@ -245,8 +245,7 @@
       scram: false, tScram: -1,
       // Everything the readouts show is derived from these, never assumed.
       pFis: PF, pDec: P0 * SC, pOx: 0, rho: 0,
-      parts: { rod: 0, dop: 0, mod: 0, xe: 0 },
-      trace: [],          // { t, n, dec, TF, TL, TC, lvl, rho }
+      parts: { rod: 0, dop: 0, mod: 0, xe: 0 },          // { t, n, dec, TF, TL, TC, lvl, rho }
       lnHist: [],         // { t, ln } — the period is measured off this
       marks: {},          // event → plant time, filled in as they happen
     };
@@ -670,32 +669,50 @@
 
   // ── Drawing ───────────────────────────────────────────────────────────
   /*
-   * The drawing's own coordinate space, fixed; the backing store is this
-   * times the display's pixel ratio. Every stage on the site does the same,
-   * and a canvas left at its markup size hands the compositor 860 px to
-   * stretch over 1316 on a 2× display — soft, and the sweep says so.
+   * The layout, worked out from the width there is. The vessel stands beside
+   * the charts, or above them on a phone.
+   *
+   * It used to be one 860 × 440 picture the stylesheet stretched to fit,
+   * which on a phone was the same drawing at 41% of its width and 91% of its
+   * height: every label a smear, and the vessel a chimney.
    */
-  const W = 860, H = 440;
+  const M = 16;
+  const view = { w: 0, h: 0, dpr: 0, vessel: null, charts: null };
+
   function fitCanvas() {
     const dpr = window.devicePixelRatio || 1;
-    const w = Math.round(W * dpr), h = Math.round(H * dpr);
-    if (canvas.width === w && canvas.height === h) return;
-    canvas.width = w;
-    canvas.height = h;
+    const w = canvas.clientWidth || 640;
+    if (view.w === w && view.dpr === dpr) return;
+    view.w = w;
+    view.dpr = dpr;
+    const wide = w >= 600;
+    const k = wide ? Math.min(0.98, Math.max(0.78, w / 860)) : 0.64;
+    view.vessel = { x: M, y: 38, k };
+    const cx = (wide ? M + VW * k + 78 : 0) + 46;
+    const top = wide ? 40 : 38 + 366 * k + 58;
+    const ch = wide ? Math.round((366 * k - 2 * 46 - 4) / 3) : 104;
+    view.charts = { x: cx, w: w - cx - M,
+                    box: [0, 1, 2].map((i) => ({ y: top + i * (Math.max(ch, 78) + 46), h: Math.max(ch, 78) })) };
+    const last = view.charts.box[2];
+    view.h = Math.round(Math.max(last.y + last.h + 34, 38 + 366 * k + M));
+    canvas.style.height = `${view.h}px`;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(view.h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  const VX = 24, VW = 250;                     // vessel panel
-  const CX = VX + VW + 34, CW = W - CX - 18;   // chart panel
+
+  // The vessel's own drawing, 250 by 366 whatever size it is shown at.
+  const VX = 0, VW = 250;
 
   /*
    * Hot-metal ramp, from cold steel through dull red and amber to white.
-   * The cold end has to be a colour the water is not: at #1d4f7c a steel
-   * blue for the cladding made the whole core invisible until it glowed.
+   * The cold end has to be a colour the water is not: at the water's own blue
+   * the whole core was invisible until it glowed.
    */
   function hot(T) {
-    const stops = [[550, 132, 150, 188], [900, 152, 132, 122], [1200, 196, 96, 64],
-                   [1500, 232, 132, 50], [1900, 255, 178, 60],
-                   [2400, 255, 224, 120], [3000, 255, 246, 210], [3400, 255, 255, 255]];
+    const stops = [[550, 158, 166, 163], [900, 160, 138, 126], [1200, 178, 96, 72],
+                   [1500, 214, 130, 66], [1900, 240, 176, 86],
+                   [2400, 248, 218, 140], [3000, 252, 243, 215], [3400, 255, 255, 255]];
     if (T <= stops[0][0]) return `rgb(${stops[0][1]},${stops[0][2]},${stops[0][3]})`;
     for (let i = 1; i < stops.length; i++) {
       if (T <= stops[i][0]) {
@@ -713,6 +730,10 @@
   const yLevel = (f) => LV_BOT - Math.max(0, Math.min(1, f)) * (LV_BOT - LV_TOP);
 
   function drawVessel(s) {
+    const v = view.vessel;
+    ctx.save();
+    ctx.translate(v.x, v.y - 30 * v.k);
+    ctx.scale(v.k, v.k);
     const x0 = VX, x1 = VX + VW;
     const yCoreTop = yLevel(CORE_TOP), yCoreBot = yLevel(CORE_BOT);
 
@@ -820,140 +841,226 @@
 
     ctx.strokeStyle = "#8ac4f8"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(x0, yw); ctx.lineTo(x1, yw); ctx.stroke();
+    ctx.restore();
 
-    ctx.fillStyle = INK_MUTED;
-    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
-    ctx.textAlign = "left";
-    ctx.fillText(i18nText("nrCoreLabel", "core"), x0 + 6, (yCoreTop + yCoreBot) / 2 + 4);
-    ctx.textAlign = "right";
-    ctx.fillText(`${((s.lvl ?? 1) * 100).toFixed(0)}%`, x1 - 6, yw - 5);
-    ctx.textAlign = "left";
+    // Named from outside, each on a line to the thing it names. "Core" was
+    // written across the fuel rods, where nobody could have read it.
+    const right = v.x + VW * v.k;
+    const at = (y) => v.y + (y - 30) * v.k;
+    const label = (y, text, sub) => {
+      ctx.strokeStyle = INK_MUTED;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(right + 3, y + 0.5); ctx.lineTo(right + 13, y + 0.5); ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = INK_MUTED;
+      ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
+      ctx.fillText(text, right + 17, y + (sub ? -1 : 4));
+      if (!sub) return;
+      ctx.fillStyle = INK;
+      ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
+      ctx.fillText(sub, right + 17, y + 14);
+    };
+    const core = at((yCoreTop + yCoreBot) / 2), head = at(LV_BOT + 18);
+    // The water line moves; its label keeps clear of the two that do not.
+    let water = at(yw);
+    if (Math.abs(water - core) < 30) water = core + (water < core ? -30 : 30);
+    water = Math.min(water, head - 32);
+    label(water, i18nText("nrWaterLabel", "water"), `${((s.lvl ?? 1) * 100).toFixed(0)}%`);
+    label(core, i18nText("nrCoreLabel", "core"));
+    label(head, i18nText("nrHeadLabel", "lower head"), `${(s.TS ?? TC0).toFixed(0)} K`);
   }
 
-  const CH = [
-    { y: 34, h: 104 },     // power
-    { y: 162, h: 104 },    // temperatures
-    { y: 290, h: 104 },    // reactivity
-  ];
+  // ── The charts ──────────────────────────────────────────────────────────
+  /*
+   * Drawn from the historian, so they show the whole run. They used to show
+   * the last 460 frames, whatever that came to: at the speed a blackout is
+   * watched at, the scram had scrolled off before the cladding burst.
+   */
+  const AXIS_STEPS = [1, 2, 5, 10, 20, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 14400,
+                      21600, 43200, 86400, 172800, 432000, 864000, 1728000];
 
-  function chartFrame(box, title) {
-    ctx.strokeStyle = GRID; ctx.lineWidth = 1;
-    ctx.strokeRect(CX + 0.5, box.y + 0.5, CW - 1, box.h);
-    ctx.fillStyle = INK_MUTED;
+  function timeAxis(t1) {
+    const span = Math.max(t1, 20);
+    const dt = AXIS_STEPS.find((d) => span / d <= 6) || AXIS_STEPS[AXIS_STEPS.length - 1];
+    const [unit, per] = dt >= 86400 ? ["d", 86400] : dt >= 3600 ? ["h", 3600]
+      : dt >= 60 ? ["min", 60] : ["s", 1];
+    const ticks = [];
+    for (let t = 0; t <= span + 1e-9; t += dt) ticks.push([t, String(+(t / per).toFixed(2))]);
+    return { span, unit, ticks };
+  }
+
+  /*
+   * One quantity across the run, clipped to its own box. The fission trace
+   * was clamped at 1e-5 on an axis that stops at 1e-4, so after a scram it
+   * ran along the top of the chart below as if it belonged there.
+   *
+   * The log can hold ten thousand rows and the box is a few hundred pixels
+   * wide, so each column draws the range it covers and nothing is stepped
+   * over: a spike one row long is still there.
+   */
+  function drawTrace(box, rows, col, X, Y, colour) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(view.charts.x, box.y, view.charts.w, box.h);
+    ctx.clip();
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = 1.8;
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    let px = NaN, lo = 0, hi = 0, last = 0;
+    const flush = () => {
+      if (hi - lo > 1.5) { ctx.lineTo(px, lo); ctx.lineTo(px, hi); }
+      ctx.lineTo(px, last);
+    };
+    for (const r of rows) {
+      const x = Math.round(X(r[COL.t_s]) * 2) / 2, y = Y(col(r));
+      if (Number.isNaN(px)) { px = x; lo = hi = last = y; ctx.moveTo(x, y); continue; }
+      if (x !== px) { flush(); px = x; lo = hi = y; }
+      lo = Math.min(lo, y); hi = Math.max(hi, y); last = y;
+    }
+    if (!Number.isNaN(px)) flush();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function chartFrame(box, title, legend, marks) {
+    const { x, w } = view.charts;
+    ctx.lineWidth = 1;
     ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.textAlign = "right";
+    for (const [y, label] of marks) {
+      if (y < box.y - 0.5 || y > box.y + box.h + 0.5) continue;
+      ctx.strokeStyle = GRID;
+      ctx.beginPath(); ctx.moveTo(x, Math.round(y) + 0.5); ctx.lineTo(x + w, Math.round(y) + 0.5); ctx.stroke();
+      ctx.fillStyle = INK_MUTED;
+      ctx.fillText(label, x - 7, y + 4);
+    }
     ctx.textAlign = "left";
-    ctx.fillText(title, CX + 4, box.y - 5);
+    ctx.fillStyle = INK;
+    ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.fillText(title, x, box.y - 11);
+    // The key goes on the title's own line, against the right-hand edge. It
+    // was inside the box, along the bottom, which is where the traces are.
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    let kx = x + w;
+    for (const [colour, label] of legend.slice().reverse()) {
+      kx -= ctx.measureText(label).width;
+      ctx.fillStyle = INK_MUTED;
+      ctx.fillText(label, kx, box.y - 11);
+      ctx.fillStyle = colour;
+      ctx.fillRect(kx - 14, box.y - 16, 10, 3);
+      kx -= 26;
+    }
   }
 
   function drawCharts(s) {
-    const tr = s.trace;
-    const t1 = tr.length ? tr[tr.length - 1].t : 1;
-    const t0 = tr.length ? tr[0].t : 0;
-    const span = Math.max(t1 - t0, 1);
-    const X = (t) => CX + ((t - t0) / span) * (CW - 1);
+    const { x: cx, w: cw, box } = view.charts;
+    const rows = s.log.rows.concat([rowOf(s, readParams(), "now")]);
+    const axis = timeAxis(s.t);
+    const X = (t) => cx + (t / axis.span) * cw;
 
     // ── power, on a log scale ──
     {
-      const box = CH[0];
-      chartFrame(box, i18nText("nrChartPower", "Power (fraction of rated, log)"));
-      const lo = -4, hi = Math.log10(2);
-      const Y = (v) => box.y + box.h - ((Math.log10(Math.max(v, 1e-5)) - lo) / (hi - lo)) * box.h;
-      ctx.strokeStyle = GRID;
-      for (const d of [1, 0.1, 0.01, 1e-3]) {
-        const y = Y(d);
-        ctx.beginPath(); ctx.moveTo(CX, y); ctx.lineTo(CX + CW - 1, y); ctx.stroke();
-      }
-      for (const [key, col] of [["n", C_FIS], ["dec", C_DEC]]) {
-        ctx.strokeStyle = col; ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        tr.forEach((q, i) => { const y = Y(q[key]); i ? ctx.lineTo(X(q.t), y) : ctx.moveTo(X(q.t), y); });
-        ctx.stroke();
-      }
-      legend(box, [[C_FIS, i18nText("nrLegFission", "fission")],
-                   [C_DEC, i18nText("nrLegDecay", "decay heat")]]);
+      const b = box[0], lo = -4, hi = Math.log10(2);
+      const Y = (v) => b.y + b.h - ((Math.log10(Math.max(v, 1e-12)) - lo) / (hi - lo)) * b.h;
+      chartFrame(b, i18nText("nrChartPower", "Power (of rated)"),
+        [[C_FIS, i18nText("nrLegFission", "fission")], [C_DEC, i18nText("nrLegDecay", "decay heat")]],
+        [[Y(1), "100%"], [Y(0.1), "10%"], [Y(0.01), "1%"], [Y(1e-3), "0.1%"]]);
+      drawTrace(b, rows, (r) => r[COL.decay_fraction], X, Y, C_DEC);
+      drawTrace(b, rows, (r) => r[COL.fission_fraction], X, Y, C_FIS);
     }
 
     // ── temperatures ──
     {
-      const box = CH[1];
-      chartFrame(box, i18nText("nrChartTemp", "Temperature (K)"));
+      const b = box[1];
       let top = 1000;
-      for (const q of tr) top = Math.max(top, q.TF, q.TL);
-      top = Math.min(3400, Math.ceil(top / 200) * 200 + 100);
-      const Y = (v) => box.y + box.h - ((v - 500) / (top - 500)) * box.h;
-      ctx.setLineDash([3, 3]);
-      for (const [T, lab] of [[T_BURST, "1473 K"], [T_MELT, "3120 K"]]) {
+      for (const r of rows) top = Math.max(top, r[COL.T_fuel_peak_K], r[COL.T_clad_peak_K]);
+      top = Math.min(3400, Math.ceil(top / 250) * 250 + 100);
+      const Y = (v) => b.y + b.h - ((v - 500) / (top - 500)) * b.h;
+      const step = top > 2000 ? 1000 : top > 1300 ? 500 : 200;
+      const marks = [];
+      for (let T = Math.ceil(500 / step) * step; T <= top; T += step) marks.push([Y(T), String(T)]);
+      chartFrame(b, i18nText("nrChartTemp", "Temperature (K)"),
+        [[C_TF, i18nText("nrLegFuel", "fuel")], [C_TL, i18nText("nrLegClad", "clad")],
+         [C_TC, i18nText("nrLegCoolant", "coolant")]], marks);
+      ctx.setLineDash([3, 4]);
+      ctx.lineWidth = 1;
+      for (const [T, key, fb] of [[T_BURST, "nrStateBurst", "cladding burst"],
+                                  [T_MELT, "nrStateMelt", "fuel melting"]]) {
         if (T > top) continue;
-        ctx.strokeStyle = C_WARN;
         const y = Y(T);
-        ctx.beginPath(); ctx.moveTo(CX, y); ctx.lineTo(CX + CW - 1, y); ctx.stroke();
-        ctx.fillStyle = C_WARN; ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
-        ctx.textAlign = "right"; ctx.fillText(lab, CX + CW - 4, y - 3); ctx.textAlign = "left";
+        ctx.strokeStyle = "rgba(232, 133, 115, 0.6)";
+        ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx + cw, y); ctx.stroke();
+        ctx.fillStyle = C_WARN;
+        ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(`${i18nText(key, fb)} ${T} K`, cx + cw - 3, y - 4);
       }
       ctx.setLineDash([]);
-      for (const [key, col] of [["TF", C_TF], ["TL", C_TL], ["TC", C_TC]]) {
-        ctx.strokeStyle = col; ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        tr.forEach((q, i) => { const y = Y(q[key]); i ? ctx.lineTo(X(q.t), y) : ctx.moveTo(X(q.t), y); });
-        ctx.stroke();
-      }
-      legend(box, [[C_TF, i18nText("nrLegFuel", "fuel")],
-                   [C_TL, i18nText("nrLegClad", "clad")],
-                   [C_TC, i18nText("nrLegCoolant", "coolant")]]);
+      drawTrace(b, rows, (r) => r[COL.T_fuel_peak_K], X, Y, C_TF);
+      drawTrace(b, rows, (r) => r[COL.T_clad_peak_K], X, Y, C_TL);
+      drawTrace(b, rows, (r) => r[COL.T_coolant_K], X, Y, C_TC);
     }
 
     // ── reactivity ──
     {
-      const box = CH[2];
-      chartFrame(box, i18nText("nrChartRho", "Reactivity (pcm)"));
+      const b = box[2];
       /* Autoscaled, with no ceiling: a scram is −6000 pcm and a melting
          core drives the Doppler term past −10000, and a capped axis would
          quietly draw those off the edge of the box. */
       let mag = 200;
-      for (const q of tr) mag = Math.max(mag, Math.abs(q.rho) * 1e5, Math.abs(q.xe) * 1e5);
+      for (const r of rows) mag = Math.max(mag, Math.abs(r[COL.rho_pcm]), Math.abs(r[COL.xenon_change_pcm]));
       mag *= 1.15;
-      const Y = (v) => box.y + box.h / 2 - (v / mag) * (box.h / 2);
-      ctx.strokeStyle = GRID;
-      ctx.beginPath(); ctx.moveTo(CX, Y(0)); ctx.lineTo(CX + CW - 1, Y(0)); ctx.stroke();
-      for (const [key, col] of [["rho", C_RHO], ["xe", C_XE]]) {
-        ctx.strokeStyle = col; ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        tr.forEach((q, i) => { const y = Y(q[key] * 1e5); i ? ctx.lineTo(X(q.t), y) : ctx.moveTo(X(q.t), y); });
-        ctx.stroke();
-      }
-      legend(box, [[C_RHO, i18nText("nrLegTotal", "total ρ")],
-                   [C_XE, i18nText("nrLegXenon", "Δxenon")]]);
+      const Y = (v) => b.y + b.h / 2 - (v / mag) * (b.h / 2);
+      const tick = [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000].filter((v) => v < mag).pop();
+      chartFrame(b, i18nText("nrChartRho", "Reactivity (pcm)"),
+        [[C_RHO, i18nText("nrLegTotal", "total ρ")], [C_XE, i18nText("nrLegXenon", "Δxenon")]],
+        [[Y(tick), `+${tick}`], [Y(0), "0"], [Y(-tick), `−${tick}`]]);
+      drawTrace(b, rows, (r) => r[COL.xenon_change_pcm], X, Y, C_XE);
+      drawTrace(b, rows, (r) => r[COL.rho_pcm], X, Y, C_RHO);
     }
-  }
 
-  function legend(box, items) {
+    // One clock under all three.
+    const foot = box[2].y + box[2].h;
     ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
-    ctx.textAlign = "left";
-    let x = CX + 6;
-    for (const [col, label] of items) {
-      ctx.fillStyle = col;
-      ctx.fillRect(x, box.y + box.h - 11, 8, 3);
-      ctx.fillStyle = INK_MUTED;
-      ctx.fillText(label, x + 12, box.y + box.h - 6);
-      x += 18 + ctx.measureText(label).width;
+    ctx.fillStyle = INK_MUTED;
+    ctx.textAlign = "center";
+    for (const [t, label] of axis.ticks) {
+      const x = X(t), end = x > cx + cw - 16;
+      ctx.textAlign = end ? "right" : t === 0 ? "left" : "center";
+      ctx.fillText(t === 0 ? `0 ${axis.unit}` : label, end ? cx + cw : x, foot + 18);
     }
+
+    // The scram, through all of them: everything after it is decay heat.
+    if (s.tScram >= 0 && s.tScram <= axis.span) {
+      const x = Math.round(X(s.tScram)) + 0.5;
+      ctx.strokeStyle = "rgba(237, 241, 239, 0.45)";
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      for (const b of box) { ctx.moveTo(x, b.y); ctx.lineTo(x, b.y + b.h); }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      const text = i18nText("nrScramBtn", "Scram");
+      const fits = x + 6 + ctx.measureText(text).width < cx + cw;
+      ctx.textAlign = fits ? "left" : "right";
+      ctx.fillStyle = INK;
+      ctx.fillText(text, x + (fits ? 5 : -5), box[0].y + 12);
+    }
+    ctx.textAlign = "left";
   }
 
   function draw() {
     fitCanvas();
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#0d1110");
-    g.addColorStop(1, "#0e1211");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-    if (!st) return;
+    ctx.fillStyle = "#121716";
+    ctx.fillRect(0, 0, view.w, view.h);
+    if (!st || !st.log) return;
     drawVessel(st);
     drawCharts(st);
 
     ctx.fillStyle = INK;
-    ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
+    ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText(i18nText("nrVesselLabel", "Reactor vessel"), VX, 20);
+    ctx.fillText(i18nText("nrVesselLabel", "Reactor vessel"), M, 24);
   }
 
   // ── Readouts ──────────────────────────────────────────────────────────
@@ -1039,15 +1146,6 @@
   }
 
   // ── Loop ──────────────────────────────────────────────────────────────
-  const TRACE_MAX = 460;
-  function record(s) {
-    let dec = 0;
-    for (let j = 0; j < DL.length; j++) dec += s.D[j];
-    s.trace.push({ t: s.t, n: s.n, dec, TF: s.TFpeak ?? s.TF, TL: s.TL, TC: s.TC,
-                   lvl: s.lvl ?? 1, rho: s.rho, xe: s.parts.xe });
-    if (s.trace.length > TRACE_MAX) s.trace.shift();
-  }
-
   // ── The historian ─────────────────────────────────────────────────────
   /*
    * The plant's record of itself, which is what Export CSV hands over.
@@ -1219,7 +1317,6 @@
       recordFlux(st);
       logStep(st, u);
     }
-    record(st);
   }
 
   function frame(ts) {
@@ -1240,7 +1337,7 @@
     st = fresh();
     st.log = newLog();
     lastTs = 0;
-    record(st); recordFlux(st);
+    recordFlux(st);
     writeRow(st.log, st, readParams(), "start");
     draw(); updateReadouts();
   }

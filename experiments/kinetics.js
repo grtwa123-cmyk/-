@@ -298,10 +298,7 @@
 
   // ── Drawing ────────────────────────────────────────────────────────────
   function render(p) {
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0f1312");
-    bg.addColorStop(1, "#0f1312");
-    ctx.fillStyle = bg;
+    ctx.fillStyle = "#121716";
     ctx.fillRect(0, 0, W, H);
 
     ctx.strokeStyle = "rgba(255, 255, 255,0.35)";
@@ -345,10 +342,14 @@
       lx += 90;
     }
 
-    // Arrhenius panel: measured vs theory bar pair
-    const gx = BOX.x1 + 24, gw = W - gx - 26;
-    if (gw > 90) {
-      const gy0 = 60, gy1 = H - 70;
+    // Arrhenius panel: measured vs theory bar pair, beside the box or, where
+    // there is no beside, under it. The panel used to be left out altogether
+    // on a narrow canvas, and the canvas used to be wider than the phone.
+    const narrow = W < 560;
+    {
+      const gx = narrow ? BOX.x0 : BOX.x1 + 24;
+      const gw = narrow ? W - 2 * BOX.x0 : W - gx - 26;
+      const gy0 = narrow ? BOX.y1 + 44 : 60, gy1 = narrow ? H - 34 : H - 70;
       const meas = nCollisions > 0 ? nEnergetic / nCollisions : 0;
       const theo = Math.exp(-p.Ea / p.T);
       const bar = (i, v, color, label) => {
@@ -370,7 +371,7 @@
       ctx.fillStyle = "rgba(237, 241, 239,0.6)";
       ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(i18nText("kinChartTitle", "reaction probability per collision"), gx + gw / 2, 44);
+      ctx.fillText(i18nText("kinChartTitle", "reaction probability per collision"), gx + gw / 2, gy0 - 16);
     }
   }
 
@@ -467,19 +468,18 @@
   });
 
   function resizeCanvas() {
-    stage.style.removeProperty("width");
-    stage.style.removeProperty("height");
-    const rect = stage.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    W = Math.max(Math.round(rect.width), 520);
-    H = 460;
+    W = stage.clientWidth || 640;
+    H = W < 560 ? 530 : 460;
     stage.width = Math.round(W * dpr);
     stage.height = Math.round(H * dpr);
-    stage.style.setProperty("width", W + "px", "important");
-    stage.style.setProperty("height", H + "px", "important");
+    stage.style.height = H + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    BOX.x1 = Math.min(W * 0.62, 470);
-    BOX.y1 = H - 28;
+    if (W < 560) {
+      BOX.x0 = 14; BOX.x1 = W - 14; BOX.y1 = 330;
+    } else {
+      BOX.x0 = 24; BOX.x1 = Math.min(W * 0.62, 470); BOX.y1 = H - 28;
+    }
     // Keep particles inside the (possibly smaller) box
     for (const q of parts) {
       q.x = Math.min(Math.max(q.x, BOX.x0 + R), BOX.x1 - R);
