@@ -153,11 +153,11 @@
       const cx = GRID.x + col * cw + cw / 2;
       const cy = GRID.y + row * ch + ch / 2;
       if (nuclei[i].alive) {
-        ctx.fillStyle = "#6effc6";
-        ctx.shadowColor = "rgba(110, 255, 198, 0.6)";
+        ctx.fillStyle = "#9bd8af";
+        ctx.shadowColor = "rgba(155, 216, 175, 0.6)";
         ctx.shadowBlur = 4;
       } else {
-        ctx.fillStyle = "rgba(150, 120, 90, 0.55)";  // stable daughter
+        ctx.fillStyle = "rgba(149, 120, 90, 0.55)";  // stable daughter
         ctx.shadowBlur = 0;
       }
       ctx.beginPath();
@@ -176,7 +176,7 @@
       const col = i % cols, row = Math.floor(i / cols);
       const cx = GRID.x + col * cw + cw / 2;
       const cy = GRID.y + row * ch + ch / 2;
-      ctx.strokeStyle = `rgba(255, 200, 110, ${0.9 * (1 - k)})`;
+      ctx.strokeStyle = `rgba(244, 205, 118, ${0.9 * (1 - k)})`;
       ctx.lineWidth = 1.6 * (1 - k * 0.5);
       ctx.beginPath();
       ctx.arc(cx, cy, r + 1 + k * 14, 0, Math.PI * 2);
@@ -192,9 +192,9 @@
     const nToY = (n) => g.y1 - (n / N0) * (g.y1 - g.y0);
 
     // Grid: horizontal at N0·2^-k, vertical at k·T½
-    ctx.strokeStyle = "rgba(255,255,255,0.08)";
-    ctx.fillStyle = "rgba(236,240,251,0.5)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.08)";
+    ctx.fillStyle = "rgba(237, 241, 239,0.5)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.lineWidth = 1;
     for (let k = 0; k <= 4; k++) {
       const n = N0 / Math.pow(2, k);
@@ -205,20 +205,20 @@
     }
     for (let k = 0; k * halfLife <= tMax; k++) {
       const x = vToX(k * halfLife);
-      ctx.strokeStyle = k === 0 ? "rgba(255,255,255,0.08)" : "rgba(255,184,107,0.25)";
+      ctx.strokeStyle = k === 0 ? "rgba(255, 255, 255,0.08)" : "rgba(248, 187, 120,0.25)";
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();
-      ctx.fillStyle = "rgba(255,184,107,0.7)";
+      ctx.fillStyle = "rgba(248, 187, 120,0.7)";
       ctx.textAlign = "center";
       if (k > 0) ctx.fillText(k + "·T½", x, g.y1 + 14);
     }
-    ctx.fillStyle = "rgba(236,240,251,0.6)";
+    ctx.fillStyle = "rgba(237, 241, 239,0.6)";
     ctx.textAlign = "left";
     ctx.fillText("N", g.x0 - 20, g.y0 - 6);
     ctx.textAlign = "right";
     ctx.fillText(i18nText("decayAxisTime", "time"), g.x1, g.y1 + 26);
 
     // Theoretical exponential
-    ctx.strokeStyle = "rgba(255,255,255,0.30)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.30)";
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     for (let i = 0; i <= 120; i++) {
@@ -230,7 +230,7 @@
     ctx.stroke();
 
     // Live stochastic count
-    ctx.strokeStyle = "#6effc6";
+    ctx.strokeStyle = "#9bd8af";
     ctx.lineWidth = 2;
     ctx.beginPath();
     for (let i = 0; i < history.length; i++) {
@@ -242,25 +242,25 @@
     // Current point
     const cur = history[history.length - 1];
     if (cur) {
-      ctx.fillStyle = "#f2f5ff";
+      ctx.fillStyle = "#f2f6f4";
       ctx.beginPath();
       ctx.arc(vToX(cur.t), nToY(cur.n), 4, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Legend
-    ctx.font = "11px ui-monospace, monospace";
+    ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(255,255,255,0.5)";
+    ctx.fillStyle = "rgba(255, 255, 255,0.5)";
     ctx.fillText(i18nText("decayTheory", "N₀·2^(−t/T½)"), g.x0 + 8, g.y0 + 12);
-    ctx.fillStyle = "#6effc6";
+    ctx.fillStyle = "#9bd8af";
     ctx.fillText(i18nText("decayMeasured", "measured"), g.x0 + 8, g.y0 + 28);
   }
 
   function drawBackground() {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a1810");
-    bg.addColorStop(1, "#0e1220");
+    bg.addColorStop(0, "#111614");
+    bg.addColorStop(1, "#101413");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
   }

@@ -43,7 +43,7 @@
    * These are the dark theme's own values, so the picture is unchanged there
    * and only the light theme is fixed. tests/lint.mjs now refuses the pattern.
    */
-  const INK_MUTED = "#97a0bf";
+  const INK_MUTED = "#9ea2a0";
 
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
@@ -224,7 +224,7 @@
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────
-  const COL = { s: "#6ea8ff", i: "#ff6b8a", r: "#7be0d0" };
+  const COL = { s: "#74aee0", i: "#e88573", r: "#95dad5" };
 
   /*
    * The drawing's own coordinate space, fixed. The backing store is this
@@ -268,7 +268,7 @@
     }
     ctx.restore();
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = "rgba(236, 240, 251, 0.14)";   // a hairline, deliberately faint
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.14)";   // a hairline, deliberately faint
     ctx.strokeRect(8, 8, boxW - 16, h - 16);
 
     // ── S, I and R against time ──
@@ -286,7 +286,7 @@
     }
     ctx.lineWidth = 1;
     ctx.fillStyle = INK_MUTED;
-    ctx.font = "11px ui-monospace, monospace";
+    ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.fillText(`t = ${st.t.toFixed(1)}`, gx + 6, gy + gh + 16);
   }
 

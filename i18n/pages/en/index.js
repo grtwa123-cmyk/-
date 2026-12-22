@@ -32,7 +32,7 @@ window.i18nRegister("en", {
   "elTitle": "Electrolysis of Water",
   "epidemicDesc": "Individuals meet, transmit and recover; R₀ is counted out of the run, and the final size then lands on r = 1 − e^(−R₀r), an equation with no closed form.",
   "epidemicTitle": "Epidemic — R₀ Counted",
-  "eqDesc": "A + B ⇌ C, one molecule at a time. The equilibrium constant is never entered — it is measured from the counts and comes out as k₀/k₋. Disturb the mixture and the shift is a result, not a rule.",
+  "eqDesc": "A + B ⇌ C, one molecule at a time. The equilibrium constant is never entered — it is measured from the counts and comes out as k₁/k₋₁. Disturb the mixture and the shift is a result, not a rule.",
   "eqTitle": "Chemical Equilibrium & Le Chatelier",
   "expressionDesc": "Identical cells transcribing one gene end up holding different amounts. Leave the gene on and the variance equals the mean exactly; let it switch off and the extra width measures the bursts.",
   "expressionTitle": "Gene Expression Noise",

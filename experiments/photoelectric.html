@@ -46,8 +46,8 @@
       <h1 data-i18n="peTitle">Photoelectric Effect</h1>
       <p data-i18n="peIntro">Shine light on a metal plate and it can knock electrons straight out. Turn the brightness all the way up with red light and nothing happens — but a faint violet beam ejects electrons instantly. Light arrives in lumps, and only a lump with enough energy can free an electron.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -64,7 +64,7 @@
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
-          <label for="wavelength" data-i18n="peWavelengthLabel">Wavelength &lambda;</label>
+          <label for="wavelength" data-i18n="peWavelengthLabel">Wavelength λ</label>
           <span class="value"><span id="wavelength-value">400</span> nm</span>
           <input type="range" id="wavelength" min="180" max="700" step="1" value="400" />
         </div>
@@ -109,7 +109,7 @@
             <div class="num"><span id="out-photon">&mdash;</span> eV</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="peOutWork">Work function &phi;</div>
+            <div class="label" data-i18n="peOutWork">Work function φ</div>
             <div class="num"><span id="out-work">&mdash;</span> eV</div>
           </div>
           <div class="readout">
@@ -121,7 +121,7 @@
             <div class="num"><span id="out-stopping">&mdash;</span> V</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="peOutThreshold">Threshold &lambda;&#8320;</div>
+            <div class="label" data-i18n="peOutThreshold">Threshold λ₀</div>
             <div class="num"><span id="out-threshold">&mdash;</span> nm</div>
           </div>
           <div class="readout">
@@ -139,23 +139,23 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="peNotes">Notes</summary>
           <ul>
             <li data-i18n="peNote1">Below the threshold frequency nothing comes out, no matter how bright the light gets. A wave theory says a dim beam should just take longer to shake an electron loose — it never does.</li>
             <li data-i18n="peNote2">Brightness sets how many electrons come out, never how fast. Only the colour — the energy of one photon — decides the maximum kinetic energy.</li>
-            <li data-i18n="peNote3">Push the collector negative and you repel the electrons. The voltage that just stops the fastest of them measures KEₘₐₓ directly, and the slope of that line against frequency is Planck's constant.</li>
+            <li data-i18n="peNote3">Push the collector negative and you repel the electrons. The voltage that just stops the fastest of them measures KEₘₐₓ directly, and the slope of that line against frequency is Planck’s constant.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="peFormulaPhoton">Photon energy</span> <code>E = hf = hc / &lambda;</code></li>
-            <li><span data-i18n="peFormulaEinstein">Einstein</span> <code>KE&#8340;&#8336;&#8339; = hf &minus; &phi;</code></li>
-            <li><span data-i18n="peFormulaThreshold">Threshold</span> <code>f&#8320; = &phi; / h</code></li>
-            <li><span data-i18n="peFormulaStopping">Stopping voltage</span> <code>eV&#8347; = KE&#8340;&#8336;&#8339;</code></li>
+            <li><span data-i18n="peFormulaPhoton">Photon energy</span> <code>E = hf = hc/λ</code></li>
+            <li><span data-i18n="peFormulaEinstein">Einstein</span> <code>KE<sub>max</sub> = hf − φ</code></li>
+            <li><span data-i18n="peFormulaThreshold">Threshold</span> <code>f<sub>0</sub> = φ/h</code></li>
+            <li><span data-i18n="peFormulaStopping">Stopping voltage</span> <code>eV<sub>s</sub> = KE<sub>max</sub></code></li>
           </ul>
         </details>
       </section>

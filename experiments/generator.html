@@ -46,8 +46,8 @@
       <h1 data-i18n="generatorTitle">Electromagnetic Generator</h1>
       <p data-i18n="generatorIntro">Water from the faucet turns a wheel, spinning a bar magnet inside a coil. Nothing here writes down a sine. The flux the coil links is integrated over its face, cell by cell; the EMF is that flux differentiated in time, with Faraday's minus sign and nothing else. The sine wave, its quarter-turn lag behind the flux, and the way the peak scales are all things the machine produces — and the trace under the picture shows both curves at once.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -115,7 +115,7 @@
             <div class="num"><span id="out-emf">0.00</span> V</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="genOutFaraday">&minus;d&Phi;/dt, off the trace</div>
+            <div class="label" data-i18n="genOutFaraday">−dΦ/dt, off the trace</div>
             <div class="num"><span id="out-faraday">&mdash;</span> V</div>
           </div>
           <div class="readout">
@@ -141,7 +141,7 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="genNotes">Notes</summary>
           <ul>
@@ -155,11 +155,11 @@
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="genFormulaField">Put in — the bore field</span> <code>B(ρ,θ) = B₀·g(ρ)·(cos θ, sin θ)</code></li>
-            <li><span data-i18n="genFormulaFlux">Summed — flux through a turn</span> <code>Φ₁ = ∬ B·n̂ dA</code>, on a 32×64 polar grid</li>
-            <li><span data-i18n="genFormulaEmf">Differenced — Faraday's law</span> <code>ε = −(Φ(θ+ωh) − Φ(θ−ωh)) / 2h</code></li>
-            <li><span data-i18n="genFormulaOut">Comes out</span> <code>a sine, peak ∝ N·B·ω, lagging Φ by a quarter turn</code></li>
-            <li><span data-i18n="genFormulaWheel">Integrated — the wheel</span> <code>I·dω/dt = τ(flow) − b·ω</code></li>
+            <li><span data-i18n="genFormulaField">Put in — the bore field</span> <code>B(ρ, θ) = B<sub>0</sub> · g(ρ) · (cos θ, sin θ)</code></li>
+            <li><span data-i18n="genFormulaFlux">Summed — flux through a turn</span> <code>Φ<sub>1</sub> = ∬ B · n̂ dA</code></li>
+            <li><span data-i18n="genFormulaEmf">Differenced — Faraday's law</span> <code>ε = −(Φ(θ + ωh) − Φ(θ − ωh)) / 2h</code></li>
+            <li><span data-i18n="genFormulaOut">Comes out</span> <code>ε<sub>max</sub> ∝ N · B · ω, φ<sub>ε</sub> − φ<sub>Φ</sub> = −90°</code></li>
+            <li><span data-i18n="genFormulaWheel">Integrated — the wheel</span> <code>I · dω/dt = τ − bω</code></li>
           </ul>
         </details>
       </section>

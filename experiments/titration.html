@@ -43,11 +43,11 @@
 
   <div class="container">
     <header class="site-header">
-      <h1 data-i18n="titrationTitle">Acid&ndash;Base Titration</h1>
+      <h1 data-i18n="titrationTitle">Acid–Base Titration</h1>
       <p data-i18n="titrationIntro">Sodium hydroxide drips from the burette into the acid below. Watch the live pH curve: strong acid stays flat then jumps; weak acid climbs through a buffer region and reaches equivalence above pH 7. Drag on the graph to scrub the titration by hand.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -69,13 +69,13 @@
         </div>
 
         <div class="control">
-          <label for="acid-conc" data-i18n="acidConcLabel">Acid concentration C&#8336;</label>
+          <label for="acid-conc" data-i18n="acidConcLabel">Acid concentration Cₐ</label>
           <span class="value"><span id="acid-conc-value">0.10</span> M</span>
           <input type="range" id="acid-conc" min="0.05" max="0.20" step="0.01" value="0.10" />
         </div>
 
         <div class="control">
-          <label for="acid-vol" data-i18n="acidVolLabel">Sample volume V&#8336;</label>
+          <label for="acid-vol" data-i18n="acidVolLabel">Sample volume Vₐ</label>
           <span class="value"><span id="acid-vol-value">25</span> mL</span>
           <input type="range" id="acid-vol" min="10" max="40" step="1" value="25" />
         </div>
@@ -127,7 +127,7 @@
             <div class="num" id="out-eq-ph">—</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="outHplus">[H&#8314;]</div>
+            <div class="label" data-i18n="outHplus">[H⁺]</div>
             <div class="num" id="out-h">—</div>
           </div>
           <div class="readout">
@@ -141,23 +141,23 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="titrationNotes">Notes</summary>
           <ul>
-            <li data-i18n="titrationNote1">A strong acid&ndash;strong base curve hugs low pH, then leaps ~6 pH units within a fraction of a millilitre around the equivalence point, passing pH 7 exactly at equivalence.</li>
-            <li data-i18n="titrationNote2">A weak acid resists in the buffer region: at half-equivalence pH = pK&#8336; (4.74 for acetic acid). Its equivalence point sits above 7 because the conjugate base hydrolyses.</li>
-            <li data-i18n="titrationNote3">Phenolphthalein turns pink between pH 8.2 and 10 &mdash; inside the vertical jump for both acids here, which is exactly what makes it a good indicator for these titrations.</li>
+            <li data-i18n="titrationNote1">A strong acid–strong base curve hugs low pH, then leaps ~6 pH units within a fraction of a millilitre around the equivalence point, passing pH 7 exactly at equivalence.</li>
+            <li data-i18n="titrationNote2">A weak acid resists in the buffer region: at half-equivalence pH = pKa (4.74 for acetic acid). Its equivalence point sits above 7 because the conjugate base hydrolyses.</li>
+            <li data-i18n="titrationNote3">Phenolphthalein turns pink between pH 8.2 and 10 — inside the vertical jump for both acids here, which is exactly what makes it a good indicator for these titrations.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="titrationFormulaBalance">Charge balance</span> <code>[H&#8314;] + [Na&#8314;] = [OH&#8315;] + [A&#8315;]</code></li>
-            <li><span data-i18n="titrationFormulaHH">Buffer (Henderson&ndash;Hasselbalch)</span> <code>pH = pK&#8336; + log([A&#8315;]/[HA])</code></li>
-            <li><span data-i18n="titrationFormulaVeq">Equivalence volume</span> <code>V&#8337;q = C&#8336;&middot;V&#8336; / C&#8338;</code></li>
-            <li><span data-i18n="titrationFormulaKw">Ion product of water</span> <code>[H&#8314;][OH&#8315;] = 10&#8315;&sup1;&#8308;</code></li>
+            <li><span data-i18n="titrationFormulaBalance">Charge balance</span> <code>[H<sup>+</sup>] + [Na<sup>+</sup>] = [OH<sup>−</sup>] + [A<sup>−</sup>]</code></li>
+            <li><span data-i18n="titrationFormulaHH">Buffer (Henderson–Hasselbalch)</span> <code>pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA])</code></li>
+            <li><span data-i18n="titrationFormulaVeq">Equivalence volume</span> <code>V<sub>eq</sub> = C<sub>a</sub>V<sub>a</sub> / C<sub>b</sub></code></li>
+            <li><span data-i18n="titrationFormulaKw">Ion product of water</span> <code>[H<sup>+</sup>][OH<sup>−</sup>] = 10<sup>−14</sup></code></li>
           </ul>
         </details>
       </section>

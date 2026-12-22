@@ -44,10 +44,10 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="lotkaTitle">Predator &amp; Prey</h1>
-      <p data-i18n="lotkaIntro">Foxes eat rabbits; rabbits breed; foxes starve when rabbits run out. Two simple rules — the Lotka–Volterra equations — make the two populations chase each other in endless cycles, the predators always lagging a quarter-step behind their prey.</p>
+      <p data-i18n="lotkaIntro">Foxes eat rabbits; rabbits breed; foxes starve when rabbits run out. Two rules make the populations chase each other forever. The page integrates them and then measures the cycle that comes out: the period between prey peaks, the phase lag behind them, and the time average of each population over a whole cycle. That last one is the surprise — it lands exactly on the fixed point the populations never once sit at.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -120,7 +120,7 @@
             <div class="num" id="out-pred-eq">—</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="lotkaOutPeriod">Cycle period, measured / 2π√(αγ)⁻¹</div>
+            <div class="label" data-i18n="lotkaOutPeriod">Cycle period, measured / 2π/√(αγ)</div>
             <div class="num" id="out-period">—</div>
           </div>
           <div class="readout">
@@ -138,22 +138,22 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="lotkaNotes">Notes</summary>
           <ul>
-            <li data-i18n="lotkaNote1">Neither species settles at the fixed point, but both average to it.</li>
-            <li data-i18n="lotkaNote2">The period is not 2π/√(αγ) — that is the limit of no swing at all.</li>
-            <li data-i18n="lotkaNote3">Nor is the lag a quarter cycle, except in that same limit.</li>
-            <li data-i18n="lotkaNote4">V is conserved, so its drift is a readout of integration error and nothing else.</li>
+            <li data-i18n="lotkaNote1">Neither species settles down, and yet there is a sense in which the fixed point is where they live: Volterra proved that the *time average* of each population over one whole cycle is exactly γ/δ and α/β. The page measures it by accumulating ∫x dt between two prey peaks, and it holds to about a part in 10⁴ on cycles from a whisper around the fixed point out to five times its size.</li>
+            <li data-i18n="lotkaNote2">The period is not 2π/√(αγ). That is the linearised period, exact only for a cycle of no size at all — measured, the gap is 0.01% for a tiny swing and 28% for a large one, and it closes quadratically as the swing shrinks: halve the amplitude and the gap quarters. The panel shows both so the difference is visible rather than glossed.</li>
+            <li data-i18n="lotkaNote3">"A quarter-cycle behind" is the same kind of statement. Measured, the predator peak trails the prey peak by 0.2498 of a cycle when the swing is tiny and by 0.10 when it is large. The textbook quarter is a small-oscillation result, and the readout says which one you are looking at.</li>
+            <li data-i18n="lotkaNote4">V = δx − γ ln x + βy − α ln y is conserved along every trajectory, so the phase portrait must close rather than spiral. Its drift is therefore a direct readout of integration error, and nothing else: RK4 holds it to about a part in 10⁸ at the step this page runs, and a part in 10¹⁴ at a fine one.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="lotkaFormulaPrey">Prey</span> <code>dx/dt = α·x − β·x·y</code></li>
-            <li><span data-i18n="lotkaFormulaPredator">Predator</span> <code>dy/dt = δ·x·y − γ·y</code></li>
+            <li><span data-i18n="lotkaFormulaPrey">Prey</span> <code>dx/dt = αx − βxy</code></li>
+            <li><span data-i18n="lotkaFormulaPredator">Predator</span> <code>dy/dt = δxy − γy</code></li>
             <li><span data-i18n="lotkaFormulaEq">Fixed point</span> <code>x* = γ/δ, y* = α/β</code></li>
             <li><span data-i18n="lotkaFormulaInvariant">Conserved</span> <code>V = δx − γ ln x + βy − α ln y</code></li>
           </ul>

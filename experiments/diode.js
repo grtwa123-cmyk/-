@@ -14,27 +14,27 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  const FONT = 'Pretendard Variable, Pretendard, system-ui, sans-serif';
 
   const COLOR = {
-    electron: '#6ea8ff',
-    hole: '#ff6b8a',
-    si: '#6b748f',
-    donor: '#6effc6',
-    acceptor: '#ffb86b',
+    electron: '#74aee0',
+    hole: '#e88573',
+    si: '#727674',
+    donor: '#9bd8af',
+    acceptor: '#f8bb78',
     bondLine: 'rgba(255, 255, 255, 0.06)',
-    nFill: 'rgba(110, 168, 255, 0.08)',
-    pFill: 'rgba(255, 107, 138, 0.08)',
-    depletionFill: 'rgba(255, 184, 107, 0.12)',
-    depletionEdge: 'rgba(255, 184, 107, 0.45)',
-    builtIn: 'rgba(255, 184, 107, 0.7)',
+    nFill: 'rgba(116, 174, 224, 0.08)',
+    pFill: 'rgba(232, 133, 115, 0.08)',
+    depletionFill: 'rgba(248, 187, 120, 0.12)',
+    depletionEdge: 'rgba(248, 187, 120, 0.45)',
+    builtIn: 'rgba(248, 187, 120, 0.7)',
     junction: 'rgba(255, 255, 255, 0.5)',
-    border: 'rgba(110, 168, 255, 0.45)',
-    wire: '#8d97b6',
-    plus: '#ff6b8a',
-    minus: '#6ea8ff',
-    fieldArrow: 'rgba(255, 184, 107, 0.7)',
-    rowLabel: '#ecf0fb',
+    border: 'rgba(116, 174, 224, 0.45)',
+    wire: '#959997',
+    plus: '#e88573',
+    minus: '#74aee0',
+    fieldArrow: 'rgba(248, 187, 120, 0.7)',
+    rowLabel: '#edf1ef',
   };
 
   const ATOMS_X = 18;
@@ -192,8 +192,8 @@
     const by = top + 10;
 
     ctx.save();
-    ctx.fillStyle = 'rgba(35, 42, 68, 0.95)';
-    ctx.strokeStyle = 'rgba(110, 168, 255, 0.4)';
+    ctx.fillStyle = 'rgba(40, 45, 43, 0.95)';
+    ctx.strokeStyle = 'rgba(116, 174, 224, 0.4)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.roundRect(bx, by, bW, bH, 14);
@@ -223,7 +223,7 @@
     ctx.stroke();
 
     ctx.font = `600 16px ${FONT}`;
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.75)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.75)';
     ctx.fillText(i18nText('battery', 'Battery'), cx, by + bH / 2);
 
     // Wires from battery to device
@@ -341,9 +341,9 @@
     ctx.font = `700 22px ${FONT}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillStyle = 'rgba(110, 168, 255, 0.95)';
+    ctx.fillStyle = 'rgba(116, 174, 224, 0.95)';
     ctx.fillText(i18nText('nRegion', 'N'), (left + depL) / 2, top + 12);
-    ctx.fillStyle = 'rgba(255, 107, 138, 0.95)';
+    ctx.fillStyle = 'rgba(232, 133, 115, 0.95)';
     ctx.fillText(i18nText('pRegion', 'P'), (depR + right) / 2, top + 12);
     ctx.restore();
 
@@ -356,9 +356,9 @@
     ctx.font = `bold 28px ${FONT}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = batteryOn ? leftColor : 'rgba(141, 151, 182, 0.4)';
+    ctx.fillStyle = batteryOn ? leftColor : 'rgba(149, 153, 151, 0.4)';
     ctx.fillText(leftLabel, left - 20, (top + bottom) / 2);
-    ctx.fillStyle = batteryOn ? rightColor : 'rgba(141, 151, 182, 0.4)';
+    ctx.fillStyle = batteryOn ? rightColor : 'rgba(149, 153, 151, 0.4)';
     ctx.fillText(rightLabel, right + 20, (top + bottom) / 2);
     ctx.restore();
 
@@ -436,10 +436,10 @@
         ctx.arc(d.x, d.y, 9, 0, Math.PI * 2);
         ctx.fillStyle = COLOR.donor;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.strokeStyle = 'rgba(255, 255, 255,0.4)';
         ctx.lineWidth = 1;
         ctx.stroke();
-        ctx.fillStyle = '#0b1024';
+        ctx.fillStyle = '#0f1311';
         ctx.fillText('+', d.x, d.y);
       }
     }
@@ -449,10 +449,10 @@
         ctx.arc(d.x, d.y, 9, 0, Math.PI * 2);
         ctx.fillStyle = COLOR.acceptor;
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+        ctx.strokeStyle = 'rgba(255, 255, 255,0.4)';
         ctx.lineWidth = 1;
         ctx.stroke();
-        ctx.fillStyle = '#0b1024';
+        ctx.fillStyle = '#0f1311';
         ctx.fillText('−', d.x, d.y);
       }
     }
@@ -461,7 +461,7 @@
 
   function drawCarriers() {
     ctx.save();
-    ctx.shadowColor = 'rgba(110, 168, 255, 0.4)';
+    ctx.shadowColor = 'rgba(116, 174, 224, 0.4)';
     ctx.shadowBlur = 6;
     ctx.fillStyle = COLOR.electron;
     for (const e of electrons) {
@@ -469,7 +469,7 @@
       ctx.arc(e.x, e.y, 4, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.shadowColor = 'rgba(255, 107, 138, 0.4)';
+    ctx.shadowColor = 'rgba(232, 133, 115, 0.4)';
     ctx.fillStyle = COLOR.hole;
     for (const h of holes) {
       ctx.beginPath();

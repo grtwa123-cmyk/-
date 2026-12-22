@@ -44,10 +44,10 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="solarTitle">Solar System &amp; Black Holes</h1>
-      <p data-i18n="solarIntro">The eight planets orbit a Sun-scale star. Tap the canvas to drop a black hole and watch the orbits warp.</p>
+      <p data-i18n="solarIntro">The eight planets orbit the Sun under real Newtonian gravity — distances are compressed so all eight orbits fit, and the periods follow Kepler's third law for those compressed distances. Tap anywhere on the canvas to drop a black hole at that point and watch it warp every orbit.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="integrated" data-i18n="methodIntegrated" data-i18n-title="methodIntegratedWhy" title="">Integrated</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="integrated" data-i18n="methodIntegrated" data-i18n-title="methodIntegratedWhy" title="The equations of motion are stepped forward in time. What you see is where they go.">Integrated</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -102,13 +102,13 @@
         <canvas id="stage" width="800" height="720" aria-label="Solar system simulation"></canvas>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="solarNotes">Notes</summary>
           <ul>
-            <li data-i18n="solarNote1">Periods follow Kepler's third law; radii are compressed by √a.</li>
-            <li data-i18n="solarNote2">A black hole pulls every planet just like the Sun does.</li>
-            <li data-i18n="solarNote3">Planets crossing the event horizon are consumed.</li>
+            <li data-i18n="solarNote1">Planet sizes use the real radius ratios — Jupiter really is ~11× Earth on screen. Distances are compressed by √a so all eight orbits fit, and every planet starts at its stable circular speed v = √(GM/r).</li>
+            <li data-i18n="solarNote2">Black holes are dynamic bodies: they fall toward the Sun, orbit it, and merge on contact. A hole touching the Sun doesn't delete it — it drains it through a glowing accretion stream: the Sun shrinks while the hole's mass and horizon grow. A black hole always wins, no matter how small it looks.</li>
+            <li data-i18n="solarNote3">A planet approaching a horizon is tidally stretched (spaghettification) before it is consumed. Every destruction — planet into Sun, planet into hole, Sun into hole, hole merger — plays a collision flash.</li>
           </ul>
         </details>
       </section>

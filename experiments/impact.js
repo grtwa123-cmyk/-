@@ -49,7 +49,7 @@
 
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
-  const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  const FONT = 'Pretendard Variable, Pretendard, system-ui, sans-serif';
 
   const EGG_MASS = 0.06;                    // kg
   const G = 9.81;                           // m/s²
@@ -65,13 +65,13 @@
    */
   const MATERIALS = {
     hard:   { key: 'hard',   labelKey: 'materialHard',   k: 26000, a: 0.30,
-              color: '#5d6582', cushionHeight: 0,  graphColor: '#ff6b8a' },
+              color: '#646766', cushionHeight: 0,  graphColor: '#e88573' },
     medium: { key: 'medium', labelKey: 'materialMedium', k: 900,   a: 0.30,
-              color: '#d97b7b', cushionHeight: 30, graphColor: '#ffb86b' },
+              color: '#d97d6d', cushionHeight: 30, graphColor: '#f8bb78' },
     soft:   { key: 'soft',   labelKey: 'materialSoft',   k: 80,    a: 0.30,
-              color: '#7da6ff', cushionHeight: 60, graphColor: '#6effc6' },
+              color: '#75afe1', cushionHeight: 60, graphColor: '#9bd8af' },
   };
-  const PALETTE_FALLBACK = '#c47bff';
+  const PALETTE_FALLBACK = '#aa96d7';
 
   // Fine enough that halving it changes nothing in eight digits, coarse
   // enough that the stiffest contact is a few thousand steps.
@@ -360,7 +360,7 @@
     prop.verdict.textContent = d.broken
       ? i18nText('verdictBroken', 'Egg broke')
       : i18nText('verdictSurvived', 'Egg survived');
-    prop.verdict.style.color = d.broken ? '#ff6b8a' : '#6effc6';
+    prop.verdict.style.color = d.broken ? '#e88573' : '#9bd8af';
   }
 
   function updateReadoutsForLatest() {
@@ -377,9 +377,9 @@
     const pos = eggPosition();
     const h = record ? record.h0 : dropHeight;
 
-    ctx.fillStyle = '#3a4570';
+    ctx.fillStyle = '#464947';
     ctx.fillRect(0, floorTop, CW, 28);
-    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.fillStyle = 'rgba(0, 0, 0,0.25)';
     ctx.fillRect(0, floorTop, CW, 4);
 
     const sink = phase === 'contact' || phase === 'done'
@@ -389,10 +389,10 @@
       const top = cushionTop + sink;
       const grad = ctx.createLinearGradient(0, top, 0, floorTop);
       grad.addColorStop(0, mat.color);
-      grad.addColorStop(1, '#2a3252');
+      grad.addColorStop(1, '#313534');
       ctx.fillStyle = grad;
       ctx.fillRect(0, top, CW, floorTop - top);
-      ctx.fillStyle = 'rgba(255,255,255,0.07)';
+      ctx.fillStyle = 'rgba(255, 255, 255,0.07)';
       ctx.fillRect(0, top, CW, 3);
     }
 
@@ -404,7 +404,7 @@
     if (phase === 'idle') {
       const xEgg = CW / 2;
       ctx.save();
-      ctx.strokeStyle = 'rgba(232, 236, 247, 0.32)';
+      ctx.strokeStyle = 'rgba(233, 237, 235, 0.32)';
       ctx.setLineDash([4, 5]);
       ctx.beginPath();
       ctx.moveTo(xEgg + 26, eggY);
@@ -417,7 +417,7 @@
       ctx.moveTo(xEgg + 20, cushionTop);
       ctx.lineTo(xEgg + 32, cushionTop);
       ctx.stroke();
-      ctx.fillStyle = 'rgba(232, 236, 247, 0.75)';
+      ctx.fillStyle = 'rgba(233, 237, 235, 0.75)';
       ctx.font = `600 13px ${FONT}`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
@@ -431,15 +431,15 @@
   function drawEgg(x, y, broken) {
     ctx.save();
     if (broken) {
-      ctx.fillStyle = 'rgba(255, 224, 130, 0.95)';
+      ctx.fillStyle = 'rgba(249, 210, 123, 0.95)';
       ctx.beginPath();
       ctx.ellipse(x, y, 18, 8, 0, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = 'rgba(255, 197, 80, 1)';
+      ctx.fillStyle = 'rgba(241, 202, 115, 1)';
       ctx.beginPath();
       ctx.arc(x, y - 1, 6, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#fdf6e3';
+      ctx.fillStyle = '#f3f7f5';
       for (const [dx, dy, rot] of [[-22, -2, -0.4], [-10, -6, 0.3], [12, -5, -0.2], [22, -1, 0.5]]) {
         ctx.save();
         ctx.translate(x + dx, y + dy);
@@ -452,7 +452,7 @@
     } else {
       ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
       ctx.shadowBlur = 10;
-      ctx.fillStyle = '#fdf6e3';
+      ctx.fillStyle = '#f3f7f5';
       ctx.beginPath();
       ctx.ellipse(x, y - 14, 13, 18, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -479,13 +479,13 @@
   function drawGraph() {
     const { left, right, top, bottom } = graphRect();
 
-    ctx.fillStyle = 'rgba(22, 27, 48, 0.6)';
+    ctx.fillStyle = 'rgba(25, 30, 28, 0.6)';
     ctx.fillRect(left - 50, top - 40, right - left + 80, bottom - top + 60);
-    ctx.strokeStyle = 'rgba(110, 168, 255, 0.18)';
+    ctx.strokeStyle = 'rgba(116, 174, 224, 0.18)';
     ctx.lineWidth = 1;
     ctx.strokeRect(left - 50, top - 40, right - left + 80, bottom - top + 60);
 
-    ctx.fillStyle = '#e8ecf7';
+    ctx.fillStyle = '#e9edeb';
     ctx.font = `700 15px ${FONT}`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
@@ -505,9 +505,9 @@
     const xScale = (right - left) / maxT;
     const yScale = (bottom - top) / maxF;
 
-    ctx.strokeStyle = 'rgba(232, 236, 247, 0.08)';
+    ctx.strokeStyle = 'rgba(233, 237, 235, 0.08)';
     ctx.lineWidth = 1;
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.7)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.7)';
     ctx.font = `12px ${FONT}`;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
@@ -520,26 +520,26 @@
       ctx.stroke();
       ctx.fillText(`${F.toFixed(0)}`, left - 8, y);
     }
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.85)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.85)';
     ctx.fillText('F (N)', left - 8, top - 12);
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.7)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.7)';
     const xTickStep = niceTickStep(maxT * 1000, 6);
     for (let tms = 0; tms <= maxT * 1000 + 0.0001; tms += xTickStep) {
       const x = left + (tms / 1000) * xScale;
       ctx.beginPath();
-      ctx.strokeStyle = 'rgba(232, 236, 247, 0.18)';
+      ctx.strokeStyle = 'rgba(233, 237, 235, 0.18)';
       ctx.moveTo(x, bottom);
       ctx.lineTo(x, bottom + 5);
       ctx.stroke();
       ctx.fillText(`${tms.toFixed(0)}`, x, bottom + 8);
     }
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.85)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.85)';
     ctx.fillText('t (ms)', right - 8, bottom + 22);
 
-    ctx.strokeStyle = 'rgba(232, 236, 247, 0.5)';
+    ctx.strokeStyle = 'rgba(233, 237, 235, 0.5)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.moveTo(left, top - 4);
@@ -550,7 +550,7 @@
     const yThresh = bottom - BREAK_THRESHOLD * yScale;
     if (yThresh > top) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(255, 107, 138, 0.55)';
+      ctx.strokeStyle = 'rgba(232, 133, 115, 0.55)';
       ctx.setLineDash([6, 5]);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
@@ -558,7 +558,7 @@
       ctx.lineTo(right, yThresh);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(255, 107, 138, 0.85)';
+      ctx.fillStyle = 'rgba(232, 133, 115, 0.85)';
       ctx.font = `11px ${FONT}`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
@@ -609,7 +609,7 @@
       ctx.beginPath();
       ctx.arc(cursor, y + 6, 5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = 'rgba(232, 236, 247, 0.9)';
+      ctx.fillStyle = 'rgba(233, 237, 235, 0.9)';
       ctx.textAlign = 'left';
       ctx.fillText(label, cursor + 10, y + 6);
       cursor += 12 + ctx.measureText(label).width + 20;

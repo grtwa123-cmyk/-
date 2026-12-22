@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%233a6847'/&gt;&lt;path d='M20 8 Q44 32 20 56 M44 8 Q20 32 44 56' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round'/&gt;&lt;circle cx='32' cy='20' r='3' fill='%23ffffff'/&gt;&lt;circle cx='32' cy='32' r='3' fill='%23ffffff'/&gt;&lt;circle cx='32' cy='44' r='3' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
-  <title data-i18n="dnaPageTitle">DNA Double Helix · Biology Experiments</title>
+  <title data-i18n="dnaPageTitle">DNA Double Helix · Biology</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
   <script src="../assets/theme.js"></script>
@@ -46,8 +46,8 @@
       <h1 data-i18n="dnaTitle">DNA Double Helix</h1>
       <p data-i18n="dnaIntro">Type a 5'→3' DNA sequence. The complementary 3'→5' strand snaps into place by base-pairing rules — A·T held by two hydrogen bonds, G·C by three — and the whole double helix winds itself into B-form geometry. Drag the helix to spin it by hand.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="">Real data</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -93,7 +93,7 @@
         <div class="stage-3d">
           <canvas id="stage" width="800" height="520" aria-label="Interactive 3D model of a B-form DNA double helix — drag to rotate, scroll to zoom"></canvas>
           <canvas id="overlay" class="overlay-2d" aria-hidden="true"></canvas>
-          <p class="hint-3d" data-i18n="hint3d">Drag to rotate · scroll to zoom</p>
+          <p class="hint-3d" data-i18n="hint3d">Drag or arrow keys to rotate · scroll to zoom</p>
         </div>
 
         <div class="readouts">
@@ -114,7 +114,7 @@
             <div class="num"><span id="out-gcpairs">9</span></div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="dnaOutTm">Melting T<sub>m</sub></div>
+            <div class="label" data-i18n="dnaOutTm">Melting Tₘ</div>
             <div class="num"><span id="out-tm">60</span> °C</div>
           </div>
           <div class="readout">
@@ -135,16 +135,16 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="dnaFormulaPair">Base pairing</span> <code>A↔T (2 H-bonds), G↔C (3 H-bonds)</code></li>
-            <li><span data-i18n="dnaFormulaGeometry">B-form geometry</span> <code>10.5 bp / turn, 34 Å / turn, 36° / bp</code></li>
-            <li><span data-i18n="dnaFormulaGC">GC content</span> <code>%GC = (G + C) / N · 100</code></li>
-            <li><span data-i18n="dnaFormulaTmShort">Wallace rule (N ≤ 14)</span> <code>T_m = 2(A + T) + 4(G + C)  °C</code></li>
-            <li><span data-i18n="dnaFormulaTmLong">Salt-adjusted (N &gt; 14)</span> <code>T_m = 64.9 + 41 · (G + C − 16.4) / N</code></li>
-            <li><span data-i18n="dnaFormulaTranscription">Transcription</span> <code>mRNA = 5'-strand with T → U</code></li>
+            <li><span data-i18n="dnaFormulaPair">Base pairing</span> <code>A=T (2), G≡C (3)</code></li>
+            <li><span data-i18n="dnaFormulaGeometry">B-form geometry</span> <code>3.4 Å/bp, 10.5 bp/360° → 34.3°/bp</code></li>
+            <li><span data-i18n="dnaFormulaGC">GC content</span> <code>(G + C) / N · 100 %</code></li>
+            <li><span data-i18n="dnaFormulaTmShort">Wallace rule (N ≤ 14)</span> <code>T<sub>m</sub> = 2(A + T) + 4(G + C) °C</code></li>
+            <li><span data-i18n="dnaFormulaTmLong">Salt-adjusted (N &gt; 14)</span> <code>T<sub>m</sub> = 64.9 + 41(G + C − 16.4)/N °C</code></li>
+            <li><span data-i18n="dnaFormulaTranscription">Transcription</span> <code>T → U</code></li>
           </ul>
         </details>
       </section>

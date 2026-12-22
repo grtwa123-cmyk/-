@@ -43,11 +43,11 @@
 
   <div class="container">
     <header class="site-header">
-      <h1 data-i18n="mdTitle">States of Matter &mdash; One Potential, Three Phases</h1>
-      <p data-i18n="mdIntro">Every particle here pulls weakly on its distant neighbours and shoves hard on its close ones. That single curve &mdash; the Lennard-Jones potential &mdash; is the whole model. Nothing in the code knows what a solid is, or a liquid, or a gas. Turn the temperature down and the particles settle into a lattice; turn it up and the lattice fails and they flow; turn it up further and they fly apart. Drop the density and they pull themselves into a droplet with vapour around it, because that is what the same force does when there is room.</p>
+      <h1 data-i18n="mdTitle">States of Matter — One Potential, Three Phases</h1>
+      <p data-i18n="mdIntro">Every particle here pulls weakly on its distant neighbours and shoves hard on its close ones. That single curve — the Lennard-Jones potential — is the whole model. Nothing in the code knows what a solid is, or a liquid, or a gas. Turn the temperature down and the particles settle into a lattice; turn it up and the lattice fails and they flow; turn it up further and they fly apart. Drop the density and they pull themselves into a droplet with vapour around it, because that is what the same force does when there is room.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -70,7 +70,7 @@
         </div>
 
         <div class="control">
-          <label for="density" data-i18n="mdDensityLabel">Density &rho;*</label>
+          <label for="density" data-i18n="mdDensityLabel">Density ρ*</label>
           <span class="value"><span id="density-value">0.80</span></span>
           <input type="range" id="density" min="0.05" max="1" step="0.01" value="0.8" />
         </div>
@@ -129,7 +129,7 @@
             <div class="num" id="out-p">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="mdOutPsi">Order &psi;&#8326;</div>
+            <div class="label" data-i18n="mdOutPsi">Order ψ₆</div>
             <div class="num" id="out-psi">&mdash;</div>
           </div>
           <div class="readout">
@@ -147,25 +147,25 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="mdNotes">What to look for</summary>
           <ul>
-            <li data-i18n="mdNote1">There is no code for solid, liquid or gas. There is one potential and Newton's second law. Cold, the particles sit on a triangular lattice and the order parameter &psi;&#8326; sits near 0.9; warm it past about T* = 0.4 and &psi;&#8326; collapses while the diffusion constant leaves zero. That is melting happening, not melting being drawn.</li>
-            <li data-i18n="mdNote2">The clearest evidence is the pair distribution g(r) beneath the box. A solid gives sharp spikes at the lattice shells. A liquid keeps one broad first peak &mdash; neighbours still touch, but the order is gone by the third shell. A gas is flat at 1: no structure at all beyond the hole each particle keeps around itself.</li>
-            <li data-i18n="mdNote3">Nothing sets the speeds either. Every particle starts with exactly the same speed, pointed somewhere at random &mdash; a spike where Maxwell and Boltzmann predict a spread. Collisions alone redistribute it, until the histogram lands on the curve drawn over it. That is also where the temperature reading comes from, since T* is just the mean kinetic energy.</li>
-            <li data-i18n="mdNote4">Drop the density to 0.12 and cool it. The particles do not spread out to fill the box. Droplets nucleate &mdash; two or three of them, wherever the crowding happened to be &mdash; each with a sharp surface and a thin vapour around it, and then they drift and merge, slowly, until one is left. Nothing put a surface there and nothing scheduled the merge. Heat the same system and it boils away again. Turn the thermostat off at any point and the total energy is conserved to a tenth of a percent, so none of this is being driven.</li>
+            <li data-i18n="mdNote1">There is no code for solid, liquid or gas. There is one potential and Newton's second law. Cold, the particles sit on a triangular lattice and the order parameter ψ₆ sits near 0.9; warm it past about T* = 0.4 and ψ₆ collapses while the diffusion constant leaves zero. That is melting happening, not melting being drawn.</li>
+            <li data-i18n="mdNote2">The clearest evidence is the pair distribution g(r) beneath the box. A solid gives sharp spikes at the lattice shells. A liquid keeps one broad first peak — neighbours still touch, but the order is gone by the third shell. A gas is flat at 1: no structure at all beyond the hole each particle keeps around itself.</li>
+            <li data-i18n="mdNote3">Nothing sets the speeds either. Every particle starts with exactly the same speed, pointed somewhere at random — a spike where Maxwell and Boltzmann predict a spread. Collisions alone redistribute it, until the histogram lands on the curve drawn over it. That is also where the temperature reading comes from, since T* is just the mean kinetic energy.</li>
+            <li data-i18n="mdNote4">Drop the density to 0.12 and cool it. The particles do not spread out to fill the box. Droplets nucleate — two or three of them, wherever the crowding happened to be — each with a sharp surface and a thin vapour around it, and then they drift and merge, slowly, until one is left. Nothing put a surface there and nothing scheduled the merge. Heat the same system and it boils away again. Turn the thermostat off at any point and the total energy is conserved to a tenth of a percent, so none of this is being driven.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="mdFormulaLJ">Potential</span> <code>V(r) = 4&epsilon;[(&sigma;/r)&sup1;&sup2; &minus; (&sigma;/r)&#8310;]</code></li>
-            <li><span data-i18n="mdFormulaT">Temperature</span> <code>T* = &lang;KE&rang;/N</code> (2D)</li>
-            <li><span data-i18n="mdFormulaP">Pressure</span> <code>P = (N T* + &frac12;&Sigma;r&#8901;f)/A</code></li>
-            <li><span data-i18n="mdFormulaD">Diffusion</span> <code>&lang;r&sup2;&rang; = 4Dt</code></li>
-            <li><span data-i18n="mdFormulaMB">Speeds</span> <code>P(v) &prop; v&#8901;e&#8315;&#7396;&#178;&#8725;&#7580;&#7511;</code></li>
+            <li><span data-i18n="mdFormulaLJ">Potential</span> <code>V(r) = 4ε[(σ/r)¹² − (σ/r)⁶]</code></li>
+            <li><span data-i18n="mdFormulaT">Temperature</span> <code>T* = ⟨KE⟩/N</code></li>
+            <li><span data-i18n="mdFormulaP">Pressure</span> <code>P = (NT* + ½Σ r · f)/A</code></li>
+            <li><span data-i18n="mdFormulaD">Diffusion</span> <code>⟨r²⟩ = 4Dt</code></li>
+            <li><span data-i18n="mdFormulaMB">Speeds</span> <code>P(v) ∝ v · e<sup>−v²/2T*</sup></code></li>
           </ul>
         </details>
       </section>

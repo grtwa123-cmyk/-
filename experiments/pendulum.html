@@ -46,8 +46,8 @@
       <h1 data-i18n="pendulumTitle">Pendulums</h1>
       <p data-i18n="pendulumIntro">Three pendulums that each show something different. A wave pendulum turns a row of slightly different periods into a travelling pattern; Foucault's pendulum keeps swinging in one plane while the ground turns under it; Newton's cradle passes a collision straight through a row of touching balls.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -67,7 +67,7 @@
           <label data-i18n="penMode">Pendulum</label>
         </div>
         <div class="molecule-list one" id="mode-list" data-reset="keep">
-          <button type="button" class="mol-btn active" data-key="wave" aria-pressed="true"><span data-i18n="penModeWave">Simple &amp; wave pendulum</span><small data-i18n="penModeWaveSub">θ̈ = −(g/L)·sin θ</small></button>
+          <button type="button" class="mol-btn active" data-key="wave" aria-pressed="true"><span data-i18n="penModeWave">Simple &amp; wave pendulum</span><small data-i18n="penModeWaveSub">θ″ = −(g/L)·sin θ</small></button>
           <button type="button" class="mol-btn" data-key="foucault" aria-pressed="false"><span data-i18n="penModeFoucault">Foucault's pendulum</span><small data-i18n="penModeFoucaultSub">the ground turns beneath it</small></button>
           <button type="button" class="mol-btn" data-key="newton" aria-pressed="false"><span data-i18n="penModeNewton">Newton's cradle</span><small data-i18n="penModeNewtonSub">elastic collisions in a row</small></button>
         </div>
@@ -163,7 +163,7 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open id="notes-wave">
           <summary data-i18n="penNotes">What to look for</summary>
           <ul>
@@ -193,11 +193,11 @@
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="formulaPeriod">Period (small angle)</span> <code>T = 2π · √(L / g)</code></li>
-            <li><span data-i18n="formulaEom">Equation of motion</span> <code>θ̈ = −(g/L)·sin(θ) − b·θ̇</code></li>
-            <li><span data-i18n="penFormulaCoriolis">Foucault (rotating frame)</span> <code>ζ̈ + 2iΩ&#8338;ζ̇ + ω²ζ = 0</code></li>
-            <li><span data-i18n="penFormulaPrecess">Precession</span> <code>T&#8346; = T&#8337;&#8342;&#8340;&#8342;&#8341;&#8342;&#8337;&#8338; / |sin φ|</code></li>
-            <li><span data-i18n="penFormulaCollision">Equal-mass elastic collision</span> <code>v&#8321;&prime; = v&#8322;, v&#8322;&prime; = v&#8321;</code></li>
+            <li><span data-i18n="formulaPeriod">Period (small angle)</span> <code>T = 2π√(L/g)</code></li>
+            <li><span data-i18n="formulaEom">Equation of motion</span> <code>θ″ = −(g/L) sin θ − bθ′</code></li>
+            <li><span data-i18n="penFormulaCoriolis">Foucault (rotating frame)</span> <code>ζ″ + 2i(Ω sin φ)ζ′ + ω²ζ = 0</code></li>
+            <li><span data-i18n="penFormulaPrecess">Precession</span> <code>T<sub>p</sub> = 23.93 h / |sin φ|</code></li>
+            <li><span data-i18n="penFormulaCollision">Equal-mass elastic collision</span> <code>v<sub>1</sub>′ = v<sub>2</sub>, v<sub>2</sub>′ = v<sub>1</sub></code></li>
           </ul>
         </details>
       </section>

@@ -155,7 +155,7 @@
 
   const text = (str, x, y, colour, size, align, bold) => {
     ctx.fillStyle = colour;
-    ctx.font = `${bold ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${bold ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "left";
     ctx.fillText(str, x, y);
   };
@@ -163,8 +163,8 @@
   // ── Render ─────────────────────────────────────────────────────────────
   function render(p, s) {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#080c18");
-    bg.addColorStop(1, "#0c1124");
+    bg.addColorStop(0, "#0c100f");
+    bg.addColorStop(1, "#0f1412");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -175,7 +175,7 @@
     const x0 = X(0);
 
     // Optical axis.
-    ctx.strokeStyle = "rgba(226,234,248,0.22)";
+    ctx.strokeStyle = "rgba(231, 235, 233,0.22)";
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(padL, cy); ctx.lineTo(W - padR, cy); ctx.stroke();
@@ -184,8 +184,8 @@
     // The lens: bulging out for converging, waisted for diverging.
     const ap = Math.min(Math.abs(Y(APERTURE) - cy), (L.bot - L.top) / 2 - 2);
     const bulge = kind === "convex" ? 13 : -13;
-    ctx.fillStyle = "rgba(110, 168, 255, 0.16)";
-    ctx.strokeStyle = "rgba(140, 190, 255, 0.85)";
+    ctx.fillStyle = "rgba(116, 174, 224, 0.16)";
+    ctx.strokeStyle = "rgba(135, 193, 245, 0.85)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     if (kind === "convex") {
@@ -206,17 +206,17 @@
     for (const sgn of [-1, 1]) {
       const fx = X(sgn * p.f);
       if (fx < padL || fx > W - padR) continue;
-      ctx.fillStyle = "rgba(255, 225, 74, 0.9)";
+      ctx.fillStyle = "rgba(249, 210, 123, 0.9)";
       ctx.beginPath(); ctx.arc(fx, cy, 3.2, 0, Math.PI * 2); ctx.fill();
-      text(sgn * p.f > 0 ? "F′" : "F", fx, cy + 16, "rgba(255,225,74,0.75)", fsv, "center");
+      text(sgn * p.f > 0 ? "F′" : "F", fx, cy + 16, "rgba(249, 210, 123,0.75)", fsv, "center");
     }
     // ...and 2f, the life-size points, which is where m = −1.
     for (const sgn of [-1, 1]) {
       const fx = X(sgn * 2 * p.f);
       if (fx < padL || fx > W - padR) continue;
-      ctx.fillStyle = "rgba(255, 225, 74, 0.4)";
+      ctx.fillStyle = "rgba(249, 210, 123, 0.4)";
       ctx.beginPath(); ctx.arc(fx, cy, 2.2, 0, Math.PI * 2); ctx.fill();
-      text("2f", fx, cy + 16, "rgba(255,225,74,0.4)", fsv, "center");
+      text("2f", fx, cy + 16, "rgba(249, 210, 123,0.4)", fsv, "center");
     }
 
     // The ray fan. Rays are chosen by where they cross the lens, so every one
@@ -254,10 +254,10 @@
       }
     };
 
-    for (const r of rays) drawRay(r, "rgba(140, 200, 255, 0.30)", 1);
+    for (const r of rays) drawRay(r, "rgba(142, 200, 252, 0.30)", 1);
     for (const r of principal) {
       if (!Number.isFinite(r.yL) || Math.abs(r.yL) > APERTURE * 1.02) continue;
-      drawRay(r, "rgba(255, 184, 107, 0.95)", 1.7);
+      drawRay(r, "rgba(248, 187, 120, 0.95)", 1.7);
     }
 
     // Object.
@@ -278,25 +278,25 @@
         // The rays run right through where these labels sit, so each gets its
         // own plate rather than competing with the fan for legibility.
         const ly = Y(y) + (y >= 0 ? -14 : 20);
-        ctx.font = `600 ${fsv}px ui-monospace, monospace`;
+        ctx.font = `600 ${fsv + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
         const tw = ctx.measureText(label).width;
-        ctx.fillStyle = "rgba(8,12,24,0.82)";
+        ctx.fillStyle = "rgba(12, 16, 15,0.82)";
         ctx.fillRect(X(x) - tw / 2 - 5, ly - fsv - 2, tw + 10, fsv + 7);
         text(label, X(x), ly, colour, fsv, "center", true);
       }
     };
-    drawArrow(p.u, p.h, "rgba(110, 230, 190, 0.95)", false,
+    drawArrow(p.u, p.h, "rgba(155, 216, 175, 0.95)", false,
       i18nText("lensObject", "object"));
 
     if (!Number.isFinite(s.v) || Math.abs(s.v) > V_CAP) {
       text(i18nText("lensAtInfinity", "rays leave parallel — the image is at infinity"),
-        W / 2, L.top + 14, "rgba(255,225,74,0.9)", fs, "center", true);
+        W / 2, L.top + 14, "rgba(249, 210, 123,0.9)", fs, "center", true);
     } else {
       drawArrow(s.v, s.height,
-        s.v > 0 ? "rgba(255, 138, 163, 0.95)" : "rgba(200, 150, 255, 0.95)",
+        s.v > 0 ? "rgba(246, 146, 128, 0.95)" : "rgba(184, 164, 230, 0.95)",
         s.v < 0,
         s.v > 0 ? i18nText("lensRealImage", "real image") : i18nText("lensVirtualImage", "virtual image"));
-      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.fillStyle = "rgba(255, 255, 255,0.9)";
       ctx.beginPath(); ctx.arc(X(s.v), Y(s.height), 3.4, 0, Math.PI * 2); ctx.fill();
     }
 
@@ -304,7 +304,7 @@
     const span = vw.right - vw.left;
     const stepCm = span > 160 ? 50 : span > 80 ? 20 : span > 40 ? 10 : 5;
     const barPx = X(stepCm) - X(0);
-    ctx.strokeStyle = "rgba(226,234,248,0.4)";
+    ctx.strokeStyle = "rgba(231, 235, 233,0.4)";
     ctx.lineWidth = 1;
     const bx = padL + 8, by = L.bot + (narrow ? 16 : 20);
     ctx.beginPath();
@@ -312,9 +312,9 @@
     ctx.moveTo(bx, by); ctx.lineTo(bx + barPx, by);
     ctx.moveTo(bx + barPx, by - 3); ctx.lineTo(bx + barPx, by + 3);
     ctx.stroke();
-    text(`${stepCm} cm`, bx + barPx + 8, by + 3.5, "rgba(226,234,248,0.5)", fsv, "left");
+    text(`${stepCm} cm`, bx + barPx + 8, by + 3.5, "rgba(231, 235, 233,0.5)", fsv, "left");
     text(`f = ${p.f.toFixed(1)} cm`, W - padR, by + 3.5,
-      "rgba(255,225,74,0.7)", fsv, "right");
+      "rgba(249, 210, 123,0.7)", fsv, "right");
   }
 
   // ── Readouts ───────────────────────────────────────────────────────────

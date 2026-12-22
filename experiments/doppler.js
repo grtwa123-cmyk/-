@@ -232,13 +232,13 @@
   function render(p) {
     // Background gradient (kept subtle, the rings are the stars).
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#080c1a");
-    bg.addColorStop(1, "#0e1426");
+    bg.addColorStop(0, "#0c100f");
+    bg.addColorStop(1, "#121615");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
     // Horizon line
-    ctx.strokeStyle = "rgba(140, 156, 200, 0.12)";
+    ctx.strokeStyle = "rgba(154, 158, 156, 0.12)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(0, SY);
@@ -253,7 +253,7 @@
       const r = p.c * age;
       if (r > maxRingRadius) continue;
       const a = Math.max(0, 1 - age / (maxRingRadius / p.c));
-      ctx.strokeStyle = `rgba(150, 200, 255, ${0.18 + 0.6 * a})`;
+      ctx.strokeStyle = `rgba(144, 202, 253, ${0.18 + 0.6 * a})`;
       ctx.beginPath();
       ctx.arc(ring.x, SY, r, 0, Math.PI * 2);
       ctx.stroke();
@@ -265,7 +265,7 @@
       const cosA = Math.sqrt(Math.max(0, 1 - sinA * sinA));
       const dirX = sourceDir;
       // The cone trails the source: from (sourceX, SY) backward along −dirX
-      ctx.strokeStyle = "rgba(255, 180, 120, 0.45)";
+      ctx.strokeStyle = "rgba(246, 185, 118, 0.45)";
       ctx.lineWidth = 1.6;
       const L = maxRingRadius;
       ctx.beginPath();
@@ -278,16 +278,16 @@
 
     // Source
     ctx.save();
-    ctx.shadowColor = "rgba(110, 168, 255, 0.7)";
+    ctx.shadowColor = "rgba(116, 174, 224, 0.7)";
     ctx.shadowBlur = 14;
-    ctx.fillStyle = "#ecf0fb";
+    ctx.fillStyle = "#edf1ef";
     ctx.beginPath();
     ctx.arc(sourceX, SY, 7, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
     // Direction arrow on the source
-    ctx.strokeStyle = "rgba(243, 241, 234, 0.95)";
+    ctx.strokeStyle = "rgba(238, 242, 240, 0.95)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     const arrowLen = 16 * sourceDir;
@@ -299,10 +299,10 @@
     ctx.stroke();
 
     // Observer hint dots (left / right edges)
-    ctx.fillStyle = "rgba(243, 241, 234, 0.45)";
+    ctx.fillStyle = "rgba(238, 242, 240, 0.45)";
     ctx.beginPath(); ctx.arc(16,     SY, 3, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(W - 16, SY, 3, 0, Math.PI * 2); ctx.fill();
-    ctx.font = "11px ui-monospace, monospace";
+    ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.fillText(i18nText("dopplerObserverLeft",  "obs ←"), 24, SY - 8);
     ctx.textAlign = "right";
     ctx.fillText(i18nText("dopplerObserverRight", "obs →"), W - 24, SY - 8);

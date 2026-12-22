@@ -7,7 +7,7 @@ window.i18nRegister("ko", {
   "categoryChemistry": "화학",
   "categoryPhysics": "물리",
   "controls": "조작",
-  "dopplerDesc": "움직이는 음원이 원형 파면을 내보내고, 도플러 이동은 계산하는 대신 그림에서 읽어냅니다. 이웃한 두 원이 진행축과 만나는 지점이 곧 파면이고, 그 간격이 파장입니다. (c − v)/f ahead and (c + v)/f behind와 정확히 일치하며, 마하 원뿔의 반각도 arcsin(1/M)과 소수점 14자리까지 맞습니다.",
+  "dopplerDesc": "움직이는 음원이 원형 파면을 내보내고, 도플러 이동은 계산하는 대신 그림에서 읽어냅니다. 이웃한 두 원이 진행축과 만나는 지점이 곧 파면이고, 그 간격이 파장입니다. 앞쪽은 (c − v)/f, 뒤쪽은 (c + v)/f와 정확히 일치하며, 마하 원뿔의 반각도 arcsin(1/M)과 소수점 14자리까지 맞습니다.",
   "dopplerFormulaBackward": "후퇴 (θ=π)",
   "dopplerFormulaForward": "접근 (θ=0)",
   "dopplerFormulaMach": "마하 원뿔 반각",

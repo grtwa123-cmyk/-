@@ -225,8 +225,8 @@
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawChamber(p) {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#160e20");
-    bg.addColorStop(1, "#1d1226");
+    bg.addColorStop(0, "#0f1412");
+    bg.addColorStop(1, "#141917");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -234,7 +234,7 @@
 
     // Gas fill — brightness hints at density
     const dens = Math.min(p.N / areaPx(p.fr) * 900, 0.3);
-    ctx.fillStyle = `rgba(240, 176, 96, ${0.05 + dens * 0.35})`;
+    ctx.fillStyle = `rgba(237, 177, 110, ${0.05 + dens * 0.35})`;
     ctx.fillRect(BOX.x0, BOX.y0, px - BOX.x0, boxH());
 
     // Chamber walls (open on the right where the piston slides)
@@ -252,16 +252,16 @@
     for (const q of parts) {
       const sp = Math.hypot(q.vx, q.vy);
       const t = Math.min(sp / vRef, 1);
-      ctx.fillStyle = `hsl(${215 - 175 * t}, 85%, ${55 + 15 * t}%)`;
+      ctx.fillStyle = `hsl(${212 - 172 * t}, 48%, ${60 + 10 * t}%)`;
       ctx.beginPath();
       ctx.arc(q.x, q.y, R, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Piston plate + rod + handle
-    ctx.fillStyle = "rgba(236, 240, 251, 0.85)";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.85)";
     ctx.fillRect(px, BOX.y0 + 2, PISTON_W, boxH() - 4);
-    ctx.strokeStyle = "rgba(236, 240, 251, 0.7)";
+    ctx.strokeStyle = "rgba(237, 241, 239, 0.7)";
     ctx.lineWidth = 4;
     const midY = (BOX.y0 + BOX.y1) / 2;
     ctx.beginPath();
@@ -273,8 +273,8 @@
     ctx.lineTo(px + PISTON_W + ROD_LEN, midY + 16);
     ctx.stroke();
 
-    ctx.fillStyle = "rgba(236, 240, 251, 0.7)";
-    ctx.font = "600 11px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.7)";
+    ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(`V = ${(p.fr * 100).toFixed(0)}%`, (BOX.x0 + px) / 2, BOX.y1 + 20);
     ctx.textAlign = "left";
@@ -289,11 +289,11 @@
     // Grid + labels
     ctx.strokeStyle = "rgba(255, 255, 255, 0.10)";
     ctx.lineWidth = 1;
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     for (let v = 30; v <= 100; v += 10) {
       const x = vToX(v / 100);
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();
-      ctx.fillStyle = "rgba(236, 240, 251, 0.5)";
+      ctx.fillStyle = "rgba(237, 241, 239, 0.5)";
       ctx.textAlign = "center";
       ctx.fillText(String(v), x, g.y1 + 14);
     }
@@ -301,17 +301,17 @@
     for (let u = 0; u <= pMaxU; u += pTick) {
       const y = pToY(u);
       ctx.beginPath(); ctx.moveTo(g.x0, y); ctx.lineTo(g.x1, y); ctx.stroke();
-      ctx.fillStyle = "rgba(236, 240, 251, 0.5)";
+      ctx.fillStyle = "rgba(237, 241, 239, 0.5)";
       ctx.textAlign = "right";
       ctx.fillText(u.toFixed(pTick < 1 ? 1 : 0), g.x0 - 6, y + 3);
     }
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(236, 240, 251, 0.6)";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.6)";
     ctx.fillText("P (u)", g.x0 - 24, g.y0 - 8);
     ctx.fillText("V (%)", g.x1 - 34, g.y1 + 28);
 
     // Isotherm P(V) = N·T/A at the current T
-    ctx.strokeStyle = "rgba(196, 123, 255, 0.9)";
+    ctx.strokeStyle = "rgba(170, 150, 215, 0.9)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     for (let i = 0; i <= 80; i++) {
@@ -323,11 +323,11 @@
     ctx.stroke();
 
     // Measured point — real impulse bookkeeping, wobbling on the curve
-    ctx.fillStyle = "#ffd9a0";
+    ctx.fillStyle = "#ffd8af";
     ctx.beginPath();
     ctx.arc(vToX(p.fr), pToY(Math.min(toU(pMeas), pMaxU)), 5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = "rgba(255, 217, 160, 0.35)";
+    ctx.strokeStyle = "rgba(255, 216, 175, 0.35)";
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 4]);
     ctx.beginPath();

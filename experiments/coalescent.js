@@ -70,15 +70,15 @@
   const i18nText = (k, f) => (window.i18n && window.i18n.t(k)) || f;
 
   /* Fixed colours on a ground this canvas paints itself — see CLAUDE.md. */
-  const INK = '#ecf0fb';
-  const DIM = '#97a0bf';
-  const LINE = 'rgba(236, 240, 251, 0.20)';
-  const PEDIGREE = 'rgba(236, 240, 251, 0.10)';
-  const LIVE = '#7be0d0';
-  const MERGE = '#ffd166';
-  const MUT = '#ff6b8a';
-  const BAR = '#7be0d0';
-  const PRED = '#ff9f6e';
+  const INK = '#edf1ef';
+  const DIM = '#9ea2a0';
+  const LINE = 'rgba(237, 241, 239, 0.20)';
+  const PEDIGREE = 'rgba(237, 241, 239, 0.10)';
+  const LIVE = '#95dad5';
+  const MERGE = '#f9d27b';
+  const MUT = '#e88573';
+  const BAR = '#95dad5';
+  const PRED = '#f8a37a';
 
   /*
    * The pedigree gets a narrow column on purpose. A lineage's parent is a
@@ -267,7 +267,7 @@
 
   function draw() {
     const st = state, w = CW(), h = CH();
-    ctx.fillStyle = '#0a1420';
+    ctx.fillStyle = '#101413';
     ctx.fillRect(0, 0, w, h);
 
     // The frame the pedigree lives in. The present is the bottom edge.
@@ -277,7 +277,7 @@
     ctx.moveTo(TREE.x, TREE.y + TREE.h); ctx.lineTo(TREE.x + TREE.w, TREE.y + TREE.h);
     ctx.stroke();
 
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = DIM;
     ctx.textAlign = 'left';
     ctx.fillText(i18nText('clPastCap', 'the past'), TREE.x, TREE.y - 8);
@@ -296,16 +296,16 @@
 
     // A rung every ten generations, so the vertical is a scale and not a mood.
     const rung = span > 120 ? 50 : span > 60 ? 20 : 10;
-    ctx.strokeStyle = 'rgba(236, 240, 251, 0.07)';
+    ctx.strokeStyle = 'rgba(237, 241, 239, 0.07)';
     ctx.lineWidth = 1;
-    ctx.font = '500 9px system-ui, sans-serif';
-    ctx.fillStyle = 'rgba(151, 160, 191, 0.75)';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(158, 162, 160, 0.75)';
     for (let g = rung; g <= span; g += rung) {
       const y = gy(g);
       ctx.beginPath(); ctx.moveTo(TREE.x, y); ctx.lineTo(TREE.x + TREE.w, y); ctx.stroke();
       ctx.fillText(String(g), TREE.x - 5, y + 3);
     }
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
 
     // Everybody's parent, faintly: this is the pedigree the sample is a
     // thread through, and without it a coalescence looks arranged.
@@ -326,7 +326,7 @@
     // The present generation, with the sampled individuals filled in.
     const sampled = new Set(st.paths.map((p) => p[0]));
     for (let i = 0; i < st.N; i++) {
-      ctx.fillStyle = sampled.has(i) ? LIVE : 'rgba(236, 240, 251, 0.30)';
+      ctx.fillStyle = sampled.has(i) ? LIVE : 'rgba(237, 241, 239, 0.30)';
       ctx.beginPath();
       ctx.arc(gx(i), gy(0), sampled.has(i) ? 3 : 1.6, 0, Math.PI * 2);
       ctx.fill();
@@ -371,7 +371,7 @@
       ctx.arc(gx(st.mrca.i), gy(st.mrca.g), 6, 0, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = MERGE;
-      ctx.font = '600 11px system-ui, sans-serif';
+      ctx.font = '600 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(i18nText('clMrcaCap', 'common ancestor'),
                    Math.min(Math.max(gx(st.mrca.i), TREE.x + 50), TREE.x + TREE.w - 50),
@@ -391,7 +391,7 @@
     const t = st.tally;
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('clSpecCap', 'generations spent with k lineages'), SPEC.x, SPEC.y - 8);
     const rows = [];
     for (let k = st.n; k >= 2; k--) rows.push(k);
@@ -407,7 +407,7 @@
       const y = SPEC.y + i * rh + 2, hgt = Math.max(3, rh - 6);
       const meas = t.hits[k] ? t.tk[k] / t.hits[k] : 0;
       ctx.fillStyle = DIM;
-      ctx.font = '500 10px system-ui, sans-serif';
+      ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText(String(k), SPEC.x + 18, y + hgt - 1);
       ctx.fillStyle = BAR;
@@ -423,7 +423,7 @@
       tick(exactTk(st.N, k), PRED, 1.6);
     });
     ctx.textAlign = 'left';
-    ctx.font = '500 10px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = PRED;
     ctx.fillText(i18nText('clSpecExact', '1/(1−q_k)'), SPEC.x, SPEC.y + SPEC.h + 14);
     ctx.fillStyle = MUT;
@@ -437,7 +437,7 @@
     ctx.beginPath(); ctx.moveTo(HIST.x, y1); ctx.lineTo(HIST.x + HIST.w, y1); ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('clHistCap', 'how deep each tree turned out to be'), HIST.x, HIST.y - 5);
     if (!t.trees) return;
 
@@ -466,7 +466,7 @@
       ctx.beginPath(); ctx.moveTo(x, HIST.y); ctx.lineTo(x, y1); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = col;
-      ctx.font = '500 10px system-ui, sans-serif';
+      ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
       ctx.textAlign = x > HIST.x + HIST.w - 70 ? 'right' : 'left';
       // The two marks sit almost on top of each other when the measurement
       // has converged, which is the good case, so they get their own lines.

@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
-  <title data-i18n="projectilePageTitle">Projectile Motion · Science Experiments</title>
+  <title data-i18n="projectilePageTitle">Projectile Motion · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
   <script src="../assets/theme.js"></script>
@@ -44,10 +44,10 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="projectileTitle">Projectile Motion</h1>
-      <p data-i18n="projectileIntro">Adjust the launch parameters and click Launch to fire the projectile.</p>
+      <p data-i18n="projectileIntro">Nothing here draws the answer. Newton’s second law is integrated with RK4 — gravity, and quadratic air drag if you want it — and the range, apex and flight time are then measured off the trajectory that comes out: the landing point is where y actually crosses zero. Set the drag to zero and those measurements reproduce v₀²sin2θ/g to about one part in 10¹³, which is the only real check an integrator can be given. Turn the drag up and they stop matching, the arc goes lopsided, and the launch angle that carries furthest is no longer 45° — press Find best angle and watch the page work out what it is instead.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -104,11 +104,11 @@
             <div class="num"><span id="out-range">0.00</span> m</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="projOutVacuum">v&#8320;&sup2;sin2&theta;/g</div>
+            <div class="label" data-i18n="projOutVacuum">v₀²sin2θ/g</div>
             <div class="num"><span id="out-vacuum">0.00</span> m</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="projOutResidual">Measured &minus; formula</div>
+            <div class="label" data-i18n="projOutResidual">Measured − formula</div>
             <div class="num"><span id="out-residual">0</span></div>
           </div>
           <div class="readout">
@@ -134,24 +134,24 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="projNotes">What to look for</summary>
           <ul>
-            <li data-i18n="projNote1">Leave the drag at zero and compare the two range readouts. One is measured off the flight &mdash; where y actually crosses zero, found by bisection on the last step &mdash; and the other is v&#8320;&sup2;sin2&theta;/g. They agree to about one part in 10&sup1;&sup3;, which is the integrator proving itself on the one case where the answer is known exactly.</li>
-            <li data-i18n="projNote2">Now turn the drag up. The dashed line is the same launch without it, so you can watch the shortfall open up. The arc also stops being symmetric: fired at 45&deg; the ball comes down at 56&deg;, then 67&deg;, because drag takes horizontal speed away and never gives it back.</li>
-            <li data-i18n="projNote3">Press <em>Find best angle</em>. Nothing in this page contains the number 45 &mdash; the sweep flies 91 launches and reports where the range peaks. In vacuum it comes back 45.00&deg;. With drag the peak slides down the axis: about 39.5&deg; at b = 0.01, about 37&deg; at b = 0.02, and the 45&deg; marker is left behind on the plot.</li>
-            <li data-i18n="projNote4">The drag coefficient here is b = C&#7496;&rho;A/2m, in units of inverse metres, so terminal speed is &radic;(g/b) &mdash; about 31 m/s at b = 0.01. Push the launch speed well past that and almost all of it is gone before the apex.</li>
+            <li data-i18n="projNote1">Leave the drag at zero and compare the two range readouts. One is measured off the flight — where y actually crosses zero, found by bisection on the last step — and the other is v₀²sin2θ/g. They agree to about one part in 10¹³, which is the integrator proving itself on the one case where the answer is known exactly.</li>
+            <li data-i18n="projNote2">Now turn the drag up. The dashed line is the same launch without it, so you can watch the shortfall open up. The arc also stops being symmetric: fired at 45° the ball comes down at 56°, then 67°, because drag takes horizontal speed away and never gives it back.</li>
+            <li data-i18n="projNote3">Press Find best angle. Nothing in this page contains the number 45 — the sweep flies 91 launches and reports where the range peaks. In vacuum it comes back 45.00°. With drag the peak slides down the axis: about 39.5° at b = 0.01, about 37° at b = 0.02, and the 45° marker is left behind on the plot.</li>
+            <li data-i18n="projNote4">The drag coefficient here is b = C_D·ρA/2m, in units of inverse metres, so terminal speed is √(g/b) — about 31 m/s at b = 0.01. Push the launch speed well past that and almost all of it is gone before the apex.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="formulaRange">Range</span> <code>R = v₀² · sin(2θ) / g</code></li>
-            <li><span data-i18n="formulaMaxHeight">Max height</span> <code>H = (v₀ · sinθ)² / (2g)</code></li>
-            <li><span data-i18n="formulaTime">Time of flight</span> <code>T = 2 · v₀ · sinθ / g</code></li>
-            <li><span data-i18n="projFormulaMotion">What is integrated</span> <code>&#7821; = &minus;b|v|v&#8339;</code>, <code>&#7823; = &minus;g &minus; b|v|v&#7480;</code></li>
+            <li><span data-i18n="formulaRange">Range</span> <code>R = v<sub>0</sub>² sin 2θ / g</code></li>
+            <li><span data-i18n="formulaMaxHeight">Max height</span> <code>H = (v<sub>0</sub> sin θ)² / 2g</code></li>
+            <li><span data-i18n="formulaTime">Time of flight</span> <code>T = 2v<sub>0</sub> sin θ / g</code></li>
+            <li><span data-i18n="projFormulaMotion">What is integrated</span> <code>x″ = −b|v|v<sub>x</sub>, y″ = −g − b|v|v<sub>y</sub></code></li>
           </ul>
         </details>
       </section>

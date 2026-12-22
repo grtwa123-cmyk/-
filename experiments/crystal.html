@@ -46,8 +46,8 @@
       <h1 data-i18n="crystalTitle">Crystal Lattice</h1>
       <p data-i18n="crystalIntro">Pick a lattice and rotate it. Notice how a small unit cell, repeated in three dimensions, builds an entire crystal.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="">Real data</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -111,11 +111,11 @@
         <div class="stage-3d">
           <canvas id="stage" width="800" height="600" aria-label="Interactive 3D model of the selected crystal lattice — drag to rotate, scroll to zoom"></canvas>
           <canvas id="overlay" class="overlay-2d" aria-hidden="true"></canvas>
-          <p class="hint-3d" data-i18n="hint3d">Drag to rotate · scroll to zoom</p>
+          <p class="hint-3d" data-i18n="hint3d">Drag or arrow keys to rotate · scroll to zoom</p>
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="crystalPattern">Pattern</summary>
           <p id="pattern-body">—</p>

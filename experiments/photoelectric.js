@@ -119,7 +119,7 @@
   // Ultraviolet has no colour of its own; render it as a dim violet haze so
   // the beam is still visible when it is doing the most interesting work.
   function beamCss(nm, a) {
-    if (nm < 380) return `rgba(150, 120, 235, ${a * 0.75})`;
+    if (nm < 380) return `rgba(151, 131, 195, ${a * 0.75})`;
     const [r, g, b] = wavelengthRGB(nm);
     return `rgba(${r}, ${g}, ${b}, ${a})`;
   }
@@ -286,8 +286,8 @@
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawBackground() {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#080d1c");
-    bg.addColorStop(1, "#0d1226");
+    bg.addColorStop(0, "#0c100f");
+    bg.addColorStop(1, "#101513");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
   }
@@ -297,14 +297,14 @@
     const emitting = km > 0 && p.I > 0.01;
 
     // Evacuated tube
-    ctx.strokeStyle = "rgba(255,255,255,0.16)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.16)";
     ctx.lineWidth = 1.4;
     ctx.strokeRect(L.plateX - 26, L.tubeTop, L.collX - L.plateX + 52, L.tubeBot - L.tubeTop);
 
     // Lamp
-    ctx.fillStyle = p.I > 0.01 ? beamCss(p.nm, 0.9) : "rgba(120,130,160,0.5)";
+    ctx.fillStyle = p.I > 0.01 ? beamCss(p.nm, 0.9) : "rgba(128, 132, 130,0.5)";
     ctx.beginPath(); ctx.arc(L.lampX, L.midY, 15, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.4)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.4)";
     ctx.lineWidth = 1.5; ctx.stroke();
 
     // Beam — brightness follows intensity, colour follows wavelength.
@@ -328,11 +328,11 @@
     }
 
     // Cathode (target metal) and collector
-    ctx.fillStyle = "#8d97b6";
+    ctx.fillStyle = "#959997";
     ctx.fillRect(L.plateX - 6, L.midY - 62, 8, 124);
     ctx.fillRect(L.collX - 2, L.midY - 46, 8, 92);
-    ctx.fillStyle = "rgba(236,240,251,0.8)";
-    ctx.font = "600 11px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239,0.8)";
+    ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(metal + "  φ=" + p.phi.toFixed(2) + " eV", L.plateX + 6, L.midY + 78);
     ctx.fillText(i18nText("peCollector", "collector"), L.collX, L.midY + 62);
@@ -340,41 +340,41 @@
 
     // Electrons in flight
     for (const e of electrons) {
-      ctx.fillStyle = e.dir > 0 ? "rgba(110,168,255,0.95)" : "rgba(255,140,120,0.9)";
+      ctx.fillStyle = e.dir > 0 ? "rgba(116, 174, 224,0.95)" : "rgba(238, 154, 113,0.9)";
       ctx.beginPath(); ctx.arc(e.x, e.y, 3, 0, Math.PI * 2); ctx.fill();
     }
 
     // Ammeter
     const I = current(p);
     const ax = (L.plateX + L.collX) / 2, ay = L.tubeBot + 40;
-    ctx.strokeStyle = "rgba(200,210,230,0.6)";
+    ctx.strokeStyle = "rgba(207, 211, 209,0.6)";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(L.plateX + 2, L.tubeBot); ctx.lineTo(L.plateX + 2, ay); ctx.lineTo(ax - 24, ay);
     ctx.moveTo(L.collX + 2, L.tubeBot); ctx.lineTo(L.collX + 2, ay); ctx.lineTo(ax + 24, ay);
     ctx.stroke();
-    ctx.fillStyle = "rgba(20,26,44,0.9)";
+    ctx.fillStyle = "rgba(24, 28, 27,0.9)";
     ctx.beginPath(); ctx.arc(ax, ay, 24, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 255, 255,0.4)"; ctx.stroke();
     const ang = (-0.9 + 1.8 * Math.min(I, 1)) ;
-    ctx.strokeStyle = I > 0.001 ? "#6effc6" : "rgba(200,210,230,0.5)";
+    ctx.strokeStyle = I > 0.001 ? "#9bd8af" : "rgba(207, 211, 209,0.5)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(ax, ay + 6);
     ctx.lineTo(ax + Math.sin(ang) * 17, ay + 6 - Math.cos(ang) * 17);
     ctx.stroke();
-    ctx.fillStyle = "rgba(236,240,251,0.75)";
-    ctx.font = "600 10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239,0.75)";
+    ctx.font = "600 11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.fillText("A", ax, ay + 19);
 
     // The headline result, stated on the canvas.
-    ctx.font = "700 13px ui-monospace, monospace";
+    ctx.font = "700 14px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     if (!emitting && p.I > 0.01) {
-      ctx.fillStyle = "rgba(255,120,140,0.95)";
+      ctx.fillStyle = "rgba(238, 138, 120,0.95)";
       ctx.fillText(i18nText("peNoEmission", "no emission — photon below φ"), L.plateX + 16, L.tubeTop - 14);
     } else if (emitting) {
-      ctx.fillStyle = "rgba(110,255,198,0.9)";
+      ctx.fillStyle = "rgba(155, 216, 175,0.9)";
       ctx.fillText(i18nText("peEmitting", "emitting"), L.plateX + 16, L.tubeTop - 14);
     }
   }
@@ -388,11 +388,11 @@
     const Y = (ke) => gy1 - (ke / keTop) * (gy1 - gy0);
 
     // Frame + grid
-    ctx.strokeStyle = "rgba(255,255,255,0.10)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.10)";
     ctx.lineWidth = 1;
     ctx.strokeRect(gx0, gy0, gx1 - gx0, gy1 - gy0);
-    ctx.fillStyle = "rgba(236,240,251,0.5)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239,0.5)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     for (let f = 4e14; f <= fMax; f += 2e14) {
       const x = X(f);
@@ -407,7 +407,7 @@
       ctx.fillText(ke + "", gx0 - 6, y + 3);
     }
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(236,240,251,0.62)";
+    ctx.fillStyle = "rgba(237, 241, 239,0.62)";
     ctx.fillText("KE" + "ₘₐₓ" + " (eV)", gx0 - 44, gy0 - 8);
     ctx.textAlign = "right";
     ctx.fillText("f  (10¹⁴ Hz)", gx1, gy1 + 28);
@@ -415,18 +415,18 @@
     // Einstein's line for the selected metal: KE = hf − φ, drawn only where
     // it is positive. Its slope is h and it crosses zero at f₀ = φ/h.
     const f0 = p.phi / H_PLANCK;
-    ctx.strokeStyle = "rgba(110, 168, 255, 0.85)";
+    ctx.strokeStyle = "rgba(116, 174, 224, 0.85)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(X(Math.max(f0, fMin)), Y(Math.max(0, H_PLANCK * Math.max(f0, fMin) - p.phi)));
     ctx.lineTo(X(fMax), Y(H_PLANCK * fMax - p.phi));
     ctx.stroke();
     if (f0 >= fMin && f0 <= fMax) {
-      ctx.strokeStyle = "rgba(255,180,110,0.55)";
+      ctx.strokeStyle = "rgba(246, 185, 118,0.55)";
       ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(X(f0), gy0); ctx.lineTo(X(f0), gy1); ctx.stroke();
       ctx.setLineDash([]);
-      ctx.fillStyle = "rgba(255,180,110,0.9)";
+      ctx.fillStyle = "rgba(246, 185, 118,0.9)";
       ctx.textAlign = "center";
       ctx.fillText("f₀", X(f0), gy0 - 4);
     }
@@ -436,7 +436,7 @@
       if (pt.metal !== metal) continue;
       const x = X(pt.f), y = Y(pt.ke);
       if (x < gx0 || x > gx1 || y < gy0) continue;
-      ctx.fillStyle = "rgba(255, 225, 120, 0.95)";
+      ctx.fillStyle = "rgba(249, 210, 123, 0.95)";
       ctx.beginPath(); ctx.arc(x, y, 2.6, 0, Math.PI * 2); ctx.fill();
     }
 
@@ -453,7 +453,7 @@
     // The line fitted to the measured points, when there is one. It lands on
     // Einstein's so exactly that it is drawn dashed to be visible at all.
     if (planck) {
-      ctx.strokeStyle = "rgba(120, 240, 180, 0.95)";
+      ctx.strokeStyle = "rgba(155, 216, 175, 0.95)";
       ctx.lineWidth = 2;
       ctx.setLineDash([6, 4]);
       const fa = Math.max(planck.f0, fMin), fb = fMax;
@@ -464,7 +464,7 @@
       ctx.setLineDash([]);
     }
 
-    ctx.fillStyle = "rgba(236,240,251,0.55)";
+    ctx.fillStyle = "rgba(237, 241, 239,0.55)";
     ctx.textAlign = "left";
     ctx.fillText(planck
       ? i18nText("peFittedNote", "fitted slope h =") + " " + planck.h.toExponential(4)
@@ -486,7 +486,7 @@
     out.photon.textContent = E.toFixed(3);
     out.work.textContent = p.phi.toFixed(2);
     out.ke.textContent = km > 0 ? km.toFixed(3) : "0";
-    out.ke.style.color = km > 0 ? "#6effc6" : "#ff6b8a";
+    out.ke.style.color = km > 0 ? "#9bd8af" : "#e88573";
     // The stopping voltage is measured — bisected on the counted current —
     // and cached per metal/wavelength so it is not re-fired every frame.
     out.stopping.textContent = km > 0 ? measuredVs(p).toFixed(3) : "0";
@@ -495,7 +495,7 @@
     out.current.textContent = km > 0
       ? Math.round(I * 100) + " %"
       : i18nText("peNone", "none");
-    out.current.style.color = km > 0 && I > 0 ? "" : "#ff6b8a";
+    out.current.style.color = km > 0 && I > 0 ? "" : "#e88573";
   }
 
   function updateLabels() {

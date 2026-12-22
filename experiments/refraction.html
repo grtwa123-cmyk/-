@@ -44,10 +44,10 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="refractionTitle">Refraction &amp; Total Internal Reflection</h1>
-      <p data-i18n="refractionIntro">Nothing here applies Snell's law. Each point of the interface, as the incoming wavefront sweeps across it, starts a Huygens wavelet spreading into the second medium at c/n₂ — and the refracted wavefront is the one straight line those wavelets are all tangent to. The page searches for that line; θ₂ is what the search returns, and n₁·sin θ₁ = n₂·sin θ₂ comes out as a measurement. Past the critical angle no such line exists, which is all total internal reflection is.</p>
+      <p data-i18n="refractionIntro">Nothing here applies Snell’s law. Each point of the interface, as the incoming wavefront sweeps across it, starts a Huygens wavelet spreading into the second medium at c/n₂ — and the refracted wavefront is the one straight line those wavelets are all tangent to. The page searches for that line; θ₂ is what the search returns, and n₁·sin θ₁ = n₂·sin θ₂ comes out as a measurement. Past the critical angle no such line exists, which is all total internal reflection is.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -137,26 +137,26 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="refractionNotes">Notes</summary>
           <ul>
-            <li data-i18n="refractionNote1">The construction is told only how fast light goes in each medium and when the wavefront reaches each point of the interface. It is never told Snell's law — arcsin((n₁/n₂)·sin θ₁) appears nowhere in the code. The two readouts either side of the equals sign are obtained independently, and they agree to the last digit shown.</li>
+            <li data-i18n="refractionNote1">The construction is told only how fast light goes in each medium and when the wavefront reaches each point of the interface. It is never told Snell’s law — arcsin((n₁/n₂)·sin θ₁) appears nowhere in the code. The two readouts either side of the equals sign are obtained independently, and they agree to the last digit shown.</li>
             <li data-i18n="refractionNote2">Total internal reflection is not a special case bolted on. Past the critical angle the wavelets outrun the sweep, no single line can touch them all, and the search closes on nothing — turn the wavelets on and watch the tangent fail to exist. The critical angle in the readout is found by bisecting on exactly that failure, not by arcsin(n₂/n₁).</li>
             <li data-i18n="refractionNote3">Brightness is the one thing still taken from a formula: the Fresnel equations for unpolarised light come from matching fields at the boundary, not from this geometry. They are evaluated at the measured θ₂.</li>
-            <li data-i18n="refractionNote4">Fermat's principle is the same law by another route — the path of least time bends by exactly this much. The checks drive both and confirm they pick out the same geometry to one part in 10⁷.</li>
+            <li data-i18n="refractionNote4">Fermat’s principle is the same law by another route — the path of least time bends by exactly this much. The checks drive both and confirm they pick out the same geometry to one part in 10⁷.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="refractionFormulaSpeed">Put in — phase speed</span> <code>v = c / n</code></li>
-            <li><span data-i18n="refractionFormulaStrike">Put in — the sweep</span> <code>t(x) = x·sin θ₁ / v₁</code></li>
-            <li><span data-i18n="refractionFormulaWavelet">Put in — each wavelet</span> <code>r(x) = v₂·(T − t(x))</code></li>
-            <li><span data-i18n="refractionFormulaEnvelope">Searched for — the tangent</span> <code>min over θ of spread(x·sin θ + r(x))</code></li>
-            <li><span data-i18n="refractionFormulaSnell">Comes out — Snell's law</span> <code>n₁·sin θ₁ = n₂·sin θ₂</code></li>
-            <li><span data-i18n="refractionFormulaFresnel">Formula — reflectance (unpolarised)</span> <code>R = (R_s + R_p) / 2</code></li>
+            <li><span data-i18n="refractionFormulaSpeed">Put in — phase speed</span> <code>v = c/n</code></li>
+            <li><span data-i18n="refractionFormulaStrike">Put in — the sweep</span> <code>t(x) = x sin θ<sub>1</sub> / v<sub>1</sub></code></li>
+            <li><span data-i18n="refractionFormulaWavelet">Put in — each wavelet</span> <code>r(x) = v<sub>2</sub>(T − t(x))</code></li>
+            <li><span data-i18n="refractionFormulaEnvelope">Searched for — the tangent</span> <code>min<sub>θ</sub> [max<sub>x</sub> − min<sub>x</sub>](x sin θ + r(x))</code></li>
+            <li><span data-i18n="refractionFormulaSnell">Comes out — Snell’s law</span> <code>n<sub>1</sub> sin θ<sub>1</sub> = n<sub>2</sub> sin θ<sub>2</sub></code></li>
+            <li><span data-i18n="refractionFormulaFresnel">Formula — reflectance (unpolarised)</span> <code>R = (R<sub>s</sub> + R<sub>p</sub>)/2</code></li>
           </ul>
         </details>
       </section>

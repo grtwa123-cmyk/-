@@ -269,7 +269,7 @@
 
   const text = (str, x, y, colour, size, align) => {
     ctx.fillStyle = colour;
-    ctx.font = `${size}px ui-monospace, monospace`;
+    ctx.font = `${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || 'left';
     ctx.fillText(str, x, y);
   };
@@ -287,7 +287,7 @@
     const X = (x) => L.left + x * scale;
     const Y = (y) => L.bottom - y * scale;
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+    ctx.strokeStyle = 'rgba(255, 255, 255,0.16)';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(L.left, Y(0) + 0.5); ctx.lineTo(L.right, Y(0) + 0.5); ctx.stroke();
 
@@ -295,53 +295,53 @@
     for (let x = 0; x <= worldR * 1.02; x += stepX) {
       const px = X(x);
       if (px > L.right) break;
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.strokeStyle = 'rgba(255, 255, 255,0.06)';
       ctx.beginPath(); ctx.moveTo(px, L.top); ctx.lineTo(px, Y(0)); ctx.stroke();
-      text(String(Math.round(x)), px, Y(0) + 14, 'rgba(226,234,248,0.42)', L.fs, 'center');
+      text(String(Math.round(x)), px, Y(0) + 14, 'rgba(231, 235, 233,0.42)', L.fs, 'center');
     }
     const stepY = niceStep(worldH);
     for (let y = stepY; y <= worldH * 1.05; y += stepY) {
       const py = Y(y);
       if (py < L.top) break;
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.strokeStyle = 'rgba(255, 255, 255,0.06)';
       ctx.beginPath(); ctx.moveTo(L.left, py); ctx.lineTo(L.right, py); ctx.stroke();
-      text(String(Math.round(y)), L.left - 6, py + 3.5, 'rgba(226,234,248,0.42)', L.fs, 'right');
+      text(String(Math.round(y)), L.left - 6, py + 3.5, 'rgba(231, 235, 233,0.42)', L.fs, 'right');
     }
 
     // The vacuum path, for comparison, whenever drag is on.
     if (ghost) {
       ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = 'rgba(226,234,248,0.32)';
+      ctx.strokeStyle = 'rgba(231, 235, 233,0.32)';
       ctx.lineWidth = 1.5;
       drawPath(ghost.path, X, Y);
       ctx.setLineDash([]);
       text(i18nText('projGhost', 'no-drag path'), Math.min(X(ghost.R), L.right), Y(0) - 8,
-        'rgba(226,234,248,0.45)', L.fs, 'right');
+        'rgba(231, 235, 233,0.45)', L.fs, 'right');
     }
 
-    ctx.strokeStyle = 'rgba(240,168,94,0.95)';
+    ctx.strokeStyle = 'rgba(232, 172, 105,0.95)';
     ctx.lineWidth = 2.2;
     drawPath(f.path, X, Y);
 
     // Apex and landing, both measured off the trajectory.
-    marker(X(f.apex.x), Y(f.apex.y), 'rgba(122,204,255,0.9)');
-    marker(X(f.R), Y(0), 'rgba(120,240,180,0.9)');
+    marker(X(f.apex.x), Y(f.apex.y), 'rgba(138, 205, 229,0.9)');
+    marker(X(f.R), Y(0), 'rgba(155, 216, 175,0.9)');
 
     const at = flying ? sampleAt(flightT) : f.path[f.path.length - 1];
     if (at) {
-      ctx.fillStyle = '#ffd08a';
+      ctx.fillStyle = '#f7be80';
       ctx.beginPath(); ctx.arc(X(at.x), Y(at.y), 5, 0, Math.PI * 2); ctx.fill();
     }
 
-    text(i18nText('projAxisX', 'x (m)'), L.right, Y(0) + 28, 'rgba(226,234,248,0.5)', L.fs, 'right');
-    text(i18nText('projAxisY', 'y (m)'), L.left, L.top - 8, 'rgba(226,234,248,0.5)', L.fs, 'left');
+    text(i18nText('projAxisX', 'x (m)'), L.right, Y(0) + 28, 'rgba(231, 235, 233,0.5)', L.fs, 'right');
+    text(i18nText('projAxisY', 'y (m)'), L.left, L.top - 8, 'rgba(231, 235, 233,0.5)', L.fs, 'left');
 
     // ── Range against launch angle, once swept.
     const sx0 = L.left, sx1 = L.right, sy0 = L.sTop, sy1 = L.sBot;
-    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+    ctx.strokeStyle = 'rgba(255, 255, 255,0.1)';
     ctx.beginPath(); ctx.moveTo(sx0, sy1 + 0.5); ctx.lineTo(sx1, sy1 + 0.5); ctx.stroke();
     text(i18nText('projAxisSweep', 'range vs launch angle'), sx0, sy0 - 6,
-      'rgba(226,234,248,0.6)', L.fs, 'left');
+      'rgba(231, 235, 233,0.6)', L.fs, 'left');
 
     if (sweepCurve) {
       const maxR = Math.max(...sweepCurve.map((q) => q.R), 1e-9);
@@ -349,30 +349,30 @@
       const SY = (r) => sy1 - (r / maxR) * (sy1 - sy0);
 
       // Where 45° falls, so the shift away from it is seen rather than stated.
-      ctx.strokeStyle = 'rgba(226,234,248,0.22)';
+      ctx.strokeStyle = 'rgba(231, 235, 233,0.22)';
       ctx.beginPath(); ctx.moveTo(SX(45), sy0); ctx.lineTo(SX(45), sy1); ctx.stroke();
-      text('45°', SX(45), sy1 + 13, 'rgba(226,234,248,0.4)', L.fs, 'center');
+      text('45°', SX(45), sy1 + 13, 'rgba(231, 235, 233,0.4)', L.fs, 'center');
 
-      ctx.strokeStyle = 'rgba(122,204,255,0.9)';
+      ctx.strokeStyle = 'rgba(138, 205, 229,0.9)';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       sweepCurve.forEach((q, i) => (i ? ctx.lineTo(SX(q.theta), SY(q.R)) : ctx.moveTo(SX(q.theta), SY(q.R))));
       ctx.stroke();
 
       if (best) {
-        ctx.strokeStyle = 'rgba(120,240,180,0.85)';
+        ctx.strokeStyle = 'rgba(155, 216, 175,0.85)';
         ctx.setLineDash([3, 3]);
         ctx.beginPath(); ctx.moveTo(SX(best.theta), sy0); ctx.lineTo(SX(best.theta), sy1); ctx.stroke();
         ctx.setLineDash([]);
-        marker(SX(best.theta), SY(best.R), 'rgba(120,240,180,0.95)');
+        marker(SX(best.theta), SY(best.R), 'rgba(155, 216, 175,0.95)');
         text(`${best.theta.toFixed(2)}°`, SX(best.theta) + (best.theta > 60 ? -6 : 6), sy0 + 10,
-          'rgba(150,245,200,0.95)', L.fs, best.theta > 60 ? 'right' : 'left');
+          'rgba(155, 216, 175,0.95)', L.fs, best.theta > 60 ? 'right' : 'left');
       }
-      text('0°', SX(0), sy1 + 13, 'rgba(226,234,248,0.4)', L.fs, 'left');
-      text('90°', SX(90), sy1 + 13, 'rgba(226,234,248,0.4)', L.fs, 'right');
+      text('0°', SX(0), sy1 + 13, 'rgba(231, 235, 233,0.4)', L.fs, 'left');
+      text('90°', SX(90), sy1 + 13, 'rgba(231, 235, 233,0.4)', L.fs, 'right');
     } else {
       text(i18nText('projSweepHint', 'press "Find best angle" — nothing here assumes it is 45°'),
-        (sx0 + sx1) / 2, (sy0 + sy1) / 2 + 4, 'rgba(226,234,248,0.35)', L.fs, 'center');
+        (sx0 + sx1) / 2, (sy0 + sy1) / 2 + 4, 'rgba(231, 235, 233,0.35)', L.fs, 'center');
     }
   }
 

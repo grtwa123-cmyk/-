@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
-  <title data-i18n="orbitsPageTitle">Gravity & Orbits · Physics</title>
+  <title data-i18n="orbitsPageTitle">Gravity &amp; Orbits · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
   <script src="../assets/theme.js"></script>
@@ -44,10 +44,10 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="orbitsTitle">Gravity &amp; Orbits</h1>
-      <p data-i18n="orbitsIntro">Drag anywhere on the canvas: the start point places a planet, the drag direction and length set its initial velocity.</p>
+      <p data-i18n="orbitsIntro">Drag anywhere on the canvas: the start point is where a planet appears, and the drag direction and length set its initial velocity. One law is written down — a = −GM·r̂/r² — and everything the panel says is measured off the paths it produces. Each planet that finishes an orbit adds a point to the chart, and the straight line fitted through those points is Kepler's third law: slope 3⁄2, and an intercept that gives back GM.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -75,7 +75,7 @@
           <input type="range" id="time-scale" min="1" max="100" step="1" value="10" />
         </div>
 
-        <p class="panel-hint" data-i18n="addPlanetHint">Drag on the canvas to launch a planet.</p>
+        <p class="panel-hint" data-i18n="addPlanetHint">Drag on the canvas to launch a planet</p>
 
         <div class="buttons">
           <button id="system-btn" type="button" data-i18n="orbitsSystemBtn">Launch a system</button>
@@ -84,12 +84,12 @@
 
         <div class="property-list">
           <div class="property"><span class="property-label" data-i18n="planetCount">Planets, in flight / measured</span><span class="property-value" id="prop-count">0 / 0</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsSlope">Slope of log T vs log a, measured / 3&frasl;2</span><span class="property-value" id="prop-slope">&mdash;</span></div>
+          <div class="property"><span class="property-label" data-i18n="orbitsSlope">Slope of log T vs log a, measured / 3⁄2</span><span class="property-value" id="prop-slope">&mdash;</span></div>
           <div class="property"><span class="property-label" data-i18n="orbitsGM">GM from the intercept, measured / set</span><span class="property-value" id="prop-gm">&mdash;</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsResid">Fit residual, max |&Delta; log T|</span><span class="property-value" id="prop-resid">&mdash;</span></div>
+          <div class="property"><span class="property-label" data-i18n="orbitsResid">Fit residual, max |Δ log T|</span><span class="property-value" id="prop-resid">&mdash;</span></div>
           <div class="property"><span class="property-label" data-i18n="orbitsAxis">Selected planet: semi-major axis</span><span class="property-value" id="prop-axis">&mdash;</span></div>
           <div class="property"><span class="property-label" data-i18n="orbitsEcc">Eccentricity, measured</span><span class="property-value" id="prop-ecc">&mdash;</span></div>
-          <div class="property"><span class="property-label" data-i18n="orbitsPeriod">Period, measured / 2&pi;&radic;(a&sup3;/GM)</span><span class="property-value" id="prop-period">&mdash;</span></div>
+          <div class="property"><span class="property-label" data-i18n="orbitsPeriod">Period, measured / 2π√(a³/GM)</span><span class="property-value" id="prop-period">&mdash;</span></div>
           <div class="property"><span class="property-label" data-i18n="orbitsDrift">Perihelion drift, rad per orbit</span><span class="property-value" id="prop-drift">&mdash;</span></div>
         </div>
 
@@ -103,15 +103,15 @@
         <canvas id="stage" width="800" height="640" aria-label="Gravity and orbits"></canvas>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="orbitsNotes">Notes</summary>
           <ul>
-            <li data-i18n="orbitsNote1">Each planet only feels the central star's pull.</li>
-            <li data-i18n="orbitsNote2">The 3&frasl;2 is fitted to your planets, not printed.</li>
-            <li data-i18n="orbitsNote3">The same fit weighs the star: its intercept is GM.</li>
-            <li data-i18n="orbitsNote4">The ellipse holding still is what marks out the inverse square.</li>
-            <li data-i18n="orbitsNote5">Every planet gets its own step, sized from its own periapsis.</li>
+            <li data-i18n="orbitsNote1">Each planet only feels the central star’s pull — the planets do not attract each other. A short drag gives a slow planet that falls in; a perpendicular drag near orbital speed makes a near-circular orbit. Planets that leave the field or pass through the star are removed. None of them takes a measurement with it: going round once proves the perihelion cleared the star, so a planet that has been measured cannot be one that dies.</li>
+            <li data-i18n="orbitsNote2">The 3⁄2 is not printed anywhere. Each planet’s semi-major axis comes from its own two turning points and its period from the gap between them, and a least-squares line through the log of those pairs is what the panel reports. Six planets spanning a factor of five in size and 0 to 0.45 in eccentricity give a slope of 1.4999999 — within a few parts in 10⁷ of 3⁄2 — with the points sitting on the line to about 3×10⁻⁷ in log.</li>
+            <li data-i18n="orbitsNote3">The same fit weighs the star. For a slope of 3⁄2 the intercept is 2π/√GM, so the line that gives the exponent also gives GM — and it comes back within a part per million of the value the slider is set to, at every mass from 0.2× to 20×. Change the mass and the chart clears, because a point measured around a lighter star does not belong on the same line.</li>
+            <li data-i18n="orbitsNote4">Kepler’s first law is usually stated as “the orbit is an ellipse”, but the sharper version — the one that picks the inverse square out of every other central force — is that the ellipse does not turn. The perihelion drift readout watches exactly that, and stays under 10⁻⁵ radians per orbit. Change the exponent by a thousandth and this is the number that moves first.</li>
+            <li data-i18n="orbitsNote5">The reachable orbits span a factor of 300 in period, and no single step size serves them all: at a fixed 10 ms the tight fast corner gets 171 steps per orbit and precesses a hundredth of a radian per turn, with an inverse-square force. So each planet gets its own step, fixed for its lifetime and sized from the periapsis its conserved energy and angular momentum imply. That makes the accuracy depend on the shape of the orbit and not on its size.</li>
           </ul>
         </details>
       </section>

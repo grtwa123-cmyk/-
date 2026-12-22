@@ -44,10 +44,10 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="cannonTitle">Newton's Cannon</h1>
-      <p data-i18n="cannonIntro">Adjust the launch speed and fire. Below circular-orbit speed the ball falls back; above escape velocity it leaves the planet.</p>
+      <p data-i18n="cannonIntro">One law is written down here — a = −GM·r̂/r² — and everything else is measured off the paths it produces. Fire five bound cannonballs and measure how high each gets: plotted against 1/v₀², the apogees fall on a straight line. Where that line reaches infinity is escape speed; where it comes back to the muzzle is a circular orbit. Both read out beside the closed form, and both agree with it to under a part per million — from five shots that never left orbit.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -83,7 +83,7 @@
         <div class="property-list">
           <div class="property"><span class="property-label" data-i18n="outcome">Outcome</span><span class="property-value" id="prop-outcome">—</span></div>
           <div class="property"><span class="property-label" data-i18n="currentSpeed">Current speed</span><span class="property-value" id="prop-speed">0.00</span></div>
-          <div class="property"><span class="property-label" data-i18n="cannonApsides">Perigee / apogee altitude</span><span class="property-value" id="prop-apsides">—</span></div>
+          <div class="property"><span class="property-label" data-i18n="cannonApsides">Perigee / apogee altitude, measured</span><span class="property-value" id="prop-apsides">—</span></div>
           <div class="property"><span class="property-label" data-i18n="cannonEcc">Eccentricity, measured</span><span class="property-value" id="prop-ecc">—</span></div>
           <div class="property"><span class="property-label" data-i18n="cannonPeriod">Period, measured / 2π√(a³/GM)</span><span class="property-value" id="prop-period">—</span></div>
           <div class="property"><span class="property-label" data-i18n="cannonVCirc">Circular speed, measured / √(GM/r)</span><span class="property-value" id="prop-vcirc">—</span></div>
@@ -95,15 +95,15 @@
         <canvas id="stage" width="800" height="700" aria-label="Newton's cannon"></canvas>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="cannonNotes">Notes</summary>
           <ul>
-            <li data-i18n="cannonNote1">Gravity always pulls the ball toward the planet's center.</li>
-            <li data-i18n="cannonNote2">The two reference speeds are extrapolated from five measured apogees, not evaluated.</li>
-            <li data-i18n="cannonNote3">Everything in the panel is read off the flight, not computed for it.</li>
-            <li data-i18n="cannonNote4">Velocity Verlet keeps the ellipse an ellipse, and angular momentum exact.</li>
-            <li data-i18n="cannonNote5">Beyond escape velocity, the ball flies away.</li>
+            <li data-i18n="cannonNote1">Gravity always pulls the ball toward the planet's center, so the ball is constantly "falling." If the horizontal speed is high enough, the ball falls past the curving horizon at the same rate the surface curves away — that is orbit.</li>
+            <li data-i18n="cannonNote2">The two reference speeds are not evaluated, they are extrapolated. A horizontal launch leaves the muzzle at an apsis, so the ball's next turning point is exactly half an orbit later — one half-orbit gives the apogee, the eccentricity, and twice the time gives the period. Do that for five launch speeds and plot 1/r_apogee against 1/v₀²: the five points sit on a line to about a tenth of a part per million. Extending it to 1/r_apogee = 0 puts the apogee out of reach and gives 8.234; extending it to 1/r₀ brings the apogee home to the muzzle and gives 5.822. √(2GM/r₀) is 8.2339 and √(GM/r₀) is 5.8222.</li>
+            <li data-i18n="cannonNote3">Everything in the panel is read off the flight, not computed for it. The apsides are found by watching the radius turn around and fitting a parabola through the three samples that bracket the turn. That is worth doing for the time rather than for the radius: r is flat at a turning point, so the nearest sample already has the apogee to a part in 10¹¹, but it can be half a step out on *when* the turn happened — and the period is twice that. Locating the vertex is the difference between matching 2π√(a³/GM) to a tenth of a part per billion and matching it to three parts in 10⁵.</li>
+            <li data-i18n="cannonNote4">The integrator is velocity Verlet at a fixed step, which matters more than it sounds. It is symplectic, so the energy oscillates by a few parts in 10⁸ and never drifts — a plain Euler step would spiral the ball out of any orbit given long enough. Because the force is central it also conserves angular momentum to the last bit, which is Kepler's second law exactly rather than approximately: the area swept per unit time equals L/2 to fifteen digits.</li>
+            <li data-i18n="cannonNote5">Beyond escape velocity gravity can no longer pull the ball back and the trajectory opens into a hyperbola. The interesting boundary is lower down, though: below about 5.416 the ellipse the ball is already on intersects the ground before it can come back around. That is not a different kind of motion — the orbit is a perfectly good ellipse, the planet is simply in the way.</li>
           </ul>
         </details>
       </section>

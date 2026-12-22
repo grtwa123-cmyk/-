@@ -44,10 +44,10 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="eqTitle">Chemical Equilibrium &amp; Le Chatelier</h1>
-      <p data-i18n="eqIntro">A + B &#8652; C, run one molecule at a time. Every pair that meets may join; every C may come apart again; each happens with the rate constant its own energy barrier gives it. The equilibrium constant is never entered anywhere &mdash; it is measured from the counts once they settle, and what comes out is k&#8320;/k&#8331;. Disturb the mixture and the shift you see is a result, not a rule that was applied.</p>
+      <p data-i18n="eqIntro">A + B ⇌ C, run one molecule at a time. Every pair that meets may join; every C may come apart again; each happens with the rate constant its own energy barrier gives it. The equilibrium constant is never entered anywhere — it is measured from the counts once they settle, and what comes out is k₁/k₋₁. Disturb the mixture and the shift you see is a result, not a rule that was applied.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -70,7 +70,7 @@
         </div>
 
         <div class="control">
-          <label for="dh" data-i18n="eqDhLabel">Reaction enthalpy &Delta;H&deg;</label>
+          <label for="dh" data-i18n="eqDhLabel">Reaction enthalpy ΔH°</label>
           <span class="value"><span id="dh-value">&minus;12</span> kJ/mol</span>
           <input type="range" id="dh" min="-30" max="10" step="0.5" value="-12" />
         </div>
@@ -130,7 +130,7 @@
             <div class="num" id="out-k">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="eqOutKpred">k&#8320;/k&#8331;</div>
+            <div class="label" data-i18n="eqOutKpred">k₁/k₋₁</div>
             <div class="num" id="out-kpred">&mdash;</div>
           </div>
           <div class="readout">
@@ -144,25 +144,25 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="eqNotes">What to look for</summary>
           <ul>
-            <li data-i18n="eqNote1">K is never entered. Each molecule reacts or comes apart at random with the rate constant its barrier gives it, and K is read off the counts afterwards. It lands on k&#8320;/k&#8331; because at equilibrium the two rates are equal &mdash; which is the derivation, run forwards.</li>
+            <li data-i18n="eqNote1">K is never entered. Each molecule reacts or comes apart at random with the rate constant its barrier gives it, and K is read off the counts afterwards. It lands on k₁/k₋₁ because at equilibrium the two rates are equal — which is the derivation, run forwards.</li>
             <li data-i18n="eqNote2">Equilibrium is not the reaction stopping. Watch the event counters: at equilibrium thousands of forward and reverse reactions keep happening and their ratio sits at 1.000. The concentrations hold still because the two directions cancel, not because anything has finished.</li>
-            <li data-i18n="eqNote3">Now disturb it. Inject A and the mixture makes more C; squeeze the vessel and it shifts to the side with fewer molecules; heat an exothermic reaction and it retreats. In every case K itself is unchanged unless you change the temperature &mdash; what moves is Q, which then walks back to K.</li>
-            <li data-i18n="eqNote4">The catalyst is the honest test of all this. Lower both barriers by the same amount and the reaction arrives at equilibrium far sooner &mdash; a hundred times sooner at the far end of the slider &mdash; while K and the final concentrations do not move at all. A catalyst changes the road, not the destination.</li>
+            <li data-i18n="eqNote3">Now disturb it. Inject A and the mixture makes more C; squeeze the vessel and it shifts to the side with fewer molecules; heat an exothermic reaction and it retreats. In every case K itself is unchanged unless you change the temperature — what moves is Q, which then walks back to K.</li>
+            <li data-i18n="eqNote4">The catalyst is the honest test of all this. Lower both barriers by the same amount and the reaction arrives at equilibrium far sooner — a hundred times sooner at the far end of the slider — while K and the final concentrations do not move at all. A catalyst changes the road, not the destination.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="eqFormulaRxn">Reaction</span> <code>A + B &#8652; C</code></li>
-            <li><span data-i18n="eqFormulaRates">Rates</span> <code>r&#8320; = k&#8320;[A][B]</code>, <code>r&#8331; = k&#8331;[C]</code></li>
-            <li><span data-i18n="eqFormulaK">At equilibrium</span> <code>r&#8320; = r&#8331;</code> &rarr; <code>K = [C]/([A][B]) = k&#8320;/k&#8331;</code></li>
-            <li><span data-i18n="eqFormulaArr">Arrhenius</span> <code>k = A&#8901;e&#8315;&#7580;&#7491;&#799;&#7523;&#7580;&#7511;</code>, <code>E&#8336;(rev) = E&#8336;(fwd) &minus; &Delta;H&deg;</code></li>
-            <li><span data-i18n="eqFormulaVh">van &rsquo;t Hoff</span> <code>ln K = &Delta;S&deg;/R &minus; &Delta;H&deg;/RT</code></li>
+            <li><span data-i18n="eqFormulaRxn">Reaction</span> <code>A + B ⇌ C</code></li>
+            <li><span data-i18n="eqFormulaRates">Rates</span> <code>r<sub>1</sub> = k<sub>1</sub>[A][B], r<sub>−1</sub> = k<sub>−1</sub>[C]</code></li>
+            <li><span data-i18n="eqFormulaK">At equilibrium</span> <code>r<sub>1</sub> = r<sub>−1</sub> → K = [C]/([A][B]) = k<sub>1</sub>/k<sub>−1</sub></code></li>
+            <li><span data-i18n="eqFormulaArr">Arrhenius</span> <code>k = A · e<sup>−Ea/RT</sup>, E<sub>a</sub>(−1) = E<sub>a</sub>(1) − ΔH°</code></li>
+            <li><span data-i18n="eqFormulaVh">van 't Hoff</span> <code>ln K = ΔS°/R − ΔH°/RT</code></li>
           </ul>
         </details>
       </section>

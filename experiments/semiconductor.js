@@ -13,21 +13,21 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  const FONT = 'Pretendard Variable, Pretendard, system-ui, sans-serif';
 
   const COLOR = {
-    electron: '#6ea8ff',
-    hole: '#ff6b8a',
-    si: '#6b748f',
-    donor: '#6effc6',
-    acceptor: '#ffb86b',
+    electron: '#74aee0',
+    hole: '#e88573',
+    si: '#727674',
+    donor: '#9bd8af',
+    acceptor: '#f8bb78',
     bondLine: 'rgba(255, 255, 255, 0.07)',
-    border: 'rgba(110, 168, 255, 0.45)',
-    wire: '#8d97b6',
-    plus: '#ff6b8a',
-    minus: '#6ea8ff',
-    fieldArrow: 'rgba(255, 184, 107, 0.55)',
-    rowLabel: '#ecf0fb',
+    border: 'rgba(116, 174, 224, 0.45)',
+    wire: '#959997',
+    plus: '#e88573',
+    minus: '#74aee0',
+    fieldArrow: 'rgba(248, 187, 120, 0.55)',
+    rowLabel: '#edf1ef',
   };
 
   const ATOMS_X = 16;
@@ -145,8 +145,8 @@
     const by = top + 10;
 
     ctx.save();
-    ctx.fillStyle = 'rgba(35, 42, 68, 0.95)';
-    ctx.strokeStyle = 'rgba(110, 168, 255, 0.4)';
+    ctx.fillStyle = 'rgba(40, 45, 43, 0.95)';
+    ctx.strokeStyle = 'rgba(116, 174, 224, 0.4)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.roundRect(bx, by, bW, bH, 14);
@@ -176,7 +176,7 @@
     ctx.stroke();
 
     ctx.font = `600 16px ${FONT}`;
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.75)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.75)';
     ctx.fillText(i18nText('battery', 'Battery'), cx, by + bH / 2);
 
     // Wires from battery terminals down and around to the semiconductor block left/right edges
@@ -237,7 +237,7 @@
     const bottom = layout.rowsTop + (idx + 1) * layout.rowH - 5;
 
     ctx.save();
-    ctx.fillStyle = 'rgba(22, 27, 48, 0.85)';
+    ctx.fillStyle = 'rgba(25, 30, 28, 0.85)';
     ctx.strokeStyle = COLOR.border;
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -262,9 +262,9 @@
 
     ctx.font = `bold 26px ${FONT}`;
     ctx.textAlign = 'center';
-    ctx.fillStyle = batteryOn ? leftColor : 'rgba(141, 151, 182, 0.4)';
+    ctx.fillStyle = batteryOn ? leftColor : 'rgba(149, 153, 151, 0.4)';
     ctx.fillText(leftLabel, layout.left - 16, midY);
-    ctx.fillStyle = batteryOn ? rightColor : 'rgba(141, 151, 182, 0.4)';
+    ctx.fillStyle = batteryOn ? rightColor : 'rgba(149, 153, 151, 0.4)';
     ctx.fillText(rightLabel, layout.right + 18, midY);
 
     ctx.restore();
@@ -320,10 +320,10 @@
     drawRowBackground(row, idx);
     drawAtoms(row);
     ctx.save();
-    ctx.shadowColor = 'rgba(110, 168, 255, 0.45)';
+    ctx.shadowColor = 'rgba(116, 174, 224, 0.45)';
     ctx.shadowBlur = 6;
     for (const e of row.electrons) drawCarrier(e, COLOR.electron);
-    ctx.shadowColor = 'rgba(255, 107, 138, 0.45)';
+    ctx.shadowColor = 'rgba(232, 133, 115, 0.45)';
     for (const h of row.holes) drawCarrier(h, COLOR.hole);
     ctx.restore();
   }

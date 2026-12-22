@@ -46,8 +46,8 @@
       <h1 data-i18n="gasTitle">Ideal Gas &amp; Kinetic Theory</h1>
       <p data-i18n="gasIntro">Gas particles rattle around a chamber sealed by a piston. The pressure gauge is honest — it sums real momentum kicks on the walls — and sits right on the ideal-gas isotherm. Drag the piston (or the sliders) and watch P, V, T negotiate.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -108,7 +108,7 @@
             <div class="num"><span id="out-volume">70</span> %</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="outVrms">v&#7523;&#8344;&#8347;</div>
+            <div class="label" data-i18n="outVrms">vᵣₘₛ</div>
             <div class="num"><span id="out-vrms">—</span> u</div>
           </div>
           <div class="readout">
@@ -118,12 +118,12 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="gasNotes">Notes</summary>
           <ul>
             <li data-i18n="gasNote1">Pressure is nothing but wall collisions: the measured value (impulse per time per wall length) fluctuates around NkT/V, and the fluctuations shrink as N grows.</li>
-            <li data-i18n="gasNote2">At constant temperature P &prop; 1/V (Boyle's law). Push the piston in and the dot climbs the hyperbolic isotherm.</li>
+            <li data-i18n="gasNote2">At constant temperature P ∝ 1/V (Boyle's law). Push the piston in and the dot climbs the hyperbolic isotherm.</li>
             <li data-i18n="gasNote3">An ideal gas has no interactions — particles never collide with each other here, only with the walls. A thermostat rescales speeds so T stays where you set it (isothermal compression).</li>
           </ul>
         </details>
@@ -131,9 +131,9 @@
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="gasFormulaState">Equation of state (2D)</span> <code>P&middot;A = N&middot;k&middot;T</code></li>
-            <li><span data-i18n="gasFormulaVrms">RMS speed</span> <code>v&#7523;&#8344;&#8347; = &radic;(2kT/m)</code></li>
-            <li><span data-i18n="gasFormulaPressure">Pressure from impacts</span> <code>P = &Sigma; 2m|v&#8869;| / (&Delta;t &middot; L)</code></li>
+            <li><span data-i18n="gasFormulaState">Equation of state (2D)</span> <code>P · A = N · k · T</code></li>
+            <li><span data-i18n="gasFormulaVrms">RMS speed</span> <code>v<sub>rms</sub> = √(2kT/m)</code></li>
+            <li><span data-i18n="gasFormulaPressure">Pressure from impacts</span> <code>P = Σ m(|v<sub>⟂</sub>|<sub>in</sub> + |v<sub>⟂</sub>|<sub>out</sub>) / (Δt · L)</code></li>
           </ul>
         </details>
       </section>

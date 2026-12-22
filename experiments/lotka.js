@@ -71,8 +71,8 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const PREY_COLOR = "#7be0d0";
-  const PRED_COLOR = "#ff8aa3";
+  const PREY_COLOR = "#95dad5";
+  const PRED_COLOR = "#f69280";
 
   // ── State ──────────────────────────────────────────────────────────────
   let x = 10, y = 5;        // prey, predator populations
@@ -245,8 +245,8 @@
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawBackground() {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a1810");
-    bg.addColorStop(1, "#120b1e");
+    bg.addColorStop(0, "#111614");
+    bg.addColorStop(1, "#0c100f");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
   }
@@ -264,9 +264,9 @@
     const nToY = (n) => g.y1 - (n / yMax) * (g.y1 - g.y0);
 
     // Grid + axes
-    ctx.strokeStyle = "rgba(255,255,255,0.08)";
-    ctx.fillStyle = "rgba(236,240,251,0.5)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.08)";
+    ctx.fillStyle = "rgba(237, 241, 239,0.5)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.lineWidth = 1;
     for (let k = 0; k <= 4; k++) {
       const n = (yMax / 4) * k;
@@ -276,7 +276,7 @@
       ctx.fillText(n.toFixed(0), g.x0 - 6, yy + 3);
     }
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(236,240,251,0.6)";
+    ctx.fillStyle = "rgba(237, 241, 239,0.6)";
     ctx.fillText(i18nText("lotkaAxisPop", "population"), g.x0 - 44, g.y0 - 8);
     ctx.textAlign = "right";
     ctx.fillText(i18nText("lotkaAxisTime", "time →"), g.x1, g.y1 + 22);
@@ -284,9 +284,9 @@
     // Equilibrium lines
     const xEq = p.gamma / p.delta, yEq = p.alpha / p.beta;
     ctx.setLineDash([4, 5]);
-    ctx.strokeStyle = "rgba(123,224,208,0.35)";
+    ctx.strokeStyle = "rgba(149, 218, 213,0.35)";
     ctx.beginPath(); ctx.moveTo(g.x0, nToY(xEq)); ctx.lineTo(g.x1, nToY(xEq)); ctx.stroke();
-    ctx.strokeStyle = "rgba(255,138,163,0.35)";
+    ctx.strokeStyle = "rgba(246, 146, 128,0.35)";
     ctx.beginPath(); ctx.moveTo(g.x0, nToY(yEq)); ctx.lineTo(g.x1, nToY(yEq)); ctx.stroke();
     ctx.setLineDash([]);
 
@@ -332,11 +332,11 @@
         ctx.restore();
       }
     };
-    plot("x", PREY_COLOR, "rgba(123, 224, 208, 0.08)");
-    plot("y", PRED_COLOR, "rgba(255, 138, 163, 0.08)");
+    plot("x", PREY_COLOR, "rgba(149, 218, 213, 0.08)");
+    plot("y", PRED_COLOR, "rgba(246, 146, 128, 0.08)");
 
     // Legend
-    ctx.font = "11px ui-monospace, monospace";
+    ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillStyle = PREY_COLOR;
     ctx.fillText("● " + i18nText("lotkaPrey", "prey"), g.x0 + 6, g.y0 + 12);
@@ -355,11 +355,11 @@
     const xToPx = (v) => g.x0 + (v / mx) * size;
     const yToPy = (v) => g.y1 - (v / my) * size;
 
-    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.12)";
     ctx.lineWidth = 1;
     ctx.strokeRect(g.x0, g.y0, size, size);
-    ctx.fillStyle = "rgba(236,240,251,0.55)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239,0.55)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(i18nText("lotkaPrey", "prey") + " →", (g.x0 + g.x1) / 2, g.y1 + 14);
     ctx.save();
@@ -369,7 +369,7 @@
     ctx.restore();
 
     // Orbit trail
-    ctx.strokeStyle = "rgba(196,123,255,0.85)";
+    ctx.strokeStyle = "rgba(170, 150, 215,0.85)";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
     for (let i = 0; i < orbit.length; i++) {
@@ -380,16 +380,16 @@
 
     // Fixed point
     const fxx = xToPx(p.gamma / p.delta), fyy = yToPy(p.alpha / p.beta);
-    ctx.strokeStyle = "rgba(255,224,130,0.9)";
+    ctx.strokeStyle = "rgba(249, 210, 123,0.9)";
     ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(fxx - 5, fyy); ctx.lineTo(fxx + 5, fyy);
     ctx.moveTo(fxx, fyy - 5); ctx.lineTo(fxx, fyy + 5); ctx.stroke();
 
     // Current state — glowing
     ctx.save();
-    ctx.shadowColor = "#c47bff";
+    ctx.shadowColor = "#aa96d7";
     ctx.shadowBlur = 10;
-    ctx.fillStyle = "#f2f5ff";
+    ctx.fillStyle = "#f2f6f4";
     ctx.beginPath();
     ctx.arc(xToPx(x), yToPy(y), 4, 0, Math.PI * 2);
     ctx.fill();

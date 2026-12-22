@@ -46,8 +46,8 @@
       <h1 data-i18n="rxTitle">Galvanic Cell</h1>
       <p data-i18n="rxIntro">Two metals, each in a solution of its own ions, joined by a wire and a salt bridge. The one that gives up electrons more readily dissolves; the other plates out. Nothing here computes the voltage from the Nernst equation — each electrode is given the rate of its forward and reverse reaction, and the voltmeter reads whatever potential makes the two run at the same speed. That turns out to be Nernst's.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -171,7 +171,7 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="rxNotes">Notes</summary>
           <ul>
@@ -185,11 +185,11 @@
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="rxFormulaCell">Cell</span> <code>A(s) + Bᶻ⁺ → Aᶻ⁺ + B(s)</code></li>
-            <li><span data-i18n="rxFormulaKinetics">Electrode kinetics</span> <code>i/i₀ = e^(u/2) − c·e^(−u/2), u = zF(E−E°)/RT</code></li>
-            <li><span data-i18n="rxFormulaNernst">At i = 0</span> <code>E = E° + (RT/zF)·ln c</code></li>
-            <li><span data-i18n="rxFormulaCellNernst">Whole cell</span> <code>E = E°cell − (RT/nF)·ln Q</code></li>
-            <li><span data-i18n="rxFormulaFaraday">Faraday</span> <code>n = Q/(zF)</code></li>
+            <li><span data-i18n="rxFormulaCell">Cell</span> <code>A(s) + B<sup>z+</sup> → A<sup>z+</sup> + B(s)</code></li>
+            <li><span data-i18n="rxFormulaKinetics">Electrode kinetics</span> <code>i/i<sub>0</sub> = e<sup>u/2</sup> − c · e<sup>−u/2</sup>, u = zF(E − E°)/RT</code></li>
+            <li><span data-i18n="rxFormulaNernst">At i = 0</span> <code>E = E° + (RT/zF) ln c</code></li>
+            <li><span data-i18n="rxFormulaCellNernst">Whole cell</span> <code>E = E°<sub>cell</sub> − (RT/nF) ln Q</code></li>
+            <li><span data-i18n="rxFormulaFaraday">Faraday</span> <code>n = Q/zF</code></li>
           </ul>
         </details>
       </section>

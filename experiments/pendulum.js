@@ -256,9 +256,9 @@
   }
 
   function colorForIndex(i, N) {
-    if (N <= 1) return '#ffb86b';
+    if (N <= 1) return '#f8bb78';
     const hue = 25 + (200 * i) / Math.max(N - 1, 1);
-    return `hsl(${hue}, 80%, 62%)`;
+    return `hsl(${hue}, 46%, 66%)`;
   }
 
   function drawScene(N, Lbase) {
@@ -270,7 +270,7 @@
       const left = pivotForIndex(0, N);
       const right = pivotForIndex(N - 1, N);
       ctx.save();
-      ctx.strokeStyle = 'rgba(110, 168, 255, 0.45)';
+      ctx.strokeStyle = 'rgba(116, 174, 224, 0.45)';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(left.x - 20, left.y);
@@ -287,21 +287,21 @@
       const bobY = piv.y + lengthPx * Math.cos(p.theta);
 
       ctx.save();
-      ctx.strokeStyle = 'rgba(232, 236, 247, 0.85)';
+      ctx.strokeStyle = 'rgba(233, 237, 235, 0.85)';
       ctx.lineWidth = N > 8 ? 1 : 1.5;
       ctx.beginPath();
       ctx.moveTo(piv.x, piv.y);
       ctx.lineTo(bobX, bobY);
       ctx.stroke();
 
-      ctx.fillStyle = '#3a4570';
+      ctx.fillStyle = '#464947';
       ctx.beginPath();
       ctx.arc(piv.x, piv.y, N > 12 ? 3 : 4, 0, Math.PI * 2);
       ctx.fill();
 
       const bobR = N > 12 ? 7 : N > 6 ? 9 : 12;
       ctx.fillStyle = colorForIndex(i, N);
-      ctx.shadowColor = 'rgba(255, 184, 107, 0.4)';
+      ctx.shadowColor = 'rgba(248, 187, 120, 0.4)';
       ctx.shadowBlur = N > 10 ? 6 : 10;
       ctx.beginPath();
       ctx.arc(bobX, bobY, bobR, 0, Math.PI * 2);
@@ -322,7 +322,7 @@
     // Swept sector: everything the plane has already turned through. The
     // plane has two ends, so shade both — that is what the fallen pegs record.
     if (Math.abs(plane) > 1e-4) {
-      ctx.fillStyle = 'rgba(110, 168, 255, 0.10)';
+      ctx.fillStyle = 'rgba(116, 174, 224, 0.10)';
       for (const base of [0, Math.PI]) {
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -333,11 +333,11 @@
     }
 
     // Compass, so the direction of turn is readable.
-    ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+    ctx.strokeStyle = 'rgba(255, 255, 255,0.10)';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(cx, cy, R * 1.06, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = 'rgba(226,234,248,0.42)';
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillStyle = 'rgba(231, 235, 233,0.42)';
+    ctx.font = '12px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.textAlign = 'center';
     const marks = [['N', 0, -1], ['E', 1, 0], ['S', 0, 1], ['W', -1, 0]];
     for (const [t, dx, dy] of marks) {
@@ -354,7 +354,7 @@
       peg.down = Math.abs(plane) >= need;
       const px = cx + Math.cos(peg.az) * R * 0.96;
       const py = cy - Math.sin(peg.az) * R * 0.96;
-      ctx.fillStyle = peg.down ? 'rgba(255,120,140,0.55)' : 'rgba(226,234,248,0.85)';
+      ctx.fillStyle = peg.down ? 'rgba(238, 138, 120,0.55)' : 'rgba(231, 235, 233,0.85)';
       ctx.beginPath();
       if (peg.down) ctx.ellipse(px, py, 5, 2, peg.az, 0, Math.PI * 2);
       else ctx.arc(px, py, 2.6, 0, Math.PI * 2);
@@ -367,7 +367,7 @@
     const T = (2 * Math.PI) / foucault.omegaP;
     const blurred = T / Math.max(p.scale, 1) < 0.12;
     const ux = Math.cos(plane), uy = -Math.sin(plane);
-    ctx.strokeStyle = 'rgba(255, 184, 107, 0.85)';
+    ctx.strokeStyle = 'rgba(248, 187, 120, 0.85)';
     ctx.lineWidth = blurred ? 5 : 1.5;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -377,20 +377,20 @@
 
     if (!blurred) {
       const pos = foucault.position(fouT);
-      ctx.fillStyle = '#ffb86b';
-      ctx.shadowColor = 'rgba(255,184,107,0.5)';
+      ctx.fillStyle = '#f8bb78';
+      ctx.shadowColor = 'rgba(248, 187, 120,0.5)';
       ctx.shadowBlur = 12;
       ctx.beginPath();
       ctx.arc(cx + pos.x * ppm, cy - pos.y * ppm, 8, 0, Math.PI * 2);
       ctx.fill();
       ctx.shadowBlur = 0;
     }
-    ctx.fillStyle = 'rgba(226,234,248,0.7)';
+    ctx.fillStyle = 'rgba(231, 235, 233,0.7)';
     ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI * 2); ctx.fill();
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(226,234,248,0.55)';
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillStyle = 'rgba(231, 235, 233,0.55)';
+    ctx.font = '12px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('penTopDown', 'seen from above'), 12, 20);
     const dir = foucault.Oz > 0 ? i18nText('penCW', 'plane turning clockwise')
               : foucault.Oz < 0 ? i18nText('penCCW', 'plane turning counter-clockwise')
@@ -414,7 +414,7 @@
     const lenPx = Math.min(avail - rPx, swingRoom / Math.max(Math.abs(Math.sin(p.theta0)), 0.08));
     const x0 = CW / 2 - ((n - 1) * spacing) / 2;
 
-    ctx.strokeStyle = 'rgba(110, 168, 255, 0.45)';
+    ctx.strokeStyle = 'rgba(116, 174, 224, 0.45)';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(x0 - spacing, yTop); ctx.lineTo(x0 + n * spacing, yTop);
@@ -425,10 +425,10 @@
       const px = x0 + i * spacing;
       const bx = px + lenPx * Math.sin(b.theta);
       const by = yTop + lenPx * Math.cos(b.theta);
-      ctx.strokeStyle = 'rgba(232, 236, 247, 0.7)';
+      ctx.strokeStyle = 'rgba(233, 237, 235, 0.7)';
       ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(px, yTop); ctx.lineTo(bx, by); ctx.stroke();
-      ctx.fillStyle = '#3a4570';
+      ctx.fillStyle = '#464947';
       ctx.beginPath(); ctx.arc(px, yTop, 3, 0, Math.PI * 2); ctx.fill();
 
       // Moving balls glow; the resting middle of the row stays cool.
@@ -438,12 +438,12 @@
       grd.addColorStop(0, `rgb(${230 + 20 * hot}, ${216 - 30 * hot}, ${190 - 80 * hot})`);
       grd.addColorStop(1, `rgb(${120 + 90 * hot}, ${118 - 10 * hot}, ${126 - 40 * hot})`);
       ctx.fillStyle = grd;
-      if (hot > 0.02) { ctx.shadowColor = 'rgba(255,184,107,0.55)'; ctx.shadowBlur = 14 * hot; }
+      if (hot > 0.02) { ctx.shadowColor = 'rgba(248, 187, 120,0.55)'; ctx.shadowBlur = 14 * hot; }
       ctx.beginPath(); ctx.arc(bx, by, rPx, 0, Math.PI * 2); ctx.fill();
       ctx.shadowBlur = 0;
     }
-    ctx.fillStyle = 'rgba(226,234,248,0.55)';
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillStyle = 'rgba(231, 235, 233,0.55)';
+    ctx.font = '12px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(
       `${i18nText('penPulledBack', 'pulled back')}: ${p.pulled}   ` +

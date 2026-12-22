@@ -272,30 +272,30 @@
 
   const text = (str, x, y, colour, size, align, bold) => {
     ctx.fillStyle = colour;
-    ctx.font = `${bold ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${bold ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "left";
     ctx.fillText(str, x, y);
   };
 
   const plate = (str, x, y, size, align) => {
-    ctx.font = `${size}px ui-monospace, monospace`;
+    ctx.font = `${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     const w = ctx.measureText(str).width;
     const px = align === "right" ? x - w : align === "center" ? x - w / 2 : x;
-    ctx.fillStyle = "rgba(10,20,16,0.82)";
+    ctx.fillStyle = "rgba(14, 19, 17,0.82)";
     ctx.fillRect(px - 3, y - size - 1, w + 6, size + 6);
   };
 
   const COLOUR = {
-    A: "rgba(110,168,255,0.95)",
-    B: "rgba(255,209,102,0.95)",
-    C: "rgba(111,191,138,0.98)",
+    A: "rgba(116, 174, 224,0.95)",
+    B: "rgba(249, 210, 123,0.95)",
+    C: "rgba(126, 187, 147,0.98)",
   };
 
   // ── Render ─────────────────────────────────────────────────────────────
   function render(p) {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#08130f");
-    bg.addColorStop(1, "#0a1420");
+    bg.addColorStop(0, "#0d1110");
+    bg.addColorStop(1, "#101413");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -311,18 +311,18 @@
       // The barrel is always full width; the piston sits inside it. Drawing
       // only the occupied part made a half-open vessel look like a clipped
       // canvas rather than a cylinder with room left in it.
-      ctx.strokeStyle = "rgba(255,255,255,0.10)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.10)";
       ctx.lineWidth = 1;
       ctx.strokeRect(bx + 0.5, by + 0.5, full - 1, bh - 1);
-      ctx.fillStyle = "rgba(255,255,255,0.035)";
+      ctx.fillStyle = "rgba(255, 255, 255,0.035)";
       ctx.fillRect(bx, by, w, bh);
-      ctx.strokeStyle = "rgba(255,255,255,0.20)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.20)";
       ctx.strokeRect(bx + 0.5, by + 0.5, w - 1, bh - 1);
 
       // Piston: the face, then the rod out to the end of the barrel.
-      ctx.fillStyle = "rgba(226,234,248,0.30)";
+      ctx.fillStyle = "rgba(231, 235, 233,0.30)";
       ctx.fillRect(bx + w, by + 2, 9, bh - 4);
-      ctx.fillStyle = "rgba(226,234,248,0.20)";
+      ctx.fillStyle = "rgba(231, 235, 233,0.20)";
       ctx.fillRect(bx + w + 9, by + bh / 2 - 2.5, Math.max(full - w - 9, 0), 5);
 
       for (const d of dots) {
@@ -338,13 +338,13 @@
       for (const [kind, n] of [["A", N.A], ["B", N.B], ["C", N.C]]) {
         ctx.fillStyle = COLOUR[kind];
         ctx.beginPath(); ctx.arc(lx + 4, bot + 14, 4, 0, Math.PI * 2); ctx.fill();
-        text(`${kind} ${n}`, lx + 12, bot + 17.5, "rgba(226,234,248,0.75)", L.fsv, "left");
+        text(`${kind} ${n}`, lx + 12, bot + 17.5, "rgba(231, 235, 233,0.75)", L.fsv, "left");
         lx += 62;
       }
       const vLbl = `${p.V} L`;
       plate(vLbl, bx + w - 6, top + 16, L.fsv, "right");
-      text(vLbl, bx + w - 6, top + 16, "rgba(226,234,248,0.6)", L.fsv, "right");
-      text(`${p.T} K`, L.x1, bot + 17.5, "rgba(255,138,163,0.8)", L.fsv, "right");
+      text(vLbl, bx + w - 6, top + 16, "rgba(231, 235, 233,0.6)", L.fsv, "right");
+      text(`${p.T} K`, L.x1, bot + 17.5, "rgba(246, 146, 128,0.8)", L.fsv, "right");
     }
 
     // ── Concentrations against time.
@@ -357,12 +357,12 @@
       const X = (t) => L.x0 + ((t - t0) / HISTORY_SPAN) * (L.x1 - L.x0);
       const Y = (v) => bot - (v / hi) * (bot - top);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.07)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.07)";
       ctx.lineWidth = 1;
       for (let k = 0; k <= 4; k++) {
         const v = (hi * k) / 4;
         ctx.beginPath(); ctx.moveTo(L.x0, Y(v)); ctx.lineTo(L.x1, Y(v)); ctx.stroke();
-        text(v.toFixed(1), L.x0 - 6, Y(v) + 3.5, "rgba(226,234,248,0.45)", L.fsv, "right");
+        text(v.toFixed(1), L.x0 - 6, Y(v) + 3.5, "rgba(231, 235, 233,0.45)", L.fsv, "right");
       }
       for (let k = 1; k < 6; k++) {
         const x = L.x0 + ((L.x1 - L.x0) * k) / 6;
@@ -375,7 +375,7 @@
       // Where the rate law says C will settle, for comparison only.
       const cEq = equilibriumC(N.A, N.B, N.C, p) / p.V;
       ctx.setLineDash([5, 4]);
-      ctx.strokeStyle = "rgba(111,191,138,0.4)";
+      ctx.strokeStyle = "rgba(126, 187, 147,0.4)";
       ctx.beginPath(); ctx.moveTo(L.x0, Y(cEq)); ctx.lineTo(L.x1, Y(cEq)); ctx.stroke();
       ctx.setLineDash([]);
 
@@ -393,11 +393,11 @@
       ctx.restore();
 
       text(i18nText("eqAxisConc", "concentration (mol/L)"), L.x0, top - 6,
-        "rgba(226,234,248,0.6)", L.fsv, "left");
+        "rgba(231, 235, 233,0.6)", L.fsv, "left");
       const eqLbl = i18nText("eqPredicted", "predicted [C] at equilibrium");
       plate(eqLbl, L.x1 - 4, Y(cEq) - 5, L.fsv, "right");
-      text(eqLbl, L.x1 - 4, Y(cEq) - 5, "rgba(111,191,138,0.75)", L.fsv, "right");
-      text(i18nText("eqAxisTime", "time"), L.x1, bot + 14, "rgba(226,234,248,0.5)", L.fsv, "right");
+      text(eqLbl, L.x1 - 4, Y(cEq) - 5, "rgba(126, 187, 147,0.75)", L.fsv, "right");
+      text(i18nText("eqAxisTime", "time"), L.x1, bot + 14, "rgba(231, 235, 233,0.5)", L.fsv, "right");
     }
 
     // ── Q against K, on a log axis because K spans decades.
@@ -410,29 +410,29 @@
         const l = Math.max(lo, Math.min(hi, Math.log10(Math.max(v, 1e-12))));
         return L.x0 + ((l - lo) / (hi - lo)) * (L.x1 - L.x0);
       };
-      ctx.strokeStyle = "rgba(255,255,255,0.10)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.10)";
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(L.x0, mid); ctx.lineTo(L.x1, mid); ctx.stroke();
       for (let e = lo; e <= hi; e++) {
         const x = X(Math.pow(10, e));
         ctx.beginPath(); ctx.moveTo(x, mid - 4); ctx.lineTo(x, mid + 4); ctx.stroke();
-        text(`1e${e}`, x, bot + 10, "rgba(226,234,248,0.4)", L.fsv, "center");
+        text(`1e${e}`, x, bot + 10, "rgba(231, 235, 233,0.4)", L.fsv, "center");
       }
       // K
-      ctx.strokeStyle = "rgba(255,209,102,0.95)";
+      ctx.strokeStyle = "rgba(249, 210, 123,0.95)";
       ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.moveTo(X(K), mid - 13); ctx.lineTo(X(K), mid + 13); ctx.stroke();
       plate("K", X(K), mid - 15, L.fsv, "center");
-      text("K", X(K), mid - 15, "rgba(255,209,102,0.95)", L.fsv, "center");
+      text("K", X(K), mid - 15, "rgba(249, 210, 123,0.95)", L.fsv, "center");
       // Q, and the gap between them is the whole story of a disturbance
       if (Number.isFinite(q)) {
-        ctx.fillStyle = "rgba(111,191,138,0.95)";
+        ctx.fillStyle = "rgba(126, 187, 147,0.95)";
         ctx.beginPath(); ctx.arc(X(q), mid, 5.5, 0, Math.PI * 2); ctx.fill();
         plate("Q", X(q), mid + 20, L.fsv, "center");
-        text("Q", X(q), mid + 20, "rgba(111,191,138,0.95)", L.fsv, "center");
+        text("Q", X(q), mid + 20, "rgba(126, 187, 147,0.95)", L.fsv, "center");
       }
       text(i18nText("eqAxisQK", "Q chases K"), L.x0, top - 4,
-        "rgba(226,234,248,0.6)", L.fsv, "left");
+        "rgba(231, 235, 233,0.6)", L.fsv, "left");
     }
   }
 

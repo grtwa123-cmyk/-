@@ -43,11 +43,11 @@
 
   <div class="container">
     <header class="site-header">
-      <h1 data-i18n="circuitTitle">Ohm's Law &mdash; Series &amp; Parallel</h1>
+      <h1 data-i18n="circuitTitle">Ohm’s Law — Series &amp; Parallel</h1>
       <p data-i18n="circuitIntro">Three resistors, one cell, and a choice of how to wire them. In series there is a single path, so the same current is forced through every resistor and the voltages add up. In parallel each resistor bridges the same two nodes, so each gets the full cell voltage and the currents add up instead. The charge carriers move at a speed set by the real current in each wire, so you can see the rail slow down as every branch takes its share.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="solved" data-i18n="methodSolved" data-i18n-title="methodSolvedWhy" title="">Solved</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="solved" data-i18n="methodSolved" data-i18n-title="methodSolvedWhy" title="The governing equation is solved numerically every frame, rather than pieced together from special cases.">Solved</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -78,25 +78,25 @@
         </div>
 
         <div class="control">
-          <label for="r1" data-i18n="circuitR1Label">R&#8321;</label>
+          <label for="r1" data-i18n="circuitR1Label">R₁</label>
           <span class="value"><span id="r1-value">100</span> &Omega;</span>
           <input type="range" id="r1" min="10" max="1000" step="10" value="100" />
         </div>
 
         <div class="control">
-          <label for="r2" data-i18n="circuitR2Label">R&#8322;</label>
+          <label for="r2" data-i18n="circuitR2Label">R₂</label>
           <span class="value"><span id="r2-value">220</span> &Omega;</span>
           <input type="range" id="r2" min="10" max="1000" step="10" value="220" />
         </div>
 
         <div class="control">
-          <label for="r3" data-i18n="circuitR3Label">R&#8323;</label>
+          <label for="r3" data-i18n="circuitR3Label">R₃</label>
           <span class="value"><span id="r3-value">330</span> &Omega;</span>
           <input type="range" id="r3" min="10" max="1000" step="10" value="330" />
         </div>
 
         <div class="control">
-          <label for="r3-on" data-i18n="circuitR3On">Include R&#8323;</label>
+          <label for="r3-on" data-i18n="circuitR3On">Include R₃</label>
           <span class="value"><input type="checkbox" id="r3-on" checked /></span>
         </div>
 
@@ -127,38 +127,38 @@
             <div class="num"><span id="out-power">&mdash;</span> mW</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="circuitOutR1">R&#8321; current &middot; drop</div>
+            <div class="label" data-i18n="circuitOutR1">R₁ current · drop</div>
             <div class="num" id="out-r1">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="circuitOutR2">R&#8322; current &middot; drop</div>
+            <div class="label" data-i18n="circuitOutR2">R₂ current · drop</div>
             <div class="num" id="out-r2">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="circuitOutR3">R&#8323; current &middot; drop</div>
+            <div class="label" data-i18n="circuitOutR3">R₃ current · drop</div>
             <div class="num" id="out-r3">&mdash;</div>
           </div>
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="circuitNotes">What to look for</summary>
           <ul>
             <li data-i18n="circuitNote1">In series there is only one path, so every resistor carries the same current and the voltage divides between them in proportion to resistance. Adding a resistor always raises the total.</li>
-            <li data-i18n="circuitNote2">In parallel every resistor sees the full cell voltage and draws its own current. Adding a resistor always lowers the total &mdash; the combined resistance is smaller than the smallest branch on its own.</li>
+            <li data-i18n="circuitNote2">In parallel every resistor sees the full cell voltage and draws its own current. Adding a resistor always lowers the total — the combined resistance is smaller than the smallest branch on its own.</li>
             <li data-i18n="circuitNote3">Watch the top rail in parallel: each segment carries only the current that has not yet been tapped off, so the carriers visibly slow down from left to right. The bodies warm with the power they dissipate, on an absolute scale.</li>
-            <li data-i18n="circuitNote4">Both arrangements are the same two Kirchhoff rules seen from different sides &mdash; voltages around a loop sum to zero, currents into a node sum to zero. Both residuals are printed under the circuit and stay at zero as you drag.</li>
+            <li data-i18n="circuitNote4">Both arrangements are the same two Kirchhoff rules seen from different sides — voltages around a loop sum to zero, currents into a node sum to zero. Both residuals are printed under the circuit and stay at zero as you drag.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="circuitFormulaOhm">Ohm's law</span> <code>V = I R</code></li>
-            <li><span data-i18n="circuitFormulaSeries">Series</span> <code>R = R&#8321;+R&#8322;+R&#8323;</code>, <code>I</code> shared</li>
-            <li><span data-i18n="circuitFormulaParallel">Parallel</span> <code>1/R = 1/R&#8321;+1/R&#8322;+1/R&#8323;</code>, <code>V</code> shared</li>
-            <li><span data-i18n="circuitFormulaPower">Power</span> <code>P = V I = I&sup2;R</code></li>
+            <li><span data-i18n="circuitFormulaOhm">Ohm’s law</span> <code>V = IR</code></li>
+            <li><span data-i18n="circuitFormulaSeries">Series</span> <code>R = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>, I<sub>1</sub> = I<sub>2</sub> = I<sub>3</sub></code></li>
+            <li><span data-i18n="circuitFormulaParallel">Parallel</span> <code>1/R = 1/R<sub>1</sub> + 1/R<sub>2</sub> + 1/R<sub>3</sub>, V<sub>1</sub> = V<sub>2</sub> = V<sub>3</sub></code></li>
+            <li><span data-i18n="circuitFormulaPower">Power</span> <code>P = VI = I²R</code></li>
           </ul>
         </details>
       </section>

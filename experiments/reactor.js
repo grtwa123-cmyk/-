@@ -63,11 +63,11 @@
    * colour read from --text or --muted would be dark-on-dark for a
    * light-theme reader. These are the dark theme's own values.
    */
-  const INK = "#ecf0fb", INK_MUTED = "#97a0bf", GRID = "#242c47";
-  const C_FIS = "#ffd166", C_DEC = "#ff9b6b", C_RHO = "#7be0d0";
-  const C_TF = "#ff6b8a", C_TL = "#ffb457", C_TC = "#6ea8ff";
-  const C_XE = "#c79bff", C_WATER = "#1d4f7c", C_STEAM = "#3d4a68";
-  const C_VESSEL = "#8794b5", C_ROD = "#b8c2da", C_WARN = "#ff6b8a";
+  const INK = "#edf1ef", INK_MUTED = "#9ea2a0", GRID = "#2a2f2d";
+  const C_FIS = "#f9d27b", C_DEC = "#f5a078", C_RHO = "#95dad5";
+  const C_TF = "#e88573", C_TL = "#f5b875", C_TC = "#74aee0";
+  const C_XE = "#bba7e9", C_WATER = "#17507b", C_STEAM = "#484b4a";
+  const C_VESSEL = "#929594", C_ROD = "#bfc3c1", C_WARN = "#e88573";
 
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
@@ -706,7 +706,7 @@
              + `${Math.round(a[3] + u * (b[3] - a[3]))})`;
       }
     }
-    return "rgb(255,255,255)";
+    return "rgb(255, 255, 255)";
   }
 
   const LV_TOP = 52, LV_BOT = 360;                       // level 1.0 → 0.0
@@ -786,7 +786,7 @@
 
     // Hydrogen gathering under the head once the cladding is reacting.
     if (s.h2 > 1) {
-      ctx.fillStyle = "#b9c8ea";
+      ctx.fillStyle = "#c5c9c7";
       const nb = Math.min(26, Math.round(s.h2 / 20) + 2);
       for (let i = 0; i < nb; i++) {
         const a = i * 2.399963;
@@ -818,11 +818,11 @@
     }
     ctx.setLineDash([]);
 
-    ctx.strokeStyle = "#8fc4ff"; ctx.lineWidth = 2;
+    ctx.strokeStyle = "#8ac4f8"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(x0, yw); ctx.lineTo(x1, yw); ctx.stroke();
 
     ctx.fillStyle = INK_MUTED;
-    ctx.font = "11px system-ui, sans-serif";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText(i18nText("nrCoreLabel", "core"), x0 + 6, (yCoreTop + yCoreBot) / 2 + 4);
     ctx.textAlign = "right";
@@ -840,7 +840,7 @@
     ctx.strokeStyle = GRID; ctx.lineWidth = 1;
     ctx.strokeRect(CX + 0.5, box.y + 0.5, CW - 1, box.h);
     ctx.fillStyle = INK_MUTED;
-    ctx.font = "11px system-ui, sans-serif";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText(title, CX + 4, box.y - 5);
   }
@@ -887,7 +887,7 @@
         ctx.strokeStyle = C_WARN;
         const y = Y(T);
         ctx.beginPath(); ctx.moveTo(CX, y); ctx.lineTo(CX + CW - 1, y); ctx.stroke();
-        ctx.fillStyle = C_WARN; ctx.font = "10px system-ui, sans-serif";
+        ctx.fillStyle = C_WARN; ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
         ctx.textAlign = "right"; ctx.fillText(lab, CX + CW - 4, y - 3); ctx.textAlign = "left";
       }
       ctx.setLineDash([]);
@@ -927,7 +927,7 @@
   }
 
   function legend(box, items) {
-    ctx.font = "10px system-ui, sans-serif";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     let x = CX + 6;
     for (const [col, label] of items) {
@@ -942,8 +942,8 @@
   function draw() {
     fitCanvas();
     const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, "#0a0f1e");
-    g.addColorStop(1, "#120e1c");
+    g.addColorStop(0, "#0d1110");
+    g.addColorStop(1, "#0e1211");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
     if (!st) return;
@@ -951,7 +951,7 @@
     drawCharts(st);
 
     ctx.fillStyle = INK;
-    ctx.font = "12px system-ui, sans-serif";
+    ctx.font = "12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText(i18nText("nrVesselLabel", "Reactor vessel"), VX, 20);
   }

@@ -38,9 +38,9 @@
    * These are the dark theme's own values, so the picture is unchanged there
    * and only the light theme is fixed. tests/lint.mjs now refuses the pattern.
    */
-  const INK = "#ecf0fb";
-  const INK_MUTED = "#97a0bf";
-  const ACCENT = "#ff6b8a";
+  const INK = "#edf1ef";
+  const INK_MUTED = "#9ea2a0";
+  const ACCENT = "#e88573";
 
   "use strict";
 
@@ -255,7 +255,7 @@
     // canvas.
     const bandY = 14, fieldTop = 22;
     ctx.fillStyle = acc;
-    ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText(i18nText("exprFieldLabel", "one square = one cell"), 4, bandY);
 
@@ -275,10 +275,10 @@
       const x = c * cw + (cw - size) / 2, y = fieldTop + r * ch + (ch - size) / 2;
       const load = Math.min(1, s.m[i] / mx);
       // Brightness is the molecule count; the ring is the gene being on.
-      ctx.fillStyle = `rgba(255, 107, 138, ${0.06 + 0.94 * load})`;
+      ctx.fillStyle = `rgba(232, 133, 115, ${0.06 + 0.94 * load})`;
       ctx.fillRect(x, y, size, size);
       if (ringShown && s.on[i]) {
-        ctx.strokeStyle = "rgba(120, 240, 200, 0.6)";
+        ctx.strokeStyle = "rgba(155, 216, 175, 0.6)";
         ctx.lineWidth = 1;
         ctx.strokeRect(x - 0.5, y - 0.5, size + 1, size + 1);
       }
@@ -293,7 +293,7 @@
     const base = H - 26;
 
     ctx.fillStyle = muted;
-    ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.fillText(i18nText("exprHistLabel", "mRNA per cell"), histX, bandY);
 
@@ -315,7 +315,7 @@
 
     for (let b = 0; b < bins; b++) {
       const bh = (h[b] / peak) * (base - 26);
-      ctx.fillStyle = "rgba(255, 107, 138, 0.55)";
+      ctx.fillStyle = "rgba(232, 133, 115, 0.55)";
       ctx.fillRect(histX + b * bw, base - bh, Math.max(1, bw - 1), bh);
     }
 

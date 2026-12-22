@@ -301,7 +301,7 @@
       placed.push(it);
       if (it.rad < 7) continue;
       const info = elementInfo(it.el);
-      ctx2d.font = `700 ${Math.max(10, Math.min(20, it.rad * 0.95))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx2d.font = `700 ${Math.max(10, Math.min(20, it.rad * 0.95))}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
       ctx2d.fillStyle = info.text;
       ctx2d.fillText(it.el, it.x, it.y);
     }

@@ -46,8 +46,8 @@
       <h1 data-i18n="exprTitle">Gene Expression — Where a Poisson Comes From</h1>
       <p data-i18n="exprIntro">Every cell here is identical and none of them is told what to hold. A gene switches on and off, transcribes while it is on, and each molecule eventually degrades — that is the whole mechanism, written in molecules and coin flips. Look across the cells afterwards and the spread of their counts is not arbitrary: leave the gene on and the variance comes out equal to the mean, exactly. Let it start switching and the extra width tells you how big the bursts were.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -141,7 +141,7 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="exprNotes">Notes</summary>
           <ul>
@@ -156,10 +156,10 @@
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="exprFormulaMean">Mean copy number</span> <code>m = k·k<sub>on</sub> / (γ(k<sub>on</sub>+k<sub>off</sub>))</code></li>
-            <li><span data-i18n="exprFormulaFano">Fano factor</span> <code>F = 1 + k·k<sub>off</sub> / ((k<sub>on</sub>+k<sub>off</sub>)(k<sub>on</sub>+k<sub>off</sub>+γ))</code></li>
+            <li><span data-i18n="exprFormulaMean">Mean copy number</span> <code>m = k · k<sub>on</sub> / (γ(k<sub>on</sub> + k<sub>off</sub>))</code></li>
+            <li><span data-i18n="exprFormulaFano">Fano factor</span> <code>F = 1 + k · k<sub>off</sub> / ((k<sub>on</sub> + k<sub>off</sub>)(k<sub>on</sub> + k<sub>off</sub> + γ))</code></li>
             <li><span data-i18n="exprFormulaPoisson">Gene never off</span> <code>F = 1</code></li>
-            <li><span data-i18n="exprFormulaDuty">Fraction of time on</span> <code>k<sub>on</sub> / (k<sub>on</sub>+k<sub>off</sub>)</code></li>
+            <li><span data-i18n="exprFormulaDuty">Fraction of time on</span> <code>k<sub>on</sub> / (k<sub>on</sub> + k<sub>off</sub>)</code></li>
           </ul>
         </details>
       </section>

@@ -222,9 +222,9 @@
    * light one the labels came out dark ink on a dark beaker and the whole
    * voltmeter went invisible.
    */
-  const INK = '#ecf0fb';
-  const DIM = '#97a0bf';
-  const LINE = 'rgba(236, 240, 251, 0.22)';
+  const INK = '#edf1ef';
+  const DIM = '#9ea2a0';
+  const LINE = 'rgba(237, 241, 239, 0.22)';
 
   /*
    * One layout object, so the bands cannot drift into each other. The first
@@ -252,8 +252,8 @@
     const st = state;
     const L = layout();
     const bg = ctx.createLinearGradient(0, 0, 0, L.h);
-    bg.addColorStop(0, '#06150f');
-    bg.addColorStop(1, '#0b1a22');
+    bg.addColorStop(0, '#0e1311');
+    bg.addColorStop(1, '#151918');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, L.w, L.h);
     const a = METALS[st.A], b = METALS[st.B];
@@ -270,7 +270,7 @@
     ctx.stroke();
 
     if (st.I > 1e-9) {
-      ctx.fillStyle = '#6ea8ff';
+      ctx.fillStyle = '#74aee0';
       const up = L.postTop - L.wireY, across = rc - lc, total = up + across + up;
       for (const e of st.electrons) {
         const d = e.u * total;
@@ -283,16 +283,16 @@
     }
 
     const mx = L.w / 2;
-    ctx.fillStyle = 'rgba(8, 20, 26, 0.95)';
+    ctx.fillStyle = 'rgba(15, 19, 18, 0.95)';
     ctx.strokeStyle = line;
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.roundRect(mx - 66, L.wireY - 25, 132, 50, 12);
     ctx.fill(); ctx.stroke();
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = ink;
-    ctx.font = '600 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '600 18px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(`${st.V.toFixed(3)} V`, mx, L.wireY - 6);
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = muted;
     ctx.fillText(Number.isFinite(st.R)
       ? (st.I >= 0.001 ? (st.I * 1000).toFixed(1) + ' mA' : (st.I * 1e6).toFixed(0) + ' \u00b5A')
@@ -312,7 +312,7 @@
     ctx.stroke();
     ctx.globalAlpha = 1;
     ctx.lineCap = 'butt';
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = muted;
     ctx.fillText(i18nText('rxSaltBridge', 'salt bridge'), (bl + br) / 2, L.bridgeY - 12);
 
@@ -340,7 +340,7 @@
     ctx.fillStyle = metal.color;
     ctx.fillRect(x + 1, surface, L.bw - 2, L.beakerBot - surface - 1);
     ctx.globalAlpha = 1;
-    ctx.strokeStyle = 'rgba(255,255,255,.22)';
+    ctx.strokeStyle = 'rgba(255, 255, 255,.22)';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x + 1, surface); ctx.lineTo(x + L.bw - 1, surface); ctx.stroke();
 
@@ -358,7 +358,7 @@
 
     ctx.fillStyle = metal.color;
     ctx.fillRect(ex - ew / 2, L.postTop, ew, L.beakerBot - 16 - L.postTop);
-    ctx.strokeStyle = 'rgba(0,0,0,.4)';
+    ctx.strokeStyle = 'rgba(0, 0, 0,.4)';
     ctx.lineWidth = 1;
     ctx.strokeRect(ex - ew / 2, L.postTop, ew, L.beakerBot - 16 - L.postTop);
 
@@ -366,13 +366,13 @@
     // of the electrode, which is a pale metal bar, and the name disappeared.
     ctx.textAlign = 'left';
     ctx.fillStyle = ink;
-    ctx.font = '600 15px system-ui, sans-serif';
+    ctx.font = '600 15px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(`${name} ${isAnode ? '(\u2212)' : '(+)'}`, x + 2, L.nameY);
     ctx.textAlign = 'center';
-    ctx.font = '500 12px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = '500 13px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = muted;
     ctx.fillText(`${metal.ion}  ${C < 0.001 ? C.toExponential(1) : C.toFixed(4)} M`, ex, L.ionY);
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(isAnode ? i18nText('rxAnodeCap', 'oxidation \u2014 loses electrons')
                          : i18nText('rxCathodeCap', 'reduction \u2014 gains electrons'), ex, L.capY);
   }
@@ -381,7 +381,7 @@
     const x0 = L.leftX, x1 = L.w - L.leftX;
     ctx.textAlign = 'left';
     ctx.fillStyle = muted;
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('rxTraceCap', 'cell voltage over time'), x0, L.traceTop - 4);
     ctx.strokeStyle = LINE;
     ctx.lineWidth = 1;
@@ -389,7 +389,7 @@
     if (st.trace.length < 2) return;
     const vmax = Math.max(0.05, ...st.trace.map((p) => p.V)) * 1.18;
     const t0 = st.trace[0].t, t1 = Math.max(st.trace[st.trace.length - 1].t, t0 + 1);
-    ctx.strokeStyle = '#6effc6';
+    ctx.strokeStyle = '#9bd8af';
     ctx.lineWidth = 2;
     ctx.beginPath();
     st.trace.forEach((p, i) => {

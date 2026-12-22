@@ -7,7 +7,7 @@ window.i18nRegister("zh", {
   "categoryChemistry": "化学",
   "categoryPhysics": "物理",
   "controls": "控制",
-  "dopplerDesc": "运动的波源发出一圈圈波前，而多普勒频移不是算出来的，而是从图上读出来的：相邻两圈与运动轴的交点就是波前所在，交点之间的间距就是波长——与 (c − v)/f ahead and (c + v)/f behind 完全一致；马赫锥的半角实测值与 arcsin(1/M) 也吻合到小数点后十四位。",
+  "dopplerDesc": "运动的波源发出一圈圈波前，而多普勒频移不是算出来的，而是从图上读出来的：相邻两圈与运动轴的交点就是波前所在，交点之间的间距就是波长——与 前方 (c − v)/f、后方 (c + v)/f 完全一致；马赫锥的半角实测值与 arcsin(1/M) 也吻合到小数点后十四位。",
   "dopplerFormulaBackward": "背离 (θ=π)",
   "dopplerFormulaForward": "迎面 (θ=0)",
   "dopplerFormulaMach": "马赫锥半角",

@@ -44,10 +44,10 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="nsTitle">Natural Selection &amp; Genetic Drift</h1>
-      <p data-i18n="nsIntro">One gene, two alleles, and three genotypes that survive at different rates. Give them equal odds and the allele frequencies never move &mdash; that is Hardy&ndash;Weinberg. Tilt the odds and an allele sweeps to fixation, or vanishes, or, if the heterozygote is the fittest, settles at a balanced frequency and stays there. A real population of finite size runs alongside the infinite-population curve, so you can see selection as the trend and drift as the wobble around it.</p>
+      <p data-i18n="nsIntro">One gene, two alleles, and three genotypes that survive at different rates. Give them equal odds and the allele frequencies never move — that is Hardy–Weinberg. Tilt the odds and an allele sweeps to fixation, or vanishes, or, if the heterozygote is the fittest, settles at a balanced frequency and stays there. A real population of finite size runs alongside the infinite-population curve, so you can see selection as the trend and drift as the wobble around it.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -134,39 +134,39 @@
             <div class="num" id="out-pdet">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="nsOutGeno">Observed AA &middot; Aa &middot; aa</div>
+            <div class="label" data-i18n="nsOutGeno">Observed AA · Aa · aa</div>
             <div class="num" id="out-geno">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="nsOutHW">Hardy&ndash;Weinberg expected</div>
+            <div class="label" data-i18n="nsOutHW">Hardy–Weinberg expected</div>
             <div class="num" id="out-hw">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="nsOutWbar">Mean fitness w&#772;</div>
+            <div class="label" data-i18n="nsOutWbar">Mean fitness w̄</div>
             <div class="num" id="out-wbar">&mdash;</div>
           </div>
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="nsNotes">What to look for</summary>
           <ul>
-            <li data-i18n="nsNote1">With equal fitnesses the smooth curve is a flat line &mdash; Hardy&ndash;Weinberg. The real population still wanders off it, and in a small enough population it wanders all the way to fixation. That wandering is genetic drift, and it is the only thing happening here.</li>
-            <li data-i18n="nsNote2">Set aa lethal and A still never quite finishes the job: the recessive allele hides inside heterozygotes, so its frequency falls as q&#8340; = q&#8320;/(1 + tq&#8320;) &mdash; hyperbolic, not exponential. Removing the last copies takes longer than removing the first ones.</li>
-            <li data-i18n="nsNote3">Make the heterozygote fittest and neither allele can win. Both are dragged to p* and held there, which is how a harmful allele stays common &mdash; the sickle-cell case. Make the heterozygote the worst instead and p* flips into a watershed: start either side of it and the population runs away from it.</li>
-            <li data-i18n="nsNote4">Mean fitness never falls while the fitnesses are held constant, so the population climbs its own fitness landscape. The readout tracks it live, and the faint lines are five more populations under identical rules &mdash; same selection, different luck.</li>
+            <li data-i18n="nsNote1">With equal fitnesses the smooth curve is a flat line — Hardy–Weinberg. The real population still wanders off it, and in a small enough population it wanders all the way to fixation. That wandering is genetic drift, and it is the only thing happening here.</li>
+            <li data-i18n="nsNote2">Set aa lethal and A still never quite finishes the job: the recessive allele hides inside heterozygotes, so its frequency falls as qₜ = q₀/(1 + tq₀) — hyperbolic, not exponential. Removing the last copies takes longer than removing the first ones.</li>
+            <li data-i18n="nsNote3">Make the heterozygote fittest and neither allele can win. Both are dragged to p* and held there, which is how a harmful allele stays common — the sickle-cell case. Make the heterozygote the worst instead and p* flips into a watershed: start either side of it and the population runs away from it.</li>
+            <li data-i18n="nsNote4">Mean fitness never falls while the fitnesses are held constant, so the population climbs its own fitness landscape. The readout tracks it live, and the faint lines are five more populations under identical rules — same selection, different luck.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="nsFormulaHW">Hardy&ndash;Weinberg</span> <code>p&sup2; : 2pq : q&sup2;</code></li>
-            <li><span data-i18n="nsFormulaMean">Mean fitness</span> <code>w&#772; = p&sup2;w&#8329;&#8329; + 2pq&middot;w&#8329;&#8330; + q&sup2;w&#8330;&#8330;</code></li>
-            <li><span data-i18n="nsFormulaRecur">Next generation</span> <code>p&prime; = (p&sup2;w&#8329;&#8329; + pq&middot;w&#8329;&#8330;) / w&#772;</code></li>
-            <li><span data-i18n="nsFormulaDelta">Change</span> <code>&Delta;p = pq[p(w&#8329;&#8329;&minus;w&#8329;&#8330;) + q(w&#8329;&#8330;&minus;w&#8330;&#8330;)] / w&#772;</code></li>
-            <li><span data-i18n="nsFormulaEq">Equilibrium</span> <code>p* = (w&#8329;&#8330;&minus;w&#8330;&#8330;) / (2w&#8329;&#8330;&minus;w&#8329;&#8329;&minus;w&#8330;&#8330;)</code></li>
+            <li><span data-i18n="nsFormulaHW">Hardy–Weinberg</span> <code>p² : 2pq : q²</code></li>
+            <li><span data-i18n="nsFormulaMean">Mean fitness</span> <code>w̄ = p²w<sub>AA</sub> + 2pq w<sub>Aa</sub> + q²w<sub>aa</sub></code></li>
+            <li><span data-i18n="nsFormulaRecur">Next generation</span> <code>p′ = (p²w<sub>AA</sub> + pq w<sub>Aa</sub>) / w̄</code></li>
+            <li><span data-i18n="nsFormulaDelta">Change</span> <code>Δp = pq[p(w<sub>AA</sub> − w<sub>Aa</sub>) + q(w<sub>Aa</sub> − w<sub>aa</sub>)] / w̄</code></li>
+            <li><span data-i18n="nsFormulaEq">Equilibrium</span> <code>p* = (w<sub>Aa</sub> − w<sub>aa</sub>) / (2w<sub>Aa</sub> − w<sub>AA</sub> − w<sub>aa</sub>)</code></li>
           </ul>
         </details>
       </section>

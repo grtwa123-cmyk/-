@@ -53,12 +53,12 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  const FONT = 'Pretendard Variable, Pretendard, system-ui, sans-serif';
 
   const BASE_GM = 16000;
   const STAR_RADIUS = 22;
   const VELOCITY_SCALE = 0.45;
-  const PALETTE = ['#6ea8ff', '#ffb86b', '#6effc6', '#ff6b8a', '#c47bff', '#ffe14a'];
+  const PALETTE = ['#74aee0', '#f8bb78', '#9bd8af', '#e88573', '#aa96d7', '#f9d27b'];
 
   /*
    * Steps per orbit, counted at the periapsis rather than at wherever the
@@ -453,18 +453,18 @@
     const cy = starY();
     const R = starRadius();
     const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2.8);
-    grad.addColorStop(0, 'rgba(255, 235, 130, 0.95)');
-    grad.addColorStop(0.4, 'rgba(255, 184, 107, 0.4)');
-    grad.addColorStop(1, 'rgba(255, 184, 107, 0)');
+    grad.addColorStop(0, 'rgba(249, 210, 123, 0.95)');
+    grad.addColorStop(0.4, 'rgba(248, 187, 120, 0.4)');
+    grad.addColorStop(1, 'rgba(248, 187, 120, 0)');
     ctx.save();
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(cx, cy, R * 2.8, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.shadowColor = 'rgba(255, 220, 130, 0.85)';
+    ctx.shadowColor = 'rgba(249, 210, 123, 0.85)';
     ctx.shadowBlur = 24;
-    ctx.fillStyle = '#ffe0a0';
+    ctx.fillStyle = '#fee0a0';
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.fill();
@@ -522,7 +522,7 @@
         const life2 = (life - 0.08) / 0.92;
         ctx.globalAlpha = (1 - life2) * 0.55;
         ctx.lineWidth = 2.5 * (1 - life2 * 0.5);
-        ctx.strokeStyle = 'rgba(255, 240, 180, 1)';
+        ctx.strokeStyle = 'rgba(254, 238, 202, 1)';
         ctx.beginPath();
         ctx.arc(c.x, c.y, (12 + life2 * 130) * c.strength, 0, Math.PI * 2);
         ctx.stroke();
@@ -531,9 +531,9 @@
       const flashR = 36 * c.strength * Math.max(0, 1 - life * 1.3);
       if (flashR > 0.5) {
         const flashGrad = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, flashR);
-        flashGrad.addColorStop(0, `rgba(255, 250, 220, ${Math.min(1, alpha * 1.4)})`);
-        flashGrad.addColorStop(0.45, `rgba(255, 210, 130, ${alpha * 0.75})`);
-        flashGrad.addColorStop(1, 'rgba(255, 180, 90, 0)');
+        flashGrad.addColorStop(0, `rgba(255, 248, 234, ${Math.min(1, alpha * 1.4)})`);
+        flashGrad.addColorStop(0.45, `rgba(248, 211, 127, ${alpha * 0.75})`);
+        flashGrad.addColorStop(1, 'rgba(245, 184, 117, 0)');
         ctx.globalAlpha = 1;
         ctx.fillStyle = flashGrad;
         ctx.beginPath();
@@ -584,7 +584,7 @@
   function drawDrag() {
     if (!drag) return;
     ctx.save();
-    ctx.strokeStyle = 'rgba(232, 236, 247, 0.7)';
+    ctx.strokeStyle = 'rgba(233, 237, 235, 0.7)';
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 6]);
     ctx.beginPath();
@@ -601,7 +601,7 @@
       const ny = dy / len;
       const tipX = drag.startX + dx;
       const tipY = drag.startY + dy;
-      ctx.fillStyle = 'rgba(232, 236, 247, 0.85)';
+      ctx.fillStyle = 'rgba(233, 237, 235, 0.85)';
       ctx.beginPath();
       ctx.moveTo(tipX, tipY);
       ctx.lineTo(tipX - nx * 12 - ny * 6, tipY - ny * 12 + nx * 6);
@@ -610,9 +610,9 @@
       ctx.fill();
     }
 
-    ctx.shadowColor = 'rgba(110, 168, 255, 0.5)';
+    ctx.shadowColor = 'rgba(116, 174, 224, 0.5)';
     ctx.shadowBlur = 8;
-    ctx.fillStyle = 'rgba(110, 168, 255, 0.85)';
+    ctx.fillStyle = 'rgba(116, 174, 224, 0.85)';
     ctx.beginPath();
     ctx.arc(drag.startX, drag.startY, 5, 0, Math.PI * 2);
     ctx.fill();
@@ -623,7 +623,7 @@
     if (planets.length > 0 || drag) return;
     ctx.save();
     ctx.font = `500 15px ${FONT}`;
-    ctx.fillStyle = 'rgba(232, 236, 247, 0.45)';
+    ctx.fillStyle = 'rgba(233, 237, 235, 0.45)';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(i18nText('addPlanetHint', 'Drag on the canvas to launch a planet.'), CW / 2, CH - 40);
@@ -668,8 +668,8 @@
      * down counts pixels at alpha 200 or more, and 55% ink is 140 — a chart
      * full of axis labels then reads as an empty one.
      */
-    const ink = '#ecf0fb';
-    const muted = '#97a0bf';
+    const ink = '#edf1ef';
+    const muted = '#9ea2a0';
 
     pctx.save();
     pctx.strokeStyle = muted;

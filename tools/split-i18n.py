@@ -44,6 +44,15 @@ dictionary, so a chunk this script gets wrong self-heals at the cost of one
 request. tests/i18n.test.mjs asserts that net never fires on any page, so a
 wrong manifest is a test failure rather than a silent tax.
 
+The English in the markup
+-------------------------
+Every translated element also carries its English in the page, for a reader
+with scripts off and for a crawler. That copy was written by hand, once, and
+103 of 1684 had drifted from the dictionary: the cannon page introduced the
+version before the one it now runs, and an inhibitor constant was spelled with
+a superscript. So this writes the dictionary's English back into the pages as
+well, and tests/i18n.test.mjs fails if any element disagrees.
+
 Usage
 -----
     python3 tools/split-i18n.py
@@ -59,6 +68,7 @@ import re
 import shutil
 import subprocess
 import sys
+from html import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NODE = shutil.which("node") or "/opt/node22/bin/node"
@@ -193,6 +203,45 @@ def close_over(keys, all_keys):
     return out
 
 
+SCRIPT_RE = re.compile(r"(<script\b.*?</script>)", re.S)
+ELEMENT_RE = re.compile(
+    r"""(<(\w+)\b[^<>]*?\sdata-i18n="([^"]+)"[^<>]*>)(.*?)(</\2>)""", re.S)
+TAG_RE = re.compile(r"""<\w+\b[^<>]*\sdata-i18n-(?:aria|title)="[^<>]*>""")
+
+
+def sync_markup(html, en):
+    """
+    The page with every translated element holding the dictionary's English.
+
+    Scripts are left alone: two pages build a failure notice out of strings
+    that contain data-i18n attributes, and those are code, not markup.
+    """
+    def text(m):
+        value = en.get(m.group(3))
+        if value is None:
+            return m.group(0)
+        return m.group(1) + escape(value, quote=False) + m.group(5)
+
+    def attrs(m):
+        tag = m.group(0)
+        for kind, attr in (("aria", "aria-label"), ("title", "title")):
+            key = re.search(rf'\sdata-i18n-{kind}="([^"]+)"', tag)
+            value = en.get(key.group(1)) if key else None
+            if value is None:
+                continue
+            value = escape(value, quote=True).replace("&#x27;", "'")
+            tag, n = re.subn(rf'(\s{attr}=")[^"]*(")',
+                             lambda a: a.group(1) + value + a.group(2), tag, count=1)
+            if not n:
+                sys.exit(f"data-i18n-{kind} without a {attr} to fill: {tag[:90]}")
+        return tag
+
+    parts = SCRIPT_RE.split(html)
+    for i in range(0, len(parts), 2):
+        parts[i] = TAG_RE.sub(attrs, ELEMENT_RE.sub(text, parts[i]))
+    return "".join(parts)
+
+
 def main():
     dicts = {lang: load_dict(lang) for lang in LANGS}
     en = dicts["en"]
@@ -209,13 +258,19 @@ def main():
     for lang in LANGS:
         os.makedirs(os.path.join(OUT_DIR, lang), exist_ok=True)
 
-    manifest, total = {}, {lang: 0 for lang in LANGS}
+    manifest, total, synced = {}, {lang: 0 for lang in LANGS}, []
     for name, rel in pages():
         own = scripts_of(rel)
-        # 404.html and offline.html carry no translated text and never load the
-        # runtime, so a chunk for them would be three files nothing fetches.
+        # A page that never loads the runtime would have three files nothing
+        # fetches.
         if not any(s.endswith("i18n.js") for s in own):
             continue
+        path = os.path.join(ROOT, rel)
+        before = io.open(path, encoding="utf-8").read()
+        after = sync_markup(before, en)
+        if after != before:
+            io.open(path, "w", encoding="utf-8").write(after)
+            synced.append(rel)
         keys = literals([rel] + own) & all_keys
         keys = close_over(keys, all_keys) | dynamic_for(own, all_keys) | shared
         manifest[name] = sorted(keys)
@@ -242,6 +297,8 @@ def main():
     sizes = sorted(len(v) for v in manifest.values())
     full = os.path.getsize(os.path.join(ROOT, "i18n", "en.js"))
     print(f"{len(all_keys)} keys, {n} pages, {len(shared)} shared")
+    print(f"  markup brought back in step on {len(synced)} pages"
+          f"{': ' + ', '.join(synced[:4]) + (' ...' if len(synced) > 4 else '') if synced else ''}")
     print(f"  keys per page: {sizes[0]} min, {sizes[len(sizes)//2]} median, {sizes[-1]} max")
     for lang in LANGS:
         print(f"  {lang}: {total[lang]/1024:.1f} KB across {n} chunks "

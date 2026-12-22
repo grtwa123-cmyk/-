@@ -45,7 +45,7 @@ window.i18nRegister("zh", {
   "penModeNewton": "牛顿摆",
   "penModeNewtonSub": "一排球的弹性碰撞",
   "penModeWave": "单摆与波动摆",
-  "penModeWaveSub": "θ̈ = −(g/L)·sin θ",
+  "penModeWaveSub": "θ″ = −(g/L)·sin θ",
   "penNoPrecess": "赤道 — 平面不会转动",
   "penNoteFou1": "摆始终只在一个平面里摆动，转的是大地。从上方看，这个平面在北半球顺时针、在南半球逆时针缓缓转动，把一圈木钉一根根撞倒。",
   "penNoteFou2": "只有地球自转的竖直分量参与其中，所以平面以 Ω·sin φ 转动，转满一圈需要一个恒星日除以 |sin φ| — 极点 23.93 小时，巴黎 31.8 小时，赤道则永远转不动。把纬度拉到零，进动立刻停住。",

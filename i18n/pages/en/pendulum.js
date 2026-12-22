@@ -45,7 +45,7 @@ window.i18nRegister("en", {
   "penModeNewton": "Newton's cradle",
   "penModeNewtonSub": "elastic collisions in a row",
   "penModeWave": "Simple & wave pendulum",
-  "penModeWaveSub": "θ̈ = −(g/L)·sin θ",
+  "penModeWaveSub": "θ″ = −(g/L)·sin θ",
   "penNoPrecess": "on the equator — the plane never turns",
   "penNoteFou1": "The pendulum keeps swinging in one plane; it is the ground that turns. Seen from above, the plane creeps clockwise in the northern hemisphere and counter-clockwise in the southern, knocking over the ring of pegs one by one.",
   "penNoteFou2": "Only the vertical part of Earth's rotation counts, so the plane turns at Ω·sin φ and a full turn takes one sidereal day divided by |sin φ| — 23.93 h at the pole, 31.8 h in Paris, and never at the equator. Slide the latitude to zero and the precession stops dead.",

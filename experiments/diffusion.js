@@ -48,11 +48,11 @@
   const i18nText = (k, f) => (window.i18n && window.i18n.t(k)) || f;
 
   /* Fixed colours on a ground this canvas paints itself — see CLAUDE.md. */
-  const INK = '#ecf0fb';
-  const DIM = '#97a0bf';
-  const LINE = 'rgba(236, 240, 251, 0.22)';
-  const LEFT_COL = '#6ea8ff';
-  const RIGHT_COL = '#ff9f6e';
+  const INK = '#edf1ef';
+  const DIM = '#9ea2a0';
+  const LINE = 'rgba(237, 241, 239, 0.22)';
+  const LEFT_COL = '#74aee0';
+  const RIGHT_COL = '#f8a37a';
 
   /** The sub-step. Everything about D follows from this and the jump length. */
   const H_STEP = 1 / 120;
@@ -167,8 +167,8 @@
   function draw() {
     const st = state, w = CW(), h = CH();
     const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, '#0a1020');
-    bg.addColorStop(1, '#0d1526');
+    bg.addColorStop(0, '#0e1211');
+    bg.addColorStop(1, '#121715');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
@@ -188,7 +188,7 @@
     ctx.strokeRect(BOX.x, BOX.y, BOX.w, BOX.h);
 
     // The membrane, drawn as the wall it is with the holes left out.
-    ctx.strokeStyle = 'rgba(236, 240, 251, 0.55)';
+    ctx.strokeStyle = 'rgba(237, 241, 239, 0.55)';
     ctx.lineWidth = 5;
     ctx.beginPath();
     let cursor = BOX.y;
@@ -207,7 +207,7 @@
     ctx.lineCap = 'butt';
     // The openings, marked so a hole reads as a hole rather than as a gap in
     // the drawing.
-    ctx.strokeStyle = 'rgba(110, 255, 198, 0.55)';
+    ctx.strokeStyle = 'rgba(155, 216, 175, 0.55)';
     ctx.lineWidth = 2;
     for (const [a, b] of holes) {
       ctx.beginPath();
@@ -228,11 +228,11 @@
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
-    ctx.font = '600 15px system-ui, sans-serif';
+    ctx.font = '600 15px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = INK;
     ctx.fillText(String(l), BOX.x + (MID - BOX.x) / 2, BOX.y - 14);
     ctx.fillText(String(r), MID + (BOX.x + BOX.w - MID) / 2, BOX.y - 14);
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = DIM;
     ctx.fillText(i18nText('dfLeftCap', 'left'), BOX.x + (MID - BOX.x) / 2, BOX.y - 30);
     ctx.fillText(i18nText('dfRightCap', 'right'), MID + (BOX.x + BOX.w - MID) / 2, BOX.y - 30);
@@ -242,7 +242,7 @@
      * needs saying out loud, or the right-hand box filling with left-coloured
      * dots reads as a mistake rather than as the whole point.
      */
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('dfOriginCap', 'each dot is coloured by the side it started on'),
                  BOX.x + BOX.w / 2, BOX.y + BOX.h + 18);
 
@@ -256,7 +256,7 @@
     ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x1, y1); ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('dfTraceCap', 'how many on each side'), x0, y0 - 6);
     if (st.hist.length < 2) return;
     const t0 = st.hist[0].t, t1 = Math.max(st.hist[st.hist.length - 1].t, t0 + 1);
@@ -273,7 +273,7 @@
       ctx.stroke();
     }
     // Half, which is where both are heading.
-    ctx.strokeStyle = 'rgba(236, 240, 251, 0.18)';
+    ctx.strokeStyle = 'rgba(237, 241, 239, 0.18)';
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
     ctx.moveTo(x0, y1 - 0.5 * (y1 - y0)); ctx.lineTo(x1, y1 - 0.5 * (y1 - y0));

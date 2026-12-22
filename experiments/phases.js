@@ -465,7 +465,7 @@
 
   const text = (str, x, y, colour, size, align, bold) => {
     ctx.fillStyle = colour;
-    ctx.font = `${bold ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${bold ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "left";
     ctx.fillText(str, x, y);
   };
@@ -473,8 +473,8 @@
   // ── Render ─────────────────────────────────────────────────────────────
   function render(p) {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#120d06");
-    bg.addColorStop(1, "#0b1018");
+    bg.addColorStop(0, "#0c100f");
+    bg.addColorStop(1, "#0d1110");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -503,7 +503,7 @@
       // Paths. A step longer than half the box is a wrap, not a jump, so the
       // line is broken there rather than drawn straight across the picture.
       if (p.trails && trail && trailLen > 1) {
-        ctx.strokeStyle = "rgba(240,176,96,0.6)";
+        ctx.strokeStyle = "rgba(237, 177, 110,0.6)";
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         for (let i = 0; i < S.N; i++) {
@@ -526,7 +526,7 @@
       for (let i = 0; i < S.N; i++) {
         const v = Math.hypot(S.vx[i], S.vy[i]) / vMax;
         const hue = 32 + 200 * Math.min(v, 1);        // slow amber → fast blue
-        ctx.fillStyle = `hsl(${hue}, 78%, ${52 + 12 * Math.min(v, 1)}%)`;
+        ctx.fillStyle = `hsl(${hue}, 44%, ${56 + 12 * Math.min(v, 1)}%)`;
         const px = bx + S.x[i] * scale, py = top + S.y[i] * scale;
         for (let ox = -1; ox <= 1; ox++) {
           for (let oy = -1; oy <= 1; oy++) {
@@ -542,15 +542,15 @@
 
       // Drawn last so the wall stays legible over a box packed to the edges.
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = "rgba(255,255,255,0.34)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.34)";
       ctx.lineWidth = 1;
       ctx.strokeRect(bx + 0.5, top + 0.5, bw - 1, h - 1);
       ctx.setLineDash([]);
 
       text(i18nText("mdBoxLabel", "periodic box · colour is speed"), L.x0, top - 4,
-        "rgba(226,234,248,0.6)", L.fsv, "left");
+        "rgba(231, 235, 233,0.6)", L.fsv, "left");
       text(`${S.N} · ρ* ${p.rho.toFixed(2)}`, L.x1, bot + 15,
-        "rgba(226,234,248,0.5)", L.fsv, "right");
+        "rgba(231, 235, 233,0.5)", L.fsv, "right");
     }
 
     // ── g(r): the structural fingerprint of the phase.
@@ -563,22 +563,22 @@
       const X = (r) => x0 + (r / GR_MAX) * (x1 - x0);
       const Y = (v) => bot - (v / hi) * (bot - top);
 
-      ctx.strokeStyle = "rgba(255,255,255,0.07)";
+      ctx.strokeStyle = "rgba(255, 255, 255,0.07)";
       ctx.lineWidth = 1;
       // A droplet pushes g(r) past 13; one gridline per integer would be a
       // ladder, so the step opens up to keep about six of them.
       const gStep = Math.max(1, Math.ceil(hi / 6));
       for (let k = 0; k <= hi; k += gStep) {
         ctx.beginPath(); ctx.moveTo(x0, Y(k)); ctx.lineTo(x1, Y(k)); ctx.stroke();
-        text(String(k), x0 - 5, Y(k) + 3.5, "rgba(226,234,248,0.42)", L.fsv, "right");
+        text(String(k), x0 - 5, Y(k) + 3.5, "rgba(231, 235, 233,0.42)", L.fsv, "right");
       }
       // g = 1 is the ideal gas: a flat line here means no structure at all.
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = "rgba(226,234,248,0.3)";
+      ctx.strokeStyle = "rgba(231, 235, 233,0.3)";
       ctx.beginPath(); ctx.moveTo(x0, Y(1)); ctx.lineTo(x1, Y(1)); ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.strokeStyle = "rgba(240,176,96,0.98)";
+      ctx.strokeStyle = "rgba(237, 177, 110,0.98)";
       ctx.lineWidth = 2;
       ctx.beginPath();
       g.forEach((v, b) => {
@@ -589,11 +589,11 @@
       ctx.stroke();
 
       for (let rr = 1; rr <= 4; rr++) {
-        text(String(rr), X(rr), bot + 13, "rgba(226,234,248,0.42)", L.fsv, "center");
+        text(String(rr), X(rr), bot + 13, "rgba(231, 235, 233,0.42)", L.fsv, "center");
       }
       text(i18nText("mdAxisGr", "g(r) — pair distribution"), x0, top - 6,
-        "rgba(226,234,248,0.6)", L.fsv, "left");
-      text("r/σ", x1, bot + (L.narrow ? 24 : 26), "rgba(226,234,248,0.5)", L.fsv, "right");
+        "rgba(231, 235, 233,0.6)", L.fsv, "left");
+      text("r/σ", x1, bot + (L.narrow ? 24 : 26), "rgba(231, 235, 233,0.5)", L.fsv, "right");
     }
 
     // ── Speeds against Maxwell-Boltzmann.
@@ -612,7 +612,7 @@
       const bw = (x1 - x0) / V_BINS;
       const peak = Math.max(1, ...hist);
 
-      ctx.fillStyle = "rgba(122,217,238,0.55)";
+      ctx.fillStyle = "rgba(146, 216, 211,0.55)";
       hist.forEach((c, b) => {
         const h = (c / peak) * (bot - top);
         ctx.fillRect(x0 + bw * b + bw * 0.12, bot - h, bw * 0.76, h);
@@ -621,7 +621,7 @@
       // 2D Maxwell-Boltzmann: P(v) ∝ v·exp(−v²/2T), scaled to the same peak.
       const mb = (s) => (s / T) * Math.exp(-(s * s) / (2 * T));
       const mbPeak = mb(Math.sqrt(T));
-      ctx.strokeStyle = "rgba(255,209,102,0.95)";
+      ctx.strokeStyle = "rgba(249, 210, 123,0.95)";
       ctx.lineWidth = 2;
       ctx.beginPath();
       for (let px = 0; px <= 120; px++) {
@@ -633,9 +633,9 @@
       ctx.stroke();
 
       text(i18nText("mdAxisSpeeds", "speeds vs Maxwell–Boltzmann"), x0, top - 6,
-        "rgba(226,234,248,0.6)", L.fsv, "left");
-      text("v", x1, bot + (L.narrow ? 24 : 26), "rgba(226,234,248,0.5)", L.fsv, "right");
-      ctx.strokeStyle = "rgba(255,255,255,0.10)";
+        "rgba(231, 235, 233,0.6)", L.fsv, "left");
+      text("v", x1, bot + (L.narrow ? 24 : 26), "rgba(231, 235, 233,0.5)", L.fsv, "right");
+      ctx.strokeStyle = "rgba(255, 255, 255,0.10)";
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x0, bot); ctx.lineTo(x1, bot); ctx.stroke();
     }

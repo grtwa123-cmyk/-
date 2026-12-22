@@ -46,8 +46,8 @@
       <h1 data-i18n="diffTitle">Double-Slit Interference &amp; Diffraction</h1>
       <p data-i18n="diffIntro">Nothing here evaluates a diffraction formula. Every point of every open slit is treated as a source, all in phase, and the amplitude in a direction is the sum of them all — which separates, because the slits are alike, into one slit interfering with itself times the slits interfering with each other. The intensity is then scanned down the screen and the fringes are located as peaks in that scan. So d·sinθ = mλ is a measurement here, and the readout says how far the peak that was found sits from the order it belongs to.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -64,7 +64,7 @@
         <h2 data-i18n="controls">Controls</h2>
 
         <div class="control">
-          <label for="wavelength" data-i18n="diffWavelengthLabel">Wavelength &lambda;</label>
+          <label for="wavelength" data-i18n="diffWavelengthLabel">Wavelength λ</label>
           <span class="value"><span id="wavelength-value">550</span> nm</span>
           <input type="range" id="wavelength" min="380" max="750" step="1" value="550" />
         </div>
@@ -114,11 +114,11 @@
 
         <div class="readouts">
           <div class="readout">
-            <div class="label" data-i18n="diffOutSpacing">Fringe spacing, measured / &lambda;L/d (mm)</div>
+            <div class="label" data-i18n="diffOutSpacing">Fringe spacing, measured / λL/d (mm)</div>
             <div class="num" id="out-spacing">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="diffOutEnvelope">First envelope zero, measured / &lambda;L/a (mm)</div>
+            <div class="label" data-i18n="diffOutEnvelope">First envelope zero, measured / λL/a (mm)</div>
             <div class="num" id="out-envelope">&mdash;</div>
           </div>
           <div class="readout">
@@ -130,7 +130,7 @@
             <div class="num" id="out-missing">&mdash;</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="diffOutOrder">|m &minus; round(m)| at the peaks found &middot; subsidiary maxima</div>
+            <div class="label" data-i18n="diffOutOrder">|m − round(m)| at the peaks found · subsidiary maxima</div>
             <div class="num" id="out-order">&mdash;</div>
           </div>
           <div class="readout">
@@ -144,7 +144,7 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="diffNotes">What to look for</summary>
           <ul>
@@ -158,12 +158,12 @@
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="diffFormulaSum">Put in &mdash; every point of every slit, in phase</span> <code>A(sin&theta;) = &Sigma;&#8202;exp(i&middot;k&middot;&xi;&middot;sin&theta;)</code> over the aperture</li>
-            <li><span data-i18n="diffFormulaSplit">Which separates, because the slits are alike</span> <code>A = (&Sigma;&#8202;one slit) &times; (&Sigma;&#8202;slit centres)</code></li>
-            <li><span data-i18n="diffFormulaSampled">Sampled &mdash; intensity</span> <code>I = |A|&sup2;</code></li>
-            <li><span data-i18n="diffFormulaFind">Searched for &mdash; the fringes</span> <code>local maxima of I down the screen</code></li>
-            <li><span data-i18n="diffFormulaMax">Comes out &mdash; the grating equation</span> <code>d&middot;sin&theta; = m&lambda;</code>, <code>a&middot;sin&theta; = m&lambda;</code> for the envelope</li>
-            <li><span data-i18n="diffFormulaSpacing">Approximation &mdash; small angle</span> <code>&Delta;y &asymp; &lambda;L/d</code></li>
+            <li><span data-i18n="diffFormulaSum">Put in — every point of every slit, in phase</span> <code>A(sin θ) = Σ<sub>ξ</sub> e<sup>ikξ sin θ</sup></code></li>
+            <li><span data-i18n="diffFormulaSplit">Which separates, because the slits are alike</span> <code>A = Σ<sub>|ξ|≤a/2</sub> e<sup>ikξ sin θ</sup> · Σ<sub>m</sub> e<sup>ikmd sin θ</sup></code></li>
+            <li><span data-i18n="diffFormulaSampled">Sampled — intensity</span> <code>I = |A|²</code></li>
+            <li><span data-i18n="diffFormulaFind">Searched for — the fringes</span> <code>dI/dy = 0, d²I/dy² &lt; 0</code></li>
+            <li><span data-i18n="diffFormulaMax">Comes out — the grating equation</span> <code>d · sin θ = mλ</code></li>
+            <li><span data-i18n="diffFormulaSpacing">Approximation — small angle</span> <code>Δy ≈ λL/d</code></li>
           </ul>
         </details>
       </section>

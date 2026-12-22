@@ -46,8 +46,8 @@
       <h1 data-i18n="nrTitle">Nuclear Reactor — From Criticality to Meltdown</h1>
       <p data-i18n="nrIntro">A 3000 MW pressurised-water core, run from the mechanism rather than from a script. Neutrons multiply and decay with their six delayed groups, the fuel and the water push back on the reactivity as they heat, fission products keep the core warm long after the rods are in, and hot zircaloy burns in steam. Take the pumps away and none of it has to be told what to do next.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.2.0</span>
       </div>
     </header>
@@ -163,7 +163,7 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="nrNotes">Notes</summary>
           <ul>
@@ -180,13 +180,13 @@
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="nrFormulaPK">Point kinetics</span> <code>dn/dt = (ρ − β)/Λ · n + Σ λᵢcᵢ</code></li>
-            <li><span data-i18n="nrFormulaInhour">Inhour equation</span> <code>ρ = ωΛ + Σ βᵢω/(ω + λᵢ)</code></li>
-            <li><span data-i18n="nrFormulaJump">Prompt jump</span> <code>n → β/(β − ρ)</code></li>
-            <li><span data-i18n="nrFormulaFeedback">Feedback</span> <code>ρ = ρ_rod + α_F ΔT_F + α_M ΔT_C</code></li>
-            <li><span data-i18n="nrFormulaDecay">Decay heat</span> <code>P/P₀ = 0.066 · t^(−0.2)</code></li>
-            <li><span data-i18n="nrFormulaBJ">Zircaloy oxidation</span> <code>w² = A·e^(−B/RT)·t</code></li>
-            <li><span data-i18n="nrFormulaH2">Hydrogen</span> <code>Zr + 2H₂O → ZrO₂ + 2H₂</code></li>
+            <li><span data-i18n="nrFormulaPK">Point kinetics</span> <code>dn/dt = (ρ − β)/Λ · n + Σ λ<sub>i</sub>c<sub>i</sub></code></li>
+            <li><span data-i18n="nrFormulaInhour">Inhour equation</span> <code>ρ = ωΛ + Σ β<sub>i</sub>ω/(ω + λ<sub>i</sub>)</code></li>
+            <li><span data-i18n="nrFormulaJump">Prompt jump</span> <code>n → n · β/(β − ρ)</code></li>
+            <li><span data-i18n="nrFormulaFeedback">Feedback</span> <code>ρ = ρ<sub>rod</sub> + α<sub>F</sub>ΔT<sub>F</sub> + α<sub>M</sub>ΔT<sub>C</sub> + Δρ<sub>Xe</sub></code></li>
+            <li><span data-i18n="nrFormulaDecay">Decay heat</span> <code>P/P<sub>0</sub> = 0.066 · t<sup>−0.2</sup></code></li>
+            <li><span data-i18n="nrFormulaBJ">Zircaloy oxidation</span> <code>w² = A · e<sup>−B/RT</sup> · t</code></li>
+            <li><span data-i18n="nrFormulaH2">Hydrogen</span> <code>Zr + 2H<sub>2</sub>O → ZrO<sub>2</sub> + 2H<sub>2</sub></code></li>
           </ul>
         </details>
       </section>

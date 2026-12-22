@@ -235,8 +235,8 @@
   // ── Drawing ────────────────────────────────────────────────────────────
   function drawBackground() {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#120a1e");
-    bg.addColorStop(1, "#1a0f28");
+    bg.addColorStop(0, "#0c100f");
+    bg.addColorStop(1, "#121715");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
   }
@@ -246,7 +246,7 @@
     const level = t + ((b - t) * vb) / VMAX;       // liquid surface sinks as vb grows
 
     // Titrant column (below the surface line, down to the stopcock)
-    ctx.fillStyle = "rgba(140, 183, 255, 0.55)";
+    ctx.fillStyle = "rgba(131, 189, 240, 0.55)";
     ctx.fillRect(cx - w / 2 + 1.5, level, w - 3, b - level);
 
     // Glass
@@ -255,8 +255,8 @@
     ctx.strokeRect(cx - w / 2, t, w, b - t);
 
     // Graduations every 10 mL (labels every 10)
-    ctx.fillStyle = "rgba(236, 240, 251, 0.55)";
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.55)";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "left";
     for (let m = 0; m <= VMAX; m += 10) {
       const y = t + ((b - t) * m) / VMAX;
@@ -271,18 +271,18 @@
     ctx.moveTo(cx - w / 2, b); ctx.lineTo(cx - 2, APP.tipY);
     ctx.moveTo(cx + w / 2, b); ctx.lineTo(cx + 2, APP.tipY);
     ctx.stroke();
-    ctx.fillStyle = running ? "rgba(140, 183, 255, 0.9)" : "rgba(255, 255, 255, 0.35)";
+    ctx.fillStyle = running ? "rgba(131, 189, 240, 0.9)" : "rgba(255, 255, 255, 0.35)";
     ctx.fillRect(cx - 7, b + 6, 14, 5);
 
     // Label
-    ctx.fillStyle = "rgba(236, 240, 251, 0.85)";
-    ctx.font = "600 12px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.85)";
+    ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(`NaOH ${p.Cb.toFixed(2)} M`, cx, t - 9);
     ctx.textAlign = "left";
 
     // Falling drops
-    ctx.fillStyle = "rgba(140, 183, 255, 0.9)";
+    ctx.fillStyle = "rgba(131, 189, 240, 0.9)";
     for (const d of drops) {
       ctx.beginPath();
       ctx.ellipse(cx, d.y, 2.6, 3.6, 0, 0, Math.PI * 2);
@@ -315,11 +315,11 @@
     ctx.save();
     flaskPath();
     ctx.clip();
-    ctx.fillStyle = "rgba(150, 185, 235, 0.20)";
+    ctx.fillStyle = "rgba(140, 189, 232, 0.20)";
     ctx.fillRect(cx - 70, liquidY, 140, b - liquidY);
     const pink = Math.min(Math.max((ph - 8.2) / 1.8, 0), 1);
     if (pink > 0) {
-      ctx.fillStyle = `rgba(242, 92, 190, ${0.62 * pink})`;
+      ctx.fillStyle = `rgba(201, 134, 172, ${0.62 * pink})`;
       ctx.fillRect(cx - 70, liquidY, 140, b - liquidY);
     }
     // Surface line
@@ -331,7 +331,7 @@
     ctx.save();
     ctx.translate(cx, b - 9);
     ctx.scale(Math.abs(Math.cos(stirAngle)) * 0.85 + 0.15, 1);
-    ctx.fillStyle = "rgba(236, 240, 251, 0.75)";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.75)";
     ctx.beginPath();
     ctx.roundRect(-16, -3.5, 32, 7, 3.5);
     ctx.fill();
@@ -345,8 +345,8 @@
     ctx.stroke();
 
     // Label
-    ctx.fillStyle = "rgba(236, 240, 251, 0.85)";
-    ctx.font = "600 12px ui-monospace, monospace";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.85)";
+    ctx.font = "600 13px Pretendard Variable, Pretendard, system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(`${ACIDS[acidKey].formula} ${p.Ca.toFixed(2)} M · ${p.Va} mL`, cx, b + 22);
     ctx.textAlign = "left";
@@ -358,28 +358,28 @@
     // Frame + grid
     ctx.strokeStyle = "rgba(255, 255, 255, 0.10)";
     ctx.lineWidth = 1;
-    ctx.font = "10px ui-monospace, monospace";
+    ctx.font = "11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     for (let ph = 0; ph <= 14; ph += 2) {
       const y = phToY(ph, g);
       ctx.beginPath(); ctx.moveTo(g.x0, y); ctx.lineTo(g.x1, y); ctx.stroke();
-      ctx.fillStyle = "rgba(236, 240, 251, 0.5)";
+      ctx.fillStyle = "rgba(237, 241, 239, 0.5)";
       ctx.textAlign = "right";
       ctx.fillText(String(ph), g.x0 - 6, y + 3);
     }
     for (let v = 0; v <= VMAX; v += 10) {
       const x = vToX(v, g);
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();
-      ctx.fillStyle = "rgba(236, 240, 251, 0.5)";
+      ctx.fillStyle = "rgba(237, 241, 239, 0.5)";
       ctx.textAlign = "center";
       ctx.fillText(String(v), x, g.y1 + 14);
     }
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(236, 240, 251, 0.6)";
+    ctx.fillStyle = "rgba(237, 241, 239, 0.6)";
     ctx.fillText("pH", g.x0 - 20, g.y0 - 8);
     ctx.fillText("V (mL)", g.x1 - 38, g.y1 + 28);
 
     // Phenolphthalein transition band (pH 8.2–10)
-    ctx.fillStyle = "rgba(242, 92, 190, 0.07)";
+    ctx.fillStyle = "rgba(201, 134, 172, 0.07)";
     ctx.fillRect(g.x0, phToY(10, g), g.x1 - g.x0, phToY(8.2, g) - phToY(10, g));
 
     // pH 7 reference
@@ -391,9 +391,9 @@
     const veq = (p.Ca * p.Va) / p.Cb;
     if (veq <= VMAX) {
       const x = vToX(veq, g);
-      ctx.strokeStyle = "rgba(255, 184, 107, 0.5)";
+      ctx.strokeStyle = "rgba(248, 187, 120, 0.5)";
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();
-      ctx.fillStyle = "rgba(255, 184, 107, 0.85)";
+      ctx.fillStyle = "rgba(248, 187, 120, 0.85)";
       ctx.textAlign = "center";
       ctx.fillText("V_eq", x, g.y0 - 6);
       ctx.textAlign = "left";
@@ -414,7 +414,7 @@
 
     // Bright trace up to the current volume
     const upto = Math.floor((vb / VMAX) * CURVE_N);
-    ctx.strokeStyle = "rgba(196, 123, 255, 0.95)";
+    ctx.strokeStyle = "rgba(170, 150, 215, 0.95)";
     ctx.lineWidth = 2.2;
     ctx.lineJoin = "round";
     ctx.beginPath();
@@ -427,7 +427,7 @@
     ctx.stroke();
 
     // Current point
-    ctx.fillStyle = "#f2f5ff";
+    ctx.fillStyle = "#f2f6f4";
     ctx.beginPath();
     ctx.arc(vToX(vb, g), phToY(phNow, g), 4.5, 0, Math.PI * 2);
     ctx.fill();

@@ -43,11 +43,11 @@
 
   <div class="container">
     <header class="site-header">
-      <h1 data-i18n="ctTitle">Chemotaxis &mdash; Run and Tumble</h1>
-      <p data-i18n="ctIntro">A bacterium is a few thousandths of a millimetre long. At that size it is shaken so hard by the water around it that it cannot hold a heading, and it certainly cannot tell whether its front end is in more food than its back end. It has no compass. All it can do is swim in a straight line for a while, stop, pick a new direction at random, and go again &mdash; and remember what the concentration was a moment ago. When things are getting better it waits a little longer before tumbling. That is the whole of it, and it is enough to climb a hill.</p>
+      <h1 data-i18n="ctTitle">Chemotaxis — Run and Tumble</h1>
+      <p data-i18n="ctIntro">A bacterium is a few thousandths of a millimetre long. At that size it is shaken so hard by the water around it that it cannot hold a heading, and it certainly cannot tell whether its front end is in more food than its back end. It has no compass. All it can do is swim in a straight line for a while, stop, pick a new direction at random, and go again — and remember what the concentration was a moment ago. When things are getting better it waits a little longer before tumbling. That is the whole of it, and it is enough to climb a hill.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -151,7 +151,7 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="ctNotes">Notes</summary>
           <ul>
@@ -159,19 +159,19 @@
             <li data-i18n="ctNote2">Turn the memory off and watch the lower graph. On the left the population spreads along the steep line: over less than one run the cells are simply moving, and the distance grows with the time, so its square grows with the square of the time. On the right that bends into the shallower line of a random walk. The single curve through both is the only honest description, and the diffusive limit alone is twenty times wrong at a tenth of a run.</li>
             <li data-i18n="ctNote3">The pile-up stops growing. Drift carries cells up the gradient, spreading carries them back down, and where the two balance the population is an exponential with a length of ℓ = D/v_d. That is not a wall the cells are pressed against — the traffic through every line in the dish is heavy, and only the difference has gone to zero.</li>
             <li data-i18n="ctNote4">Push the swimming speed from 40 to 120 and the cluster does not tighten. A cell that swims three times as fast drifts nine times as fast, because it also perceives the gradient three times as steeply — and it spreads nine times as fast too. ℓ = τW/β has no v in it at all.</li>
-            <li data-i18n="ctNote5">The dish has walls, and a walk that keeps bouncing off them stops getting further away, which would make the spreading measurement read low by four fifths. A reflection is a mirror, so each cell also carries the path it would have taken had the wall not been there. That unfolded path is what the graph plots — exact, as long as the tumble rate is blind to direction, which is why the curve is only claimed with the memory set to zero.</li>
+            <li data-i18n="ctNote5">The dish has walls, and a walk that keeps bouncing off them stops getting further away, which would make the spreading measurement read low by four fifths. A reflection is a mirror, so each cell also carries the path it would have taken had the wall not been there. That unfolded path is what the graph plots — exact, as long as the tumble rate is blind to direction, which is why the curve is only claimed with the memory set to zero. The graph is the one place the gradient does not show: unfolding mirrors the dish, and it mirrors the attractant ramp with it, so the unfolded cell climbs a zigzag that drifts nowhere. The drift is real, and it is in the histogram.</li>
           </ul>
         </details>
 
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="ctFormulaRule">The rule</span> <code>rate = (1/τ)·max(0, 1 − β·dc/dt)</code></li>
-            <li><span data-i18n="ctFormulaTumble">Tumble rate by heading</span> <code>λ(θ) = λ₀(1 − k cos θ), k = βv/W</code></li>
-            <li><span data-i18n="ctFormulaMsd">Spreading</span> <code>⟨r²⟩ = 2v²τ²(t/τ − 1 + e^(−t/τ))</code></li>
-            <li><span data-i18n="ctFormulaLimits">Its two limits</span> <code>v²t² early, 4Dt late, D = v²τ/2</code></li>
-            <li><span data-i18n="ctFormulaDrift">Drift</span> <code>v_d = (v/k)(1 − √(1−k²)) ≈ vk/2</code></li>
-            <li><span data-i18n="ctFormulaProfile">Pile-up</span> <code>ρ(x) ∝ e^(x/ℓ), ℓ = D/v_d = τW/β</code></li>
+            <li><span data-i18n="ctFormulaRule">The rule</span> <code>1/τ · max(0, 1 − β · dc/dt)</code></li>
+            <li><span data-i18n="ctFormulaTumble">Tumble rate by heading</span> <code>λ(θ) = λ<sub>0</sub>(1 − k cos θ), k = βv/W</code></li>
+            <li><span data-i18n="ctFormulaMsd">Spreading</span> <code>⟨r²⟩ = 2v²τ²(t/τ − 1 + e<sup>−t/τ</sup>)</code></li>
+            <li><span data-i18n="ctFormulaLimits">Its two limits</span> <code>t ≪ τ: v²t², t ≫ τ: 4Dt, D = v²τ/2</code></li>
+            <li><span data-i18n="ctFormulaDrift">Drift</span> <code>v<sub>d</sub> = (v/k)(1 − √(1 − k²)) ≈ vk/2</code></li>
+            <li><span data-i18n="ctFormulaProfile">Pile-up</span> <code>ρ(x) ∝ e<sup>x/ℓ</sup>, ℓ = D/v<sub>d</sub> = τW/β</code></li>
           </ul>
         </details>
       </section>

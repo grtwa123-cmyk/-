@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%232c5675'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
-  <title data-i18n="dopplerPageTitle">Doppler Effect · Science Experiments</title>
+  <title data-i18n="dopplerPageTitle">Doppler Effect · Physics</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
   <script src="../assets/theme.js"></script>
@@ -44,10 +44,10 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="dopplerTitle">Doppler Effect</h1>
-      <p data-i18n="dopplerIntro">A moving source emits circular wavefronts. As the source speeds up the rings compress in the direction of motion and stretch behind it. Past the wave speed (Mach 1) the wavefronts merge into a Mach cone.</p>
+      <p data-i18n="dopplerIntro">A moving source emits a circular wavefront every period, each spreading at the wave speed from wherever the source was when it left. Nothing evaluates the Doppler formula: the page finds where consecutive rings cross the line of travel and measures the gap, which is the wavelength the reader can see — compressed ahead, stretched behind. Past Mach 1 the source outruns its own waves, there is nothing ahead of it any more, and the rings become tangent to a cone whose angle is measured off them.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="">Measured</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v2.0.0</span>
       </div>
     </header>
@@ -92,11 +92,11 @@
 
         <div class="readouts">
           <div class="readout">
-            <div class="label" data-i18n="dopplerOutForward">f forward</div>
+            <div class="label" data-i18n="dopplerOutForward">f ahead, measured / f·c/(c−v)</div>
             <div class="num"><span id="out-forward">5.00</span> Hz</div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="dopplerOutBackward">f backward</div>
+            <div class="label" data-i18n="dopplerOutBackward">f behind, measured / f·c/(c+v)</div>
             <div class="num"><span id="out-backward">1.25</span> Hz</div>
           </div>
           <div class="readout">
@@ -104,11 +104,11 @@
             <div class="num"><span id="out-mach">0.60</span></div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="dopplerOutCone">Mach cone α</div>
+            <div class="label" data-i18n="dopplerOutCone">Mach cone α, measured / arcsin(1/M)</div>
             <div class="num"><span id="out-cone">—</span></div>
           </div>
           <div class="readout">
-            <div class="label" data-i18n="outWavelength">Wavelength λ</div>
+            <div class="label" data-i18n="outWavelength">λ ahead, measured / (c−v)/f</div>
             <div class="num"><span id="out-wavelength">—</span> px</div>
           </div>
           <div class="readout">
@@ -118,14 +118,14 @@
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="formulas">Formulas</summary>
           <ul class="equations">
-            <li><span data-i18n="dopplerFormulaShift">Observed frequency</span> <code>f' = f · c / (c − v · cosθ)</code></li>
-            <li><span data-i18n="dopplerFormulaForward">Approaching (θ=0)</span> <code>f_+ = f · c / (c − v)</code></li>
-            <li><span data-i18n="dopplerFormulaBackward">Receding (θ=π)</span> <code>f_− = f · c / (c + v)</code></li>
-            <li><span data-i18n="dopplerFormulaMach">Mach cone half-angle</span> (when v &gt; c): <code>sin α = c / v</code></li>
+            <li><span data-i18n="dopplerFormulaShift">Observed frequency</span> <code>f′ = f · c / (c − v cos θ)</code></li>
+            <li><span data-i18n="dopplerFormulaForward">Approaching (θ=0)</span> <code>f<sub>+</sub> = f · c / (c − v)</code></li>
+            <li><span data-i18n="dopplerFormulaBackward">Receding (θ=π)</span> <code>f<sub>−</sub> = f · c / (c + v)</code></li>
+            <li><span data-i18n="dopplerFormulaMach">Mach cone half-angle</span> <code>sin α = c/v, v &gt; c</code></li>
           </ul>
         </details>
       </section>

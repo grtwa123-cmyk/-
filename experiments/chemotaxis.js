@@ -74,15 +74,15 @@
   const i18nText = (k, f) => (window.i18n && window.i18n.t(k)) || f;
 
   /* Fixed colours on a ground this canvas paints itself — see CLAUDE.md. */
-  const INK = '#ecf0fb';
-  const DIM = '#97a0bf';
-  const LINE = 'rgba(236, 240, 251, 0.22)';
-  const CELL = '#7be0d0';
-  const CELL_UP = '#ffd166';
-  const BAR = '#7be0d0';
-  const MEAS = '#7be0d0';
-  const PRED = '#ff9f6e';
-  const ASYM = 'rgba(236, 240, 251, 0.30)';
+  const INK = '#edf1ef';
+  const DIM = '#9ea2a0';
+  const LINE = 'rgba(237, 241, 239, 0.22)';
+  const CELL = '#95dad5';
+  const CELL_UP = '#f9d27b';
+  const BAR = '#95dad5';
+  const MEAS = '#95dad5';
+  const PRED = '#f8a37a';
+  const ASYM = 'rgba(237, 241, 239, 0.30)';
 
   /** The sub-step. tau, D and the drift all follow from this. */
   const H_STEP = 1 / 120;
@@ -277,13 +277,13 @@
 
   function draw() {
     const st = state, w = CW(), h = CH();
-    ctx.fillStyle = '#0a1420';
+    ctx.fillStyle = '#101413';
     ctx.fillRect(0, 0, w, h);
 
     // The attractant itself, painted as the ramp it is.
     const g = ctx.createLinearGradient(DISH.x, 0, DISH.x + DISH.w, 0);
-    g.addColorStop(0, 'rgba(123, 224, 208, 0.02)');
-    g.addColorStop(1, 'rgba(123, 224, 208, 0.20)');
+    g.addColorStop(0, 'rgba(149, 218, 213, 0.02)');
+    g.addColorStop(1, 'rgba(149, 218, 213, 0.20)');
     ctx.fillStyle = g;
     ctx.fillRect(DISH.x, DISH.y, DISH.w, DISH.h);
     ctx.strokeStyle = LINE;
@@ -291,7 +291,7 @@
     ctx.strokeRect(DISH.x, DISH.y, DISH.w, DISH.h);
 
     ctx.textAlign = 'left';
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillStyle = DIM;
     ctx.fillText(i18nText('ctLowCap', 'no attractant'), DISH.x, DISH.y - 12);
     ctx.textAlign = 'right';
@@ -325,7 +325,7 @@
     ctx.beginPath(); ctx.moveTo(DISH.x, y1); ctx.lineTo(DISH.x + DISH.w, y1); ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('ctProfileCap', 'where the cells are, averaged over the run'),
                  DISH.x, PROF.y - 4);
     if (!st.profN) return;
@@ -368,7 +368,7 @@
     ctx.stroke();
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
-    ctx.font = '500 11px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     ctx.fillText(i18nText('ctPlotCap', 'how far, against how long — both axes logarithmic'), x0, y0 - 5);
 
     const tMin = H_STEP * 12, tMax = Math.max(st.t, tMin * 100);
@@ -425,7 +425,7 @@
     // curve: the ballistic line at the height it leaves the box, the
     // diffusive one under the right-hand end.
     ctx.fillStyle = DIM;
-    ctx.font = '500 10px system-ui, sans-serif';
+    ctx.font = '500 11px Pretendard Variable, Pretendard, system-ui, sans-serif';
     const tOut = Math.sqrt(rMax) / st.v;
     ctx.textAlign = 'left';
     ctx.fillText(i18nText('ctBallistic', 'v²t²'), Math.min(lx(tOut) + 5, x1 - 30), y0 + 11);

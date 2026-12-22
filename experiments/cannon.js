@@ -42,7 +42,7 @@
   const i18nText = (key, fallback) =>
     (window.i18n && window.i18n.t(key)) || fallback;
 
-  const FONT = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif';
+  const FONT = 'Pretendard Variable, Pretendard, system-ui, sans-serif';
 
   const GM = 4000;
   const EARTH_R = 90;
@@ -76,7 +76,7 @@
   // about the choice matters except that they are bound and distinct.
   const REFERENCE_SHOTS = [6.4, 6.8, 7.2, 7.6, 7.9];
 
-  const PALETTE = ['#ffb86b', '#6effc6', '#ff6b8a', '#c47bff', '#6ea8ff', '#ffe14a'];
+  const PALETTE = ['#f8bb78', '#9bd8af', '#e88573', '#aa96d7', '#74aee0', '#f9d27b'];
 
   function formatScale(s) {
     if (s >= 10) return s.toFixed(0);
@@ -447,12 +447,12 @@
       cx - EARTH_R * 0.35, cy - EARTH_R * 0.35, EARTH_R * 0.1,
       cx, cy, EARTH_R
     );
-    grad.addColorStop(0, '#62a8e6');
-    grad.addColorStop(0.6, '#2d5a9b');
-    grad.addColorStop(1, '#152e57');
+    grad.addColorStop(0, '#6fa8da');
+    grad.addColorStop(0.6, '#265f8d');
+    grad.addColorStop(1, '#2c302f');
 
     ctx.save();
-    ctx.shadowColor = 'rgba(110, 168, 255, 0.45)';
+    ctx.shadowColor = 'rgba(116, 174, 224, 0.45)';
     ctx.shadowBlur = 24;
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -461,7 +461,7 @@
     ctx.restore();
 
     ctx.save();
-    ctx.fillStyle = 'rgba(110, 198, 145, 0.55)';
+    ctx.fillStyle = 'rgba(132, 193, 153, 0.55)';
     drawContinent(cx, cy, EARTH_R, [
       [-0.5, -0.35, 0.18, 0.12],
       [0.3, -0.15, 0.22, 0.18],
@@ -470,7 +470,7 @@
     ]);
     ctx.restore();
 
-    ctx.strokeStyle = 'rgba(110, 168, 255, 0.5)';
+    ctx.strokeStyle = 'rgba(116, 174, 224, 0.5)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.arc(cx, cy, EARTH_R, 0, Math.PI * 2);
@@ -490,16 +490,16 @@
     const cy = centerY();
     const top = cy - EARTH_R - MOUNTAIN_H;
     ctx.save();
-    ctx.fillStyle = '#a07b58';
+    ctx.fillStyle = '#9f7c57';
     ctx.beginPath();
     ctx.moveTo(cx, top);
     ctx.lineTo(cx + 16, cy - EARTH_R + 2);
     ctx.lineTo(cx - 16, cy - EARTH_R + 2);
     ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = '#3a4570';
+    ctx.fillStyle = '#464947';
     ctx.fillRect(cx - 12, top - 4, 24, 7);
-    ctx.fillStyle = '#1a1f35';
+    ctx.fillStyle = '#1d2220';
     ctx.fillRect(cx + 6, top - 2, 12, 3);
     ctx.restore();
   }
@@ -508,7 +508,7 @@
     const cx = centerX();
     const cy = centerY();
     ctx.save();
-    ctx.strokeStyle = 'rgba(110, 168, 255, 0.18)';
+    ctx.strokeStyle = 'rgba(116, 174, 224, 0.18)';
     ctx.setLineDash([4, 6]);
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -552,13 +552,13 @@
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     const v = launchSpeed();
-    ctx.fillStyle = 'rgba(110, 255, 198, 0.8)';
+    ctx.fillStyle = 'rgba(155, 216, 175, 0.8)';
     ctx.fillText(`${i18nText('orbitalSpeedRef', 'Circular orbit')}: ${r.vCirc.toFixed(2)}`, 24, top);
-    ctx.fillStyle = 'rgba(196, 123, 255, 0.85)';
+    ctx.fillStyle = 'rgba(170, 150, 215, 0.85)';
     ctx.fillText(`${i18nText('escapeSpeedRef', 'Escape velocity')}: ${r.vEsc.toFixed(2)}`, 24, top + 22);
 
     ctx.font = `700 18px ${FONT}`;
-    ctx.fillStyle = v < r.vCirc ? '#ff6b8a' : v < r.vEsc ? '#6effc6' : '#c47bff';
+    ctx.fillStyle = v < r.vCirc ? '#e88573' : v < r.vEsc ? '#9bd8af' : '#aa96d7';
     ctx.textAlign = 'right';
     ctx.fillText(`v₀ = ${v.toFixed(2)}`, CW - 24, top + 4);
     ctx.restore();

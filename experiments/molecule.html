@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%238a5a1c'/&gt;&lt;circle cx='32' cy='32' r='18' fill='none' stroke='%23ffffff' stroke-width='3'/&gt;&lt;circle cx='32' cy='32' r='4' fill='%23ffffff'/&gt;&lt;/svg&gt;" />
-  <title data-i18n="moleculePageTitle">Molecule Viewer · Science Experiments</title>
+  <title data-i18n="moleculePageTitle">Molecule Viewer · Chemistry</title>
   <!-- Blocking on purpose: this stamps the theme on <html> before the
        first paint, so navigating never flashes the wrong one. -->
   <script src="../assets/theme.js"></script>
@@ -46,8 +46,8 @@
       <h1 data-i18n="moleculeTitle">Molecule Viewer</h1>
       <p data-i18n="moleculeIntro">Pick a molecule and rotate it. Notice how molecules with the same hybridization share a geometric template.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="">Real data</span>
-        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="">Verified</span>
+        <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
         <span class="version-tag">v1.0.0</span>
       </div>
     </header>
@@ -99,11 +99,11 @@
         <div class="stage-3d">
           <canvas id="stage" width="800" height="500" aria-label="Interactive 3D model of the selected molecule — drag to rotate, scroll to zoom"></canvas>
           <canvas id="overlay" class="overlay-2d" aria-hidden="true"></canvas>
-          <p class="hint-3d" data-i18n="hint3d">Drag to rotate · scroll to zoom</p>
+          <p class="hint-3d" data-i18n="hint3d">Drag or arrow keys to rotate · scroll to zoom</p>
         </div>
       </section>
 
-      <section class="notes" aria-label="Notes" data-i18n-aria="ariaNotes">
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="patternNote">Pattern</summary>
           <p id="pattern-body">—</p>

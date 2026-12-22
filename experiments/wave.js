@@ -387,7 +387,7 @@
     const sx = cx + m.L;
 
     sctx.save();
-    sctx.strokeStyle = "rgba(236, 240, 251, 0.35)";
+    sctx.strokeStyle = "rgba(237, 241, 239, 0.35)";
     sctx.lineWidth = 1;
     sctx.beginPath();
     sctx.moveTo(sx, 6); sctx.lineTo(sx, H - 6);
@@ -398,7 +398,7 @@
     for (let i = 0; i < SAMPLES; i++) if (m.scan.is[i] > Imax) Imax = m.scan.is[i];
     if (Imax > 0) {
       const span = Math.min(58, W * 0.10);
-      sctx.strokeStyle = "rgba(255, 210, 122, 0.85)";
+      sctx.strokeStyle = "rgba(249, 210, 123, 0.85)";
       sctx.lineWidth = 1.4;
       sctx.beginPath();
       for (let i = 0; i < SAMPLES; i++) {
@@ -414,21 +414,21 @@
     for (const b of m.bright) {
       const y = cy + b.y;
       if (y < 4 || y > H - 4) continue;
-      sctx.fillStyle = "rgba(255, 226, 168, 0.95)";
+      sctx.fillStyle = "rgba(254, 227, 168, 0.95)";
       sctx.fillRect(sx + 2, y - 1, 11, 2);
     }
     for (const dk of m.dark) {
       const y = cy + dk.y;
       if (y < 4 || y > H - 4) continue;
-      sctx.strokeStyle = "rgba(140, 190, 255, 0.7)";
+      sctx.strokeStyle = "rgba(135, 193, 245, 0.7)";
       sctx.lineWidth = 1;
       sctx.beginPath();
       sctx.moveTo(sx + 3, y); sctx.lineTo(sx + 10, y);
       sctx.stroke();
     }
 
-    sctx.fillStyle = "rgba(236, 240, 251, 0.55)";
-    sctx.font = "600 10px ui-monospace, monospace";
+    sctx.fillStyle = "rgba(237, 241, 239, 0.55)";
+    sctx.font = "600 11px Pretendard Variable, Pretendard, system-ui, sans-serif";
     sctx.textAlign = "right";
     sctx.fillText(i18nText("waveScreenLabel", "screen"), sx - 6, 16);
     sctx.restore();
@@ -436,14 +436,14 @@
 
   function drawSource(x, y, label) {
     sctx.save();
-    sctx.shadowColor = "rgba(0,0,0,0.6)";
+    sctx.shadowColor = "rgba(0, 0, 0,0.6)";
     sctx.shadowBlur = 8;
-    sctx.fillStyle = "rgba(255,255,255,0.95)";
+    sctx.fillStyle = "rgba(255, 255, 255,0.95)";
     sctx.beginPath();
     sctx.arc(x, y, 6, 0, Math.PI * 2);
     sctx.fill();
     sctx.shadowBlur = 0;
-    sctx.font = "600 13px ui-monospace, monospace";
+    sctx.font = "600 14px Pretendard Variable, Pretendard, system-ui, sans-serif";
     sctx.textBaseline = "middle";
     sctx.textAlign = "left";
     sctx.fillText(label, x + 11, y - 2);

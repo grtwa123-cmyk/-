@@ -125,8 +125,8 @@
   // ── Wires and carriers ─────────────────────────────────────────────────
   let phase = 0;
   const DOT_SPACING = 32;
-  const WIRE = "rgba(150, 170, 210, 0.85)";
-  const BG = "#0b1122";
+  const WIRE = "rgba(167, 171, 169, 0.85)";
+  const BG = "#0f1312";
 
   function drawWire(pts, width) {
     ctx.strokeStyle = WIRE;
@@ -169,7 +169,7 @@
     if (len < 6) return;
     const n = Math.max(2, Math.round(len / DOT_SPACING));
     const off = (phase * Math.min(current / REF_I, 6)) % 1;
-    ctx.fillStyle = "rgba(255, 225, 120, 0.95)";
+    ctx.fillStyle = "rgba(249, 210, 123, 0.95)";
     for (let i = 0; i < n; i++) {
       const [x, y] = pointAt(pts, (((i + off) / n) % 1) * len);
       ctx.beginPath();
@@ -191,14 +191,14 @@
 
     if (t > 0.02) {
       const glow = ctx.createRadialGradient(x, y, 0, x, y, Math.max(w, h) * 0.9);
-      glow.addColorStop(0, `rgba(255, 130, 60, ${0.45 * t})`);
-      glow.addColorStop(1, "rgba(255, 130, 60, 0)");
+      glow.addColorStop(0, `rgba(230, 146, 106, ${0.45 * t})`);
+      glow.addColorStop(1, "rgba(230, 146, 106, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(x - w, y - h, w * 2, h * 2);
     }
 
     ctx.fillStyle = `rgb(${Math.round(58 + 190 * t)}, ${Math.round(72 + 58 * t)}, ${Math.round(102 - 46 * t)})`;
-    ctx.strokeStyle = "rgba(255,255,255,0.55)";
+    ctx.strokeStyle = "rgba(255, 255, 255,0.55)";
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.rect(x - w / 2, y - h / 2, w, h);
@@ -211,7 +211,7 @@
     const g = 8;
     ctx.fillStyle = BG;
     ctx.fillRect(x - 20, y - g - 3, 40, 2 * g + 6);
-    ctx.strokeStyle = "rgba(236,240,251,0.92)";
+    ctx.strokeStyle = "rgba(237, 241, 239,0.92)";
     ctx.lineWidth = 2.6;
     ctx.lineCap = "butt";
     ctx.beginPath();
@@ -223,31 +223,31 @@
     // Terminal marks and the voltage all sit to the right of the wire, clear
     // of the carriers running along it.
     ctx.textAlign = "left";
-    ctx.fillStyle = "rgba(255,150,150,0.9)";
-    ctx.font = `600 ${L.fs}px ui-monospace, monospace`;
+    ctx.fillStyle = "rgba(246, 146, 128,0.9)";
+    ctx.font = `600 ${L.fs + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.fillText("+", x + 19, y - g + 4);
-    ctx.fillStyle = "rgba(150,190,255,0.9)";
+    ctx.fillStyle = "rgba(137, 195, 247,0.9)";
     ctx.fillText("−", x + 19, y + g + 4);
 
-    ctx.fillStyle = closed ? "rgba(236,240,251,0.9)" : "rgba(255,120,140,0.9)";
+    ctx.fillStyle = closed ? "rgba(237, 241, 239,0.9)" : "rgba(238, 138, 120,0.9)";
     ctx.fillText(V.toFixed(1) + " V", x + 19, y + g + 26);
   }
 
   function drawSwitch(x, y, closed) {
     ctx.fillStyle = BG;
     ctx.fillRect(x - 22, y - 20, 44, 30);
-    ctx.fillStyle = "rgba(236,240,251,0.9)";
+    ctx.fillStyle = "rgba(237, 241, 239,0.9)";
     ctx.beginPath(); ctx.arc(x - 16, y, 3.4, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(x + 16, y, 3.4, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = closed ? "rgba(236,240,251,0.9)" : "rgba(255,120,140,0.9)";
+    ctx.strokeStyle = closed ? "rgba(237, 241, 239,0.9)" : "rgba(238, 138, 120,0.9)";
     ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(x - 16, y);
     ctx.lineTo(closed ? x + 16 : x + 11, closed ? y : y - 15);
     ctx.stroke();
     if (!closed) {
-      ctx.fillStyle = "rgba(255,120,140,0.9)";
-      ctx.font = `600 ${L.fsv}px ui-monospace, monospace`;
+      ctx.fillStyle = "rgba(238, 138, 120,0.9)";
+      ctx.font = `600 ${L.fsv + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
       ctx.textAlign = "center";
       ctx.fillText(i18nText("circuitOpen", "open"), x, y + 20);
     }
@@ -260,20 +260,20 @@
 
   const text = (str, x, y, colour, size, align) => {
     ctx.fillStyle = colour;
-    ctx.font = `${size === L.fs ? "600 " : ""}${size}px ui-monospace, monospace`;
+    ctx.font = `${size === L.fs ? "600 " : ""}${size + 1}px Pretendard Variable, Pretendard, system-ui, sans-serif`;
     ctx.textAlign = align || "center";
     ctx.fillText(str, x, y);
   };
 
-  const C_LABEL = "rgba(236,240,251,0.92)";
-  const C_VALUE = "rgba(196,212,244,0.85)";
-  const C_CURR  = "rgba(255,225,120,0.92)";
+  const C_LABEL = "rgba(237, 241, 239,0.92)";
+  const C_VALUE = "rgba(209, 213, 211,0.85)";
+  const C_CURR  = "rgba(249, 210, 123,0.92)";
 
   // ── Render ─────────────────────────────────────────────────────────────
   function render(s) {
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, "#0a1020");
-    bg.addColorStop(1, "#0d1228");
+    bg.addColorStop(0, "#0e1211");
+    bg.addColorStop(1, "#111514");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
@@ -353,10 +353,10 @@
     text(mode === "series"
       ? i18nText("circuitLabelSeries", "series — one path, current shared")
       : i18nText("circuitLabelParallel", "parallel — one node pair, voltage shared"),
-      x0 - 4, 34, "rgba(236,240,251,0.62)", fsv, "left");
+      x0 - 4, 34, "rgba(237, 241, 239,0.62)", fsv, "left");
 
     text(`ΣV loop ${s.loop.toFixed(9)} V   ΣI node ${(s.node * 1000).toFixed(9)} mA`,
-      x1 + 4, H - 14, "rgba(140, 210, 175, 0.8)", fsv, "right");
+      x1 + 4, H - 14, "rgba(148, 209, 168, 0.8)", fsv, "right");
   }
 
   // ── Readouts ───────────────────────────────────────────────────────────
