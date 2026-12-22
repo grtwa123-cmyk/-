@@ -107,8 +107,8 @@ instead of beside it. Lettering is 11 px or more, and a sentence goes through
 
 **A time step is never negative.** The timestamp a frame is handed is when the
 frame began, and that can be earlier than the `performance.now()` read in
-`start()` just before it. Twelve pages took a small step backwards on that
-frame. Eleven got away with it; on Doppler a wavefront came out younger than
+`start()` just before it. Eleven pages took a small step backwards on that
+frame. Ten got away with it; on Doppler a wavefront came out younger than
 nothing, `arc()` threw on its negative radius, and the frame was abandoned
 half drawn. Write `Math.max(0, …)`; lint insists.
 

@@ -238,7 +238,7 @@ for (const file of text) {
  * step after a start, or after coming back to the tab, can be negative. Most
  * pages clamped it. Doppler did not: a wavefront younger than nothing has a
  * negative radius, arc() throws on one, and the frame was abandoned half
- * drawn. Eleven others had the same line and got away with it.
+ * drawn. Ten others stepped backwards too and got away with it.
  */
 {
   for (const file of fs.readdirSync(path.join(root, "experiments")).filter((f) => /\.(js|html)$/.test(f))) {
