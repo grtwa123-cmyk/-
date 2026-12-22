@@ -488,7 +488,7 @@
   let sampleAcc = 0;
   function step(ts) {
     if (!lastTs) lastTs = ts;
-    let dt = (ts - lastTs) / 1000;
+    let dt = Math.max(0, (ts - lastTs) / 1000);
     lastTs = ts;
     if (dt > 0.05) dt = 0.05;
     if (!paused && dt > 0) {

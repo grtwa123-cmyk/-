@@ -215,7 +215,12 @@
       ctx.textAlign = "right";
       ctx.fillText(k === 0 ? "N₀" : "N₀/" + Math.pow(2, k), g.x0 - 6, y + 3);
     }
-    for (let k = 0; k * halfLife <= tMax; k++) {
+    // Every half-life while they fit, then every second, fifth, tenth: the
+    // axis grows with the run, and on a long one the marks ran together.
+    const apart = ctx.measureText("10·T½").width + 12;
+    const every = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
+      .find((n) => vToX(n * halfLife) - g.x0 >= apart) || 5000;
+    for (let k = 0; k * halfLife <= tMax; k += every) {
       const x = vToX(k * halfLife);
       ctx.strokeStyle = k === 0 ? "rgba(255, 255, 255,0.08)" : "rgba(248, 187, 120,0.25)";
       ctx.beginPath(); ctx.moveTo(x, g.y0); ctx.lineTo(x, g.y1); ctx.stroke();

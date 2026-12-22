@@ -457,7 +457,7 @@
   }
 
   function frame(ts) {
-    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    const dt = Math.max(0, Math.min((ts - lastTs) / 1000, 0.05));
     lastTs = ts;
     const p = readParams();
     if (!paused) t += dt * p.sp;

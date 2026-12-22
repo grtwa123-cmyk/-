@@ -331,9 +331,13 @@
     ctx.fillStyle = "rgba(237, 241, 239,0.8)";
     ctx.font = "600 12px Pretendard Variable, Pretendard, system-ui, sans-serif";
     // Inside the tube, starting at the plate: centred on it the label hung
-    // over the glass and the wall ran through the text.
-    ctx.textAlign = "left";
-    ctx.fillText(`${metal}  φ = ${p.phi.toFixed(2)} eV`, L.plateX - 6, L.midY + 80);
+    // over the glass and the wall ran through the text. On a narrow screen the
+    // collector's voltage is in the way, and it goes under the tube instead,
+    // beside the plate's own wire.
+    const plate = `${metal}  φ = ${p.phi.toFixed(2)} eV`;
+    const inside = L.plateX - 6 + ctx.measureText(plate).width < L.collX - 26;
+    ctx.textAlign = inside ? "left" : "right";
+    ctx.fillText(plate, L.plateX - 6, inside ? L.midY + 80 : L.tubeBot + 20);
     ctx.textAlign = "center";
     ctx.fillText(i18nText("peCollector", "collector"), L.collX, L.midY + 64);
     ctx.fillText((p.V >= 0 ? "+" : "") + p.V.toFixed(1) + " V", L.collX, L.midY + 80);

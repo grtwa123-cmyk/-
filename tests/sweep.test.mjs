@@ -544,29 +544,29 @@ function urlProbe(name) {
         const c = document.querySelector('canvas');
         return c && c.width > 2 && c.getBoundingClientRect().width > 2;
       }, null, { timeout: 20000 }).catch(() => {});
-      const r = await page.evaluate(() => {
-        const c = document.querySelector('canvas');
-        if (!c) return null;
+      // Every one of them. Only the first was measured, and orbit's second,
+      // its chart, was a 280 px picture enlarged to whatever width it had.
+      const all = await page.$$eval('canvas', (cs) => cs.map((c) => {
         const box = c.getBoundingClientRect();
-        if (box.width < 2 || c.width < 2) return null;
-        return { store: c.width, css: Math.round(box.width),
+        return { id: c.id, store: c.width, css: Math.round(box.width),
                  dpr: window.devicePixelRatio, ratio: c.width / box.width };
-      });
-      if (!r) return;
-      measured++;
-      const want = (BELOW_ON_PURPOSE[name] ?? 1) * r.dpr;
-      // Allow a little slack for rounding, not for a halved store.
-      if (r.ratio < want * 0.95) {
-        soft.push(`${name} (${r.store} px store for a ${r.css} px box at ${r.dpr}× — `
-          + `${r.ratio.toFixed(2)}×, wanted ${want.toFixed(2)}×)`);
+      }).filter((r) => r.css >= 2 && r.store >= 2));
+      for (const r of all) {
+        measured++;
+        const want = (BELOW_ON_PURPOSE[name] ?? 1) * r.dpr;
+        // Allow a little slack for rounding, not for a halved store.
+        if (r.ratio < want * 0.95) {
+          soft.push(`${name} #${r.id} (${r.store} px store for a ${r.css} px box at ${r.dpr}× — `
+            + `${r.ratio.toFixed(2)}×, wanted ${want.toFixed(2)}×)`);
+        }
+        if (name in BELOW_ON_PURPOSE) exceptions.push({ name, ...r });
       }
-      if (name in BELOW_ON_PURPOSE) exceptions.push({ name, ...r });
     } catch (e) {
       broke.push(`${name}: ${String(e.message || e).split('\n')[0]}`);
     }
   }, serveCdn);
   chk(`no stage is upscaled on a 2× display — ${measured} canvases measured`,
-      soft.length === 0 && measured >= 35, soft.slice(0, 4).join(' | ') || `only ${measured} measured`);
+      soft.length === 0 && measured >= PAGES.length, soft.slice(0, 4).join(' | ') || `only ${measured} measured`);
   chk('and every one of them could be measured', broke.length === 0, broke.slice(0, 3).join(' | '));
 
   /*

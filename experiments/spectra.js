@@ -154,7 +154,7 @@
       ladderX: 44,
       ladderW,
       top: 36,
-      bottom: H - 158,
+      bottom: H - 170,                      // clear of the wavelengths over the strip
       specX: 44,
       specW: W - 88,
       specY: H - 116,

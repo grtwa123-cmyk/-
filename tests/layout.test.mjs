@@ -13,7 +13,10 @@
  * is it big enough to read, and is it on top of another. A label that only
  * goes wrong at the end of a slider goes wrong there, so every control is
  * taken to both ends, every preset pressed and every option chosen: seven of
- * the pages this found fault with were faultless as they opened.
+ * the pages this found fault with were faultless as they opened. And a page
+ * that fills up as it runs says its last words late, so each is then started
+ * and wound forward: the frames are run one after another on a clock of our
+ * own, which is a minute of the page's time in a second or two of ours.
  *
  * Each page is opened twice, at 390 px and at 1280, and shown in all three
  * languages at each, since the same label is a third longer in one than in
@@ -42,57 +45,127 @@ const FLOOR = 10.9;
 
 /** Runs before the page's own scripts. */
 function hook() {
-  const proto = CanvasRenderingContext2D.prototype, real = proto.fillText;
-  let frame = [];
-  window.__texts = [];
-  proto.fillText = function (text, x, y, max) {
-    const label = String(text);
-    if (label.trim() && this.globalAlpha > 0.05 && this.canvas.isConnected) {
-      const m = this.getTransform(), k = this.measureText(label), dpr = devicePixelRatio || 1;
-      const s = max && k.width > max ? max / k.width : 1;
-      const xs = [], ys = [];
-      for (const a of [x - k.actualBoundingBoxLeft * s, x + k.actualBoundingBoxRight * s]) {
-        for (const b of [y - k.actualBoundingBoxAscent, y + k.actualBoundingBoxDescent]) {
-          xs.push((m.a * a + m.c * b + m.e) / dpr);
-          ys.push((m.b * a + m.d * b + m.f) / dpr);
-        }
+  /*
+   * What is written on each canvas at the moment. The list starts again with
+   * the first string of a new frame, and whenever the canvas is wiped: by
+   * being given a size, or by a fill or a clear that covers the whole of it.
+   */
+  const written = new Map();
+  let frame = 0;
+  const context = CanvasRenderingContext2D.prototype;
+  for (const how of ["fillRect", "clearRect"]) {
+    const real = context[how];
+    context[how] = function (x, y, w, h) {
+      const c = this.canvas;
+      if (written.has(c) && w * devicePixelRatio * 1.2 >= c.width) {
+        const m = this.getTransform();
+        const covers = m.a * x + m.e <= 1 && m.d * y + m.f <= 1
+          && m.a * (x + w) + m.e >= c.width - 1 && m.d * (y + h) + m.f >= c.height - 1;
+        // A colour with any alpha in it reads back as "rgba(…)".
+        if (covers && (how === "clearRect" || String(this.fillStyle)[0] === "#")) written.delete(c);
       }
-      frame.push({
-        t: label, on: this.canvas, w: this.canvas.clientWidth, h: this.canvas.clientHeight,
-        px: parseFloat((this.font.match(/([\d.]+)px/) || [0, 0])[1]) * Math.hypot(m.a, m.b) / dpr,
+      return real.apply(this, arguments);
+    };
+  }
+  for (const side of ["width", "height"]) {
+    const own = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, side);
+    Object.defineProperty(HTMLCanvasElement.prototype, side, {
+      ...own, set(v) { written.delete(this); own.set.call(this, v); },
+    });
+  }
+  const real = context.fillText;
+  context.fillText = function (text, x, y, max) {
+    const label = String(text), c = this.canvas;
+    if (label.trim() && this.globalAlpha > 0.05 && c.isConnected) {
+      let on = written.get(c);
+      if (!on || on.frame !== frame) written.set(c, on = { frame, list: [] });
+      const m = this.getTransform(), k = this.measureText(label);
+      // From the canvas's own pixels to the ones it is shown at.
+      const across = c.clientWidth / c.width, down = c.clientHeight / c.height;
+      const s = max && k.width > max ? max / k.width : 1;
+      const l = x - k.actualBoundingBoxLeft * s, r = x + k.actualBoundingBoxRight * s;
+      const t = y - k.actualBoundingBoxAscent, b = y + k.actualBoundingBoxDescent;
+      const q = [[l, t], [r, t], [r, b], [l, b]]
+        .map(([u, v]) => [(m.a * u + m.c * v + m.e) * across, (m.b * u + m.d * v + m.f) * down]);
+      const xs = q.map((p) => p[0]), ys = q.map((p) => p[1]);
+      on.list.push({
+        t: label, q, w: c.clientWidth, h: c.clientHeight,
+        px: parseFloat((this.font.match(/([\d.]+)px/) || [0, 0])[1]) * Math.hypot(m.a, m.b) * across,
         x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys),
       });
     }
     return real.apply(this, arguments);
   };
-  // The strings of one frame are the picture. A frame that painted no text at
-  // all leaves the last picture standing, as the canvas itself does.
+
+  // The page asks this for its frames, so that they can be run by hand as well
+  // as by the display.
   const raf = window.requestAnimationFrame.bind(window);
-  const roll = () => { if (frame.length) window.__texts = frame; frame = []; raf(roll); };
-  raf(roll);
+  const waiting = new Map();
+  let ids = 0, ahead = 0;
+  window.requestAnimationFrame = (fn) => { waiting.set(++ids, fn); return ids; };
+  window.cancelAnimationFrame = (id) => { waiting.delete(id); };
+  const beat = (ts) => {
+    frame++;
+    // As the browser does it: one callback's exception is its own.
+    for (const [id, fn] of [...waiting]) if (waiting.delete(id)) try { fn(ts + ahead); } catch (e) { reportError(e); }
+  };
+  raf(function show(ts) { beat(ts); raf(show); });
+  /** Run up to n frames, a thirtieth of a second apart, letting the tab breathe. */
+  const wind = async (n) => {
+    const from = performance.now();
+    let k = 0;
+    for (; k < n && performance.now() - from < 2500; k++) {
+      ahead += 33;
+      beat(performance.now());
+      if (k % 60 === 59) await new Promise((ok) => setTimeout(ok));
+    }
+    return k;
+  };
+
+  const area = (p) => Math.abs(p.reduce((sum, [x, y], i) => {
+    const [u, v] = p[(i + 1) % p.length];
+    return sum + x * v - u * y;
+  }, 0)) / 2;
+  /** What two labels' boxes share: one cut down by each side of the other, so
+      that the slanted ones are compared as they stand and not by their shadows. */
+  const shared = (p, q) => {
+    let left = p;
+    for (let i = 0; i < 4 && left.length; i++) {
+      const [ax, ay] = q[i], [bx, by] = q[(i + 1) % 4];
+      const inside = ([x, y]) => (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+      left = left.flatMap((c, j) => {
+        const d = left[(j + 1) % left.length], u = inside(c), v = inside(d), k = u / (u - v);
+        return [...(u >= 0 ? [c] : []), ...(u * v < 0 ? [[c[0] + k * (d[0] - c[0]), c[1] + k * (d[1] - c[1])]] : [])];
+      });
+    }
+    return left.length ? area(left) : 0;
+  };
 
   window.__look = (floor) => {
-    const bad = [], all = window.__texts, name = (a) => `"${a.t.slice(0, 28)}"`;
-    for (const a of all) {
-      const over = Math.max(-a.x0, -a.y0, a.x1 - a.w, a.y1 - a.h);
-      if (over > 1.5) bad.push(`clipped ${name(a)} by ${over.toFixed(0)} px`);
-      // A single character is a symbol: a charge, an exponent, an arrow.
-      if (a.px < floor && a.t.length > 1) bad.push(`small ${name(a)} at ${a.px.toFixed(1)} px`);
-    }
-    for (let i = 0; i < all.length; i++) {
-      for (let j = i + 1; j < all.length; j++) {
-        const a = all[i], b = all[j];
-        if (a.on !== b.on || a.t.length < 2 || b.t.length < 2) continue;
-        const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
-        const h = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
-        if (w <= 1.5 || h <= 1.5) continue;
-        const least = Math.min((a.x1 - a.x0) * (a.y1 - a.y0), (b.x1 - b.x0) * (b.y1 - b.y0));
-        // The same words in the same place are an outline under a fill.
-        if (a.t === b.t && w * h > least * 0.9) continue;
-        if (w * h > least * 0.06) bad.push(`overlap ${name(a)} and ${name(b)}`);
+    const bad = [], name = (a) => `"${a.t.slice(0, 28)}"`;
+    let n = 0;
+    for (const [canvas, { list }] of written) {
+      if (!canvas.isConnected) continue;
+      n += list.length;
+      for (const a of list) {
+        const over = Math.max(-a.x0, -a.y0, a.x1 - a.w, a.y1 - a.h);
+        if (over > 1.5) bad.push(`clipped ${name(a)} by ${over.toFixed(0)} px`);
+        // A single character is a symbol: a charge, an exponent, an arrow.
+        if (a.px < floor && a.t.length > 1) bad.push(`small ${name(a)} at ${a.px.toFixed(1)} px`);
       }
+      list.forEach((a, i) => {
+        for (const b of list.slice(i + 1)) {
+          if (a.t.length < 2 || b.t.length < 2) continue;
+          if (Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) <= 1.5) continue;
+          if (Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) <= 1.5) continue;
+          const both = shared(a.q, b.q), least = Math.min(area(a.q), area(b.q));
+          // The same words in the same place are an outline under a fill.
+          if (a.t === b.t && both > least * 0.9) continue;
+          if (both > least * 0.06) bad.push(`overlap ${name(a)} and ${name(b)}`);
+        }
+      });
     }
-    return { bad, n: all.length };
+    return { bad, n };
   };
 
   /** Every preset, both ends of every slider, every checkbox and option. */
@@ -120,6 +193,23 @@ function hook() {
       for (const o of [...s.options]) await act(`#${s.id} = ${o.value}`, () => { s.value = o.value; tell(s); });
     }
     return { found, steps };
+  };
+
+  /** Everything the panel offers to do, done, and then left to run. */
+  window.__run = async (floor) => {
+    const found = [];
+    const look = (when) => { for (const b of window.__look(floor).bad) found.push(`${b} (${when})`); };
+    const reset = document.querySelector("#reset-btn");
+    if (reset) reset.click();
+    for (const b of document.querySelectorAll(".panel .buttons button")) {
+      if (/reset|clear|pause|csv/.test(b.id) || b.disabled || !b.offsetParent) continue;
+      b.click();
+      await wind(40);
+      look(`after #${b.id}`);
+    }
+    const frames = await wind(1800);
+    look(`${frames} frames on`);
+    return { found, frames };
   };
 
   /** Shapes, edges, and words that ought to be on one line. */
@@ -158,7 +248,7 @@ function hook() {
 }
 
 const START = "#start-btn, #launch-btn, #excite-btn, #fire-btn, #drop-btn, #system-btn, #sweep-btn";
-const texts = [], shapes = [], nameless = [], broke = [];
+const texts = [], shapes = [], nameless = [], broke = [], wound = [];
 let painted = 0, moves = 0;
 
 const visits = PAGES.flatMap((name, i) => [
@@ -181,6 +271,7 @@ await Promise.all(Array.from({ length: 3 }, async () => {
     await ctx.addInitScript(hook);
     try {
       const page = await ctx.newPage();
+      page.on("pageerror", (e) => broke.push(`${at}: ${e.message.slice(0, 120)}`));
       await page.goto(url(`experiments/${name}.html`));
       await page.waitForFunction((l) => document.documentElement.lang === l, lang, { timeout: 15000 });
       await page.evaluate(() => document.fonts.ready);
@@ -190,8 +281,16 @@ await Promise.all(Array.from({ length: 3 }, async () => {
         painted += r.n;
         for (const b of r.bad) texts.push(`${at}: ${b} (${when})`);
       };
+      // Asked until it is right or a while has gone by: a page is told of a new
+      // width when the browser gets round to it, which on a busy machine is late.
       const fit = async (when) => {
-        for (const b of await page.evaluate(() => window.__fit())) shapes.push(`${at}: ${b}${when}`);
+        let bad = [];
+        for (let i = 0; i < 12; i++) {
+          bad = await page.evaluate(() => window.__fit());
+          if (!bad.length) return;
+          await page.waitForTimeout(150);
+        }
+        for (const b of bad) shapes.push(`${at}: ${b}${when}`);
       };
       await look("as it opens");
       await fit("");
@@ -211,7 +310,9 @@ await Promise.all(Array.from({ length: 3 }, async () => {
       await look("running");
       const walk = await page.evaluate((f) => window.__walk(f), FLOOR);
       moves += walk.steps;
-      for (const b of walk.found) texts.push(`${at}: ${b}`);
+      const run = await page.evaluate((f) => window.__run(f), FLOOR);
+      wound.push([name, run.frames]);
+      for (const b of [...walk.found, ...run.found]) texts.push(`${at}: ${b}`);
 
       for (const l of LANGS.filter((x) => x !== lang)) {
         await page.evaluate((x) => window.i18n.applyLang(x), l);
@@ -224,8 +325,10 @@ await Promise.all(Array.from({ length: 3 }, async () => {
       // And again at another width on the same page. A canvas sized once, or
       // sized from itself, is right until the window changes.
       await page.setViewportSize(phone ? { width: 320, height: 700 } : { width: 1000, height: 800 });
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(200);
       await fit(` after a resize to ${phone ? 320 : 1000}`);
+      await page.waitForTimeout(100);
+      await look(`after a resize to ${phone ? 320 : 1000}`);
     } catch (e) {
       broke.push(`${at}: ${String(e.message || e).split("\n")[0]}`);
     }
@@ -253,4 +356,5 @@ chk("every canvas is shown in the shape it was drawn, and every page and button 
 chk("and every canvas says what it shows, in the reader's own language",
     nameless.length === 0, nameless.slice(0, 5).join(" | "));
 
+if (process.env.ALL) console.log("wound", wound.filter((w) => w[1] < 1800).map((w) => w.join(" ")).join(", "));
 await finish("Layout");

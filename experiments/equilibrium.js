@@ -341,7 +341,11 @@
         text(`${kind} ${n}`, lx + 12, bot + 17.5, "rgba(231, 235, 233,0.75)", L.fsv, "left");
         lx += 62;
       }
-      text(`${p.V} L · ${p.T} K`, L.x1, bot + 17.5, "rgba(231, 235, 233,0.75)", L.fsv, "right");
+      // On the same line while there is room, and on the next when the counts
+      // have come too close to it.
+      const state = `${p.V} L · ${p.T} K`;
+      const beside = L.x1 - ctx.measureText(state).width > lx - 62 + 12 + ctx.measureText("C 000").width + 10;
+      text(state, L.x1, beside ? bot + 17.5 : L.pTop - 9, "rgba(231, 235, 233,0.75)", L.fsv, "right");
     }
 
     // ── Concentrations against time.

@@ -636,8 +636,7 @@
 
   // ── Drawing: the chart ──────────────────────────────────────────────
 
-  const PW = 280;
-  const PH = 200;
+  let PW = 280, PH = 200;            // the size it is shown at; see resizeCanvas()
   const PAD = { l: 40, r: 10, t: 12, b: 26 };
 
   /*
@@ -786,7 +785,7 @@
 
   function tick(ts) {
     if (!lastTs) lastTs = ts;
-    let dt = (ts - lastTs) / 1000;
+    let dt = Math.max(0, (ts - lastTs) / 1000);
     lastTs = ts;
     if (dt > 0.05) dt = 0.05;
     if (running) {
@@ -928,10 +927,12 @@
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
 
+    // Drawn at the width it has. It was one 280 × 200 picture enlarged to fit
+    // a phone and shrunk to fit a smaller one, with its lettering to match.
+    PW = plotCanvas.clientWidth || 280;
+    PH = Math.round(PW * 0.7);
     plotCanvas.width = Math.round(PW * dpr);
     plotCanvas.height = Math.round(PH * dpr);
-    plotCanvas.style.setProperty('width', '100%', 'important');
-    plotCanvas.style.setProperty('height', 'auto', 'important');
     pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     draw();

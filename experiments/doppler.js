@@ -356,7 +356,10 @@
   // ── Main loop ──────────────────────────────────────────────────────────
   function frame(ts) {
     raf = requestAnimationFrame(frame);
-    const dt = Math.min((ts - lastTs) / 1000, 0.05);
+    // Never backwards. The first frame's timestamp can come from before the
+    // performance.now() in start(), and a ring younger than nothing has a
+    // negative radius, which arc() answers with an exception.
+    const dt = Math.max(0, Math.min((ts - lastTs) / 1000, 0.05));
     lastTs = ts;
     const p = readParams();
     if (!paused) step(dt, p);

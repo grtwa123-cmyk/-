@@ -231,6 +231,27 @@ for (const file of text) {
   }
 }
 
+// ── 6. no page steps backwards ────────────────────────────────────────────
+/*
+ * The timestamp a frame is handed is when the frame began, and that can be
+ * earlier than a performance.now() read in the script before it. So the first
+ * step after a start, or after coming back to the tab, can be negative. Most
+ * pages clamped it. Doppler did not: a wavefront younger than nothing has a
+ * negative radius, arc() throws on one, and the frame was abandoned half
+ * drawn. Eleven others had the same line and got away with it.
+ */
+{
+  for (const file of fs.readdirSync(path.join(root, "experiments")).filter((f) => /\.(js|html)$/.test(f))) {
+    const src = fs.readFileSync(path.join(root, "experiments", file), "utf8");
+    for (const [i, line] of src.split("\n").entries()) {
+      if (/\((ts|now|t) - last\w*\) \/ 1000/.test(line) && !/Math\.max\(0,/.test(line)) {
+        failures.push(`experiments/${file}:${i + 1}: a time step that can be negative — `
+          + "wrap it in Math.max(0, …) (see the note in tests/lint.mjs)");
+      }
+    }
+  }
+}
+
 // ── Report ────────────────────────────────────────────────────────────────
 if (failures.length) {
   for (const f of failures.slice(0, 40)) console.error(`FAIL  ${f}`);
