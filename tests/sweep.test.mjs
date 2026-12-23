@@ -539,8 +539,17 @@ function urlProbe(name) {
    * from forgetting devicePixelRatio, and the check below proves which it is.
    */
   const BELOW_ON_PURPOSE = { blackhole: 0.8 };
+  /*
+   * It traces those rays on the processor here, there being no graphics card.
+   * In a full window at 2× that starved whatever was opening beside it: crystal
+   * took ten seconds on two cores where others take half of one, and on CI two
+   * pages ran out their twenty-five. It hands the display the same share of a
+   * small window.
+   */
+  const small = { width: 560, height: 420 };
   await eachPage(retina, async (page, name) => {
     try {
+      await page.setViewportSize(name in BELOW_ON_PURPOSE ? small : retina.viewport);
       await page.goto(url(`experiments/${name}.html`),
                       { waitUntil: 'domcontentloaded', timeout: 25000 });
       /*
@@ -591,7 +600,7 @@ function urlProbe(name) {
    * would not move.
    */
   if (exceptions.some((e) => e.name === 'blackhole')) {
-    const ctx = await browser.newContext(retina);
+    const ctx = await browser.newContext({ ...retina, viewport: small });
     await serveCdn(ctx);
     const page = await ctx.newPage();
     await page.goto(url('experiments/blackhole.html'), { waitUntil: 'domcontentloaded' });

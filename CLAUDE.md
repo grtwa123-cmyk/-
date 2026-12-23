@@ -328,6 +328,13 @@ made to happen here by stopping the browser's drawing process (`SIGSTOP`) for
 four seconds, which is worth knowing: throttling the processor slows the
 scripts and still lets the frames through.
 
+**The page that failed is not always the one at fault.** Two pages ran out of
+time opening on CI, and it was their neighbour: suites take three pages at a
+time, and the black hole at 2× traces three million rays a frame on whatever
+processor there is. `taskset -c 0,1` gives a suite the two cores CI has, and
+beside the black hole a page that opens in half a second took ten. Look at what
+was running next to it before looking at the page.
+
 **Hunt flakes locally in bulk, not one CI round-trip at a time.** A suite
 that fails CI on a page nothing touched has a flaky check in it, and the way
 to find it is `for i in $(seq 1 30); do node tests/run.mjs <suite> | grep
