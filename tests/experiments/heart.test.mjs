@@ -263,11 +263,13 @@ const beats = async () => {
     chk('the pair it leaves turns opposite ways and drives the whole sheet at one rate, to 2%', s.centres.length === 2 && s.centres[0].way === -s.centres[1].way && gaps.every((g) => near(g, all, 0.02)), `${gaps.map((g) => g.toFixed(0)).join(' ')} ms; ${s.centres.map((q) => q.way)}`);
     s = await advance(d, 10);
     chk('three times as fast as the pacemaker and more, which gets nowhere against it', near(s.rate, 60000 / all, 0.04) && s.rate > 225 && s.text.mood === 'tachycardia' && s.text.centres === '2', `${s.text.rate} a minute, ${s.text.mood}`);
-    // Eight switches out of eight came to more than 2.8 within two seconds. Five of another twelve were over by themselves within ten.
+    // Eight switches out of eight came to more than 2.8 within two seconds. Two of another twelve were over by themselves within twelve.
     await press(d, '#tissue-list [data-key=steep]');
     chk('the tissue follows the dials while waves turn, and does not jump', await d.evaluate(() => { __heart.advance(30); const q = __heart.live.dials.topen; return q < 68 && q > 50; }), await d.evaluate(() => `${__heart.live.dials.topen}`));
     s = await advance(d, 2600);
     chk('where cells recover fast the pair breaks into many', s.mean > 2.8 && s.text.mood === 'fibrillation', `${s.mean.toFixed(2)} ${s.text.mood}`);
+    const twin = await d.evaluate(() => { const { v, S, rows, cols } = __heart.live; let sum = 0; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) sum += Math.abs(v[(y + 2) * S + x + 2] - v[(rows + 1 - y) * S + x + 2]); return sum / rows / cols; });
+    chk('and the upper half of the sheet is not the lower one in a mirror', twin > 0.15, twin.toFixed(2));
     await press(d, '#shock-btn'); s = await advance(d, 130);
     chk('one shock leaves nothing for a wave to turn about, and the page says so at once', s.centres.length === 0 && s.text.centres === '0' && s.text.mood === 'regular', `${s.centres.length} ${s.text.centres} ${s.text.mood}`);
     chk('it is not counted as a beat, and nothing is read off it', s.text.rate === '—' && s.text.apd === '—' && /^—/.test(s.text.speed), JSON.stringify(s.text));
@@ -385,12 +387,12 @@ const hands = async () => {
   await a.mouse.move(...at(9.6, 5.8)); await a.mouse.down(); await a.mouse.move(...at(4, 7), { steps: 4 }); await a.mouse.up();
   let s = await advance(a, 0);
   chk('the electrode goes where it is dragged, and forgets what it heard where it was', Math.hypot(s.probe.x - 4, s.probe.y - 7) < 0.05 && [s.text.rate, s.text.apd, s.text.length].join() === '—,—,—', `${JSON.stringify(s.probe)} ${JSON.stringify(s.text)}`);
-  await a.mouse.move(...at(7, 4.5)); await a.mouse.down(); await a.mouse.move(...at(8, 2), { steps: 4 }); await a.mouse.up();
+  await a.mouse.move(...at(7, 3.5)); await a.mouse.down(); await a.mouse.move(...at(8, 2), { steps: 4 }); await a.mouse.up();
   s = await a.evaluate(() => __heart.state());
-  chk('so does the place of the extra beat, and taking hold of either fires nothing', Math.hypot(s.site.x - 8, s.site.y - 2) < 0.05 && !(await fired(7, 4.5)) && !(await fired(9.6, 5.8)), JSON.stringify(s.site));
+  chk('so does the place of the extra beat, and taking hold of either fires nothing', Math.hypot(s.site.x - 8, s.site.y - 2) < 0.05 && !(await fired(7, 3.5)) && !(await fired(9.6, 5.8)), JSON.stringify(s.site));
 
   await fresh(a); s = await a.evaluate(() => __heart.state());
-  chk('until Reset puts both back', s.probe.x === 9.6 && s.probe.y === 5.8 && s.site.x === 7 && s.site.y === 4.5, JSON.stringify([s.probe, s.site]));
+  chk('until Reset puts both back', s.probe.x === 9.6 && s.probe.y === 5.8 && s.site.x === 7 && s.site.y === 3.5, JSON.stringify([s.probe, s.site]));
   await press(a, '#extra-btn'); s = await advance(a, 1400);
   chk('what came of an extra beat is kept', s.tries.length === 1, JSON.stringify(s.tries));
   await drag(a, 'delay', 200);

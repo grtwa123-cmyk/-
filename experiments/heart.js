@@ -228,7 +228,10 @@
   // ── The page's sheet, and what happens to it ────────────────────────────
   const PACER = { x: 0, y: 4.5, r: 0.6 }, PRESS = 1;   // cm
   const ROUND_SCAR = { x: 6, y: 3.4, r: 1.6 };
-  const HOME = { probe: { x: 9.6, y: 5.8 }, site: { x: 7, y: 4.5 } };
+  // The extra beat comes a centimetre off the middle line. With both beats on it, the
+  // one half of the sheet was the other in a mirror and stayed so, down to the last of
+  // the many waves it broke into.
+  const HOME = { probe: { x: 9.6, y: 5.8 }, site: { x: 7, y: 3.5 } };
   // A chest electrode, 1.5 cm off the lower edge of the sheet, and what brings the
   // deflections of a beat to about 1.
   const LEAD = { x: 4, y: 9, z: 1.5, gain: 2.3 };

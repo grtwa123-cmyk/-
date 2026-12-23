@@ -490,17 +490,20 @@ and a step that kept to the first and not to the two together ran without a
 murmur and drew the crest of every wave in light and dark squares.
 
 **What was measured before the last change was measured on another model.** That
-a longer time on puts a spiral out was true, eight times of eight, while the
+a longer time on puts a spiral out was true fourteen times of sixteen while the
 tissue jumped with its dial. Then the tissue was made to follow it in a third of
-a second, and it was true four times of eight. The sentence was already written
-in three languages. Go back over the claims after the model, not only after the
-page.
+a second, and it was true five times of sixteen. The sentence was already
+written in three languages. Go back over the claims after the model, not only
+after the page.
 
-**No chance in it does not mean that one run is enough.** The heart's sheet is
-deterministic, and that many spirals go on turning was tried once, held, and was
-nearly written down as what happens. Started at twelve different moments, five
-were over by themselves within ten seconds. What is chaotic has to be sampled
-like what is random.
+**Look at the picture for what is too tidy.** The pacemaker and the extra beat
+both stood on the middle row, so the lower half of the sheet was the upper half
+in a mirror, and the arithmetic kept it so through three seconds of what was
+meant to be chaos. Sixty-four checks were green. It showed in a picture taken
+for the report. A symmetrical start is a special case and what is measured on it
+is too: in the mirror, five starts of twelve were over by themselves within ten
+seconds, and with the beat a centimetre off the line, one. That took twelve
+starts to see. No chance in a model does not mean that one run of it is enough.
 
 **A bound can be wide enough for a number that never moves.** The heart's
 readouts were held to the closed forms at two settings, and 1.89 τ typed in
