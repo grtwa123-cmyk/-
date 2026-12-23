@@ -8,8 +8,11 @@
  * real counting experiment, against the binomial spread of the number of
  * survivors rather than against a tolerance somebody picked.
  *
- * At N₀ = 600 and two half-lives, σ is about 11 nuclei on a mean of 150: any
- * bound tighter than a few percent would be testing luck.
+ * One sample of 600 nuclei knows its own half-life to 4.5% and no better. That
+ * was what this suite asked of it, several times over, with bounds that luck
+ * alone went past in 1.5% of runs (40 000 suites, simulated). So the page is
+ * watched running once, which is what a reader does, and everything that needs
+ * precision is asked of 1200 samples taken with the page's own step.
  */
 import { browser, chk, url, finish, lang } from '../lib/harness.mjs';
 
@@ -29,53 +32,46 @@ const setV = (id, v) => page.$eval('#' + id, (el, val) => {
 }, v);
 const txt = (id) => page.evaluate((i) => document.getElementById(i)?.textContent.trim(), id);
 
-/** Run the sim and sample the count as it goes. */
-const run = (ms, every = 90) => page.evaluate(async ([dur, step]) => {
+/** Let the page run by itself, and note the count as it goes, for `halves` half-lives. */
+const watch = (halves, every = 90) => page.evaluate(async ([halves, step]) => {
   const D = window.__decay;
   D.reset();
   D.setRunning(true);
   const out = [];
   const t0 = performance.now();
-  while (performance.now() - t0 < dur) {
+  while (D.time() < halves * D.halfLife() && performance.now() - t0 < 30000) {
     await new Promise((ok) => setTimeout(ok, step));
     out.push({ t: D.time(), alive: D.alive(), total: D.total(),
                pred: D.predicted(), T: D.halfLife() });
   }
   D.setRunning(false);
   return out;
-}, [ms, every]);
+}, [halves, every]);
 
 const nearest = (trace, t) =>
   trace.reduce((b, q) => (Math.abs(q.t - t) < Math.abs(b.t - t) ? q : b));
+const MARKS = [0.5, 1, 1.5, 2, 3, 4];
+/** How far a count of survivors lies from `of` coins that each come up with `p`. */
+const zOf = (count, of, p) => (count - of * p) / Math.sqrt(of * p * (1 - p));
 
-// ── The survivors follow N₀·2^(−t/T½) ────────────────────────────────
+// ── The page, running ────────────────────────────────────────────────
 {
   await setV('count', 600); await setV('halflife', 2); await setV('rate', 4);
   await page.waitForTimeout(200);
-  const trace = await run(20000);
+  const trace = await watch(4.3);
   const N0 = trace[0].total, T = trace[0].T;
 
   const rows = [];
-  for (const k of [0.5, 1, 1.5, 2, 3, 4]) {
+  for (const k of MARKS) {
     const q = nearest(trace, k * T);
-    if (q.t < k * T * 0.9) continue;
+    if (Math.abs(q.t - k * T) > 0.35 * T) continue;
     const p = Math.pow(2, -q.t / T);
-    const mu = N0 * p, sd = Math.sqrt(N0 * p * (1 - p));
-    rows.push({ k, alive: q.alive, mu, sd, z: (q.alive - mu) / sd });
+    rows.push({ k, alive: q.alive, mu: N0 * p, sd: Math.sqrt(N0 * p * (1 - p)), z: zOf(q.alive, N0, p) });
   }
   const worst = Math.max(...rows.map((r) => Math.abs(r.z)));
   chk(`the counted survivors track N₀·2^(−t/T½) over ${rows.length} half-life marks`,
-      rows.length >= 5 && worst < 3.5,
+      rows.length >= 5 && worst < 4.5,
       rows.map((r) => `${r.k}·T½: ${r.alive} vs ${r.mu.toFixed(0)}±${r.sd.toFixed(0)} (z=${r.z.toFixed(2)})`).join(', '));
-
-  // Draws from one run are correlated — the survivors at 2·T½ are a subset of
-  // those at 1·T½ — so this mean is close to a single standard
-  // normal rather than an average of six — 3σ is the honest bound, and a real
-  // bias in the roll (a wrong exponent, a dt that does not scale) walks it
-  // well past that.
-  const mean = rows.reduce((s, r) => s + r.z, 0) / rows.length;
-  chk('and with no systematic lean to the counting',
-      Math.abs(mean) < 3, `mean z = ${mean.toFixed(2)} over ${rows.length} marks`);
 
   // The curve the page draws is the comparison, so it must be the law itself.
   const drift = Math.max(...trace.map((q) =>
@@ -84,111 +80,88 @@ const nearest = (trace, t) =>
       `worst |Δ| = ${drift.toExponential(2)} over ${trace.length} samples`);
 }
 
-// ── Decay is memoryless ──────────────────────────────────────────────
-{
-  // The clean statement of a half-life: whatever is left at the start of a
-  // half-life, half of it is gone by the end — independent of how long the
-  // sample has already been sitting there.
-  await setV('count', 600); await setV('halflife', 2); await setV('rate', 4);
-  const trace = await run(20000);
-  const T = trace[0].T;
-  const rows = [];
-  for (let k = 0; k < 4; k++) {
-    const a = nearest(trace, k * T), b = nearest(trace, (k + 1) * T);
-    if (b.t < (k + 1) * T * 0.9 || a.alive < 30) continue;
-    // The window is whatever the sampling actually spanned, not exactly one
-    // half-life, so the fraction to expect is 2^(−Δt/T½) — which is the claim
-    // anyway: what survives depends on how long you waited and on nothing
-    // else, least of all on how long the sample had already been sitting.
-    const dt = b.t - a.t;
-    const want = Math.pow(2, -dt / T);
-    const frac = b.alive / a.alive;
-    const sd = Math.sqrt((want * (1 - want)) / a.alive);
-    rows.push({ k, from: a.alive, to: b.alive, dt, frac, want, z: (frac - want) / sd });
-  }
-  chk(`what survives depends only on how long you waited — ${rows.length} windows`,
-      rows.length >= 3 && rows.every((r) => Math.abs(r.z) < 3.5),
-      rows.map((r) => `${r.from}→${r.to} over ${(r.dt / T).toFixed(2)}·T½: `
-        + `${r.frac.toFixed(3)} vs ${r.want.toFixed(3)} (z=${r.z.toFixed(2)})`).join(', '));
-}
-
-// ── The half-life slider is the half-life ────────────────────────────
+// ── Twelve hundred samples ───────────────────────────────────────────
 {
   /*
-   * Reading a half-life off a counting experiment is not the same as
-   * watching for one crossing, and the first version of this check did the
-   * second while claiming the first.
+   * Four hundred samples of 600 nuclei at each of three settings of the dial,
+   * each followed for four half-lives in steps of a twentieth of one.
    *
-   * Two things were biting. The count is noisy — on a single crossing σ is
-   * 1/(√N₀·ln2) of a half-life, 5.9% at N₀ = 600 — and the curve between
-   * two samples is exponential, so a chord drawn across a coarse gap reads
-   * the crossing late. Sampling every 150 ms at playback rate 4 is 0.6 of a
-   * half-life per sample when T½ is 1, and the check read T½ = 1 as
-   * 1.055 ± 0.060 over eight runs. Sampling the same page ten times finer
-   * gave 0.981, so the 5.5% lean was the measurement, not the model. CI drew
-   * a 1.18 on top of it and went red at the 18% bound.
-   *
-   * Three changes, none of which loosen anything. The playback rate is set
-   * per dial so every run spans four half-lives in the same wall time, which
-   * pins the sample spacing at 6–7% of T½ whatever T½ is. Crossings are
-   * interpolated in log(alive), the straight line for a decay, so a gap the
-   * machine happened to widen no longer biases the answer. And three
-   * crossings are used instead of one.
-   *
-   * Over twelve repetitions of all three settings that leaves: per setting
-   * σ ≤ 4.0%, worst single draw 10.2%; mean of the three σ = 2.0%, worst
-   * 4.5%. Both bounds below are 3.5σ, so the per-setting one is 14% — four
-   * points tighter than the bound that was flaking.
+   * The bounds are sized from what the counting itself scatters. Of 720 000
+   * nuclei a z is a z, and 4.5 of them is one false alarm in 150 000. A sample
+   * puts its half-life 4.5% out, so four hundred of them put it 0.225% out and
+   * the three settings together 0.130%, both measured over 45 repetitions of
+   * this block, and the bounds below are 4.4 and 4.6 of those. The one sample
+   * a setting used to get was held to 14%.
    */
-  const HALVES = 3, SPAN = 6500;
-
-  /** Where the count passes `target`, interpolated in log(alive). */
-  const crossing = (trace, target) => {
-    for (let i = 1; i < trace.length; i++) {
-      const a = trace[i - 1], b = trace[i];
-      if (b.alive <= target && a.alive > target) {
-        const f = Math.log(a.alive / target) / Math.log(a.alive / Math.max(b.alive, 0.5));
-        return a.t + f * (b.t - a.t);
+  const RUNS = 400, STEPS = 80, PER = STEPS / 4, DIALS = [1, 3, 6];
+  await setV('count', 600); await setV('rate', 4);
+  const sets = [];
+  for (const T of DIALS) {
+    await setV('halflife', T);
+    sets.push(await page.evaluate(([runs, steps, per]) => {
+      const D = window.__decay, dt = D.halfLife() / per / D.params().rate;
+      const out = [];
+      for (let r = 0; r < runs; r++) {
+        D.reset();
+        const n = [D.alive()], t = [D.time()];
+        for (let i = 0; i < steps; i++) { D.advance(dt); n.push(D.alive()); t.push(D.time()); }
+        out.push({ n, t });
       }
-    }
-    return null;
-  };
-
-  const rows = [];
-  for (const T of [1, 3, 6]) {
-    const rate = Math.min(4, Math.max(0.2,
-      Math.round((HALVES + 1) * T / (SPAN / 1000) * 10) / 10));
-    await setV('count', 600); await setV('halflife', T); await setV('rate', rate);
-    await page.waitForTimeout(150);
-    const trace = await run(SPAN, 60);
-    const N0 = trace[0].total;
-    // Each crossing is an estimate on its own: the k-th one should land at
-    // k half-lives, so k-th time ÷ k is the half-life k different ways.
-    const est = [];
-    for (let k = 1; k <= HALVES; k++) {
-      const hit = crossing(trace, N0 / Math.pow(2, k));
-      if (hit !== null) est.push(hit / k);
-    }
-    rows.push({ set: T, n: est.length,
-      measured: est.length >= 2 ? est.reduce((s, v) => s + v, 0) / est.length : null });
+      D.reset();
+      return { T: D.halfLife(), N0: D.total(), out };
+    }, [RUNS, STEPS, PER]));
   }
+  const all = sets.flatMap((s) => s.out.map((q) => ({ ...q, T: s.T })));
+  const at = (k) => all.reduce((sum, q) => sum + q.n[Math.round(k * PER)], 0);
+  const every = all.length * sets[0].N0;
+  // The clock has to say what the steps were, or a mark is not where it is taken to be.
+  const late = Math.max(...all.map((q) => Math.abs(q.t[STEPS] / q.T - 4)));
 
-  const detail = rows.map((r) => `set ${r.set} → `
-    + (r.measured === null ? `only ${r.n} crossings` : `${r.measured.toFixed(2)} `
-      + `(${((r.measured / r.set - 1) * 100).toFixed(1)}%, ${r.n} crossings)`)).join(', ');
+  const marks = MARKS.map((k) => ({ k, n: at(k), z: zOf(at(k), every, Math.pow(2, -k)) }));
+  chk(`of ${every} nuclei, 2^(−t/T½) are left at every mark`,
+      late < 1e-9 && marks.every((m) => Math.abs(m.z) < 4.5),
+      marks.map((m) => `${m.k}·T½: ${(100 * m.n / every).toFixed(2)}% vs ${(100 * Math.pow(2, -m.k)).toFixed(2)}% (z=${m.z.toFixed(2)})`).join(', '));
 
+  // The clean statement of a half-life: whatever is left at the start of one,
+  // half of it is gone by the end, however long it has already been sitting there.
+  const windows = [0, 1, 2, 3].map((k) => ({ k, from: at(k), to: at(k + 1), z: zOf(at(k + 1), at(k), 0.5) }));
+  chk('what survives depends only on how long you waited',
+      windows.every((w) => Math.abs(w.z) < 4.5),
+      windows.map((w) => `${w.from}→${w.to}: ${(w.to / w.from).toFixed(4)} (z=${w.z.toFixed(2)})`).join(', '));
+
+  // A page that printed the law would pass everything above. Coins disagree with
+  // one another, by √(N₀/4) after one half-life, and a formula does not.
+  const once = all.map((q) => q.n[PER]), mean = once.reduce((s, v) => s + v, 0) / once.length;
+  const spread = Math.sqrt(once.reduce((s, v) => s + (v - mean) ** 2, 0) / (once.length - 1));
+  const coins = Math.sqrt(sets[0].N0 / 4);
+  chk('and two samples differ by as much as so many coins would',
+      Math.abs(spread / coins - 1) < 0.1,
+      `σ after one half-life ${spread.toFixed(2)}, coins ${coins.toFixed(2)}, over ${once.length} samples`);
+
+  /** Where one sample passes `target`, interpolated in log(alive): the straight line for a decay. */
+  const crossing = (q, target) => {
+    const i = q.n.findIndex((n) => n <= target);
+    if (i < 1) return null;
+    const f = Math.log(q.n[i - 1] / target) / Math.log(q.n[i - 1] / Math.max(q.n[i], 0.5));
+    return q.t[i - 1] + f * (q.t[i] - q.t[i - 1]);
+  };
+  // The k-th halving should come at k half-lives, so a sample gives three answers.
+  const dials = sets.map((s, i) => {
+    const est = s.out.flatMap((q) => [1, 2, 3].map((k) => ({ k, at: crossing(q, s.N0 / Math.pow(2, k)) })))
+      .filter((e) => e.at !== null).map((e) => e.at / e.k);
+    return { set: DIALS[i], n: est.length, measured: est.reduce((sum, v) => sum + v, 0) / est.length };
+  });
+  const detail = dials.map((d) => `set ${d.set} → ${d.measured.toFixed(4)} `
+    + `(${((d.measured / d.set - 1) * 100).toFixed(2)}%, ${d.n} crossings)`).join(', ');
   chk('the time the count actually takes to halve is the half-life on the slider',
-      rows.every((r) => r.measured !== null && Math.abs(r.measured / r.set - 1) < 0.14),
+      dials.every((d) => d.n >= 3 * RUNS - 5 && Math.abs(d.measured / d.set - 1) < 0.01),
       detail);
 
-  // Noise moves the three dials independently; a half-life that is wrong —
-  // a mis-scaled dt, an exponent off by a factor — moves all three the same
-  // way and lands here long before any single one leaves its own bound.
-  const errs = rows.filter((r) => r.measured !== null).map((r) => r.measured / r.set - 1);
-  const lean = errs.length ? errs.reduce((s, e) => s + e, 0) / errs.length : NaN;
+  // Noise moves the three dials independently. A half-life that is wrong, by a
+  // mis-scaled step or a rate in place of a chance, moves all three one way.
+  const lean = dials.reduce((s, d) => s + d.measured / d.set - 1, 0) / dials.length;
   chk('and the three dials do not lean together, which is what a wrong one would do',
-      errs.length === 3 && Math.abs(lean) < 0.07,
-      `mean error ${(lean * 100).toFixed(1)}% over ${errs.length} dials — ${detail}`);
+      Math.abs(lean) < 0.006, `mean error ${(lean * 100).toFixed(2)}%`);
 }
 
 // ── The live page ────────────────────────────────────────────────────
@@ -202,7 +175,7 @@ const nearest = (trace, t) =>
   chk('Reset puts every nucleus back and stops the clock',
       start.alive === 300 && start.total === 300 && start.t === 0, JSON.stringify(start));
 
-  await run(4000);
+  await watch(2);
   const live = await page.evaluate(() => ({
     alive: window.__decay.alive(),
     shown: [...document.querySelectorAll('.readout .num')].map((n) => n.textContent.trim()),

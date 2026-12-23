@@ -384,6 +384,8 @@
     /** N₀·2^(−t/T½), for comparison only. */
     predicted: () => N0 * Math.pow(2, -t / halfLife),
     setRunning: (v) => { running = v; },
+    /** The page's own step, for as many seconds as one frame would give it. */
+    advance: (dt) => step(dt),
     reset,
   };
 })();

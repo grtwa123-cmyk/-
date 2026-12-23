@@ -370,6 +370,15 @@ if the check takes the WORST of n settings, size the max of n — not one
 setting: four folded normals at 2.2 sigma each clear their bound once in
 forty runs, which is a red CI every other day.
 
+**Work out how often a suite fails with nothing wrong with the page.** The decay
+suite had five random checks at about three sigma each, sized over twelve runs
+that had put the scatter at 4.0% where counting puts it at 4.5%. Drawing the whole
+suite 40 000 times in node takes fifteen seconds and says that it is red once in
+66. Every such suite has its share, and with thirty of them a pull request that
+touches nothing is red every few pushes. The cure was the page's own step behind
+the hook, `advance(dt)`: 1200 samples in two seconds in place of one in twenty,
+bounds of 1% in place of 14%, and a minute off the suite.
+
 **A number divided by "however long you have been watching" is not a constant.**
 `phases` reported D as ⟨r²⟩/4t from a single reference — which is exactly what
 the label ⟨r²⟩ = 4Dt says, and is right wherever that law is right. In a solid
