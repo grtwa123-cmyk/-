@@ -413,6 +413,15 @@ touches nothing is red every few pushes. The cure was the page's own step behind
 the hook, `advance(dt)`: 1200 samples in two seconds in place of one in twenty,
 bounds of 1% in place of 14%, and a minute off the suite.
 
+**A check that fails by chance can be pointing at something all the same.** On a
+change that had nothing to do with it, CI found the mean of the gene expression
+page 8.6% too high against a bound of 8%. Run again it would have been green.
+Seven of those per cent were luck. The other 1.2 were there every time, and 2.4
+at the ends of the dials: the odds that a gene turns were worked out for one
+turn, and a step has room for two. Before pressing re-run, measure the one
+setting that failed with a hundred times the data, and see whether it comes to
+rest on the theory or beside it.
+
 **A number divided by "however long you have been watching" is not a constant.**
 `phases` reported D as ⟨r²⟩/4t from a single reference — which is exactly what
 the label ⟨r²⟩ = 4Dt says, and is right wherever that law is right. In a solid

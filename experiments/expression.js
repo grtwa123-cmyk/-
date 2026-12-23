@@ -29,6 +29,15 @@
  * the cheap version confirms. It is kept because it is free and it is right,
  * not because anything is guarding it; at a coarser step it would matter,
  * and an earlier draft running DT = 0.05 did lean 2.5% low.
+ *
+ * The gene has to be as exact, and for a long time was not. Within a step it
+ * can turn twice and be back where it was, and the odds used to leave that
+ * out: 1 − e^(−kon·DT) one way and 1 − e^(−koff·DT) the other. The quicker of
+ * the two loses more of its turns by that, so a gene that is mostly off was on
+ * for longer than its rates allow, by 1.2% at kon = 1, koff = 4 and by 2.4% at
+ * the ends of the dials, and the cells held that much too much. build() has
+ * the odds of finding it the other way round a step later, however often it
+ * turned on the way.
  */
 (() => {
   /*
@@ -149,6 +158,7 @@
 
   function build(p) {
     const duty = p.koff > 0 ? p.kon / (p.kon + p.koff) : 1;
+    const turned = 1 - Math.exp(-(p.kon + p.koff) * DT);
     const st = {
       p,
       m: new Int32Array(p.cells),
@@ -157,8 +167,8 @@
       // Cached per-step probabilities. kAlive is the mean number of molecules
       // transcribed during a step that have not already degraded by the end
       // of it: ∫₀^DT k·e^(−γ(DT−u)) du.
-      pOn: 1 - Math.exp(-p.kon * DT),
-      pOff: 1 - Math.exp(-p.koff * DT),
+      pOn: duty * turned,
+      pOff: (1 - duty) * turned,
       pDec: 1 - Math.exp(-p.g * DT),
       kAlive: (p.k * (1 - Math.exp(-p.g * DT))) / p.g,
     };
