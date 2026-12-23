@@ -320,6 +320,14 @@ was a guess. `tests/lib/harness.mjs` now exports `lang(page, code)`, which
 waits for it. Look for the same shape wherever a test sleeps after an action:
 if the page changes something observable when it is done, wait for that.
 
+A window's new size is another. The styles follow it at once and the `resize`
+event comes with the next frame, and in between a canvas has its new width and
+its old buffer. The layout suite looked for two seconds, and on a loaded runner
+no frame came in two seconds. `resize(page, w, h)` waits for the event. It was
+made to happen here by stopping the browser's drawing process (`SIGSTOP`) for
+four seconds, which is worth knowing: throttling the processor slows the
+scripts and still lets the frames through.
+
 **Hunt flakes locally in bulk, not one CI round-trip at a time.** A suite
 that fails CI on a page nothing touched has a flaky check in it, and the way
 to find it is `for i in $(seq 1 30); do node tests/run.mjs <suite> | grep

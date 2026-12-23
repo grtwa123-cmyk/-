@@ -25,7 +25,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { browser, chk, url, finish, ROOT } from "./lib/harness.mjs";
+import { browser, chk, url, finish, ROOT, resize } from "./lib/harness.mjs";
 
 /*
  * The two 3D pages carry their words in the document, and draw with WebGL.
@@ -341,8 +341,7 @@ await Promise.all(Array.from({ length: 3 }, async () => {
 
       // And again at another width on the same page. A canvas sized once, or
       // sized from itself, is right until the window changes.
-      await page.setViewportSize(phone ? { width: 320, height: 700 } : { width: 1000, height: 800 });
-      await page.waitForTimeout(200);
+      await (phone ? resize(page, 320, 700) : resize(page, 1000, 800));
       await fit(` after a resize to ${phone ? 320 : 1000}`);
       await page.waitForTimeout(100);
       await look(`after a resize to ${phone ? 320 : 1000}`);
@@ -373,8 +372,7 @@ if (!ONLY.length) {
         await page.evaluate((x) => window.i18n.applyLang(x), lang);
         await page.waitForFunction((x) => document.documentElement.lang === x, lang, { timeout: 15000 });
         for (const width of [320, 390, 760, 1280]) {
-          await page.setViewportSize({ width, height: 800 });
-          await page.waitForTimeout(60);
+          await resize(page, width, 800);
           for (const b of await page.evaluate(() => window.__fit())) shapes.push(`${file} ${width} ${lang}: ${b}`);
         }
       }

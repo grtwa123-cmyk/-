@@ -120,6 +120,27 @@ export async function lang(page, code, timeout = 10000) {
   await page.waitForFunction((c) => document.documentElement.lang === c, code, { timeout });
 }
 
+/**
+ * Change the size of the window and wait for the page to have heard of it.
+ *
+ * The styles follow at once and the resize event comes with the next frame the
+ * browser gets round to drawing. Between the two a canvas has its new width and
+ * its old buffer. The layout suite gave that two seconds, and on a loaded CI
+ * runner it was once not enough: "#stage is drawn at 0.939 of its own shape",
+ * on a page nobody had touched. This listener is the last to be added, so when
+ * it has been called the page's own have been too.
+ */
+export async function resize(page, width, height) {
+  const now = page.viewportSize();
+  if (now && now.width === width && now.height === height) return;
+  await page.evaluate(() => {
+    window.__resized = false;
+    addEventListener("resize", () => { window.__resized = true; }, { once: true });
+  });
+  await page.setViewportSize({ width, height });
+  await page.waitForFunction(() => window.__resized, null, { timeout: 60000 });
+}
+
 /** Print the results, tear everything down, exit non-zero on any failure. */
 export async function finish(title) {
   let failed = 0;
