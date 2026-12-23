@@ -70,7 +70,7 @@ window.i18nRegister("zh", {
   "tryCheck": "按“测量”，实验就按这个设定运行。",
   "tryEpiAll": "所有人",
   "tryEpiHalf": "约一半",
-  "tryEpiMost": "约 80 %",
+  "tryEpiMost": "约 80%",
   "tryEpiRun": "结束时得过病的人",
   "tryEpiStop": "改变人们的生活方式，再按“开始”。能让不到十分之一的人染病就结束疫情吗？",
   "tryEpiStopWhy": "只有 {1} 的人染病。这里数出每个病人传染了 {r} 人，小于 1 时疫情只会缩小。少见面、每次接触更少传染、更快康复，都有效，因为起作用的是三者的乘积。",

@@ -73,7 +73,7 @@ window.i18nRegister("zh", {
   "tryAim": "目标",
   "tryChange": "修改",
   "tryCheck": "按“测量”，实验就按这个设定运行。",
-  "tryChemoAt": "走了 {n} % 的路",
+  "tryChemoAt": "走了 {n}% 的路",
   "tryChemoAway": "远离食物",
   "tryChemoEqual": "靠运气：各方向都一样",
   "tryChemoForget": "这些细菌靠记住几秒前的情况是否更好来寻找食物。去掉这段记忆，它们会去哪里？",

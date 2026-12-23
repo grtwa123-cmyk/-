@@ -203,6 +203,36 @@ for (const file of text) {
   }
 }
 
+// ── 4b. Korean that was written, not carried over ─────────────────────────
+/*
+ * The Korean began as the English, sentence by sentence, and read like it.
+ * Half of it was written again. What gave it away most often was the dash in
+ * the middle of a sentence, which Korean does not use, and a handful of verbs
+ * no Korean page would choose: a value is not "read out" (읽어내다) of a graph
+ * and nobody calls a formula a "closed solution" (닫힌 해). Those can be looked
+ * for. Whether a sentence is a good one cannot, and still wants a reader.
+ */
+{
+  const files = tracked.filter((f) => /^i18n\/(ko\.js|pages\/ko\/[a-z0-9]+\.js)$/.test(f));
+  const CALQUES = [[/[읽세재]어\s?[내낸낼냄냅냈](?!려)/, "재다, 세다, 구하다"], [/닫힌 (해|형태|꼴)/, "공식 or 이론값"],
+                   [/당신/, "nobody: leave the subject out"]];
+  for (const f of files) {
+    const src = fs.readFileSync(path.join(root, f), "utf8");
+    for (const [i, line] of src.split("\n").entries()) {
+      for (const [, value] of line.matchAll(/:\s*"((?:[^"\\]|\\.)*)"/g)) {
+        if (/\S\s*—/.test(value)) {
+          failures.push(`${f}:${i + 1}: a dash inside a Korean sentence — end the sentence there, `
+            + "or use a comma; a title takes a colon");
+        }
+        for (const [re, say] of CALQUES) {
+          const hit = re.exec(value);
+          if (hit) failures.push(`${f}:${i + 1}: "${hit[0]}" is English in Korean words — say ${say}`);
+        }
+      }
+    }
+  }
+}
+
 // ── 5. no blanket focus-ring removal ──────────────────────────────────────
 /*
  * `:focus { outline: none }` followed by a list of selectors that get a ring

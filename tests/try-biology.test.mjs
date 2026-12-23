@@ -12,7 +12,7 @@ await workThrough({
   neuron: ["About the same", "It does not answer", TARGET],
   expression: ["They differ by a few", "Greater"],
   lotka: ["The predators", "After the prey do"],
-  epidemic: ["About 80 %", TARGET],
+  epidemic: ["About 80%", TARGET],
   selection: ["Both starts meet in the middle", "One of them is lost by chance", "A few per cent"],
   chemotaxis: ["Nowhere in particular", "It swims longer when things improve"],
   coalescent: ["2×", "4×"],

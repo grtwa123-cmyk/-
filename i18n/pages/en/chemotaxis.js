@@ -73,7 +73,7 @@ window.i18nRegister("en", {
   "tryAim": "Goal",
   "tryChange": "Change",
   "tryCheck": "Press Measure and the experiment runs at that setting.",
-  "tryChemoAt": "{n} % of the way",
+  "tryChemoAt": "{n}% of the way",
   "tryChemoAway": "Away from the food",
   "tryChemoEqual": "By luck: all its runs are alike",
   "tryChemoForget": "These bacteria find food by remembering whether things were better a few seconds ago. Take away the memory. Where do they go?",

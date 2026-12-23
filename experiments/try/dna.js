@@ -22,7 +22,7 @@ tryIt(({ num, trend }) => {
       goal: ({ T, n }) => T > 60 && n <= 21,
       way: { keep: true, set: { seq: "GGCGCATCTGAGCGCCAGCGC" } },
       tell: "tryDnaAimWhy",
-      fill: ([{ gc }]) => ({ g: `${gc.toFixed(0)} %` }),
+      fill: ([{ gc }]) => ({ g: `${gc.toFixed(0)}%` }),
     },
   ];
 });

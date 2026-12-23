@@ -5,7 +5,7 @@ tryIt(({ num }) => {
     const s = __epi.state();
     return s.t > 0 && s.nI === 0 ? { f: num("out-final"), r: num("out-r0") } : null;
   };
-  const percent = ({ f }) => `${f.toFixed(0)} %`;
+  const percent = ({ f }) => `${f.toFixed(0)}%`;
 
   return [
     {
@@ -22,7 +22,7 @@ tryIt(({ num }) => {
       from: { set: { pop: 3000, speed: 10 } },
       read: caught,
       show: percent,
-      aim: () => "< 10 %",
+      aim: () => "< 10%",
       goal: ({ f }) => f < 10,
       way: { keep: true, set: { pop: 3000, speed: 10, contact: 1 }, go: "start-btn" },
       tell: "tryEpiStopWhy",

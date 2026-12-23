@@ -19,7 +19,7 @@ tryIt(({ num, trend }) => [
       const middle = ys.reduce((best, y, i) => (Math.abs(y) < Math.abs(ys[best]) ? i : best), 0);
       return is[middle] / Math.max(...is);
     },
-    show: (f) => `${(100 * f).toFixed(0)} %`,
+    show: (f) => `${(100 * f).toFixed(0)}%`,
     say: ([a, b]) => trend(a, b, 0.1),
     tell: "tryWaveOppositeWhy",
   },

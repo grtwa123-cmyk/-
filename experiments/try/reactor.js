@@ -16,7 +16,7 @@ tryIt(({ t }) => {
         { name: "tryReactorRodOut", set: { rod: 100, speed: 100 }, go: start },
       ],
       read: () => { const s = __reactor.state(); return s.t >= 600 ? 100 * s.n : null; },
-      show: (p) => `${p.toFixed(1)} %`,
+      show: (p) => `${p.toFixed(1)}%`,
       say: ([a, b]) => (b > 3 * a ? 0 : b > 1.02 * a ? 1 : 2),
       tell: "tryReactorRodWhy",
     },
@@ -31,7 +31,7 @@ tryIt(({ t }) => {
         const s = __reactor.state();
         return s.t >= 600 ? { fission: 100 * s.n, decay: 100 * s.pDec / __reactor.K.P0 } : null;
       },
-      show: ({ fission, decay }) => `${fission.toFixed(1)} / ${decay.toFixed(1)} %`,
+      show: ({ fission, decay }) => `${fission.toFixed(1)} / ${decay.toFixed(1)}%`,
       say: ([, { decay }]) => (decay < 0.1 ? 0 : decay < 15 ? 1 : 2),
       tell: "tryReactorHeatWhy",
       fill: ([, { decay }]) => ({ a: decay.toFixed(1), b: (decay / 100 * __reactor.K.P0 / 1e6).toFixed(0) }),

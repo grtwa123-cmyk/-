@@ -18,7 +18,7 @@ tryIt(({ near, trend, times }) => [
       { name: "tryHoleTowardsSide", go: () => __bh.setDist(30) },
     ],
     read: (k) => 100 * (k ? __bh.sides().towards : __bh.sides().away),
-    show: (v) => `${v.toFixed(0)} %`,
+    show: (v) => `${v.toFixed(0)}%`,
     say: ([a, b]) => trend(a, b, 0.1 * a),
     tell: "tryHoleSideWhy",
   },

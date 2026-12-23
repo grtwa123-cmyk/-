@@ -9,7 +9,7 @@ tryIt(({ near, times, t }) => {
       pick: ["tryDecayNone", "tryQuarter", "tryHalf"],
       runs: [1, 2].map((n) => sample(600, () => t("tryDecayAfter", { n }))),
       read: (k) => (__decay.time() >= (k + 1) * HALF ? 100 * __decay.alive() / __decay.total() : null),
-      show: (f) => `${f.toFixed(0)} %`,
+      show: (f) => `${f.toFixed(0)}%`,
       say: ([, f]) => (f < 8 ? 0 : f < 36 ? 1 : 2),
       tell: "tryDecayTwoWhy",
     },

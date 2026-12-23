@@ -117,7 +117,7 @@ window.i18nRegister("zh", {
   "tryReactorHeatFew": "满功率的百分之几",
   "tryReactorHeatHalf": "约一半",
   "tryReactorHeatNone": "完全没有",
-  "tryReactorHeatWhy": "裂变停了，可留下的碎片还在衰变，放出满功率的 {a} %，即 {b} MW。没有办法关掉它。福岛的反应堆当时也及时停堆了，熔化堆芯的正是这份热。",
+  "tryReactorHeatWhy": "裂变停了，可留下的碎片还在衰变，放出满功率的 {a}%，即 {b} MW。没有办法关掉它。福岛的反应堆当时也及时停堆了，熔化堆芯的正是这份热。",
   "tryReactorLost": "堆芯已损坏",
   "tryReactorRod": "反应堆正稳定运行。把控制棒抽出一点，然后不再动它。功率会怎样？",
   "tryReactorRodOut": "控制棒抽出一点，10 分钟后",

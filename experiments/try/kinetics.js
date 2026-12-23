@@ -1,7 +1,7 @@
 /* What there is to try on the reaction rates page. See assets/try.js. */
 tryIt(() => {
   const mix = (temp) => ({ set: { temp, ea: 800, count: 120 }, go: "start-btn" });
-  const percent = (f) => `${(100 * f).toFixed(1)} %`;
+  const percent = (f) => `${(100 * f).toFixed(1)}%`;
   const share = (many) => () => (__kin.collisions() >= many ? __kin.measuredFraction() : null);
 
   return [

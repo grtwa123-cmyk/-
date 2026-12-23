@@ -62,7 +62,7 @@ window.i18nRegister("zh", {
   "tryCannonLeaveLittle": "1.2 倍就够",
   "tryCannonLeaveRoot": "约 1.4 倍",
   "tryCannonLeaveTwice": "要到 2 倍",
-  "tryCannonLeaveWhy": "准确地说是 √2 倍，约 1.41。要逃离需要圆轨道两倍的能量，而能量随速度的平方增长，所以速度只需多 41 %。",
+  "tryCannonLeaveWhy": "准确地说是 √2 倍，约 1.41。要逃离需要圆轨道两倍的能量，而能量随速度的平方增长，所以速度只需多 41%。",
   "tryCannonNotRound": "{v}：没绕成",
   "tryCannonRound": "调好速度再开炮。能让炮弹不着地绕地球一整圈吗？",
   "tryCannonRoundAim": "绕一圈",

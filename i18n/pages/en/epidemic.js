@@ -70,7 +70,7 @@ window.i18nRegister("en", {
   "tryCheck": "Press Measure and the experiment runs at that setting.",
   "tryEpiAll": "Everybody",
   "tryEpiHalf": "About half",
-  "tryEpiMost": "About 80 %",
+  "tryEpiMost": "About 80%",
   "tryEpiRun": "Share infected at the end",
   "tryEpiStop": "Change how people live, and press Start. Can you end the outbreak with fewer than one in ten infected?",
   "tryEpiStopWhy": "{1} infected. Each case led to {r} others, counted here, and below one an outbreak can only shrink. Fewer meetings, fewer infections per meeting and a shorter illness all work, because it is the three multiplied together that counts.",

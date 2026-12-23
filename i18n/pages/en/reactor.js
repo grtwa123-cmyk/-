@@ -117,7 +117,7 @@ window.i18nRegister("en", {
   "tryReactorHeatFew": "A few per cent of full power",
   "tryReactorHeatHalf": "About half",
   "tryReactorHeatNone": "None",
-  "tryReactorHeatWhy": "Fission has stopped, but the fragments it left go on decaying and give {a} % of full power: {b} MW. Nothing can switch that off. At Fukushima the reactors had shut down in time. It was this heat that melted them.",
+  "tryReactorHeatWhy": "Fission has stopped, but the fragments it left go on decaying and give {a}% of full power: {b} MW. Nothing can switch that off. At Fukushima the reactors had shut down in time. It was this heat that melted them.",
   "tryReactorLost": "Core damaged",
   "tryReactorRod": "The reactor is running steadily. Draw the control rods out a little and leave them there. What does the power do?",
   "tryReactorRodOut": "Rods drawn a little, after 10 minutes",

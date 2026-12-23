@@ -75,7 +75,7 @@ window.i18nRegister("zh", {
   "tryPreyBefore": "比猎物早",
   "tryPreyBoth": "两者都多",
   "tryPreyCycle": "一个完整周期",
-  "tryPreyLag": "晚了周期的 {n} %",
+  "tryPreyLag": "晚了周期的 {n}%",
   "tryPreyMeans": "猎物 {a}，捕食者 {b}",
   "tryPreyMore": "让猎物繁殖得快一倍。长期平均下来，什么会变多？",
   "tryPreyMoreWhy": "从 {1} 变为 {2}。多出来的猎物全被吃掉，变成了捕食者。第一次世界大战期间意大利捕鱼减少，增多的却是鲨鱼，沃尔泰拉正是为了解释它写下了这套方程。",

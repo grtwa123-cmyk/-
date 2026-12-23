@@ -143,6 +143,18 @@ dictionaries must have **exact key parity**. The event is `langchange` on
 `document` — not `i18n:change` on `window`. Keys built dynamically
 (`"series_" + k`) still have to exist; a sweep for that is worth repeating.
 
+**Korean is written, not translated.** It used to be the English one sentence at
+a time and it read like it: dashes in the middle of sentences, values that
+"settle" on curves and are "read out" of graphs, things that do what only people
+do. The owner of the site said so, and 1138 of the 2252 strings were written
+again. Say what the page does as you would to a pupil across the table: one
+thought to a sentence, no dash, 합니다, the words of a Korean textbook (저마늄,
+양공, 정지 전압). A formula is a 공식 or gives an 이론값, never a "closed solution".
+The word on a button and the word in the note about it are the same word, and
+the same thing has one name on every page: 재생 속도, 측정값 / 이론값, 설명,
+살펴볼 점. Lint refuses the dash and the worst of the calques. The rest wants
+somebody to read it aloud.
+
 **Counts are generated, never typed.** `tools/build-seo.mjs` owns every
 sentence that states how many experiments there are — in `index.html`,
 `package.json`, `README.md`, the per-category headings, and the social card.

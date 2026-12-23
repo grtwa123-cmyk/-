@@ -2,7 +2,7 @@
 tryIt(({ num, trend }) => {
   const look = (key, name) => ({ name, mode: key });
   const filled = () => 100 * num("prop-apf");
-  const percent = (f) => `${f.toFixed(0)} %`;
+  const percent = (f) => `${f.toFixed(0)}%`;
 
   return [
     {

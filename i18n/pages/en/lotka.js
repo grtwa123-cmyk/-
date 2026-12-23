@@ -75,7 +75,7 @@ window.i18nRegister("en", {
   "tryPreyBefore": "Before the prey do",
   "tryPreyBoth": "Both",
   "tryPreyCycle": "One whole cycle",
-  "tryPreyLag": "{n} % of a cycle later",
+  "tryPreyLag": "{n}% of a cycle later",
   "tryPreyMeans": "prey {a}, predators {b}",
   "tryPreyMore": "Let the prey breed twice as fast. Averaged over the years, what becomes more numerous?",
   "tryPreyMoreWhy": "{1}, then {2}. All the extra prey is eaten, and turns into predators. Italian fishermen met this in the First World War: with less fishing, it was the sharks that multiplied, and Volterra wrote this mathematics to explain it.",

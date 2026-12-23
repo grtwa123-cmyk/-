@@ -1,7 +1,7 @@
 /* What there is to try on the photoelectric page. See assets/try.js. */
 tryIt(({ num, dial, trend, t }) => {
   const current = () => num("out-current") ?? 0;      // it says "none" rather than 0
-  const percent = (I) => (I ? `${I} %` : t("peNone"));
+  const percent = (I) => (I ? `${I}%` : t("peNone"));
 
   return [
     {
@@ -30,7 +30,7 @@ tryIt(({ num, dial, trend, t }) => {
       from: { mode: "Cu", set: { wavelength: 400 } },
       read: () => ({ nm: dial("wavelength"), I: current(), limit: num("out-threshold") }),
       show: ({ I }) => percent(I),
-      aim: () => "> 0 %",
+      aim: () => "> 0%",
       goal: ({ I }) => I > 0,
       way: { keep: true, mode: "Cu", set: { wavelength: 250 } },
       tell: "tryPhotoCopperWhy",
