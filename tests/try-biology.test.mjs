@@ -16,6 +16,7 @@ await workThrough({
   selection: ["Both starts meet in the middle", "One of them is lost by chance", "A few per cent"],
   chemotaxis: ["Nowhere in particular", "It swims longer when things improve"],
   coalescent: ["2×", "4×"],
+  heart: ["Both vanish", "In the one short of oxygen", TARGET],
 });
 
 await finish("What there is to try: biology");

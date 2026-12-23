@@ -79,6 +79,7 @@ export const EXPERIMENTS = Object.freeze([
   { titleKey: "nsTitle",          url: "experiments/selection.html",     cat: "Biology", method: "measured", verified: true, motif: "selection" },
   { titleKey: "mmTitle",          url: "experiments/enzyme.html",        cat: "Biology", method: "measured", verified: true, motif: "enzyme" },
   { titleKey: "hhTitle",         url: "experiments/neuron.html",        cat: "Biology", method: "measured", verified: true, motif: "neuron" },
+  { titleKey: "heartTitle",       url: "experiments/heart.html",         cat: "Biology", method: "measured", verified: true, motif: "heart" },
   { titleKey: "eqTitle",          url: "experiments/equilibrium.html",   cat: "Chemistry", method: "measured", verified: true, motif: "equilibrium" },
   { titleKey: "swTitle",          url: "experiments/string.html",        cat: "Physics", method: "measured", verified: true, motif: "standing" },
   { titleKey: "mdTitle",          url: "experiments/phases.html",        cat: "Chemistry", method: "measured", verified: true, motif: "phases" },

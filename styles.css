@@ -1015,6 +1015,10 @@ details.formulas code {
 .legend-dot.el-donor    { background: #9bd8af; }
 .legend-dot.el-acceptor { background: #f8bb78; }
 .legend-dot.el-depletion { background: #6b5a43; }
+.legend-dot.hw-front    { background: #fbdca6; }
+.legend-dot.hw-resting  { background: #665c97; }
+.legend-dot.hw-ready    { background: #1d2725; border: 1px solid #7d8582; }
+.legend-dot.hw-centre   { background: #1d2725; border: 2px solid #edf1ef; outline: 1px solid #7d8582; }
 
 /* ── Reduced-motion notice ───────────────────────────────────────────
    Only ever inserted when the reader's system asks for reduced motion, by

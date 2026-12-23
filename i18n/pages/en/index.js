@@ -44,6 +44,8 @@ window.i18nRegister("en", {
   "gasTitle": "Ideal Gas & Kinetic Theory",
   "generatorDesc": "Integrate the flux through a coil cell by cell, differentiate it in time, and let the AC sine wave and its scalings be what comes out.",
   "generatorTitle": "Electromagnetic Generator",
+  "heartDesc": "A sheet of heart muscle where every cell fires, sets off its neighbours and then has to rest. One beat at the wrong moment curls into a spiral that goes round by itself, and a shock puts it out.",
+  "heartTitle": "Waves in the Heart",
   "hhDesc": "Four coupled equations and two kinds of ion gate. Nothing checks for a threshold, yet one appears — and it is sharp enough that a thousandth more current turns silence into a full spike.",
   "hhTitle": "Nerve Impulse — Hodgkin–Huxley",
   "impactDesc": "Drop an egg onto three cushions and integrate the contact. The force is produced by a real contact law, not drawn from a formula, and the area under the curve comes out equal to the momentum removed to under a part per million — while the peak force changes by a factor of seventeen.",

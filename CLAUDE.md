@@ -211,16 +211,17 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   through the page. Splitting each file into model/renderer/ui would make
   eighty new files, a script-ordering problem, and no testability that is not
   already there.
-- **There is one stylesheet, and it is tokenised.** 956 lines, four
+- **There is one stylesheet, and it is tokenised.** 1042 lines, four
   `!important` — all inside `prefers-reduced-motion`, which is what that is
   for — and no z-index. The landing page links it like every other page;
   `assets/index/index.css` holds only the wall and the table. Splitting it
-  under a no-build site costs requests and buys nothing at this size. Eleven
-  hex values stand outside the token blocks: six are legend dots deliberately
-  mirroring the fixed canvas colours they explain, and five belong to the two
-  3D scenes, whose ground is dark in both themes. Count before writing "zero".
+  under a no-build site costs requests and buys nothing at this size. Eighteen
+  hex values stand outside the token blocks: thirteen are in legend dots
+  deliberately mirroring the fixed canvas colours they explain, and five belong
+  to the two 3D scenes, whose ground is dark in both themes. Count before
+  writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  2171 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  2252 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
   line for a long time, and so passed over the seven that share one; it runs
   them now.
 - **Every canvas says what it shows**, `role="img"` with a label in three
@@ -476,6 +477,37 @@ with `Emulation.setCPUThrottlingRate` over CDP.
 **Two counts can agree by chance.** "No two runs give the same number" was
 asked of a count near 1200 that scatters by 40, and one suite in twenty-five
 would have failed on it. Ask it of something with more digits.
+
+**Nothing is slower than almost nothing.** The heart's voltage falls towards
+rest by a fixed share each step, and a sheet gone quiet was soon full of
+numbers below 1e-308, over each of which the processor takes a hundred times as
+long. A page that froze when nothing was happening was the sign of it. Add a
+floor nobody can see (1e-40) to whatever only ever decays.
+
+**A stable step is not yet a right one.** The limit everybody quotes for an
+explicit step is the diffusion's. The reaction pulls as well, at its own rate,
+and a step that kept to the first and not to the two together ran without a
+murmur and drew the crest of every wave in light and dark squares.
+
+**What was measured before the last change was measured on another model.** That
+a longer time on puts a spiral out was true, eight times of eight, while the
+tissue jumped with its dial. Then the tissue was made to follow it in a third of
+a second, and it was true four times of eight. The sentence was already written
+in three languages. Go back over the claims after the model, not only after the
+page.
+
+**No chance in it does not mean that one run is enough.** The heart's sheet is
+deterministic, and that many spirals go on turning was tried once, held, and was
+nearly written down as what happens. Started at twelve different moments, five
+were over by themselves within ten seconds. What is chaotic has to be sampled
+like what is random.
+
+**A bound can be wide enough for a number that never moves.** The heart's
+readouts were held to the closed forms at two settings, and 1.89 τ typed in
+place of the time a cell stays on passed at both: the closed form errs one way,
+the constant the other. Ask how far the answer moves between the two settings
+and hold the page to that, and to a second reading of the same thing by the
+suite.
 
 **Known flake, do not chase:** `kinetics` fails about 1.24% of runs by
 construction. Four hypotheses were tested and all four killed by

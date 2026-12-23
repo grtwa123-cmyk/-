@@ -561,6 +561,23 @@ const FIGURES = {
     p.path(pts);
   },
 
+  // A front that keeps its speed as it goes round a hole is the involute of the
+  // hole, which Wiener and Rosenblueth found in 1946, thinking of the heart.
+  heart(p) {
+    const R = 0.17, front = (from) => {
+      let run = [];
+      for (let a = 0; a < 11; a += 0.05) {
+        const x = R * (Math.cos(a + from) + a * Math.sin(a + from)), y = R * (Math.sin(a + from) - a * Math.cos(a + from));
+        if (Math.abs(x) <= 1.45 && Math.abs(y) <= 1) run.push([x, y]);
+        else if (run.length) { p.path(run); run = []; }
+      }
+      if (run.length) p.path(run);
+    };
+    p.ring(0, 0, R);
+    front(0.4);
+    p.dashed(() => front(3.1));
+  },
+
   equilibrium(p) {
     p.dot(-1.3, -0.24, 0.14); p.ring(-1.3, 0.24, 0.13);
     p.dot(1.2, 0, 0.14); p.ring(1.46, 0, 0.13);
