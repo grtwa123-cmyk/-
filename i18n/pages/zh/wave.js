@@ -24,7 +24,6 @@ window.i18nRegister("zh", {
   "outFringe": "实测条纹间距",
   "outOrder": "|δ/λ − n| 有 / 无包络",
   "outVisibility": "可见度，实测 / 2A₁A₂/(A₁²+A₂²)",
-  "outWavelength": "前方 λ，实测 / (c−v)/f",
   "pageTitle": "科学实验室",
   "resetBtn": "重置",
   "sfxLabel": "声音",

@@ -24,7 +24,6 @@ window.i18nRegister("ko", {
   "outFringe": "무늬 간격, 측정값",
   "outOrder": "|δ/λ − n|, 퍼짐 있음 / 없음",
   "outVisibility": "무늬의 선명도, 측정값 / 2A₁A₂/(A₁²+A₂²)",
-  "outWavelength": "앞쪽 λ, 측정값 / (c−v)/f",
   "pageTitle": "과학 실험실",
   "resetBtn": "초기화",
   "sfxLabel": "소리",

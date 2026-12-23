@@ -24,7 +24,6 @@ window.i18nRegister("en", {
   "outFringe": "Fringe spacing, measured",
   "outOrder": "|δ/λ − n| with / without the envelope",
   "outVisibility": "Visibility, measured / 2A₁A₂/(A₁²+A₂²)",
-  "outWavelength": "λ ahead, measured / (c−v)/f",
   "pageTitle": "Science Lab",
   "resetBtn": "Reset",
   "sfxLabel": "Sound",
