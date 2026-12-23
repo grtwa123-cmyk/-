@@ -66,6 +66,7 @@ export const EXPERIMENTS = Object.freeze([
   { titleKey: "solarTitle",       url: "experiments/solar.html",         cat: "Physics", method: "integrated", verified: true, tasks: 2, motif: "solar" },
   { titleKey: "moleculeTitle",    url: "experiments/molecule.html",      cat: "Chemistry", method: "model", verified: true, tasks: 2, motif: "molecule" },
   { titleKey: "crystalTitle",     url: "experiments/crystal.html",       cat: "Chemistry", method: "model", verified: true, tasks: 2, motif: "crystal" },
+  { titleKey: "turingTitle",      url: "experiments/turing.html",        cat: "Chemistry", method: "measured", verified: true, tasks: 3, motif: "turing" },
   { titleKey: "titrationTitle",   url: "experiments/titration.html",     cat: "Chemistry", method: "measured", verified: true, tasks: 2, motif: "titration" },
   { titleKey: "gasTitle",         url: "experiments/gas.html",           cat: "Chemistry", method: "measured", verified: true, tasks: 2, motif: "gas" },
   { titleKey: "decayTitle",       url: "experiments/decay.html",         cat: "Chemistry", method: "measured", verified: true, tasks: 2, motif: "decay" },

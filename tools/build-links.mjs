@@ -56,7 +56,7 @@ export const PAIRS = [
   ["spectra", "solarsystem"], ["generator", "semiconductor"], ["circuit", "neuron"],
   ["gas", "impact"], ["molecule", "dna"], ["decay", "expression"], ["reactor", "epidemic"],
   ["coalescent", "epidemic"], ["epidemic", "heart"], ["wave", "heart"], ["lotka", "pendulum"],
-  ["chemotaxis", "expression"],
+  ["chemotaxis", "expression"], ["diffusion", "turing"], ["heart", "turing"], ["lotka", "turing"],
 ];
 
 export const nameOf = (e) => path.basename(e.url, ".html");

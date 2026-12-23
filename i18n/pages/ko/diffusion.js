@@ -61,6 +61,7 @@ window.i18nRegister("ko", {
   "hhDesc": "방정식 네 개와 두 종류의 이온 통로만으로 신경의 흥분을 계산합니다. 역치를 정해 둔 곳이 없는데도 역치가 나타납니다. 자극 전류가 1000분의 1만 커져도 반응이 없던 신경이 활동 전위를 냅니다.",
   "hhTitle": "신경 흥분: 호지킨-헉슬리 모형",
   "linkDiffusionChemotaxis": "입자도 세균도 제멋대로 움직입니다. 세균은 조금 전의 농도를 기억하기 때문에 먹이 쪽으로 모입니다.",
+  "linkDiffusionTuring": "퍼지기만 하면 무엇이든 고르게 섞입니다. 그런데 알맞은 반응이 함께 일어나면 거꾸로 무늬가 생깁니다.",
   "linkGasDiffusion": "제멋대로 움직이는 입자가 벽에 부딪히면 압력이 되고, 구멍을 지나면 확산이 됩니다.",
   "linkNeuronDiffusion": "신경의 전압은 이온이 농도가 높은 쪽에서 낮은 쪽으로 퍼지려 하기 때문에 생깁니다.",
   "methodMeasured": "직접 측정",
@@ -112,6 +113,8 @@ window.i18nRegister("ko", {
   "tryTimes": "{n}배",
   "tryTitle": "직접 해보기",
   "tryWrong": "측정 결과: {v}. 예측과 다릅니다.",
+  "turingDesc": "고르게 섞인 젤에서 두 물질이 반응하며 퍼지기만 하는데 줄무늬가 저절로 생깁니다. 아이오딘의 양을 바꾸면 줄무늬가 표범의 점무늬나 꽃사슴의 흰 점무늬로 바뀝니다.",
+  "turingTitle": "얼룩말 무늬를 만드는 반응",
   "wallLoading": "불러오는 중…",
   "wavePauseBtn": "일시정지",
   "waveResumeBtn": "재생"

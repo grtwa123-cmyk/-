@@ -49,5 +49,7 @@ window.i18nRegister("en", {
   "titrationDesc": "An exact charge balance solved at every point, with the equivalence volume then located as the steepest point of the curve rather than calculated — it lands on the calculated volume to a fraction of a part per million, the pH halfway there is pKa, and the pH at it is 7 for a strong acid and the hydrolysis result for a weak one.",
   "titrationTitle": "Acid–Base Titration",
   "triedMark": "Tried {a} of {b}",
+  "turingDesc": "In an evenly mixed gel two substances react and spread, and stripes come out of it by themselves. Change the amount of iodine and they turn into a leopard's spots, or a deer's.",
+  "turingTitle": "Zebra Stripes from a Reaction",
   "wallLoading": "Loading…"
 });

@@ -131,6 +131,8 @@ window.i18nRegister("zh", {
   "triedGone": "记录已经清除。",
   "triedMark": "已做 {a}/{b}",
   "triedSum": "{b} 道动手题里已经做了 {a} 道。记录只保存在这个浏览器里。",
+  "turingDesc": "在混合均匀的凝胶里，两种物质一边反应一边扩散，条纹就自己长了出来。改变碘的量，条纹会变成豹子的斑点，或者梅花鹿的白斑。",
+  "turingTitle": "长出斑马条纹的反应",
   "tvAll": "全部",
   "tvColCategory": "分类",
   "tvColExperiment": "实验",

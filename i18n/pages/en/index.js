@@ -131,6 +131,8 @@ window.i18nRegister("en", {
   "triedGone": "The record is cleared.",
   "triedMark": "Tried {a} of {b}",
   "triedSum": "You have done {a} of the {b} things to try. The record stays in this browser.",
+  "turingDesc": "In an evenly mixed gel two substances react and spread, and stripes come out of it by themselves. Change the amount of iodine and they turn into a leopard's spots, or a deer's.",
+  "turingTitle": "Zebra Stripes from a Reaction",
   "tvAll": "All",
   "tvColCategory": "Subject",
   "tvColExperiment": "Experiment",

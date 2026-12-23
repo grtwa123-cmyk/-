@@ -204,7 +204,7 @@ check("and no key is written twice in the same one", twice.length === 0, twice.s
   }
   const shared = [...on].filter(([, s]) => s.size > 1 && s.size <= pages.length / 2);
   const surprise = shared.filter(([k]) => !COMMON.has(k)).map(([k, s]) => `${k} on ${[...s].join(" and ")}`);
-  const stale = [...COMMON].filter((k) => !shared.some(([q]) => q === k));
+  const stale = [...COMMON].filter((k) => (on.get(k)?.size ?? 0) < 2);     // a word that has come to be on most pages is still one
   check(`no two experiments print the same key unless it is a word they have in common — ${shared.length} such words`,
     surprise.length === 0 && stale.length === 0,
     [...surprise.slice(0, 5), ...stale.map((k) => `${k} is on the list and shared by nobody`)].join("; "));

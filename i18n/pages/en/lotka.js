@@ -21,6 +21,7 @@ window.i18nRegister("en", {
   "formulas": "Formulas",
   "linkLotkaEpidemic": "A fox has to meet a rabbit to eat it, and a patient someone healthy to infect them. So the two have equations of much the same form.",
   "linkLotkaPendulum": "The numbers of rabbits and foxes come back to where they began, like a pendulum, because there is one quantity that never changes.",
+  "linkLotkaTuring": "Prey feed the animals that eat them. In the gel, iodide gives rise to the chlorite that uses it up.",
   "linkSelectionLotka": "One follows how many survive, the other which genes do.",
   "lotkaAlphaLabel": "Prey growth α",
   "lotkaAxisPop": "population",
@@ -110,6 +111,8 @@ window.i18nRegister("en", {
   "tryTimes": "{n}×",
   "tryTitle": "Try it yourself",
   "tryWrong": "Measured: {v}. Not what you predicted.",
+  "turingDesc": "In an evenly mixed gel two substances react and spread, and stripes come out of it by themselves. Change the amount of iodine and they turn into a leopard's spots, or a deer's.",
+  "turingTitle": "Zebra Stripes from a Reaction",
   "wallLoading": "Loading…",
   "wavePauseBtn": "Pause",
   "waveResumeBtn": "Resume"

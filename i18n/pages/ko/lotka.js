@@ -21,6 +21,7 @@ window.i18nRegister("ko", {
   "formulas": "공식",
   "linkLotkaEpidemic": "여우는 토끼를 만나야 먹고, 병은 환자가 건강한 사람을 만나야 옮습니다. 그래서 두 식의 모양이 비슷합니다.",
   "linkLotkaPendulum": "토끼와 여우의 수도 진자처럼 처음 상태로 돌아오기를 되풀이합니다. 변하지 않는 양이 하나 있기 때문입니다.",
+  "linkLotkaTuring": "먹이는 자기를 잡아먹는 동물을 먹여 살립니다. 젤에서는 아이오딘화 이온이 자기를 없애는 아염소산 이온을 만들어 냅니다.",
   "linkSelectionLotka": "한쪽은 몇 마리가 살아남는지를, 한쪽은 어떤 유전자가 살아남는지를 따라갑니다.",
   "lotkaAlphaLabel": "피식자가 늘어나는 속도 α",
   "lotkaAxisPop": "개체 수",
@@ -110,6 +111,8 @@ window.i18nRegister("ko", {
   "tryTimes": "{n}배",
   "tryTitle": "직접 해보기",
   "tryWrong": "측정 결과: {v}. 예측과 다릅니다.",
+  "turingDesc": "고르게 섞인 젤에서 두 물질이 반응하며 퍼지기만 하는데 줄무늬가 저절로 생깁니다. 아이오딘의 양을 바꾸면 줄무늬가 표범의 점무늬나 꽃사슴의 흰 점무늬로 바뀝니다.",
+  "turingTitle": "얼룩말 무늬를 만드는 반응",
   "wallLoading": "불러오는 중…",
   "wavePauseBtn": "일시정지",
   "waveResumeBtn": "재생"

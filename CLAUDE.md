@@ -244,17 +244,18 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   through the page. Splitting each file into model/renderer/ui would make
   eighty new files, a script-ordering problem, and no testability that is not
   already there.
-- **There is one stylesheet, and it is tokenised.** 1114 lines, four
+- **There is one stylesheet, and it is tokenised.** 1121 lines, four
   `!important` — all inside `prefers-reduced-motion`, which is what that is
   for — and no z-index. The landing page links it like every other page;
   `assets/index/index.css` holds only the wall and the table. Splitting it
-  under a no-build site costs requests and buys nothing at this size. Eighteen
-  hex values stand outside the token blocks: thirteen are in legend dots
-  deliberately mirroring the fixed canvas colours they explain, and five belong
+  under a no-build site costs requests and buys nothing at this size. Thirty
+  hex values stand outside the token blocks: twenty-three are in legend dots
+  deliberately mirroring the fixed canvas colours they explain, two are the
+  accents of the two subjects that are not the first, and five belong
   to the two 3D scenes, whose ground is dark in both themes. Count before
   writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  2374 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  2453 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
   line for a long time, and so passed over the seven that share one; it runs
   them now.
 - **Every canvas says what it shows**, `role="img"` with a label in three
@@ -580,6 +581,31 @@ place of the time a cell stays on passed at both: the closed form errs one way,
 the constant the other. Ask how far the answer moves between the two settings
 and hold the page to that, and to a second reading of the same thing by the
 suite.
+
+**A step that is longer than a frame makes the clock run fast.** The zebra page
+asked its loop for one second of the gel's time each frame and stepped until it
+had it, and a step was three quarters of one. So every frame did two, and the
+page that said 60 seconds a second gave 94. No suite saw it, because `advance()`
+does not go through frames. What a frame did too much has to be counted against
+the next one. The limit on flashing had the same hole: held to in every frame, it
+was broken by 40% in every second.
+
+**A better step for one half of a pair can be a worse one for the pair.** Iodide
+stepped forward as it stands and chlorite solved for, both of the first order,
+gave growth to 1%: the two errors lean opposite ways. A midpoint rule for the
+iodide alone, better on every drop it was tried on, made it 4%. Judge a scheme by
+the number the page prints, not by its order.
+
+**Count things, not crossings.** The stripes on the zebra were counted along one
+line through it, and when it had grown to twice the size, with twice the stripes
+on it to see, the count went from nine to eight. They had turned to run along the
+line. What is counted now is separate stripes, over the whole body.
+
+**What a front lays down is not what comes out of noise.** With little iodine the
+gel makes spots, and the question that asks for spots could not be answered: a
+pattern let in from one end comes as stripes first, and they take an hour or two
+to break. Where a state can be come to in more than one way, try them all before
+a sentence says what it is.
 
 **Known flake, do not chase:** `kinetics` fails about 1.24% of runs by
 construction. Four hypotheses were tested and all four killed by

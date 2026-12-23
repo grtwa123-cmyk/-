@@ -61,6 +61,7 @@ window.i18nRegister("zh", {
   "hhDesc": "四个耦合方程和两类离子门控。没有任何代码检测阈值，阈值却出现了 —— 而且陡峭到电流只多千分之一，沉默就变成完整的锋电位。",
   "hhTitle": "神经冲动 — 霍奇金-赫胥黎",
   "linkDiffusionChemotaxis": "粒子和细菌都在随机游走。细菌还记得片刻之前的浓度，于是能聚到食物多的地方。",
+  "linkDiffusionTuring": "单单扩散，会把一切都抹匀。可是配上合适的反应，它反而会造出花纹。",
   "linkGasDiffusion": "乱动的粒子撞到墙就是压强，穿过墙上的孔就是扩散。",
   "linkNeuronDiffusion": "神经有电压，是因为离子总要从浓度高的一侧扩散到浓度低的一侧。",
   "methodMeasured": "实测",
@@ -112,6 +113,8 @@ window.i18nRegister("zh", {
   "tryTimes": "{n} 倍",
   "tryTitle": "动手试试",
   "tryWrong": "测量结果：{v}。和你的预测不同。",
+  "turingDesc": "在混合均匀的凝胶里，两种物质一边反应一边扩散，条纹就自己长了出来。改变碘的量，条纹会变成豹子的斑点，或者梅花鹿的白斑。",
+  "turingTitle": "长出斑马条纹的反应",
   "wallLoading": "加载中…",
   "wavePauseBtn": "暂停",
   "waveResumeBtn": "继续"

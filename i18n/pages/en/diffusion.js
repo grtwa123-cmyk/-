@@ -61,6 +61,7 @@ window.i18nRegister("en", {
   "hhDesc": "Four coupled equations and two kinds of ion gate. Nothing checks for a threshold, yet one appears — and it is sharp enough that a thousandth more current turns silence into a full spike.",
   "hhTitle": "Nerve Impulse — Hodgkin–Huxley",
   "linkDiffusionChemotaxis": "Particles and bacteria both wander at random. A bacterium also remembers a moment ago, and that is enough to gather where the food is.",
+  "linkDiffusionTuring": "Spreading by itself evens everything out. Together with the right reaction it does the opposite and makes a pattern.",
   "linkGasDiffusion": "Particles moving at random make pressure where they hit a wall, and diffusion where they find a hole in it.",
   "linkNeuronDiffusion": "A nerve has a voltage because ions spread from where there are many to where there are few.",
   "methodMeasured": "Measured",
@@ -112,6 +113,8 @@ window.i18nRegister("en", {
   "tryTimes": "{n}×",
   "tryTitle": "Try it yourself",
   "tryWrong": "Measured: {v}. Not what you predicted.",
+  "turingDesc": "In an evenly mixed gel two substances react and spread, and stripes come out of it by themselves. Change the amount of iodine and they turn into a leopard's spots, or a deer's.",
+  "turingTitle": "Zebra Stripes from a Reaction",
   "wallLoading": "Loading…",
   "wavePauseBtn": "Pause",
   "waveResumeBtn": "Resume"

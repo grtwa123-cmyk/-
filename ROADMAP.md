@@ -1,7 +1,7 @@
 # What's next
 
-The catalogue is 44 experiments, every one of them `verified`: 21 physics,
-12 chemistry, 11 biology. 66 test suites, some 2300 checks. The asymmetry this
+The catalogue is 45 experiments, every one of them `verified`: 21 physics,
+13 chemistry, 11 biology. 67 test suites, some 2400 checks. The asymmetry this
 plan was about — biology at seven against physics at twenty — is closed. All
 three items are built. What is left is in §3.
 
@@ -236,7 +236,7 @@ nobody has to measure them again to decide they are fine.
   assay 15 ms, 200 `coalescent` trees 17 ms, `projectile.bestAngle` 35 ms.
   Everything except neuron is inside one frame or close to it.
 
-- **Physics is 21 of 44.** Not a problem to fix by adding, and with biology
+- **Physics is 21 of 45.** Not a problem to fix by adding, and with biology
   caught up there is no case for adding to it soon.
 - **A theme worth pulling on across the catalogue.** Three pages in a row
   turned on the same thing: a textbook law is a limit, and the page is running

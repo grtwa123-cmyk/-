@@ -21,6 +21,7 @@ window.i18nRegister("zh", {
   "formulas": "公式",
   "linkLotkaEpidemic": "狐狸要遇到兔子才能吃，病人要遇到健康的人才能传染，所以两者的方程很相像。",
   "linkLotkaPendulum": "兔子和狐狸的数量像摆一样，一次次回到起点，因为有一个量始终不变。",
+  "linkLotkaTuring": "猎物养活了吃它的动物。在凝胶里，碘离子生成了消耗它自己的亚氯酸根离子。",
   "linkSelectionLotka": "一个看有多少个体活下来，一个看哪种基因活下来。",
   "lotkaAlphaLabel": "猎物增长 α",
   "lotkaAxisPop": "种群数量",
@@ -110,6 +111,8 @@ window.i18nRegister("zh", {
   "tryTimes": "{n} 倍",
   "tryTitle": "动手试试",
   "tryWrong": "测量结果：{v}。和你的预测不同。",
+  "turingDesc": "在混合均匀的凝胶里，两种物质一边反应一边扩散，条纹就自己长了出来。改变碘的量，条纹会变成豹子的斑点，或者梅花鹿的白斑。",
+  "turingTitle": "长出斑马条纹的反应",
   "wallLoading": "加载中…",
   "wavePauseBtn": "暂停",
   "waveResumeBtn": "继续"
