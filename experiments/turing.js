@@ -635,12 +635,12 @@
     marks = marks.filter((q) => Math.abs(q.iodine - set.iodine) > 0.025 || Math.abs(q.starch - set.starch) > 3).concat({ iodine: set.iodine, starch: set.starch, kind: seen.kind, tile: c }).slice(-60);
   }
   function drawMap() {
-    const { title, x, y, w, h } = L.map, px = (i) => x + i / 0.8 * w, py = (s) => y + h - s / 60 * h;
+    // Room for half a piece at the top, on the right, and at the foot, where there is no starch.
+    const { title, x, y, w, h } = L.map, size = L.narrow ? 18 : 20, px = (i) => x + i / 0.8 * (w - size / 2), py = (s) => y + h - size / 2 - s / 60 * (h - size);
     heading(title, x - 32, y - 12);
     for (const s of [0, 20, 40, 60]) { stroke(s ? GRID : LINE, 1, [], () => { ctx.moveTo(x, py(s)); ctx.lineTo(x + w, py(s)); }); if (s) text(`×${s}`, x - 6, py(s) + 4, MUTED, 11, "right"); }
     for (const i of [0, 0.2, 0.4, 0.6, 0.8]) { stroke(GRID, 1, [], () => { ctx.moveTo(px(i), y); ctx.lineTo(px(i), y + h); }); text(String(i), px(i), y + h + 16, MUTED, 11, "center"); }
     text(i18nText("tuAxes", "across: iodine (mM), up: starch"), x + w, y + h + 32, MUTED, 11, "right");
-    const size = L.narrow ? 18 : 20;
     for (const q of marks) ctx.drawImage(q.tile, px(q.iodine) - size / 2, py(q.starch) - size / 2, size, size);
     stroke(YELLOW, 1.6, [], () => ctx.rect(px(set.iodine) - size / 2 - 2, py(set.starch) - size / 2 - 2, size + 4, size + 4));
   }

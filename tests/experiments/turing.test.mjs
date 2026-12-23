@@ -27,7 +27,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { browser, chk, url, finish, lang, ROOT } from '../lib/harness.mjs';
+import { browser, chk, url, finish, lang, resize, ROOT } from '../lib/harness.mjs';
 
 const PAGE = url('experiments/turing.html');
 const errs = [];
@@ -380,6 +380,22 @@ const readings = async () => {
     await drag(e, 'starch', 1); await advance(e, 3); const three = (await shown(e)).marks;
     const say = (l) => l.map((q) => `${q.iodine}×${q.starch} ${q.kind}`).join();
     chk('what each mixture made goes on the map once it has made it', none === 0 && say(one) === '0.35×50 stripes' && say(two) === '0.35×50 stripes,0.08×50 dark' && say(three) === '0.35×50 stripes,0.08×50 dark,0.08×1 blink', say(three));
+    // Where each piece stands, and the frame round the mixture that is on, read off by the numbers written along the map.
+    const map = () => e.evaluate(() => {
+      const P = CanvasRenderingContext2D.prototype, was = { drawImage: P.drawImage, fillText: P.fillText, rect: P.rect }, at = {}, stood = [], { map: M } = (window.dispatchEvent(new Event('resize')), __turing.view());
+      P.fillText = function (s, x, y) { if (x > M.x - 10 && y > M.y) at[s] = [x, y - 4]; };
+      P.drawImage = function (i, ...q) { if (i.width === 48) stood.push(q); };
+      P.rect = function (x, y, w, h) { if (w === h) stood.push([x + 2, y + 2, w - 4, h - 4]); };
+      try { window.dispatchEvent(new Event('resize')); } finally { Object.assign(P, was); }
+      const part = (v, a, b) => (v - a) / (b - a);
+      return stood.map(([x, y, w, h]) => ({ i: 0.2 + 0.6 * part(x + w / 2, at['0.2'][0], at['0.8'][0]), s: 20 + 40 * part(y + h / 2, at['×20'][1], at['×60'][1]), within: x > M.x - 0.01 && y > M.y - 0.01 && x + w < M.x + M.w + 0.01 && y + h < M.y + M.h + 0.01 }));
+    });
+    const seen = [], want = [];
+    for (const wide of [1280, 390]) {
+      await resize(e, wide, 1100);
+      for (const q of [[0.04, 1], [0.8, 60]]) { await drag(e, 'iodine', q[0]); await drag(e, 'starch', q[1]); seen.push(...await map()); want.push([0.35, 50], [0.08, 50], [0.08, 1], q); }
+    }
+    chk('and there it stands where the numbers along the map say, inside the axes to both ends of the dials, on a phone too', seen.length === 16 && seen.every((q, k) => Math.abs(q.i - want[k][0]) < 1e-6 && Math.abs(q.s - want[k][1]) < 1e-6 && q.within), seen.map((q) => `${q.i.toFixed(2)}×${q.s.toFixed(0)}${q.within ? '' : ' outside'}`).join(', '));
   }
 };
 
