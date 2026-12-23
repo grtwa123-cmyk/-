@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,81 +60,87 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control solo">
-          <label data-i18n="lensKind">Lens</label>
-        </div>
-        <div class="molecule-list two" id="kind-list">
-          <button type="button" class="mol-btn active" data-key="convex" aria-pressed="true"><span data-i18n="lensConvex">Converging</span><small data-i18n="lensConvexSub">convex, f &gt; 0</small></button>
-          <button type="button" class="mol-btn" data-key="concave" aria-pressed="false"><span data-i18n="lensConcave">Diverging</span><small data-i18n="lensConcaveSub">concave, f &lt; 0</small></button>
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="focal" data-i18n="lensFocalLabel">Focal length |f|</label>
-          <span class="value"><span id="focal-value">10</span> cm</span>
-          <input type="range" id="focal" min="3" max="30" step="0.5" value="10" />
-        </div>
-
-        <div class="control">
-          <label for="objdist" data-i18n="lensObjDistLabel">Object distance</label>
-          <span class="value"><span id="objdist-value">30</span> cm</span>
-          <input type="range" id="objdist" min="1" max="80" step="0.5" value="30" />
-        </div>
-
-        <div class="control">
-          <label for="objheight" data-i18n="lensObjHeightLabel">Object height</label>
-          <span class="value"><span id="objheight-value">4.0</span> cm</span>
-          <input type="range" id="objheight" min="0.5" max="6" step="0.1" value="4" />
-        </div>
-
-        <div class="control">
-          <label for="rays" data-i18n="lensRaysLabel">Rays traced</label>
-          <span class="value"><span id="rays-value">13</span></span>
-          <input type="range" id="rays" min="3" max="31" step="2" value="13" />
-        </div>
-
-        <div class="control">
-          <label for="principal-on" data-i18n="lensPrincipalOn">Highlight the three principal rays</label>
-          <span class="value"><input type="checkbox" id="principal-on" checked /></span>
-        </div>
-
-        <div class="buttons">
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="470" style="touch-action: none;" aria-label="A lens on its axis with an object on one side, a fan of rays bending through it, and the image they form" data-i18n-aria="altLens"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="lensOutImageDist">Image distance v</div>
-            <div class="num"><span id="out-v">&mdash;</span> cm</div>
+          <div class="control solo">
+            <label data-i18n="lensKind">Lens</label>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="lensOutMag">Magnification m</div>
-            <div class="num" id="out-m">&mdash;</div>
+          <div class="molecule-list two" id="kind-list">
+            <button type="button" class="mol-btn active" data-key="convex" aria-pressed="true"><span data-i18n="lensConvex">Converging</span><small data-i18n="lensConvexSub">convex, f &gt; 0</small></button>
+            <button type="button" class="mol-btn" data-key="concave" aria-pressed="false"><span data-i18n="lensConcave">Diverging</span><small data-i18n="lensConcaveSub">concave, f &lt; 0</small></button>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="lensOutHeight">Image height</div>
-            <div class="num"><span id="out-height">&mdash;</span> cm</div>
+
+          <div class="control">
+            <label for="focal" data-i18n="lensFocalLabel">Focal length |f|</label>
+            <span class="value"><span id="focal-value">10</span> cm</span>
+            <input type="range" id="focal" min="3" max="30" step="0.5" value="10" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="lensOutType">Image</div>
-            <div class="num" id="out-type">&mdash;</div>
+
+          <div class="control">
+            <label for="objdist" data-i18n="lensObjDistLabel">Object distance</label>
+            <span class="value"><span id="objdist-value">30</span> cm</span>
+            <input type="range" id="objdist" min="1" max="80" step="0.5" value="30" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="lensOutNewton">Newton x·x′</div>
-            <div class="num" id="out-newton">&mdash;</div>
+
+          <div class="control">
+            <label for="objheight" data-i18n="lensObjHeightLabel">Object height</label>
+            <span class="value"><span id="objheight-value">4.0</span> cm</span>
+            <input type="range" id="objheight" min="0.5" max="6" step="0.1" value="4" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="lensOutResidual">Ray convergence error</div>
-            <div class="num"><span id="out-residual">&mdash;</span> cm</div>
+
+          <div class="control">
+            <label for="rays" data-i18n="lensRaysLabel">Rays traced</label>
+            <span class="value"><span id="rays-value">13</span></span>
+            <input type="range" id="rays" min="3" max="31" step="2" value="13" />
           </div>
-        </div>
-      </section>
+
+          <div class="control">
+            <label for="principal-on" data-i18n="lensPrincipalOn">Highlight the three principal rays</label>
+            <span class="value"><input type="checkbox" id="principal-on" checked /></span>
+          </div>
+
+          <div class="buttons">
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="470" style="touch-action: none;" aria-label="A lens on its axis with an object on one side, a fan of rays bending through it, and the image they form" data-i18n-aria="altLens"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="lensOutImageDist">Image distance v</div>
+              <div class="num"><span id="out-v">&mdash;</span> cm</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lensOutMag">Magnification m</div>
+              <div class="num" id="out-m">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lensOutHeight">Image height</div>
+              <div class="num"><span id="out-height">&mdash;</span> cm</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lensOutType">Image</div>
+              <div class="num" id="out-type">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lensOutNewton">Newton x·x′</div>
+              <div class="num" id="out-newton">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="lensOutResidual">Ray convergence error</div>
+              <div class="num"><span id="out-residual">&mdash;</span> cm</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -167,5 +173,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="lens.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/lens.js" defer></script>
 </body>
 </html>

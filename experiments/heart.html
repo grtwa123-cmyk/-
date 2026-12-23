@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
+  <meta name="description" content="A sheet of heart muscle where every cell fires, sets off its neighbours and then has to rest. One beat at the wrong moment curls into a spiral that goes round by itself, and a shock puts it out." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Waves in the Heart · Biology" />
+  <meta property="og:description" content="A sheet of heart muscle where every cell fires, sets off its neighbours and then has to rest. One beat at the wrong moment curls into a spiral that goes round by itself, and a shock puts it out." />
+  <meta property="og:url" content="https://grtwa123-cmyk.github.io/-/experiments/heart.html" />
+  <meta property="og:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%233a6847'/&gt;&lt;path d='M32 32 C32 27 40 27 40 34 C40 43 25 44 23 34 C21 20 40 14 48 25 C58 41 41 56 27 53' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linecap='round'/&gt;&lt;/svg&gt;" />
+  <title data-i18n="heartPageTitle">Waves in the Heart · Biology</title>
+  <!-- Blocking on purpose: this stamps the theme on <html> before the
+       first paint, so navigating never flashes the wrong one. -->
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/offline.js" defer></script>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body data-theme="biology">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab active" aria-current="true" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="site-header">
+      <h1 data-i18n="heartTitle">Waves in the Heart</h1>
+      <p data-i18n="heartIntro">A sheet of heart muscle, 12 cm by 9. A cell that fires sets off its neighbours, and then has to rest before it can fire again. That is all it takes for a heartbeat to cross the sheet. And with the same two rules, one beat that comes at the wrong moment curls up and goes round by itself, faster than the pacemaker.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v1.0.0</span>
+      </div>
+    </header>
+
+    <main class="experiment">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
+
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
+
+          <div class="control solo">
+            <label data-i18n="hwTissue">Tissue</label>
+          </div>
+          <div class="molecule-list two" id="tissue-list">
+            <button type="button" class="mol-btn" data-key="healthy" aria-pressed="false"><span data-i18n="hwHealthy">Healthy</span><small data-i18n="hwHealthySub">long waves</small></button>
+            <button type="button" class="mol-btn active" data-key="short" aria-pressed="true"><span data-i18n="hwShort">Short of oxygen</span><small data-i18n="hwShortSub">short waves</small></button>
+            <button type="button" class="mol-btn" data-key="steep" aria-pressed="false"><span data-i18n="hwSteep">Quick to recover</span><small data-i18n="hwSteepSub">spirals break up</small></button>
+            <button type="button" class="mol-btn" data-key="scar" aria-pressed="false"><span data-i18n="hwScar">Scarred</span><small data-i18n="hwScarSub">after a heart attack</small></button>
+          </div>
+
+          <div class="buttons">
+            <button id="extra-btn" type="button" data-i18n="hwExtraBtn">Add an extra beat</button>
+            <button id="shock-btn" type="button" class="secondary" data-i18n="hwShockBtn">Shock</button>
+          </div>
+
+          <div class="control">
+            <label for="delay" data-i18n="hwDelay">Extra beat, after the wave</label>
+            <span class="value"><span id="delay-value">190</span> ms</span>
+            <input type="range" id="delay" min="60" max="400" step="5" value="190" />
+          </div>
+
+          <div class="control">
+            <label for="rate" data-i18n="hwRate">Pacemaker, beats a minute</label>
+            <span class="value" id="rate-value">75</span>
+            <input type="range" id="rate" min="25" max="200" step="5" value="75" />
+          </div>
+
+          <div class="control">
+            <label for="hold" data-i18n="hwHold">Time constant of switching off, τ₁</label>
+            <span class="value"><span id="hold-value">83</span> ms</span>
+            <input type="range" id="hold" min="50" max="200" step="1" value="83" />
+          </div>
+
+          <div class="control">
+            <label for="rest" data-i18n="hwRest">Time constant of recovering, τ₂</label>
+            <span class="value"><span id="rest-value">70</span> ms</span>
+            <input type="range" id="rest" min="15" max="150" step="1" value="70" />
+          </div>
+
+          <div class="control">
+            <label for="join" data-i18n="hwJoin">Coupling between cells, D</label>
+            <span class="value"><span id="join-value">2.0</span> cm²/s</span>
+            <input type="range" id="join" min="1" max="4" step="0.1" value="2" />
+          </div>
+
+          <div class="control">
+            <label for="speed" data-i18n="hwSpeed">Heart time shown each second</label>
+            <span class="value"><span id="speed-value">150</span> ms</span>
+            <input type="range" id="speed" min="25" max="400" step="25" value="150" />
+          </div>
+
+          <div class="control solo">
+            <label data-i18n="hwTool">Pressing the sheet</label>
+          </div>
+          <div class="molecule-list row" id="tool-list">
+            <button type="button" class="mol-btn active" data-key="poke" aria-pressed="true" data-i18n="hwToolPoke">stimulates</button>
+            <button type="button" class="mol-btn" data-key="cut" aria-pressed="false" data-i18n="hwToolCut">scars</button>
+            <button type="button" class="mol-btn" data-key="heal" aria-pressed="false" data-i18n="hwToolHeal">heals</button>
+          </div>
+
+          <div class="buttons">
+            <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="760" aria-label="A sheet of heart muscle from above, with pale fronts of electrical waves crossing it and resting muscle in violet behind them. Below it, the voltage under an electrode, an electrocardiogram, and what came of each extra beat." data-i18n-aria="altHeart"></canvas>
+
+          <ul class="legend-list" aria-label="Legend" data-i18n-aria="legend">
+            <li><span class="legend-dot hw-front"></span><span data-i18n="hwLegendFront">Front of the wave</span></li>
+            <li><span class="legend-dot el-hole"></span><span data-i18n="hwLegendUp">Still on</span></li>
+            <li><span class="legend-dot hw-resting"></span><span data-i18n="hwLegendRest">Resting, cannot fire</span></li>
+            <li><span class="legend-dot hw-ready"></span><span data-i18n="hwLegendReady">Ready</span></li>
+            <li><span class="legend-dot hw-centre"></span><span data-i18n="hwLegendCentre">Point a wave turns about</span></li>
+          </ul>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="hwOutRate">Beats a minute at the electrode</div>
+              <div class="num" id="out-rate">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="hwOutSpeed">Speed of the wave (cm/s), measured / formula</div>
+              <div class="num" id="out-speed">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="hwOutApd">Time the cell stayed on (ms)</div>
+              <div class="num" id="out-apd">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="hwOutLength">Length of the wave (cm)</div>
+              <div class="num" id="out-length">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="hwOutCentres">Points the waves turn about</div>
+              <div class="num" id="out-centres">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="hwOutMood">Rhythm</div>
+              <div class="num" id="out-mood">—</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="heartNotes">Notes</summary>
+          <ul>
+            <li data-i18n="hwNote1">Two waves that meet put each other out. The muscle behind each of them has only just fired and cannot fire again yet, so neither has anywhere left to go. Waves on water pass through one another. These cannot.</li>
+            <li data-i18n="hwNote2">The dangerous moment comes right behind a wave. The muscle on one side of an extra beat is ready again by then and on the other side it is not, so the beat can leave one way only. The loose ends of its front curl round and, where there is room, go on turning. That moment lasts a few hundredths of a second.</li>
+            <li data-i18n="hwNote3">How much room a spiral needs depends on the length of the wave, which is its speed times the time a cell stays on. In healthy muscle that is 9 cm here, and a spiral runs into its own tail. Short of oxygen, cells switch off sooner, the wave is down to 5.4 cm, and there is room. A scar is a track laid ready: a wave that would have died anywhere else goes round it and round it.</li>
+            <li data-i18n="hwNote4">The quicker cells recover, the more the length of a wave depends on the pause before it. A spiral then keeps running into muscle that is ready in one place and not in the next, and breaks into many. That is fibrillation: the muscle quivers and pumps nothing. In a sheet this small it now and then stops by itself. In a whole human heart it hardly ever does.</li>
+            <li data-i18n="hwNote5">A shock turns every cell on at once. Soon after, all of them are resting together, no wave has anywhere to go, and the next beat is the pacemaker's. It stops the heart so that the heart can start again.</li>
+            <li data-i18n="hwNote6">The formula for the speed is for a straight front in muscle that has fully rested. Close behind another wave, or round a bend, a front is slower. The electrocardiogram is worked out from the whole sheet, as an electrode 1.5 cm off its lower edge would see it, and its scale is arbitrary.</li>
+            <li data-i18n="hwNote7">What is put in is two currents (Mitchell and Schaeffer, 2003, as amended by Corrado and Niederer, 2016) and the coupling between neighbours, and nothing about waves. Much is left out. A real heart is thick, conducts faster along its fibres than across them, has wiring of its own and dozens of currents. The numbers here are of the right size, but they are not those of any one heart.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="hwEqVolt">Voltage of a cell</span> <code>∂v/∂t = D∇²v + hv(v − a)(1 − v)/τ<sub>in</sub> − (1 − h)v/τ<sub>out</sub></code></li>
+            <li><span data-i18n="hwEqGate">How ready it is, resting and on</span> <code>dh/dt = (1 − h)/τ₂, −h/τ₁</code></li>
+            <li><span data-i18n="hwEqSpeed">Speed of a front</span> <code>c = (1 − 2a)√(D/2τ<sub>in</sub>)</code></li>
+            <li><span data-i18n="hwEqCurve">Speed of a ring of radius r</span> <code>c − D/r</code></li>
+            <li><span data-i18n="hwEqLength">Length of a wave</span> <code>c × <span data-i18n="hwEqTimeUp">time on</span></code></li>
+          </ul>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="../i18n.js" defer></script>
+  <script src="../assets/sfx.js" defer></script>
+  <script src="../assets/csv.js" defer></script>
+  <script src="../assets/reset-defaults.js" defer></script>
+  <script src="../assets/url-state.js" defer></script>
+  <script src="../assets/reduced-motion.js" defer></script>
+  <script src="heart.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/heart.js" defer></script>
+</body>
+</html>

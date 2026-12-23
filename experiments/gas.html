@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,63 +60,69 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="temp" data-i18n="gasTempLabel">Temperature T</label>
-          <span class="value"><span id="temp-value">300</span> u</span>
-          <input type="range" id="temp" min="50" max="600" step="10" value="300" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="volume" data-i18n="gasVolumeLabel">Volume (piston)</label>
-          <span class="value"><span id="volume-value">70</span> %</span>
-          <input type="range" id="volume" min="30" max="100" step="1" value="70" />
-        </div>
+          <div class="control">
+            <label for="temp" data-i18n="gasTempLabel">Temperature T</label>
+            <span class="value"><span id="temp-value">300</span> u</span>
+            <input type="range" id="temp" min="50" max="600" step="10" value="300" />
+          </div>
 
-        <div class="control">
-          <label for="count" data-i18n="gasCountLabel">Particles N</label>
-          <span class="value"><span id="count-value">80</span></span>
-          <input type="range" id="count" min="20" max="240" step="5" value="80" />
-        </div>
+          <div class="control">
+            <label for="volume" data-i18n="gasVolumeLabel">Volume (piston)</label>
+            <span class="value"><span id="volume-value">70</span>%</span>
+            <input type="range" id="volume" min="30" max="100" step="1" value="70" />
+          </div>
 
-        <div class="buttons">
-          <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="count" data-i18n="gasCountLabel">Particles N</label>
+            <span class="value"><span id="count-value">80</span></span>
+            <input type="range" id="count" min="20" max="240" step="5" value="80" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="520" style="touch-action: none;" aria-label="Gas particles bouncing in a cylinder closed by a piston, beside a graph of pressure against volume" data-i18n-aria="altGas"></canvas>
+          <div class="buttons">
+            <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="outPressureMeas">P (measured)</div>
-            <div class="num"><span id="out-pmeas">—</span> u</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="520" style="touch-action: none;" aria-label="Gas particles bouncing in a cylinder closed by a piston, beside a graph of pressure against volume" data-i18n-aria="altGas"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="outPressureMeas">P (measured)</div>
+              <div class="num"><span id="out-pmeas">—</span> u</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outPressureIdeal">P (ideal law)</div>
+              <div class="num"><span id="out-pideal">—</span> u</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outTemp">Temperature</div>
+              <div class="num"><span id="out-temp">300</span> u</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outVolume">Volume</div>
+              <div class="num"><span id="out-volume">70</span>%</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outVrms">vᵣₘₛ</div>
+              <div class="num"><span id="out-vrms">—</span> u</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outParticles">Particles</div>
+              <div class="num" id="out-n">80</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="outPressureIdeal">P (ideal law)</div>
-            <div class="num"><span id="out-pideal">—</span> u</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outTemp">Temperature</div>
-            <div class="num"><span id="out-temp">300</span> u</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outVolume">Volume</div>
-            <div class="num"><span id="out-volume">70</span> %</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outVrms">vᵣₘₛ</div>
-            <div class="num"><span id="out-vrms">—</span> u</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outParticles">Particles</div>
-            <div class="num" id="out-n">80</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -146,5 +152,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="gas.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/gas.js" defer></script>
 </body>
 </html>

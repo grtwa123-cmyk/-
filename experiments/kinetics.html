@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,67 +60,73 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="temp" data-i18n="gasTempLabel">Temperature T</label>
-          <span class="value"><span id="temp-value">300</span> u</span>
-          <input type="range" id="temp" min="100" max="900" step="10" value="300" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="ea" data-i18n="kinEaLabel">Activation energy Ea</label>
-          <span class="value"><span id="ea-value">400</span> u</span>
-          <input type="range" id="ea" min="50" max="1500" step="25" value="400" />
-        </div>
+          <div class="control">
+            <label for="temp" data-i18n="gasTempLabel">Temperature T</label>
+            <span class="value"><span id="temp-value">300</span> u</span>
+            <input type="range" id="temp" min="100" max="900" step="10" value="300" />
+          </div>
 
-        <div class="control">
-          <label for="count" data-i18n="kinCountLabel">Particles per reactant</label>
-          <span class="value"><span id="count-value">60</span></span>
-          <input type="range" id="count" min="20" max="120" step="5" value="60" />
-        </div>
+          <div class="control">
+            <label for="ea" data-i18n="kinEaLabel">Activation energy Ea</label>
+            <span class="value"><span id="ea-value">400</span> u</span>
+            <input type="range" id="ea" min="50" max="1500" step="25" value="400" />
+          </div>
 
-        <div class="buttons">
-          <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="count" data-i18n="kinCountLabel">Particles per reactant</label>
+            <span class="value"><span id="count-value">60</span></span>
+            <input type="range" id="count" min="20" max="120" step="5" value="60" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="460" aria-label="Red and blue particles colliding and reacting into purple ones, beside bars comparing the measured reaction probability with the Boltzmann factor" data-i18n-aria="altKinetics"></canvas>
+          <div class="buttons">
+            <button id="start-btn" type="button" data-i18n="startBtn">Start</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="kinOutA">A remaining</div>
-            <div class="num" id="out-a">—</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="460" aria-label="Red and blue particles colliding and reacting into purple ones, beside bars comparing the measured reaction probability with the Boltzmann factor" data-i18n-aria="altKinetics"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="kinOutA">A remaining</div>
+              <div class="num" id="out-a">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="kinOutB">B remaining</div>
+              <div class="num" id="out-b">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="kinOutC">Product C</div>
+              <div class="num" id="out-c">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="kinOutCollisions">A·B collisions</div>
+              <div class="num" id="out-collisions">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="kinOutMeasured">Energetic fraction (measured)</div>
+              <div class="num" id="out-measured">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="kinOutTheory">Boltzmann exp(−Eₐ/kT), at the temperature the gas is at</div>
+              <div class="num" id="out-theory">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="kinOutGasTemp">Reactant temperature, measured / dial</div>
+              <div class="num" id="out-gastemp">&mdash;</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="kinOutB">B remaining</div>
-            <div class="num" id="out-b">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="kinOutC">Product C</div>
-            <div class="num" id="out-c">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="kinOutCollisions">A·B collisions</div>
-            <div class="num" id="out-collisions">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="kinOutMeasured">Energetic fraction (measured)</div>
-            <div class="num" id="out-measured">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="kinOutTheory">Boltzmann exp(−Eₐ/kT), at the temperature the gas is at</div>
-            <div class="num" id="out-theory">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="kinOutGasTemp">Reactant temperature, measured / dial</div>
-            <div class="num" id="out-gastemp">&mdash;</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -151,5 +157,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="kinetics.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/kinetics.js" defer></script>
 </body>
 </html>

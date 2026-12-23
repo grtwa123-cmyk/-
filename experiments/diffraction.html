@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,89 +60,95 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="wavelength" data-i18n="diffWavelengthLabel">Wavelength λ</label>
-          <span class="value"><span id="wavelength-value">550</span> nm</span>
-          <input type="range" id="wavelength" min="380" max="750" step="1" value="550" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="slits" data-i18n="diffSlitsLabel">Number of slits N</label>
-          <span class="value"><span id="slits-value">2</span></span>
-          <input type="range" id="slits" min="1" max="10" step="1" value="2" />
-        </div>
-
-        <div class="control">
-          <label for="width" data-i18n="diffWidthLabel">Slit width a</label>
-          <span class="value"><span id="width-value">20</span> &micro;m</span>
-          <input type="range" id="width" min="5" max="100" step="1" value="20" />
-        </div>
-
-        <div class="control" id="sep-control">
-          <label for="sep" data-i18n="diffSepLabel">Slit separation d</label>
-          <span class="value"><span id="sep-value">100</span> &micro;m</span>
-          <input type="range" id="sep" min="20" max="400" step="5" value="100" />
-        </div>
-
-        <div class="control">
-          <label for="dist" data-i18n="diffDistLabel">Screen distance L</label>
-          <span class="value"><span id="dist-value">2.0</span> m</span>
-          <input type="range" id="dist" min="0.5" max="5" step="0.1" value="2" />
-        </div>
-
-        <div class="control">
-          <label for="photons-on" data-i18n="diffPhotonsOn">Count photons one by one</label>
-          <span class="value"><input type="checkbox" id="photons-on" /></span>
-        </div>
-
-        <div class="control" id="rate-control">
-          <label for="rate" data-i18n="diffRateLabel">Photons per second</label>
-          <span class="value"><span id="rate-value">400</span></span>
-          <input type="range" id="rate" min="20" max="4000" step="20" value="400" />
-        </div>
-
-        <div class="buttons">
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="560" style="touch-action: none;" aria-label="A slit mask, the pattern it throws on a distant screen, and the intensity curve of that pattern" data-i18n-aria="altDiffraction"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="diffOutSpacing">Fringe spacing, measured / λL/d (mm)</div>
-            <div class="num" id="out-spacing">&mdash;</div>
+          <div class="control">
+            <label for="wavelength" data-i18n="diffWavelengthLabel">Wavelength λ</label>
+            <span class="value"><span id="wavelength-value">550</span> nm</span>
+            <input type="range" id="wavelength" min="380" max="750" step="1" value="550" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="diffOutEnvelope">First envelope zero, measured / λL/a (mm)</div>
-            <div class="num" id="out-envelope">&mdash;</div>
+
+          <div class="control">
+            <label for="slits" data-i18n="diffSlitsLabel">Number of slits N</label>
+            <span class="value"><span id="slits-value">2</span></span>
+            <input type="range" id="slits" min="1" max="10" step="1" value="2" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="diffOutFringes">Fringes counted in the envelope</div>
-            <div class="num" id="out-fringes">&mdash;</div>
+
+          <div class="control">
+            <label for="width" data-i18n="diffWidthLabel">Slit width a</label>
+            <span class="value"><span id="width-value">20</span> &micro;m</span>
+            <input type="range" id="width" min="5" max="100" step="1" value="20" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="diffOutMissing">Missing orders</div>
-            <div class="num" id="out-missing">&mdash;</div>
+
+          <div class="control" id="sep-control">
+            <label for="sep" data-i18n="diffSepLabel">Slit separation d</label>
+            <span class="value"><span id="sep-value">100</span> &micro;m</span>
+            <input type="range" id="sep" min="20" max="400" step="5" value="100" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="diffOutOrder">|m − round(m)| at the peaks found · subsidiary maxima</div>
-            <div class="num" id="out-order">&mdash;</div>
+
+          <div class="control">
+            <label for="dist" data-i18n="diffDistLabel">Screen distance L</label>
+            <span class="value"><span id="dist-value">2.0</span> m</span>
+            <input type="range" id="dist" min="0.5" max="5" step="0.1" value="2" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="diffOutFarField">Cost of the far-field assumption</div>
-            <div class="num" id="out-farfield">&mdash;</div>
+
+          <div class="control">
+            <label for="photons-on" data-i18n="diffPhotonsOn">Count photons one by one</label>
+            <span class="value"><input type="checkbox" id="photons-on" /></span>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="diffOutPhotons">Photons counted</div>
-            <div class="num" id="out-photons">&mdash;</div>
+
+          <div class="control" id="rate-control">
+            <label for="rate" data-i18n="diffRateLabel">Photons per second</label>
+            <span class="value"><span id="rate-value">400</span></span>
+            <input type="range" id="rate" min="20" max="4000" step="20" value="400" />
           </div>
-        </div>
-      </section>
+
+          <div class="buttons">
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="560" style="touch-action: none;" aria-label="A slit mask, the pattern it throws on a distant screen, and the intensity curve of that pattern" data-i18n-aria="altDiffraction"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="diffOutSpacing">Fringe spacing, measured / λL/d (mm)</div>
+              <div class="num" id="out-spacing">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="diffOutEnvelope">First envelope zero, measured / λL/a (mm)</div>
+              <div class="num" id="out-envelope">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="diffOutFringes">Fringes counted in the envelope</div>
+              <div class="num" id="out-fringes">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="diffOutMissing">Missing orders</div>
+              <div class="num" id="out-missing">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="diffOutOrder">|m − round(m)| at the peaks found · subsidiary maxima</div>
+              <div class="num" id="out-order">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="diffOutFarField">Cost of the far-field assumption</div>
+              <div class="num" id="out-farfield">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="diffOutPhotons">Photons counted</div>
+              <div class="num" id="out-photons">&mdash;</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -176,5 +182,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="diffraction.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/diffraction.js" defer></script>
 </body>
 </html>

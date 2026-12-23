@@ -650,6 +650,8 @@
       nucleons: [...protons, ...neutrons].map((q) => ({ x: q.x, y: q.y })),
     }),
     occupancy: (total) => shellOccupancy(total),
+    /** The dictionary key an element's name is kept under. */
+    nameKey: (p) => (ELEMENTS[p] ? ELEMENTS[p].key : null),
   };
 
   resizeCanvas();

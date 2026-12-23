@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,80 +60,86 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="seq" data-i18n="dnaSeqLabel">Sequence (5'→3')</label>
-          <input type="text" id="seq" inputmode="latin" autocomplete="off" spellcheck="false"
-                 pattern="[ACGTacgt]*" maxlength="30"
-                 value="ATGGCATCTGAACGTTAACGT" class="sequence" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="length" data-i18n="dnaLengthLabel">Randomise length</label>
-          <span class="value"><span id="length-value">21</span> bp</span>
-          <input type="range" id="length" min="8" max="30" step="1" value="21" />
-        </div>
+          <div class="control">
+            <label for="seq" data-i18n="dnaSeqLabel">Sequence (5'→3')</label>
+            <input type="text" id="seq" inputmode="latin" autocomplete="off" spellcheck="false"
+                   pattern="[ACGTacgt]*" maxlength="30"
+                   value="ATGGCATCTGAACGTTAACGT" class="sequence" />
+          </div>
 
-        <div class="control">
-          <label for="spin" data-i18n="dnaSpinLabel">Rotation speed</label>
-          <span class="value"><span id="spin-value">18</span> °/s</span>
-          <input type="range" id="spin" min="0" max="60" step="1" value="18" />
-        </div>
+          <div class="control">
+            <label for="length" data-i18n="dnaLengthLabel">Randomise length</label>
+            <span class="value"><span id="length-value">21</span> bp</span>
+            <input type="range" id="length" min="8" max="30" step="1" value="21" />
+          </div>
 
-        <div class="buttons">
-          <button id="random-btn" type="button" data-i18n="dnaRandomBtn">Randomise</button>
-          <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="spin" data-i18n="dnaSpinLabel">Rotation speed</label>
+            <span class="value"><span id="spin-value">18</span> °/s</span>
+            <input type="range" id="spin" min="0" max="60" step="1" value="18" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <div class="stage-3d">
-          <canvas role="img" id="stage" width="800" height="520" aria-label="A 3D model of a DNA double helix, which turns when dragged and zooms when scrolled" data-i18n-aria="altDna"></canvas>
-          <canvas id="overlay" class="overlay-2d" aria-hidden="true"></canvas>
-          <p class="hint-3d" data-i18n="hint3d">Drag or arrow keys to rotate · scroll to zoom</p>
-        </div>
+          <div class="buttons">
+            <button id="random-btn" type="button" data-i18n="dnaRandomBtn">Randomise</button>
+            <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="dnaOutLength">Length</div>
-            <div class="num"><span id="out-length">21</span> bp</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <div class="stage-3d">
+            <canvas role="img" id="stage" width="800" height="520" aria-label="A 3D model of a DNA double helix, which turns when dragged and zooms when scrolled" data-i18n-aria="altDna"></canvas>
+            <canvas id="overlay" class="overlay-2d" aria-hidden="true"></canvas>
+            <p class="hint-3d" data-i18n="hint3d">Drag or arrow keys to rotate · scroll to zoom</p>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="dnaOutGC">GC content</div>
-            <div class="num"><span id="out-gc">42.9</span> %</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dnaOutAT">A·T pairs</div>
-            <div class="num"><span id="out-at">12</span></div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dnaOutGCpairs">G·C pairs</div>
-            <div class="num"><span id="out-gcpairs">9</span></div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dnaOutTm">Melting Tₘ</div>
-            <div class="num"><span id="out-tm">60</span> °C</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dnaOutTurns">Helical turns</div>
-            <div class="num"><span id="out-turns">2.0</span></div>
-          </div>
-        </div>
 
-        <div class="readouts">
-          <div class="readout wide">
-            <div class="label"><span data-i18n="dnaOutCompStrand">Complementary strand (3'→5')</span></div>
-            <div class="num sequence"><span id="out-comp">TACCGTAGACTTGCAATTGCA</span></div>
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="dnaOutLength">Length</div>
+              <div class="num"><span id="out-length">21</span> bp</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dnaOutGC">GC content</div>
+              <div class="num"><span id="out-gc">42.9</span>%</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dnaOutAT">A·T pairs</div>
+              <div class="num"><span id="out-at">12</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dnaOutGCpairs">G·C pairs</div>
+              <div class="num"><span id="out-gcpairs">9</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dnaOutTm">Melting Tₘ</div>
+              <div class="num"><span id="out-tm">60</span> °C</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dnaOutTurns">Helical turns</div>
+              <div class="num"><span id="out-turns">2.0</span></div>
+            </div>
           </div>
-          <div class="readout wide">
-            <div class="label"><span data-i18n="dnaOutmRNA">mRNA transcript (5'→3')</span></div>
-            <div class="num sequence"><span id="out-mrna">AUGGCAUCUGAACGUUAACGU</span></div>
+
+          <div class="readouts">
+            <div class="readout wide">
+              <div class="label"><span data-i18n="dnaOutCompStrand">Complementary strand (3'→5')</span></div>
+              <div class="num sequence"><span id="out-comp">TACCGTAGACTTGCAATTGCA</span></div>
+            </div>
+            <div class="readout wide">
+              <div class="label"><span data-i18n="dnaOutmRNA">mRNA transcript (5'→3')</span></div>
+              <div class="num sequence"><span id="out-mrna">AUGGCAUCUGAACGUUAACGU</span></div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -141,7 +147,7 @@
           <ul class="equations">
             <li><span data-i18n="dnaFormulaPair">Base pairing</span> <code>A=T (2), G≡C (3)</code></li>
             <li><span data-i18n="dnaFormulaGeometry">B-form geometry</span> <code>3.4 Å/bp, 10.5 bp/360° → 34.3°/bp</code></li>
-            <li><span data-i18n="dnaFormulaGC">GC content</span> <code>(G + C) / N · 100 %</code></li>
+            <li><span data-i18n="dnaFormulaGC">GC content</span> <code>(G + C) / N · 100%</code></li>
             <li><span data-i18n="dnaFormulaTmShort">Wallace rule (N ≤ 14)</span> <code>T<sub>m</sub> = 2(A + T) + 4(G + C) °C</code></li>
             <li><span data-i18n="dnaFormulaTmLong">Salt-adjusted (N &gt; 14)</span> <code>T<sub>m</sub> = 64.9 + 41(G + C − 16.4)/N °C</code></li>
             <li><span data-i18n="dnaFormulaTranscription">Transcription</span> <code>T → U</code></li>
@@ -158,5 +164,7 @@
   <script src="../assets/gl3d.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="dna.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/dna.js" defer></script>
 </body>
 </html>

@@ -328,6 +328,10 @@ const runs = await sweep(CASES);
       after === 900 && before !== after, `${before} → ${after}`);
 
   // Speed is how fast it is watched, not what is watched: it must not restart.
+  // Asked of the largest population, which starts with twelve infected. The four
+  // that 900 starts with are all well again within the day in 186 runs of 15757,
+  // and then the clock stops short of the day that is waited for here.
+  await setV('pop', 3000);
   await page.evaluate(() => { window.__epi.setRunning(true); });
   await page.waitForFunction(() => window.__epi.state().t > 1, null, { timeout: 20000 });
   const t0 = await page.evaluate(() => window.__epi.state().t);

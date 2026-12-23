@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,48 +60,54 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="drop-height" data-i18n="dropHeightLabel">Drop height</label>
-          <span class="value"><span id="drop-height-value">1.50</span> m</span>
-          <input type="range" id="drop-height" min="0.02" max="12" step="0.02" value="0.50" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control solo">
-          <label data-i18n="floorMaterialLabel">Floor material</label>
-        </div>
+          <div class="control">
+            <label for="drop-height" data-i18n="dropHeightLabel">Drop height</label>
+            <span class="value"><span id="drop-height-value">1.50</span> m</span>
+            <input type="range" id="drop-height" min="0.02" max="12" step="0.02" value="0.50" />
+          </div>
 
-        <div class="molecule-list row" id="material-list">
-          <button type="button" class="mol-btn" data-key="hard"><span data-i18n="materialHard">Hard floor</span></button>
-          <button type="button" class="mol-btn active" data-key="medium"><span data-i18n="materialMedium">Soft cushion</span></button>
-          <button type="button" class="mol-btn" data-key="soft"><span data-i18n="materialSoft">Very soft cushion</span></button>
-        </div>
+          <div class="control solo">
+            <label data-i18n="floorMaterialLabel">Floor material</label>
+          </div>
 
-        <div class="buttons">
-          <button id="drop-btn" type="button" data-i18n="dropBtn">Drop</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
+          <div class="molecule-list row" id="material-list">
+            <button type="button" class="mol-btn" data-key="hard"><span data-i18n="materialHard">Hard floor</span></button>
+            <button type="button" class="mol-btn active" data-key="medium"><span data-i18n="materialMedium">Soft cushion</span></button>
+            <button type="button" class="mol-btn" data-key="soft"><span data-i18n="materialSoft">Very soft cushion</span></button>
+          </div>
 
-        <div class="property-list">
-          <div class="property"><span class="property-label" data-i18n="propVerdict">Verdict</span><span class="property-value" id="prop-verdict">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propImpactVelocity">Impact speed, measured / √(2gh)</span><span class="property-value" id="prop-impact-v">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propPeakForce">Peak force</span><span class="property-value" id="prop-peak-f">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propAvgForce">Average force</span><span class="property-value" id="prop-avg-f">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propImpulse">Impulse ∫F dt / momentum removed</span><span class="property-value" id="prop-impulse">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propRestitution">Restitution, measured</span><span class="property-value" id="prop-restitution">—</span></div>
-          <div class="property"><span class="property-label" data-i18n="propCollisionTime">Collision time</span><span class="property-value" id="prop-collision-t">—</span></div>
-        </div>
+          <div class="buttons">
+            <button id="drop-btn" type="button" data-i18n="dropBtn">Drop</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
 
-        <div class="buttons">
-          <button id="clear-graph-btn" type="button" class="secondary" data-i18n="clearGraphBtn">Clear graph</button>
-        </div>
-      </section>
+          <div class="property-list">
+            <div class="property"><span class="property-label" data-i18n="propVerdict">Verdict</span><span class="property-value" id="prop-verdict">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propImpactVelocity">Impact speed, measured / √(2gh)</span><span class="property-value" id="prop-impact-v">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propPeakForce">Peak force</span><span class="property-value" id="prop-peak-f">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propAvgForce">Average force</span><span class="property-value" id="prop-avg-f">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propImpulse">Impulse ∫F dt / momentum removed</span><span class="property-value" id="prop-impulse">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propRestitution">Restitution, measured</span><span class="property-value" id="prop-restitution">—</span></div>
+            <div class="property"><span class="property-label" data-i18n="propCollisionTime">Collision time</span><span class="property-value" id="prop-collision-t">—</span></div>
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="780" aria-label="An egg falling onto a floor or a cushion, above a graph of the force on it during the landing" data-i18n-aria="altImpact"></canvas>
-      </section>
+          <div class="buttons">
+            <button id="clear-graph-btn" type="button" class="secondary" data-i18n="clearGraphBtn">Clear graph</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="780" aria-label="An egg falling onto a floor or a cushion, above a graph of the force on it during the landing" data-i18n-aria="altImpact"></canvas>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -124,5 +130,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="impact.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/impact.js" defer></script>
 </body>
 </html>

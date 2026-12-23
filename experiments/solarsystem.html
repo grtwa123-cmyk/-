@@ -56,7 +56,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
       <p class="intro" data-i18n="ssSub">Drag to turn, scroll or pinch to zoom. Press a planet, here or in the scene, to go there.</p>
       <noscript>
@@ -65,6 +65,10 @@
           <a href="../index.html">The rest of the site</a> lists the other experiments,
           and most of them read without it.</p>
       </noscript>
+
+      <section class="try" aria-labelledby="try-title">
+        <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+      </section>
 
       <div class="molecule-list row" id="chips" role="group" aria-label="Go to" data-i18n-aria="ssGoTo"></div>
 
@@ -112,6 +116,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="solarsystem.js"></script>
   <script src="../assets/url-state.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/solarsystem.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script>
     // A very quiet deep-space pad, started on the first gesture (so it obeys

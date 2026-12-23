@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,94 +60,100 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="pop" data-i18n="clPopLabel">Population</label>
-          <span class="value" id="pop-value">16</span>
-          <input type="range" id="pop" min="8" max="60" step="2" value="16" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="sample" data-i18n="clSampleLabel">Sample taken today</label>
-          <span class="value" id="sample-value">5</span>
-          <input type="range" id="sample" min="2" max="12" step="1" value="5" />
-        </div>
+          <div class="control">
+            <label for="pop" data-i18n="clPopLabel">Population</label>
+            <span class="value" id="pop-value">16</span>
+            <input type="range" id="pop" min="8" max="60" step="2" value="16" />
+          </div>
 
-        <div class="control">
-          <label for="mu" data-i18n="clMuLabel">Mutations per lineage per generation</label>
-          <span class="value" id="mu-value">0.020</span>
-          <input type="range" id="mu" min="0" max="0.05" step="0.005" value="0.02" />
-        </div>
+          <div class="control">
+            <label for="sample" data-i18n="clSampleLabel">Sample taken today</label>
+            <span class="value" id="sample-value">5</span>
+            <input type="range" id="sample" min="2" max="12" step="1" value="5" />
+          </div>
 
-        <div class="control">
-          <label for="speed" data-i18n="clSpeedLabel">Generations per second</label>
-          <span class="value" id="speed-value">12</span>
-          <input type="range" id="speed" min="2" max="60" step="2" value="12" />
-        </div>
+          <div class="control">
+            <label for="mu" data-i18n="clMuLabel">Mutations per lineage per generation</label>
+            <span class="value" id="mu-value">0.020</span>
+            <input type="range" id="mu" min="0" max="0.05" step="0.005" value="0.02" />
+          </div>
 
-        <div class="buttons">
-          <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-          <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="speed" data-i18n="clSpeedLabel">Generations per second</label>
+            <span class="value" id="speed-value">12</span>
+            <input type="range" id="speed" min="2" max="60" step="2" value="12" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="540" aria-label="A pedigree with the present generation along the bottom, every individual's parent drawn faintly, the sampled lineages picked out as they merge going back in time, and a histogram of how deep each tree turned out to be" data-i18n-aria="altCoalescent"></canvas>
+          <div class="buttons">
+            <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="clOutLive">Lineages left</div>
-            <div class="num" id="out-live">5</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="540" aria-label="A pedigree with the present generation along the bottom, every individual's parent drawn faintly, the sampled lineages picked out as they merge going back in time, and a histogram of how deep each tree turned out to be" data-i18n-aria="altCoalescent"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="clOutLive">Lineages left</div>
+              <div class="num" id="out-live">5</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutGen">Generations back</div>
+              <div class="num" id="out-gen">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutTrees">Trees so far</div>
+              <div class="num" id="out-trees">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutT">Mean depth, generations</div>
+              <div class="num" id="out-tmrca">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutTExact">The finite population says</div>
+              <div class="num" id="out-tmrca-exact">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutTLimit">2N(1 − 1/n) says</div>
+              <div class="num" id="out-tmrca-limit">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutL">Mean branch length</div>
+              <div class="num" id="out-branch">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutLExact">The finite population says</div>
+              <div class="num" id="out-branch-exact">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutS">Mean segregating sites S</div>
+              <div class="num" id="out-sites">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutTheta">Watterson θ = S / H(n−1)</div>
+              <div class="num" id="out-theta">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutThetaTrue">2Nμ is</div>
+              <div class="num" id="out-theta-true">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="clOutState">State</div>
+              <div class="num" id="out-state">—</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutGen">Generations back</div>
-            <div class="num" id="out-gen">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutTrees">Trees so far</div>
-            <div class="num" id="out-trees">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutT">Mean depth, generations</div>
-            <div class="num" id="out-tmrca">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutTExact">The finite population says</div>
-            <div class="num" id="out-tmrca-exact">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutTLimit">2N(1 − 1/n) says</div>
-            <div class="num" id="out-tmrca-limit">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutL">Mean branch length</div>
-            <div class="num" id="out-branch">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutLExact">The finite population says</div>
-            <div class="num" id="out-branch-exact">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutS">Mean segregating sites S</div>
-            <div class="num" id="out-sites">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutTheta">Watterson θ = S / H(n−1)</div>
-            <div class="num" id="out-theta">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutThetaTrue">2Nμ is</div>
-            <div class="num" id="out-theta-true">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="clOutState">State</div>
-            <div class="num" id="out-state">—</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -183,5 +189,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="coalescent.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/coalescent.js" defer></script>
 </body>
 </html>

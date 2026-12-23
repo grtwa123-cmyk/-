@@ -308,6 +308,25 @@ const all = [];
   }
   chk('every control changes the model it claims to', dead.length === 0, dead.join(','));
 
+  /*
+   * A slider changes the walls, and the gas finds out one bounce at a time.
+   * fresh() is for whoever wants the gas at the new setting and not on its way
+   * there: read a second after the piston moved, half the room had given 1.7
+   * times the pressure.
+   */
+  const heat = await page.evaluate(() => {
+    const T = () => { const q = window.__gas.particles(); return q.reduce((s, p) => s + p.vx * p.vx + p.vy * p.vy, 0) / q.length / 50; };
+    const turn = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+    turn('count', 240); turn('temp', 150); window.__gas.fresh();
+    const cold = T();
+    turn('temp', 600);
+    const late = T();
+    window.__gas.fresh();
+    return { cold, late, hot: T(), n: window.__gas.count() };
+  });
+  chk('a gas made fresh is at the temperature on the dial, and one that has only been told of it is not',
+      Math.abs(heat.cold / 150 - 1) < 0.3 && heat.late === heat.cold && Math.abs(heat.hot / 600 - 1) < 0.3 && heat.n === 240, JSON.stringify(heat));
+
   await page.click('#reset-btn');
   await page.waitForTimeout(500);
   const after = await page.evaluate(() => window.__gas.params());

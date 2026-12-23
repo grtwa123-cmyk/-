@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="dark light" />
   <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
   <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
-  <meta name="description" content="Compare intrinsic, n-type, and p-type semiconductors under the same battery and flip the polarity." />
+  <meta name="description" content="Follow every electron and hole in three pieces of germanium across one battery, and read Ohm's law, the band gap and the sign of the carriers off the ammeters." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Semiconductors · Physics" />
-  <meta property="og:description" content="Compare intrinsic, n-type, and p-type semiconductors under the same battery and flip the polarity." />
+  <meta property="og:description" content="Follow every electron and hole in three pieces of germanium across one battery, and read Ohm's law, the band gap and the sign of the carriers off the ammeters." />
   <meta property="og:url" content="https://grtwa123-cmyk.github.io/-/experiments/semiconductor.html" />
   <meta property="og:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -44,11 +44,11 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="semiTitle">Semiconductors &amp; Battery</h1>
-      <p data-i18n="semiIntro">Three semiconductors share one battery. Flip the polarity and watch electrons and holes redistribute.</p>
+      <p data-i18n="semiIntro">Three pieces of germanium, each four micrometres long, across one battery: a pure one, one with phosphorus in it and one with boron. Every electron and hole is followed by itself: it flies straight, collides, appears in a pair when heat breaks a bond, and vanishes when it meets one of the other kind. Ohm's law, the band gap and the sign of the carriers are read off the instruments.</p>
       <div class="page-meta">
-        <span class="method-tag" data-method="illustrated" data-i18n="methodIllustrated" data-i18n-title="methodIllustratedWhy" title="An animation of the idea. There is no quantitative model behind it.">Illustration</span>
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v2.1.0</span>
       </div>
     </header>
 
@@ -60,55 +60,122 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="battery">Battery</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="battery-toggle" data-i18n="batteryOnLabel">Battery on</label>
-          <span class="value">
-            <input type="checkbox" id="battery-toggle" checked />
-          </span>
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="voltage" data-i18n="voltageLabel">Voltage</label>
-          <span class="value"><span id="voltage-value">1.00</span></span>
-          <input type="range" id="voltage" min="0" max="2" step="0.05" value="1.00" />
-        </div>
+          <div class="control">
+            <label for="voltage" data-i18n="voltageLabel">Voltage</label>
+            <span class="value"><span id="voltage-value">0.20</span> V</span>
+            <input type="range" id="voltage" min="-1" max="1" step="0.05" value="0.2" />
+          </div>
 
-        <div class="control">
-          <label for="temperature" data-i18n="temperatureLabel">Temperature</label>
-          <span class="value"><span id="temperature-value">0.50</span></span>
-          <input type="range" id="temperature" min="0" max="1.5" step="0.05" value="0.50" />
-        </div>
+          <div class="control">
+            <label for="temperature" data-i18n="temperatureLabel">Temperature</label>
+            <span class="value"><span id="temperature-value">300</span> K</span>
+            <input type="range" id="temperature" min="270" max="370" step="10" value="300" />
+          </div>
 
-        <div class="buttons">
-          <button id="reverse-btn" type="button" data-i18n="reversePolarityBtn">Reverse polarity</button>
-        </div>
+          <div class="control">
+            <label for="doping" data-i18n="smcDoping">Dopants in the N and P pieces (/cm³)</label>
+            <span class="value" id="doping-value">2.0 × 10¹⁴</span>
+            <input type="range" id="doping" min="0" max="480" step="40" value="240" />
+          </div>
 
-        <div class="property-list">
-          <div class="property"><span class="property-label" data-i18n="currentDirection">Conventional current</span><span class="property-value" id="prop-current">→</span></div>
-        </div>
-      </section>
+          <div class="control">
+            <label for="magnet" data-i18n="smcMagnet">Magnet</label>
+            <span class="value"><span id="magnet-value">0.00</span> T</span>
+            <input type="range" id="magnet" min="0" max="0.5" step="0.05" value="0" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="840" aria-label="Three crystals, intrinsic, n-type and p-type, wired side by side to one battery, with their electrons and holes drifting opposite ways" data-i18n-aria="altSemiconductor"></canvas>
-        <ul class="legend-list" aria-label="Legend" data-i18n-aria="legend">
-          <li><span class="legend-dot el-electron"></span> <span data-i18n="legendElectron">Electron (−)</span></li>
-          <li><span class="legend-dot el-hole"></span> <span data-i18n="legendHole">Hole (+)</span></li>
-          <li><span class="legend-dot el-si"></span> <span data-i18n="legendSi">Silicon atom</span></li>
-          <li><span class="legend-dot el-donor"></span> <span data-i18n="legendDonor">Donor (P, +5)</span></li>
-          <li><span class="legend-dot el-acceptor"></span> <span data-i18n="legendAcceptor">Acceptor (B, +3)</span></li>
-        </ul>
-      </section>
+          <div class="control">
+            <label for="speed" data-i18n="smcSpeed">Picoseconds shown per second</label>
+            <span class="value" id="speed-value">4.0</span>
+            <input type="range" id="speed" min="0" max="1.7" step="0.1" value="0.6" />
+          </div>
+
+          <div class="buttons">
+            <button id="sweep-btn" type="button" data-i18n="smcSweepBtn">Heat from 280 to 370 K</button>
+            <button id="reverse-btn" type="button" class="secondary" data-i18n="reversePolarityBtn">Reverse polarity</button>
+          </div>
+          <div class="buttons">
+            <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="840" aria-label="Three pieces of germanium wired side by side to one battery, each with its own ammeter: a pure one with a few electrons and holes, one full of blue electrons and one full of red holes. Below them, their conductivity plotted against temperature" data-i18n-aria="altSemiconductor"></canvas>
+
+          <ul class="legend-list" aria-label="Legend" data-i18n-aria="legend">
+            <li><span class="legend-dot el-electron"></span><span data-i18n="legendElectron">Electron (−)</span></li>
+            <li><span class="legend-dot el-hole"></span><span data-i18n="legendHole">Hole (+)</span></li>
+            <li><span class="legend-dot el-donor"></span><span data-i18n="dopantPhosphorusIon">Phosphorus, fixed (+)</span></li>
+            <li><span class="legend-dot el-acceptor"></span><span data-i18n="dopantBoronIon">Boron, fixed (−)</span></li>
+          </ul>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="smcOutCurrent">Current, pure / N / P (µA)</div>
+              <div class="num" id="out-current">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="smcOutNp">n·p over nᵢ², pure / N / P</div>
+              <div class="num" id="out-np">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="smcOutMuE">Electron mobility (cm²/V·s), measured / formula</div>
+              <div class="num" id="out-mu-e">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="smcOutMuH">Hole mobility (cm²/V·s), measured / formula</div>
+              <div class="num" id="out-mu-h">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="smcOutEinstein">Diffusion over mobility D/μ (mV), measured / kT/q</div>
+              <div class="num" id="out-einstein">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="smcOutGap">Band gap (eV), from the slope / put in</div>
+              <div class="num" id="out-gap">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="smcOutHall">Hall voltage, pure / N / P (mV)</div>
+              <div class="num" id="out-hall">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="smcOutHallN">Carriers by their Hall voltage, N and P (10¹⁴/cm³)</div>
+              <div class="num" id="out-hall-n">—</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
           <summary data-i18n="semiNotes">Notes</summary>
           <ul>
-            <li><strong data-i18n="typeIntrinsic">Intrinsic</strong> — <span data-i18n="semiNoteIntrinsic">Equal numbers of electrons and holes from thermal pair creation. Low conductivity.</span></li>
-            <li><strong data-i18n="typeNType">N-type</strong> — <span data-i18n="semiNoteNType">Donor atoms supply free electrons (majority carriers). Conducts mainly via electrons.</span></li>
-            <li><strong data-i18n="typePType">P-type</strong> — <span data-i18n="semiNotePType">Acceptor atoms create holes (majority carriers). Conducts mainly via holes drifting with the field.</span></li>
+            <li data-i18n="smcNote1">Doping does more than add carriers. Heat makes pairs equally often in all three pieces, but where one kind is crowded the other soon meets a partner and is gone, so the N-type has almost no holes. The product n·p comes out the same everywhere.</li>
+            <li data-i18n="smcNote2">Press “Heat from 280 to 370 K”. The pure piece ends up carrying about fifty times the current, because the hotter it is the more bonds break, and the slope of that line is the band gap. The doped pieces conduct a little worse at first, since collisions come sooner, until heat has made more pairs than there are dopants and all three behave as one.</li>
+            <li data-i18n="smcNote3">N and P carry their current the same way round, so an ammeter cannot tell them apart. A magnet can: it pushes electrons and holes towards the same edge, and the charge that gathers there has opposite signs.</li>
+            <li data-i18n="smcNote4">The ringed carriers leave a trail. Between collisions they fly about a tenth of a micrometre at a few hundred kilometres a second, and the battery only bends their way a little. The current is the sum of that lean. Above half a volt the field heats them, they collide sooner, and the current falls short of Ohm's law.</li>
+            <li data-i18n="smcNote5">The numbers are read from hidden copies of the same pieces, run much faster than the picture. Put in by hand are the masses, the mean free paths and how often heat makes a pair, all from measurements on germanium. Pairs come and go tens of millions of times too fast here, both ways alike: the balance is reached sooner and lies where it should.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="smcEqBalance">Pairs in balance</span> <code>np = n<sub>i</sub><sup>2</sup> ∝ T<sup>3</sup> e<sup>−E<sub>g</sub>/kT</sup></code></li>
+            <li><span data-i18n="smcEqSigma">Conductivity</span> <code>σ = q(nμ<sub>n</sub> + pμ<sub>p</sub>)</code></li>
+            <li><span data-i18n="smcEqMu">Mobility</span> <code>μ = 4qℓ / 3√(2πmkT)</code></li>
+            <li><span data-i18n="smcEqEinstein">Einstein's relation</span> <code>D/μ = kT/q</code></li>
+            <li><span data-i18n="smcEqHall">Hall voltage</span> <code>V<sub>H</sub> = (3π/8) IB / nqt</code></li>
           </ul>
         </details>
       </section>
@@ -117,8 +184,12 @@
 
   <script src="../i18n.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
-  <script src="../assets/reduced-motion.js" defer></script>
+  <script src="../assets/csv.js" defer></script>
+  <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
+  <script src="../assets/reduced-motion.js" defer></script>
   <script src="semiconductor.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/semiconductor.js" defer></script>
 </body>
 </html>

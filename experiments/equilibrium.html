@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,89 +60,95 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="temp" data-i18n="eqTempLabel">Temperature</label>
-          <span class="value"><span id="temp-value">300</span> K</span>
-          <input type="range" id="temp" min="250" max="600" step="5" value="300" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="dh" data-i18n="eqDhLabel">Reaction enthalpy ΔH°</label>
-          <span class="value"><span id="dh-value">&minus;12</span> kJ/mol</span>
-          <input type="range" id="dh" min="-30" max="10" step="0.5" value="-12" />
-        </div>
-
-        <div class="control">
-          <label for="volume" data-i18n="eqVolumeLabel">Vessel volume</label>
-          <span class="value"><span id="volume-value">100</span> L</span>
-          <input type="range" id="volume" min="40" max="200" step="5" value="100" />
-        </div>
-
-        <div class="control">
-          <label for="catalyst" data-i18n="eqCatalystLabel">Catalyst (lowers both barriers)</label>
-          <span class="value"><span id="catalyst-value">0</span> kJ/mol</span>
-          <input type="range" id="catalyst" min="0" max="14" step="0.5" value="0" />
-        </div>
-
-        <div class="control">
-          <label for="na0" data-i18n="eqNaLabel">Starting A</label>
-          <span class="value"><span id="na0-value">300</span></span>
-          <input type="range" id="na0" min="50" max="600" step="10" value="300" />
-        </div>
-
-        <div class="control">
-          <label for="nb0" data-i18n="eqNbLabel">Starting B</label>
-          <span class="value"><span id="nb0-value">300</span></span>
-          <input type="range" id="nb0" min="50" max="600" step="10" value="300" />
-        </div>
-
-        <div class="control">
-          <label for="speed" data-i18n="eqSpeedLabel">Simulation speed</label>
-          <span class="value">&times;<span id="speed-value">1.0</span></span>
-          <input type="range" id="speed" min="0.1" max="8" step="0.1" value="1" />
-        </div>
-
-        <div class="buttons">
-          <button id="add-a-btn" type="button" data-i18n="eqAddA">Inject A</button>
-          <button id="add-c-btn" type="button" class="secondary" data-i18n="eqAddC">Inject C</button>
-          <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="620" style="touch-action: none;" aria-label="A vessel of A, B and C molecules with a movable piston, above plots of concentration against time and of the reaction quotient against the equilibrium constant" data-i18n-aria="altEquilibrium"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="eqOutConc">[A] · [B] · [C]</div>
-            <div class="num" id="out-conc">&mdash;</div>
+          <div class="control">
+            <label for="temp" data-i18n="eqTempLabel">Temperature</label>
+            <span class="value"><span id="temp-value">300</span> K</span>
+            <input type="range" id="temp" min="250" max="600" step="5" value="300" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="eqOutQ">Reaction quotient Q</div>
-            <div class="num" id="out-q">&mdash;</div>
+
+          <div class="control">
+            <label for="dh" data-i18n="eqDhLabel">Reaction enthalpy ΔH°</label>
+            <span class="value"><span id="dh-value">&minus;12</span> kJ/mol</span>
+            <input type="range" id="dh" min="-30" max="10" step="0.5" value="-12" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="eqOutK">K, measured</div>
-            <div class="num" id="out-k">&mdash;</div>
+
+          <div class="control">
+            <label for="volume" data-i18n="eqVolumeLabel">Vessel volume</label>
+            <span class="value"><span id="volume-value">100</span> L</span>
+            <input type="range" id="volume" min="40" max="200" step="5" value="100" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="eqOutKpred">k₁/k₋₁</div>
-            <div class="num" id="out-kpred">&mdash;</div>
+
+          <div class="control">
+            <label for="catalyst" data-i18n="eqCatalystLabel">Catalyst (lowers both barriers)</label>
+            <span class="value"><span id="catalyst-value">0</span> kJ/mol</span>
+            <input type="range" id="catalyst" min="0" max="14" step="0.5" value="0" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="eqOutEvents">Reactions fwd · rev</div>
-            <div class="num" id="out-events">&mdash;</div>
+
+          <div class="control">
+            <label for="na0" data-i18n="eqNaLabel">Starting A</label>
+            <span class="value"><span id="na0-value">300</span></span>
+            <input type="range" id="na0" min="50" max="600" step="10" value="300" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="eqOutShift">Direction</div>
-            <div class="num" id="out-shift">&mdash;</div>
+
+          <div class="control">
+            <label for="nb0" data-i18n="eqNbLabel">Starting B</label>
+            <span class="value"><span id="nb0-value">300</span></span>
+            <input type="range" id="nb0" min="50" max="600" step="10" value="300" />
           </div>
-        </div>
-      </section>
+
+          <div class="control">
+            <label for="speed" data-i18n="eqSpeedLabel">Simulation speed</label>
+            <span class="value">&times;<span id="speed-value">1.0</span></span>
+            <input type="range" id="speed" min="0.1" max="8" step="0.1" value="1" />
+          </div>
+
+          <div class="buttons">
+            <button id="add-a-btn" type="button" data-i18n="eqAddA">Inject A</button>
+            <button id="add-c-btn" type="button" class="secondary" data-i18n="eqAddC">Inject C</button>
+            <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="620" style="touch-action: none;" aria-label="A vessel of A, B and C molecules with a movable piston, above plots of concentration against time and of the reaction quotient against the equilibrium constant" data-i18n-aria="altEquilibrium"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="eqOutConc">[A] · [B] · [C]</div>
+              <div class="num" id="out-conc">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="eqOutQ">Reaction quotient Q</div>
+              <div class="num" id="out-q">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="eqOutK">K, measured</div>
+              <div class="num" id="out-k">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="eqOutKpred">k₁/k₋₁</div>
+              <div class="num" id="out-kpred">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="eqOutEvents">Reactions fwd · rev</div>
+              <div class="num" id="out-events">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="eqOutShift">Direction</div>
+              <div class="num" id="out-shift">&mdash;</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -175,5 +181,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="equilibrium.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/equilibrium.js" defer></script>
 </body>
 </html>

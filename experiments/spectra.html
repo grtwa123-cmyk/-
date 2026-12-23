@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,82 +60,88 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="level" data-i18n="spectraExciteLabel">Excite to shell n</label>
-          <span class="value"><span id="level-value">6</span></span>
-          <input type="range" id="level" min="2" max="8" step="1" value="6" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="buttons">
-          <button id="excite-btn" type="button" data-i18n="spectraExciteBtn">Excite</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-          <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
-        </div>
-
-        <div class="control">
-          <label for="auto-toggle" data-i18n="spectraAutoLabel">Keep exciting</label>
-          <span class="value"><input type="checkbox" id="auto-toggle" checked /></span>
-        </div>
-
-        <div class="control">
-          <label for="speed" data-i18n="spectraSpeedLabel">Speed</label>
-          <span class="value"><span id="speed-value">1.0</span>&times;</span>
-          <input type="range" id="speed" min="0.2" max="3" step="0.1" value="1" />
-        </div>
-
-        <div class="control solo">
-          <label data-i18n="spectraSeries">Highlight series</label>
-        </div>
-        <div class="molecule-list two" id="series-list">
-          <button type="button" class="mol-btn active" data-key="all"><span data-i18n="spectraSeriesAll">All</span></button>
-          <button type="button" class="mol-btn" data-key="lyman"><span data-i18n="spectraSeriesLyman">Lyman</span></button>
-          <button type="button" class="mol-btn" data-key="balmer"><span data-i18n="spectraSeriesBalmer">Balmer</span></button>
-          <button type="button" class="mol-btn" data-key="paschen"><span data-i18n="spectraSeriesPaschen">Paschen</span></button>
-        </div>
-
-        <div class="buttons">
-          <button id="measure-btn" type="button" class="secondary" data-i18n="spectraMeasureBtn">Measure R</button>
-          <button id="clear-btn" type="button" class="secondary" data-i18n="spectraClearBtn">Clear spectrum</button>
-        </div>
-      </section>
-
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="520" style="touch-action: none;" aria-label="The energy levels of hydrogen with an electron dropping between them, above the spectrum its photons build up" data-i18n-aria="altSpectra"></canvas>
-
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="spectraOutTransition">Transition</div>
-            <div class="num" id="out-transition">&mdash;</div>
+          <div class="control">
+            <label for="level" data-i18n="spectraExciteLabel">Excite to shell n</label>
+            <span class="value"><span id="level-value">6</span></span>
+            <input type="range" id="level" min="2" max="8" step="1" value="6" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="spectraOutEnergy">Photon energy</div>
-            <div class="num"><span id="out-energy">&mdash;</span> eV</div>
+
+          <div class="buttons">
+            <button id="excite-btn" type="button" data-i18n="spectraExciteBtn">Excite</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="spectraOutWavelength">Wavelength λ</div>
-            <div class="num"><span id="out-wavelength">&mdash;</span> nm</div>
+
+          <div class="control">
+            <label for="auto-toggle" data-i18n="spectraAutoLabel">Keep exciting</label>
+            <span class="value"><input type="checkbox" id="auto-toggle" checked /></span>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="spectraOutFrequency">Frequency</div>
-            <div class="num"><span id="out-frequency">&mdash;</span> THz</div>
+
+          <div class="control">
+            <label for="speed" data-i18n="spectraSpeedLabel">Speed</label>
+            <span class="value"><span id="speed-value">1.0</span>&times;</span>
+            <input type="range" id="speed" min="0.2" max="3" step="0.1" value="1" />
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="spectraOutSeries">Series</div>
-            <div class="num" id="out-series">&mdash;</div>
+
+          <div class="control solo">
+            <label data-i18n="spectraSeries">Highlight series</label>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="spectraOutLines">Lines recorded</div>
-            <div class="num" id="out-lines">0</div>
+          <div class="molecule-list two" id="series-list">
+            <button type="button" class="mol-btn active" data-key="all"><span data-i18n="spectraSeriesAll">All</span></button>
+            <button type="button" class="mol-btn" data-key="lyman"><span data-i18n="spectraSeriesLyman">Lyman</span></button>
+            <button type="button" class="mol-btn" data-key="balmer"><span data-i18n="spectraSeriesBalmer">Balmer</span></button>
+            <button type="button" class="mol-btn" data-key="paschen"><span data-i18n="spectraSeriesPaschen">Paschen</span></button>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="spectraOutRydberg">Rydberg constant, fitted</div>
-            <div class="num"><span id="out-rydberg">&mdash;</span> m&#8315;&sup1;</div>
+
+          <div class="buttons">
+            <button id="measure-btn" type="button" class="secondary" data-i18n="spectraMeasureBtn">Measure R</button>
+            <button id="clear-btn" type="button" class="secondary" data-i18n="spectraClearBtn">Clear spectrum</button>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="520" style="touch-action: none;" aria-label="The energy levels of hydrogen with an electron dropping between them, above the spectrum its photons build up" data-i18n-aria="altSpectra"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="spectraOutTransition">Transition</div>
+              <div class="num" id="out-transition">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="spectraOutEnergy">Photon energy</div>
+              <div class="num"><span id="out-energy">&mdash;</span> eV</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="spectraOutWavelength">Wavelength λ</div>
+              <div class="num"><span id="out-wavelength">&mdash;</span> nm</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="spectraOutFrequency">Frequency</div>
+              <div class="num"><span id="out-frequency">&mdash;</span> THz</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="spectraOutSeries">Series</div>
+              <div class="num" id="out-series">&mdash;</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="spectraOutLines">Lines recorded</div>
+              <div class="num" id="out-lines">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="spectraOutRydberg">Rydberg constant, fitted</div>
+              <div class="num"><span id="out-rydberg">&mdash;</span> m&#8315;&sup1;</div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -167,5 +173,7 @@
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="../assets/csv.js" defer></script>
   <script src="spectra.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/spectra.js" defer></script>
 </body>
 </html>

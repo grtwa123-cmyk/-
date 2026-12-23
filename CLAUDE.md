@@ -48,8 +48,8 @@ Each experiment carries exactly one, and the words mean what they say:
 | `measured` | The mechanism runs and the textbook result is read back out of it. Nothing on the page types the answer in. |
 | `model` ("Real data") | A three-dimensional structure built from measured constants — geometry rather than simulation. |
 | `integrated` | The equations of motion are stepped forward in time. What you see is where they go. |
-| `solved` | The governing equation is solved numerically every frame, rather than pieced together from special cases. |
-| `illustrated` ("Illustration") | An animation of the idea. There is no quantitative model behind it. |
+| `solved` | The governing equation is solved numerically, rather than pieced together from special cases. |
+| `illustrated` ("Illustration") | An animation of the idea. There is no quantitative model behind it. No page carries it since v1.68.0; a new one that did would have to say so. |
 | `verified` | An automated suite holds this page's physics against its closed form on every commit. |
 
 `verified` is an invariant, not a label: it is true iff
@@ -143,6 +143,18 @@ dictionaries must have **exact key parity**. The event is `langchange` on
 `document` — not `i18n:change` on `window`. Keys built dynamically
 (`"series_" + k`) still have to exist; a sweep for that is worth repeating.
 
+**Korean is written, not translated.** It used to be the English one sentence at
+a time and it read like it: dashes in the middle of sentences, values that
+"settle" on curves and are "read out" of graphs, things that do what only people
+do. The owner of the site said so, and 1138 of the 2252 strings were written
+again. Say what the page does as you would to a pupil across the table: one
+thought to a sentence, no dash, 합니다, the words of a Korean textbook (저마늄,
+양공, 정지 전압). A formula is a 공식 or gives an 이론값, never a "closed solution".
+The word on a button and the word in the note about it are the same word, and
+the same thing has one name on every page: 재생 속도, 측정값 / 이론값, 설명,
+살펴볼 점. Lint refuses the dash and the worst of the calques. The rest wants
+somebody to read it aloud.
+
 **Counts are generated, never typed.** `tools/build-seo.mjs` owns every
 sentence that states how many experiments there are — in `index.html`,
 `package.json`, `README.md`, the per-category headings, and the social card.
@@ -155,6 +167,30 @@ crawler, for a screen reader and for a reader with no JavaScript, and tabbing
 through it is how the wall is turned from a keyboard. A new experiment needs a
 row there, a card on its hub and a row in the README's tables;
 `tests/smoke.mjs` will say which is missing.
+
+**Every page asks two or three questions, and none of them knows its answer.**
+`assets/try.js` is the box, `experiments/try/<page>.js` the questions. One
+carries its settings, a function that reads the page, and `say`, from the
+readings to one of the answers on offer. Never write the answer into it: the
+textbook's is in `tests/try-<subject>.test.mjs`, which is the only place it may
+be. A new page needs the box in its markup, a file of questions, their strings
+in three languages (keys begin with `try`) and a row in that table. Predictions
+come first and the target to reach comes last.
+
+**The picture stays where it can be seen.** The questions and the dials together
+are taller than a laptop's window, so `.stage` is sticky: without that, 1% of the
+pendulum was left on the screen by the time the last of its dials was. A picture
+taller than the window is let up to its foot, which is what `--rest` is. It is
+held by the box it stands in and **not by its grid row**: with the notes in the
+same grid it slid 450 px over them, and on a phone over the dials, while every
+check that looked only at the top of the page was green. Hence `.bench`, which
+ends where the notes begin.
+
+**What is on the page just after a dial has moved belongs to the dial before.**
+The gas read 1.7 times the pressure at half the volume, because the gas was
+still on its way there, and a page's own counters go on counting from the last
+run. A question gets a clean sheet for every run (`since`, `average`), and
+where a page needs time to forget it has a hook that starts it afresh.
 
 ---
 
@@ -187,16 +223,17 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   through the page. Splitting each file into model/renderer/ui would make
   eighty new files, a script-ordering problem, and no testability that is not
   already there.
-- **There is one stylesheet, and it is tokenised.** 956 lines, four
+- **There is one stylesheet, and it is tokenised.** 1042 lines, four
   `!important` — all inside `prefers-reduced-motion`, which is what that is
   for — and no z-index. The landing page links it like every other page;
   `assets/index/index.css` holds only the wall and the table. Splitting it
-  under a no-build site costs requests and buys nothing at this size. Eleven
-  hex values stand outside the token blocks: six are legend dots deliberately
-  mirroring the fixed canvas colours they explain, and five belong to the two
-  3D scenes, whose ground is dark in both themes. Count before writing "zero".
+  under a no-build site costs requests and buys nothing at this size. Eighteen
+  hex values stand outside the token blocks: thirteen are in legend dots
+  deliberately mirroring the fixed canvas colours they explain, and five belong
+  to the two 3D scenes, whose ground is dark in both themes. Count before
+  writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  1646 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  2252 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
   line for a long time, and so passed over the seven that share one; it runs
   them now.
 - **Every canvas says what it shows**, `role="img"` with a label in three
@@ -295,6 +332,21 @@ was a guess. `tests/lib/harness.mjs` now exports `lang(page, code)`, which
 waits for it. Look for the same shape wherever a test sleeps after an action:
 if the page changes something observable when it is done, wait for that.
 
+A window's new size is another. The styles follow it at once and the `resize`
+event comes with the next frame, and in between a canvas has its new width and
+its old buffer. The layout suite looked for two seconds, and on a loaded runner
+no frame came in two seconds. `resize(page, w, h)` waits for the event. It was
+made to happen here by stopping the browser's drawing process (`SIGSTOP`) for
+four seconds, which is worth knowing: throttling the processor slows the
+scripts and still lets the frames through.
+
+**The page that failed is not always the one at fault.** Two pages ran out of
+time opening on CI, and it was their neighbour: suites take three pages at a
+time, and the black hole at 2× traces three million rays a frame on whatever
+processor there is. `taskset -c 0,1` gives a suite the two cores CI has, and
+beside the black hole a page that opens in half a second took ten. Look at what
+was running next to it before looking at the page.
+
 **Hunt flakes locally in bulk, not one CI round-trip at a time.** A suite
 that fails CI on a page nothing touched has a flaky check in it, and the way
 to find it is `for i in $(seq 1 30); do node tests/run.mjs <suite> | grep
@@ -330,6 +382,15 @@ if the check takes the WORST of n settings, size the max of n — not one
 setting: four folded normals at 2.2 sigma each clear their bound once in
 forty runs, which is a red CI every other day.
 
+**Work out how often a suite fails with nothing wrong with the page.** The decay
+suite had five random checks at about three sigma each, sized over twelve runs
+that had put the scatter at 4.0% where counting puts it at 4.5%. Drawing the whole
+suite 40 000 times in node takes fifteen seconds and says that it is red once in
+66. Every such suite has its share, and with thirty of them a pull request that
+touches nothing is red every few pushes. The cure was the page's own step behind
+the hook, `advance(dt)`: 1200 samples in two seconds in place of one in twenty,
+bounds of 1% in place of 14%, and a minute off the suite.
+
 **A number divided by "however long you have been watching" is not a constant.**
 `phases` reported D as ⟨r²⟩/4t from a single reference — which is exactly what
 the label ⟨r²⟩ = 4Dt says, and is right wherever that law is right. In a solid
@@ -364,6 +425,19 @@ list would let a genuinely lost devicePixelRatio hide behind the same number
 forever, so the check asserts the reason instead: Medium is dpr × 0.8, High
 is the full dpr, Ultra exceeds High. An exception you cannot state as a
 positive claim is a hole.
+
+**A suite that drives the hook does not see what the reader sees.** The Doppler
+page never showed its measurement: the frame drew the picture and left the
+readouts to the sliders, and a slider that has just moved has no waves yet. Its
+suite was green for months, because `advance()` updates the readouts and the
+frame did not. The pendulum, badged Measured, printed 2π√(L/g) as its period
+whatever the swing was. Both came out the first time anything pressed the
+page's own buttons and read the page's own numbers. Let at least one check in
+every suite do that.
+
+**And a reader is not as tidy as a suite.** The questions were all worked through
+in order, from a page just opened, and all came out right. With the dials spun,
+the page paused and the last row pressed first, two of them waited for ever.
 
 **There is no property of a number that says whether it is a count.** Twice
 the Reset sweep tried to infer which readouts are tallies — "opens empty and
@@ -415,6 +489,64 @@ tunnel does not refuse, it hangs; then nothing rejects, and the eight-second
 timeout wins the race. `route(() => new Promise(() => {}))` reproduces it. If
 a defect only shows on real network trouble and not under `abort()`, this is
 why.
+
+**Finite steps give a random process an equilibrium of its own.** The
+germanium crowd ran 2% hot with nothing pushing it, because collisions came at
+the end of a step; pairs sat 3% too thick while two could leave one cell at
+once, and 1% too thin while both were born at one point. A smaller step hides
+all three. What cures them is a step whose forward and backward moves undo each
+other exactly at the equilibrium you claim. Run the crowd at rest first, for
+long enough: everything read off it in motion inherits the error.
+
+**Ask for nothing where there is least of it.** With no wire on the diode the
+current must be zero. Asked for at the end of the crystal, that was the
+difference of two streams a billion times its size, and at 260 K the rounding
+in them was larger than the leakage: 63 cold starts of 300 ended in NaN. The
+total current is the same all the way along, so ask where carriers are fewest.
+
+**A budget in milliseconds is a different amount of physics on every machine.**
+The semiconductor page gives each stop of its heating run so many milliseconds,
+and on a slow machine the crowded hot stops came out with too little in them to
+plot. Spend the time, but do not stop until there is enough. A suite sees this
+with `Emulation.setCPUThrottlingRate` over CDP.
+
+**Two counts can agree by chance.** "No two runs give the same number" was
+asked of a count near 1200 that scatters by 40, and one suite in twenty-five
+would have failed on it. Ask it of something with more digits.
+
+**Nothing is slower than almost nothing.** The heart's voltage falls towards
+rest by a fixed share each step, and a sheet gone quiet was soon full of
+numbers below 1e-308, over each of which the processor takes a hundred times as
+long. A page that froze when nothing was happening was the sign of it. Add a
+floor nobody can see (1e-40) to whatever only ever decays.
+
+**A stable step is not yet a right one.** The limit everybody quotes for an
+explicit step is the diffusion's. The reaction pulls as well, at its own rate,
+and a step that kept to the first and not to the two together ran without a
+murmur and drew the crest of every wave in light and dark squares.
+
+**What was measured before the last change was measured on another model.** That
+a longer time on puts a spiral out was true fourteen times of sixteen while the
+tissue jumped with its dial. Then the tissue was made to follow it in a third of
+a second, and it was true five times of sixteen. The sentence was already
+written in three languages. Go back over the claims after the model, not only
+after the page.
+
+**Look at the picture for what is too tidy.** The pacemaker and the extra beat
+both stood on the middle row, so the lower half of the sheet was the upper half
+in a mirror, and the arithmetic kept it so through three seconds of what was
+meant to be chaos. Sixty-four checks were green. It showed in a picture taken
+for the report. A symmetrical start is a special case and what is measured on it
+is too: in the mirror, five starts of twelve were over by themselves within ten
+seconds, and with the beat a centimetre off the line, one. That took twelve
+starts to see. No chance in a model does not mean that one run of it is enough.
+
+**A bound can be wide enough for a number that never moves.** The heart's
+readouts were held to the closed forms at two settings, and 1.89 τ typed in
+place of the time a cell stays on passed at both: the closed form errs one way,
+the constant the other. Ask how far the answer moves between the two settings
+and hold the page to that, and to a second reading of the same thing by the
+suite.
 
 **Known flake, do not chase:** `kinetics` fails about 1.24% of runs by
 construction. Four hypotheses were tested and all four killed by

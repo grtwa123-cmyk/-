@@ -201,6 +201,34 @@ const rOf = (p, s) => Math.hypot(p.x - s.sun.x, p.y - s.sun.y);
       `r stayed ${circ.min.toFixed(1)}–${circ.max.toFixed(1)} px about ${circ.R}`);
 }
 
+// ── The Sun, crushed into a black hole ────────────────────────────────
+{
+  const turn = (crush) => page.evaluate((c) => {
+    const S = window.__solar;
+    S.reset();
+    if (c) document.getElementById('crush-btn').click();
+    const first = S.state(), rs = [];
+    for (let i = 0; i < 80; i++) {
+      S.advance(5);
+      const s = S.state(), middle = s.holes[0] || s.sun, e = s.planets.find((p) => p.key === 'earth');
+      rs.push(Math.hypot(e.x - middle.x, e.y - middle.y));
+    }
+    const s = S.state();
+    return { first: { sun: first.sun.alive, holes: first.holes, at: [first.sun.x, first.sun.y] }, rs, alive: s.planets.filter((p) => p.alive).length, days: s.days };
+  }, crush);
+  const before = await turn(false), after = await turn(true);
+  chk('crushing the Sun leaves one hole of the same mass in the same place',
+      !after.first.sun && after.first.holes.length === 1 && after.first.holes[0].mass === 1
+      && after.first.holes[0].x === after.first.at[0] && after.first.holes[0].y === after.first.at[1], JSON.stringify(after.first));
+  const worst = Math.max(...after.rs.map((r, i) => Math.abs(r / before.rs[i] - 1)));
+  chk('and the Earth does not notice: the same distance, day for day', worst < 1e-3 && after.alive === before.alive,
+      `up to ${(100 * worst).toFixed(3)}% apart over 400 days; ${before.alive} and ${after.alive} planets left`);
+  const again = await page.evaluate(() => { document.getElementById('crush-btn').click(); return window.__solar.state().holes.length; });
+  chk('there is only one Sun to crush', again === 1, `${again} holes`);
+  const days = await page.evaluate(() => { const S = window.__solar; S.reset(); const a = S.state().days; S.advance(12); return [a, S.state().days]; });
+  chk('the days are counted from the reset', days[0] < 5 && Math.abs(days[1] - days[0] - 12) < 1e-6, JSON.stringify(days));
+}
+
 // ── Chrome ───────────────────────────────────────────────────────────
 {
   await page.evaluate(() => window.__solar.reset());

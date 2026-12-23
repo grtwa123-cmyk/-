@@ -500,7 +500,7 @@
     out.threshold.textContent = thresholdNm(p.phi).toFixed(0);
     const I = current(p);
     out.current.textContent = km > 0
-      ? Math.round(I * 100) + " %"
+      ? Math.round(I * 100) + "%"
       : i18nText("peNone", "none");
     out.current.dataset.tone = km > 0 && I > 0 ? "" : "bad";
   }

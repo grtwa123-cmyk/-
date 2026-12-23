@@ -174,6 +174,37 @@ check(`en/ko/zh key sets are identical (${dict.en?.size ?? 0} keys)`,
   drift.length === 0, drift.slice(0, 5).join("; "));
 check("and no key is written twice in the same one", twice.length === 0, twice.slice(0, 5).join(", "));
 
+/*
+ * For four months the wave page printed "λ ahead, measured / (c−v)/f" over its
+ * own wavelength, in three languages. It had shared a key with the Doppler page
+ * since both said "Wavelength λ", and rewording it for one reworded it for the
+ * other. So a key stands on two experiment pages only if it is one of these,
+ * which mean the same wherever they are, or is on most pages of the site.
+ */
+{
+  const COMMON = new Set(("wavePauseBtn waveResumeBtn pauseBtn startBtn csvExportBtn timeScaleLabel "
+    + "rotateLabel rotationSpeed showLabelsLabel hint3d webglUnavailable legend legendElectron legendHole "
+    + "carrierElectrons carrierHoles dopantBoron dopantPhosphorus dopantBoronIon dopantPhosphorusIon "
+    + "temperatureLabel gasTempLabel voltageLabel gravityLabel rxOutState "
+    + "methodModel methodModelWhy methodIntegrated methodIntegratedWhy methodSolved methodSolvedWhy").split(" "));
+  const pages = EXPERIMENTS.map((e) => e.url.split("/").pop().replace(".html", ""));
+  const on = new Map();
+  for (const page of pages) {
+    for (const file of [`${page}.html`, `${page}.js`].map((f) => path.join(root, "experiments", f))) {
+      if (!fs.existsSync(file)) continue;
+      for (const [, k] of fs.readFileSync(file, "utf8").matchAll(/["'`]([A-Za-z][A-Za-z0-9_]*)["'`]/g)) {
+        if (dict.en.has(k)) on.set(k, (on.get(k) ?? new Set()).add(page));
+      }
+    }
+  }
+  const shared = [...on].filter(([, s]) => s.size > 1 && s.size <= pages.length / 2);
+  const surprise = shared.filter(([k]) => !COMMON.has(k)).map(([k, s]) => `${k} on ${[...s].join(" and ")}`);
+  const stale = [...COMMON].filter((k) => !shared.some(([q]) => q === k));
+  check(`no two experiments print the same key unless it is a word they have in common — ${shared.length} such words`,
+    surprise.length === 0 && stale.length === 0,
+    [...surprise.slice(0, 5), ...stale.map((k) => `${k} is on the list and shared by nobody`)].join("; "));
+}
+
 const missingTitles = EXPERIMENTS.filter((e) => !dict.en.has(e.titleKey));
 check("every catalogue title key is defined",
   missingTitles.length === 0, missingTitles.map((e) => e.titleKey).join(", "));

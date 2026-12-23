@@ -179,6 +179,50 @@ async function shadow(M, D) {
       + ` ${(off.lit * 100).toFixed(0)}% of the row still carries sky`);
 }
 
+// ── what the page's own questions read off the picture ────────────────────
+/*
+ * shadow() and sides() are the page's, and this file has its own way to the
+ * first of them, so they are held to that and to the closed form. Neither may
+ * leave the picture other than it found it.
+ */
+{
+  const wide = (M) => 2 * Math.asin(B_CRIT * M / 30) * 180 / Math.PI;
+  const at = await page.evaluate(() => {
+    const B = window.__bh;
+    B.setPitch(0.3);
+    const seen = [0.7, 1.4].map((m) => { B.setM(m); B.setDist(30); return B.shadow(); });
+    B.setM(1);
+    return { seen, before: B.scanRow().lum, after: (B.shadow(), B.sides(), B.scanRow().lum) };
+  });
+  chk('the shadow the page measures is the one the critical orbit casts',
+      at.seen.every((a, i) => Math.abs(a / wide([0.7, 1.4][i]) - 1) < 0.02),
+      at.seen.map((a, i) => `${a.toFixed(2)}° against ${wide([0.7, 1.4][i]).toFixed(2)}°`).join(', '));
+  const moved = Math.max(...at.before.map((v, i) => Math.abs(v - at.after[i])));
+  chk('and measuring leaves the view as it was', moved < 0.02, `a pixel changed by ${moved.toFixed(3)}`);
+
+  const both = await page.evaluate(async () => {
+    const B = window.__bh, half = () => { const { lum } = B.scanRow(), m = lum.length >> 1, sum = (a) => a.reduce((x, y) => x + y, 0); return sum(lum.slice(m)) > sum(lum.slice(0, m)) ? 'right' : 'left'; };
+    B.setPitch(0.12);
+    const out = { first: B.sides(), bright: half() };
+    document.getElementById('ui-spin').click();
+    out.turned = B.sides(); out.now = half();
+    document.getElementById('ui-spin').click();
+    const on = document.getElementById('ui-doppler-on');
+    on.checked = false; on.dispatchEvent(new Event('input', { bubbles: true })); on.dispatchEvent(new Event('change', { bubbles: true }));
+    out.plain = B.sides();
+    on.checked = true; on.dispatchEvent(new Event('input', { bubbles: true })); on.dispatchEvent(new Event('change', { bubbles: true }));
+    B.setPitch(0);
+    return out;
+  });
+  chk('the half of the disk that comes towards us is the bright one, whichever way it spins',
+      both.first.towards > 1.5 * both.first.away && both.turned.towards > 1.5 * both.turned.away && both.bright !== both.now,
+      JSON.stringify(both));
+  // Seen from one side they differ by 17% (one sigma), which is the streaks and
+  // the stars. From the four that sides() looks from it is 1.0%, over forty tries.
+  chk('and that is the Doppler effect: without it the two halves match',
+      Math.abs(both.plain.towards / both.plain.away - 1) < 0.06, JSON.stringify(both.plain));
+}
+
 // ── the badge, and the chrome ─────────────────────────────────────────────
 {
   chk('the page is badged integrated, which is what a geodesic per pixel is',

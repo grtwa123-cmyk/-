@@ -7,7 +7,7 @@ const B = BASE;
 // them moving at rest while the notice said "paused" — one steps a fixed
 // count per frame and ignores the frozen timestamp, the other drew its
 // shimmer from performance.now(), which the gate cannot freeze.
-const PAGES = ['doppler','wave','pendulum','enzyme','gas','decay','lotka','projectile','refraction','lens','phases','electrolysis'];
+const PAGES = ['doppler','wave','pendulum','enzyme','gas','decay','lotka','projectile','refraction','lens','phases','electrolysis','diode'];
 
 /** Does this page animate at rest with no preference set? Several wait for a
  *  Start/Launch press, and one is a static ray diagram — asserting that Play

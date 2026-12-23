@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v2.2.0</span>
       </div>
     </header>
 
@@ -60,63 +60,69 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="velocity" data-i18n="dopplerVelocityLabel">Source velocity (Mach)</label>
-          <span class="value"><span id="velocity-value">0.60</span></span>
-          <input type="range" id="velocity" min="0" max="2" step="0.01" value="0.6" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="frequency" data-i18n="dopplerFrequencyLabel">Source frequency</label>
-          <span class="value"><span id="frequency-value">2.0</span> Hz</span>
-          <input type="range" id="frequency" min="0.5" max="6" step="0.1" value="2" />
-        </div>
+          <div class="control">
+            <label for="velocity" data-i18n="dopplerVelocityLabel">Source velocity (Mach)</label>
+            <span class="value"><span id="velocity-value">0.60</span></span>
+            <input type="range" id="velocity" min="0" max="2" step="0.01" value="0.6" />
+          </div>
 
-        <div class="control">
-          <label for="wavespeed" data-i18n="dopplerWaveSpeedLabel">Wave speed c</label>
-          <span class="value"><span id="wavespeed-value">220</span> px/s</span>
-          <input type="range" id="wavespeed" min="80" max="380" step="10" value="220" />
-        </div>
+          <div class="control">
+            <label for="frequency" data-i18n="dopplerFrequencyLabel">Source frequency</label>
+            <span class="value"><span id="frequency-value">2.0</span> Hz</span>
+            <input type="range" id="frequency" min="0.5" max="6" step="0.1" value="2" />
+          </div>
 
-        <div class="buttons">
-          <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="wavespeed" data-i18n="dopplerWaveSpeedLabel">Wave speed c</label>
+            <span class="value"><span id="wavespeed-value">220</span> px/s</span>
+            <input type="range" id="wavespeed" min="80" max="380" step="10" value="220" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="400" aria-label="Circular wavefronts spreading from a moving source, crowded ahead of it and stretched out behind" data-i18n-aria="altDoppler"></canvas>
+          <div class="buttons">
+            <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="dopplerOutForward">f ahead, measured / f·c/(c−v)</div>
-            <div class="num"><span id="out-forward">5.00</span> Hz</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="400" aria-label="Circular wavefronts spreading from a moving source, crowded ahead of it and stretched out behind" data-i18n-aria="altDoppler"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="dopplerOutForward">f ahead, measured / f·c/(c−v)</div>
+              <div class="num"><span id="out-forward">5.00</span> Hz</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dopplerOutBackward">f behind, measured / f·c/(c+v)</div>
+              <div class="num"><span id="out-backward">1.25</span> Hz</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dopplerOutMach">Mach number</div>
+              <div class="num"><span id="out-mach">0.60</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dopplerOutCone">Mach cone α, measured / arcsin(1/M)</div>
+              <div class="num"><span id="out-cone">—</span></div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="outWavelength">λ ahead, measured / (c−v)/f</div>
+              <div class="num"><span id="out-wavelength">—</span> px</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="dopplerOutRegime">Regime</div>
+              <div class="num"><span id="out-regime">Subsonic</span></div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="dopplerOutBackward">f behind, measured / f·c/(c+v)</div>
-            <div class="num"><span id="out-backward">1.25</span> Hz</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dopplerOutMach">Mach number</div>
-            <div class="num"><span id="out-mach">0.60</span></div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dopplerOutCone">Mach cone α, measured / arcsin(1/M)</div>
-            <div class="num"><span id="out-cone">—</span></div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="outWavelength">λ ahead, measured / (c−v)/f</div>
-            <div class="num"><span id="out-wavelength">—</span> px</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="dopplerOutRegime">Regime</div>
-            <div class="num"><span id="out-regime">Subsonic</span></div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -138,5 +144,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="doppler.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/doppler.js" defer></script>
 </body>
 </html>

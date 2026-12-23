@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.1.0</span>
+        <span class="version-tag">v1.2.0</span>
       </div>
     </header>
 
@@ -60,96 +60,102 @@
           <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
       </noscript>
 
-      <section class="panel" aria-label="Controls" data-i18n-aria="controls">
-        <h2 data-i18n="controls">Controls</h2>
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
 
-        <div class="control">
-          <label for="count" data-i18n="ctCountLabel">Bacteria</label>
-          <span class="value" id="count-value">300</span>
-          <input type="range" id="count" min="60" max="600" step="20" value="300" />
-        </div>
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
 
-        <div class="control">
-          <label for="swim" data-i18n="ctSwimLabel">Swimming speed</label>
-          <span class="value"><span id="swim-value">60</span> px/s</span>
-          <input type="range" id="swim" min="20" max="140" step="10" value="60" />
-        </div>
+          <div class="control">
+            <label for="count" data-i18n="ctCountLabel">Bacteria</label>
+            <span class="value" id="count-value">300</span>
+            <input type="range" id="count" min="60" max="600" step="20" value="300" />
+          </div>
 
-        <div class="control">
-          <label for="runtime" data-i18n="ctRunLabel">Mean run time</label>
-          <span class="value"><span id="runtime-value">0.6</span> s</span>
-          <input type="range" id="runtime" min="0.2" max="2" step="0.1" value="0.6" />
-        </div>
+          <div class="control">
+            <label for="swim" data-i18n="ctSwimLabel">Swimming speed</label>
+            <span class="value"><span id="swim-value">60</span> px/s</span>
+            <input type="range" id="swim" min="20" max="140" step="10" value="60" />
+          </div>
 
-        <div class="control">
-          <label for="beta" data-i18n="ctBetaLabel">How far back it remembers</label>
-          <span class="value"><span id="beta-value">2.0</span> s</span>
-          <input type="range" id="beta" min="0" max="4" step="0.5" value="2" />
-        </div>
+          <div class="control">
+            <label for="runtime" data-i18n="ctRunLabel">Mean run time</label>
+            <span class="value"><span id="runtime-value">0.6</span> s</span>
+            <input type="range" id="runtime" min="0.2" max="2" step="0.1" value="0.6" />
+          </div>
 
-        <div class="control">
-          <label for="sim-speed" data-i18n="ctSimLabel">Simulation speed</label>
-          <span class="value" id="sim-speed-value">×4</span>
-          <input type="range" id="sim-speed" min="1" max="16" step="1" value="4" />
-        </div>
+          <div class="control">
+            <label for="beta" data-i18n="ctBetaLabel">How far back it remembers</label>
+            <span class="value"><span id="beta-value">2.0</span> s</span>
+            <input type="range" id="beta" min="0" max="4" step="0.5" value="2" />
+          </div>
 
-        <div class="buttons">
-          <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
-          <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
-          <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
-        </div>
-      </section>
+          <div class="control">
+            <label for="sim-speed" data-i18n="ctSimLabel">Simulation speed</label>
+            <span class="value" id="sim-speed-value">×4</span>
+            <input type="range" id="sim-speed" min="1" max="16" step="1" value="4" />
+          </div>
 
-      <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-        <canvas role="img" id="stage" width="800" height="500" aria-label="A dish with an attractant gradient rising to the right, bacteria running and tumbling in it, a histogram of where they are, and a log–log graph of how far they get against how long" data-i18n-aria="altChemotaxis"></canvas>
+          <div class="buttons">
+            <button id="pause-btn" type="button" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
 
-        <div class="readouts">
-          <div class="readout">
-            <div class="label" data-i18n="ctOutK">Bias k = βv/W</div>
-            <div class="num"><span id="out-k">0.0</span> %</div>
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="500" aria-label="A dish with an attractant gradient rising to the right, bacteria running and tumbling in it, a histogram of where they are, and a log–log graph of how far they get against how long" data-i18n-aria="altChemotaxis"></canvas>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="ctOutK">Bias k = βv/W</div>
+              <div class="num"><span id="out-k">0.0</span>%</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutKFit">k recovered from the headings</div>
+              <div class="num"><span id="out-kfit">—</span>%</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutRun">Mean run measured</div>
+              <div class="num"><span id="out-run">—</span> s</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutLambda">λ₀ from the fit, per second</div>
+              <div class="num" id="out-lambda">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutD">D = v²τ/2</div>
+              <div class="num" id="out-d">0</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutDrift">Drift speed, px/s</div>
+              <div class="num" id="out-drift">0.00</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutL">ℓ from D ÷ drift</div>
+              <div class="num" id="out-l">∞</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutLFit">ℓ measured off the bars</div>
+              <div class="num" id="out-lfit">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutR2">Fit r²</div>
+              <div class="num" id="out-r2">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutTime">Elapsed</div>
+              <div class="num"><span id="out-time">0.0</span> s</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="ctOutState">State</div>
+              <div class="num" id="out-state">—</div>
+            </div>
           </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutKFit">k recovered from the headings</div>
-            <div class="num"><span id="out-kfit">—</span> %</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutRun">Mean run measured</div>
-            <div class="num"><span id="out-run">—</span> s</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutLambda">λ₀ from the fit, per second</div>
-            <div class="num" id="out-lambda">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutD">D = v²τ/2</div>
-            <div class="num" id="out-d">0</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutDrift">Drift speed, px/s</div>
-            <div class="num" id="out-drift">0.00</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutL">ℓ from D ÷ drift</div>
-            <div class="num" id="out-l">∞</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutLFit">ℓ measured off the bars</div>
-            <div class="num" id="out-lfit">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutR2">Fit r²</div>
-            <div class="num" id="out-r2">—</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutTime">Elapsed</div>
-            <div class="num"><span id="out-time">0.0</span> s</div>
-          </div>
-          <div class="readout">
-            <div class="label" data-i18n="ctOutState">State</div>
-            <div class="num" id="out-state">—</div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
         <details class="formulas" open>
@@ -185,5 +191,7 @@
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="chemotaxis.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/chemotaxis.js" defer></script>
 </body>
 </html>

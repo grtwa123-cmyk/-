@@ -404,7 +404,7 @@
       // more than the number is worth, so say so rather than print it.
       out.error.textContent = i18nText("resSettlingShort", "settling…");
     } else {
-      out.error.textContent = `${(Math.abs(measA / p.X0 - g) / g * 100).toExponential(1)} %`;
+      out.error.textContent = `${(Math.abs(measA / p.X0 - g) / g * 100).toExponential(1)}%`;
     }
   }
 
