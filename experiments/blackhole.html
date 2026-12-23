@@ -78,7 +78,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="integrated" data-i18n="methodIntegrated" data-i18n-title="methodIntegratedWhy" title="The equations of motion are stepped forward in time. What you see is where they go.">Integrated</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.6.0</span>
+        <span class="version-tag">v1.7.0</span>
       </div>
       <p class="intro" data-i18n="bhIntro">Each pixel follows one photon backwards through curved spacetime. The dark circle is not the hole but its shadow, 2.6 times as wide, and the arch over it is the far side of the disk, bent up into view.</p>
       <noscript>
@@ -129,6 +129,27 @@
         <div class="property"><span class="property-label" data-i18n="bhDistance">Camera distance</span><span class="property-value"><span id="ui-dist">30.0</span> M</span></div>
         <div class="property"><span class="property-label" data-i18n="bhFps">Frames per second</span><span class="property-value" id="ui-fps">—</span></div>
       </div>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="solar.html" data-subject="physics" data-motif="solar" data-tasks="2">
+            <h3 data-i18n="solarTitle">Solar System &amp; Black Holes</h3>
+            <p data-i18n="linkSolarBlackhole">A black hole does more than pull planets off course. It bends the path of light as well.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="lens.html" data-subject="physics" data-motif="lens" data-tasks="2">
+            <h3 data-i18n="lensTitle">Lenses &amp; Image Formation</h3>
+            <p data-i18n="linkBlackholeLens">A lens bends light with glass, a black hole with curved spacetime. Both make images.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="doppler.html" data-subject="physics" data-motif="doppler" data-tasks="3">
+            <h3 data-i18n="dopplerTitle">Doppler Effect</h3>
+            <p data-i18n="linkBlackholeDoppler">The disk round a black hole is brighter on the side that comes towards you. The same effect raises the pitch of an approaching siren.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -389,6 +410,8 @@
   </script>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script type="importmap">
     {
@@ -744,5 +767,6 @@
       }
     }, { once: true });
   </script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

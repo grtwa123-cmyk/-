@@ -22,7 +22,15 @@ carries the point and nothing else.
 And every experiment asks two or three questions, for a reader who does not yet
 know which slider is the interesting one. Say what you expect, press *Measure*,
 and the page is run at the settings the question is about. Its answer is
-whatever those runs measured: the questions do not carry one.
+whatever those runs measured: the questions do not carry one. Which of them you
+have done is remembered in your browser and nowhere else, and shown wherever the
+experiments are listed.
+
+At the foot of each experiment are two to four others it has to do with, and why:
+electrolysis after the galvanic cell, because one is the other run backwards, and
+the epidemic after the reactor, because both turn on how many each one makes.
+**Find**, in the bar of every page, looks through what all of them say, in the
+language you are reading, and keeps up with a Korean word while it is being typed.
 
 The landing page offers two ways in, remembered between visits. **Wall** hangs every experiment as a card on the inside of a cylinder: drag, swipe or turn the wheel to go round it, press a card to open it, or tab through them. **Table** is one ordinary table of every experiment, filterable by subject: no WebGL, no CDN, no gesture, and it doubles as the fallback if the wall cannot start. Each experiment has one line drawing of what it does, in white on its subject's colour, and the wall, the table, the three subject pages and the social card all draw from the same set. Each row also says how its numbers are produced, with a mark that differs in **shape** (`●` measured, `∫` integrated, `≈` solved, `◆` real data) so that nobody has to tell colours apart.
 
@@ -169,7 +177,7 @@ port to collide with `npm run serve`.
 | Suite | What it holds to |
 | --- | --- |
 | `lint` | Every tracked `.js` file parses, and so does every inline `<script>`. Blocks are picked by type, so the black hole's GLSL shader and import map are left alone. Plus `.editorconfig` conformance, and four patterns that have each shipped as a defect: a theme colour on a canvas that stays dark, an HTML entity in a dictionary, a focus ring removed from everything, and a time step that can be negative. |
-| `smoke` | Catalogue entries resolve to real files and defined title keys, `en`/`ko`/`zh` key sets are identical, every experiment is linked from its hub, from the landing page and from the tables above, the landing page still lists them all with JavaScript off, and the landing page, hubs and one experiment per category load with no console error. |
+| `smoke` | Catalogue entries resolve to real files and defined title keys, `en`/`ko`/`zh` key sets are identical, every experiment is linked from its hub, from the landing page and from the tables above, the links between experiments are the ones `tools/build-links.mjs` writes and lead from any of them to every other, the landing page still lists them all with JavaScript off, and the landing page, hubs and one experiment per category load with no console error. |
 | `offline` | The worker installs and takes control, a visited experiment still loads with its stylesheet and simulation once the server is stopped, a page never visited gets the offline notice, an older version's cache is deleted on activate, and nothing cross-origin is stored. Also the half that would fail silently: a file the worker has cached is still fetched fresh while online. The outage is a real one — the suite runs its own server and closes it, because `setOffline` does not reach a service worker's own `fetch()` and every check passed without a worker at all until it did. |
 | `i18n` | Each locale fetches exactly one dictionary, switching loads on demand without refetching, subdirectory pages resolve the path, and no element ever shows a raw key. Also that the per-page chunks on disk, and the English in the markup, are what `tools/split-i18n.py` writes, that no page needs the full-dictionary fallback, that the fallback works when a key is cut out of a served chunk, and that a hint broken over lines on a canvas loses nothing. |
 | `reduced-motion` | Ten simulations hold still under `prefers-reduced-motion`, stay painted and responsive, and resume on Play — and are untouched without the preference. |
@@ -182,6 +190,8 @@ port to collide with `npm run serve`.
 | `audio`, `quality`, `csv-export` | That no page opens an `AudioContext` before a gesture; that the finer time step changes the sampling and no answer; and that an exported file says what the page does, value for value and at full precision. |
 | `method-badges` | The badge each page shows about itself. The method on the page must match the catalogue, **Verified** must match what is actually in `tests/experiments/`, and anything badged **Measured** must expose a hook a measurement can be read from — so the claim can never outrun the evidence. |
 | `try-*` | The questions every page asks. `try-physics`, `try-scenes`, `try-chemistry` and `try-biology` work through all of them as a reader does, click by click, and hold what each page concluded to the textbook's answer, which is written in the suites and nowhere on the site. Then they hand the page readings it did not take and want a different conclusion, because one that was typed in would have passed too. `try` is about the box itself: that a run moves the page's own dials and is dropped when a reader moves one, that it works from a keyboard, folds on a phone, and never opens under a hand that is holding a slider. |
+| `onward` | From one experiment to the next, and what has been done so far: each link with its drawing on its own subject's colour, a question done remembered and said the same way on a card, in the table and on the wall, the last question leading on to the links, the record cleared and had back, and all of it with storage shut off or holding nonsense. |
+| `find` | The search. Every title finds its experiment first in three languages, and so within the first three does every other name a thing is known by. Each Korean title is typed key by key through a model of a Korean keyboard, and its experiment has to be in the list at every key. Then the box: the keyboard, what is fetched and when, a word still being composed, and what a reader is told when the files do not come. |
 | `url-state` | That a link carries a setup. A moved slider appears in the query string and a default one does not, a shared URL brings the *model* back and not merely the slider positions, Reset empties it, and eight slider moves add nothing to the back button. And that the query string is treated as the untrusted input it is: out of range, off the step grid, not a number, longer than any real value, an id that is not a control — nine malformed values, all refused, none of them reaching the page. |
 | `bespoke3d` | The two pages that draw with Three.js, the Solar System tour and the black-hole renderer, each checked both with three.js delivered and with the CDN blocked — because a reader behind a corporate proxy gets the second one. |
 
@@ -211,6 +221,8 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 │   └── pages/<lang>/<page>.js  Per-page chunks, generated
 ├── tools/
 │   ├── build-font.py           Regenerates the Pretendard subsets (manual, rare)
+│   ├── build-links.mjs         Which experiments lead to which; writes the links
+│   ├── build-seo.mjs           Sitemap, social card and every count of experiments
 │   └── split-i18n.py           Recuts the per-page dictionary chunks
 ├── assets/
 │   ├── fonts/                  Self-hosted Pretendard subset + OFL licence
@@ -220,14 +232,17 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 │   ├── reset-defaults.js       One meaning for Reset, snapshotted per page
 │   ├── url-state.js            The query string mirrors the controls
 │   ├── try.js                  Something to try: asks, runs the page, reads it
-│   └── index/                  Landing-page modules
+│   ├── tried.js                Which of those have been done, kept in the browser
+│   ├── find.js                 The search in the bar, and the box it opens
+│   └── index/                  Landing-page modules, and what other pages share
 │       ├── index.css           What only the landing page has
 │       ├── main.js             Scene, camera, input, scroll, transitions
 │       ├── card-texture.js     One card: subject, title, drawing
 │       ├── boot.js            Picks wall vs table, loads the CDN only for the wall
 │       ├── table-view.js      Plain table of the catalogue (no dependencies)
 │       ├── motifs.js           The drawings, one per experiment
-│       ├── plates.js           Puts them on the subject pages
+│       ├── cards.js            Puts them on the cards of every other page
+│       ├── search.js           Looks for an experiment by a reader's words
 │       └── experiments.js      Frozen catalogue of experiments
 └── experiments/                <name>.html and <name>.js for each experiment;
     │                           blackhole.html carries its own script and shader

@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.2.0</span>
+        <span class="version-tag">v2.3.0</span>
       </div>
     </header>
 
@@ -121,10 +121,38 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="cannon.html" data-subject="physics" data-motif="cannon" data-tasks="2">
+            <h3 data-i18n="cannonTitle">Newton's Cannon</h3>
+            <p data-i18n="linkCannonOrbit">A shell fast enough to miss the ground goes round like a planet. One law moves both: gravity that falls off with the square of the distance.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="solarsystem.html" data-subject="physics" data-motif="solarsystem" data-tasks="2">
+            <h3 data-i18n="solarSystemTitle">Solar System Tour</h3>
+            <p data-i18n="linkOrbitSolarsystem">How long a planet's year is depends only on its distance from the Sun. That is why Jupiter's lasts nearly twelve of ours.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="solar.html" data-subject="physics" data-motif="solar" data-tasks="2">
+            <h3 data-i18n="solarTitle">Solar System &amp; Black Holes</h3>
+            <p data-i18n="linkOrbitSolar">With one star, a planet repeats the same ellipse for ever. Bring in a black hole and the orbits come apart.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="doppler.html" data-subject="physics" data-motif="doppler" data-tasks="3">
+            <h3 data-i18n="dopplerTitle">Doppler Effect</h3>
+            <p data-i18n="linkOrbitDoppler">As a planet goes round, its star sways a little too. The Doppler shift of the starlight gives away planets nobody can see.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
@@ -132,5 +160,6 @@
   <script src="orbit.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/orbit.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

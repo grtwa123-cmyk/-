@@ -58,9 +58,9 @@
 
   const translations = Object.create(null);
   const pending = Object.create(null);
-  // Which languages have the whole dictionary rather than just this page's
-  // slice, so the fallback is attempted once and never loops.
-  const complete = Object.create(null);
+  // Languages asked for whole rather than by this page's slice: for each, a
+  // promise of whether it came.
+  const full = Object.create(null);
 
   /*
    * Called by every i18n file as it executes. Merged rather than assigned: a
@@ -98,15 +98,24 @@
       if (ok && translations[lang]) { finish(true); return; }
       // No chunk for this page — a new page whose chunk has not been
       // generated yet. The whole dictionary is always there.
-      loadFull(lang, () => finish(Boolean(translations[lang])));
+      loadFull(lang).then(finish);
     });
   }
 
   /** Pull in the whole dictionary for a language, at most once. */
-  function loadFull(lang, done) {
-    if (complete[lang]) { if (done) done(); return; }
-    complete[lang] = true;
-    inject(`${BASE}i18n/${lang}.js`, () => { if (done) done(); });
+  function loadFull(lang) {
+    return (full[lang] = full[lang] || new Promise((came) => inject(`${BASE}i18n/${lang}.js`, came)));
+  }
+
+  /**
+   * Every string there is in the language in use, for assets/find.js, which
+   * looks through all of them. Asked again after it failed, it tries again.
+   */
+  async function whole() {
+    const lang = current;
+    if (await loadFull(lang)) return translations[lang];
+    delete full[lang];
+    throw new Error(`i18n/${lang}.js did not arrive`);
   }
 
   /*
@@ -120,8 +129,9 @@
 
   function noteMiss(key) {
     if (misses.indexOf(key) === -1) misses.push(key);
-    if (complete[current]) return;
-    loadFull(current, () => paint(current));
+    if (full[current]) return;        // once, or a string that is nowhere would ask for ever
+    const lang = current;
+    loadFull(lang).then(() => { if (lang === current) paint(lang); });
   }
 
   function getStoredLang() {
@@ -236,10 +246,11 @@
     t,
     wrap,
     applyLang,
+    whole,
     getLang: () => current,
     /** Languages that have a dictionary — useful for building UI. */
     languages: () => LANGS.slice(),
-    /** Resolves once the active dictionary is in place. */
+    /** Over once the active dictionary is in place, or it turns out that there is none. */
     ready: () => new Promise((res) => loadLang(current, res)),
   };
 

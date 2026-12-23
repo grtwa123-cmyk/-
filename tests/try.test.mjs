@@ -99,7 +99,7 @@ const covered = (p) => p.evaluate(async () => {
   await p.locator(".try-body .buttons button.secondary").click();
   chk("Start over asks again", (await p.locator(".try-pick").count()) === 3 && (await got(p)).length === 0, await p.innerText(".try-body"));
   await p.locator(".try-pick").nth(1).click();
-  await p.locator(".try-change").click();
+  await p.locator(".try-guess .text-btn").click();
   chk("a prediction can be taken back", (await p.locator(".try-pick").count()) === 3, await p.innerText(".try-body"));
 
   /* ── A dial moved in the middle ── */

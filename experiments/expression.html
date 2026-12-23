@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.2.0</span>
+        <span class="version-tag">v1.3.0</span>
       </div>
     </header>
 
@@ -169,10 +169,38 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="dna.html" data-subject="biology" data-motif="dna" data-tasks="2">
+            <h3 data-i18n="dnaTitle">DNA Double Helix</h3>
+            <p data-i18n="linkDnaExpression">A gene written in DNA is of use only once it is copied into mRNA, and in each cell that happens by chance.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="enzyme.html" data-subject="biology" data-motif="enzyme" data-tasks="2">
+            <h3 data-i18n="mmTitle">Enzyme Kinetics — Michaelis–Menten</h3>
+            <p data-i18n="linkExpressionEnzyme">Enzymes are made from genes, so even cells with the same genes hold different numbers of them.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="decay.html" data-subject="chemistry" data-motif="decay" data-tasks="2">
+            <h3 data-i18n="decayTitle">Radioactive Decay</h3>
+            <p data-i18n="linkDecayExpression">The mRNA in a cell goes the way atomic nuclei do, one at a time and by chance, and it has a half-life too.</p>
+            <p class="card-meta"><span data-i18n="categoryChemistry">Chemistry</span></p>
+          </a>
+          <a class="card" href="chemotaxis.html" data-subject="biology" data-motif="chemotaxis" data-tasks="2">
+            <h3 data-i18n="ctTitle">Chemotaxis — Run and Tumble</h3>
+            <p data-i18n="linkChemotaxisExpression">Chance is useful to bacteria. Turning at random finds them food, and because no two cells are alike a few live through a danger nobody foresaw.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/csv.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
@@ -182,5 +210,6 @@
   <script src="expression.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/expression.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

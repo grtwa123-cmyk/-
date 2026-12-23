@@ -165,8 +165,29 @@ JPEG, where no check can read it.
 **`index.html`'s list of links is hand-written.** It is the landing page for a
 crawler, for a screen reader and for a reader with no JavaScript, and tabbing
 through it is how the wall is turned from a keyboard. A new experiment needs a
-row there, a card on its hub and a row in the README's tables;
+row there, a card on its hub, a row in the README's tables, its pairs in
+`tools/build-links.mjs`, and `tasks` in its row of the catalogue;
 `tests/smoke.mjs` will say which is missing.
+
+**Experiments are joined in pairs, not listed per page.** `tools/build-links.mjs`
+has the one list, and the sentence for a pair is `link<A><B>` in the dictionaries.
+It stands at both ends, so it has to read as well from either: "a cell gets
+electricity from a reaction, electrolysis spends it on one", never "this page".
+The tool writes the links into the pages and stamps every card with what
+`assets/index/cards.js` needs. Run it after a pair, a title or a question has
+changed, and `split-i18n.py` after that, which looks in the pages for the
+sentences they need.
+
+**An experiment page never loads the catalogue.** The splitter gives a page every
+key its scripts name, so one `import` of `experiments.js` puts 88 titles and
+descriptions into the page's dictionary. That is what the stamps on the cards are
+for, and why `assets/find.js` fetches it with `import()` when it is first opened.
+
+**What else people call it is written down for the search**, as `<x>Words` beside
+`<x>Title`. The search looks through what the pages say, and that was not enough:
+for 139 of 378 words a Korean pupil might type, the right page was not among the
+first three, because no page on epidemics said 전염병. Only names for what the page
+shows: there is no transistor here, and a search for one has to say so.
 
 **Every page asks two or three questions, and none of them knows its answer.**
 `assets/try.js` is the box, `experiments/try/<page>.js` the questions. One
@@ -223,7 +244,7 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   through the page. Splitting each file into model/renderer/ui would make
   eighty new files, a script-ordering problem, and no testability that is not
   already there.
-- **There is one stylesheet, and it is tokenised.** 1042 lines, four
+- **There is one stylesheet, and it is tokenised.** 1114 lines, four
   `!important` — all inside `prefers-reduced-motion`, which is what that is
   for — and no z-index. The landing page links it like every other page;
   `assets/index/index.css` holds only the wall and the table. Splitting it
@@ -233,7 +254,7 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   to the two 3D scenes, whose ground is dark in both themes. Count before
   writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  2252 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  2374 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
   line for a long time, and so passed over the seven that share one; it runs
   them now.
 - **Every canvas says what it shows**, `role="img"` with a label in three
@@ -509,6 +530,18 @@ The semiconductor page gives each stop of its heating run so many milliseconds,
 and on a slow machine the crowded hot stops came out with too little in them to
 plot. Spend the time, but do not stop until there is enough. A suite sees this
 with `Emulation.setCPUThrottlingRate` over CDP.
+
+**Test a Korean search one key at a time.** Whole words were all found and the
+box looked finished. Then the suite typed every title through a model of a Korean
+keyboard. On the way to 포물선 the field holds 폼, which the molecule page has in
+폼알데하이드, so the parabola was gone from the list just as it was being spelt.
+Whatever answers a half-typed syllable has to be asked beside the whole ones, not
+after them.
+
+**The service worker asks the network itself.** `page.route` does not see what a
+worker fetches, and after the first load the worker is in charge. A search whose
+files were "blocked" found four experiments. Open the context with
+`serviceWorkers: "block"` when a request has to fail.
 
 **Two counts can agree by chance.** "No two runs give the same number" was
 asked of a count near 1200 that scatters by 40, and one suite in twenty-five

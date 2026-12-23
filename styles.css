@@ -92,9 +92,11 @@
      one does not flip. */
   --stage: #121716;
 
-  /* The flat colour behind an experiment's line drawing: on the hubs here, on
-     the wall and in the table from the landing page. One per subject. */
-  --plate: #2c5675;
+  /* The flat colour behind an experiment's line drawing, one per subject: on
+     the cards here, on the wall and in the table from the landing page. */
+  --plate-physics: #2c5675;
+  --plate-chemistry: #8a5a1c;
+  --plate-biology: #3a6847;
 
   --max-width: 1040px;
   --gutter: 1.25rem;
@@ -104,13 +106,11 @@
 body[data-theme="chemistry"] {
   --accent: #86560f;
   --accent-soft: rgba(134, 86, 15, 0.10);
-  --plate: #8a5a1c;
 }
 
 body[data-theme="biology"] {
   --accent: #2e6b42;
   --accent-soft: rgba(46, 107, 66, 0.10);
-  --plate: #3a6847;
 }
 
 :root[data-theme-mode="dark"] {
@@ -326,20 +326,47 @@ p { text-wrap: pretty; }
   font-family: system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
 }
 
+/* The search, from assets/find.js. It looks like the field it opens. */
+.find-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.2rem;
+  padding: 0 0.7rem;
+  border-color: var(--line-strong);
+  background: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+.find-btn:hover { background: var(--sunken); color: var(--text); }
+
 .theme-icon { display: block; width: 1rem; height: 1rem; }
 .theme-icon svg { display: block; width: 100%; height: 100%; }
 
+@media (min-width: 1040px) {
+  .find-btn { min-width: 9.5rem; }
+}
+
+@media (max-width: 960px) {
+  /* The words go and the icons stay, or in English the bar takes two lines. */
+  .site-bar-in { column-gap: 1rem; }
+  .theme-label,
+  .find-word { display: none; }
+}
+
 @media (max-width: 760px) {
-  /* Two lines on a phone: the name and the settings, then the subjects. The
-     words go and the icons stay, each a full 40px to press. */
+  /* Two lines on a phone: the name and the settings, then the subjects and the
+     search. Every icon is a full 40px to press. */
   .site-bar-in { column-gap: 0.5rem; padding-top: 0.35rem; }
-  .theme-label { display: none; }
+  .find-btn { order: 3; width: 2.5rem; min-height: 2.5rem; padding: 0; justify-content: center; border-color: transparent; }
   .theme-btn { width: 2.5rem; min-height: 2.5rem; padding: 0; justify-content: center; }
   .theme-icon { width: 1.15rem; height: 1.15rem; }
   .lang-btn { min-height: 2.5rem; padding: 0 0.4rem; font-size: 0.82rem; }
   .chrome-row { gap: 0; }
   .chrome-row .lang-switch { margin-left: 0.1rem; }
-  .hub-tabs { order: 3; width: 100%; gap: 1.4rem; }
+  /* As wide as makes this a line of its own, and leaves room for the search. */
+  .hub-tabs { order: 3; flex: 1 0 calc(100% - 3rem); gap: 1.4rem; }
 }
 
 @media (max-width: 359px) {
@@ -397,7 +424,8 @@ p { text-wrap: pretty; }
 
 .version-tag { font-variant-numeric: tabular-nums; }
 
-/* ── Hub: a list of experiments, each with its drawing ───────────────── */
+/* ── Cards: a link to an experiment, with its drawing ────────────────
+   On the hubs, at the foot of every experiment, and under the search. */
 
 .card-grid {
   display: grid;
@@ -408,7 +436,7 @@ p { text-wrap: pretty; }
 .card {
   display: grid;
   grid-template-columns: 6.5rem minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   column-gap: 1.15rem;
   padding: 1.15rem 0 1.25rem;
   border-top: 1px solid var(--line);
@@ -417,24 +445,20 @@ p { text-wrap: pretty; }
 }
 
 /* The plate is painted by the stylesheet, so it is there with scripts off;
-   assets/index/plates.js draws the experiment's figure onto it. */
-.card::before {
-  content: "";
-  grid-area: 1 / 1 / 3 / 2;
-  width: 6.5rem;
-  height: 5rem;
-  border-radius: 4px;
-  background: var(--plate);
-}
-
+   assets/index/cards.js draws the experiment's figure onto it. */
+.card::before,
 .card .plate {
-  grid-area: 1 / 1 / 3 / 2;
+  grid-area: 1 / 1 / 4 / 2;
   width: 6.5rem;
   height: 5rem;
-  background: none;
 }
+.card::before { content: ""; border-radius: 4px; background: var(--plate-physics); }
+.card .plate { background: none; }
+.card[data-subject="chemistry"]::before { background: var(--plate-chemistry); }
+.card[data-subject="biology"]::before { background: var(--plate-biology); }
 
-.card h2 { grid-column: 2; margin: 0; font-size: 1.06rem; font-weight: 650; }
+.card h2,
+.card h3 { grid-column: 2; margin: 0; font-size: 1.06rem; font-weight: 650; }
 
 .card p {
   grid-column: 2;
@@ -444,7 +468,11 @@ p { text-wrap: pretty; }
   line-height: 1.62;
 }
 
-.card:hover h2 {
+.card .card-meta { margin-top: 0.35rem; font-size: 0.84rem; line-height: 1.45; }
+.card-meta span + span::before { content: " · "; }
+
+.card:hover h2,
+.card:hover h3 {
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -605,6 +633,7 @@ input[type="checkbox"] {
 }
 
 input[type="text"],
+input[type="search"],
 select {
   max-width: 100%;
   min-height: 2.25rem;
@@ -648,6 +677,20 @@ button.secondary {
 }
 
 button.secondary:hover { background: var(--sunken); }
+
+/* A choice made in passing, in the line that is about it. */
+button.text-btn {
+  margin-left: 0.35rem;
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+button.text-btn:hover { background: none; color: var(--text); }
 
 /* A label never breaks and a row never clips. Three to five buttons were
    sharing one line that could not wrap, inside a panel that hid what stuck
@@ -722,6 +765,7 @@ button.secondary:hover { background: var(--sunken); }
 }
 .try-nav button:hover { background: var(--sunken); }
 .try-nav button[data-done] { color: var(--accent); }
+.try-nav button[data-done]::after { content: "✓"; margin-left: 0.1rem; font-size: 0.8em; }
 .try-nav button[aria-current] { border-color: var(--line-strong); color: var(--text); }
 
 .try-picks { display: grid; gap: 0.4rem; margin-top: 0.85rem; }
@@ -736,19 +780,6 @@ button.secondary:hover { background: var(--sunken); }
 .try-pick:hover { border-color: var(--accent); background: var(--accent-soft); }
 
 .try-guess { margin: 0.7rem 0 0.6rem; color: var(--muted); font-size: 0.92rem; }
-.try-change {
-  margin-left: 0.35rem;
-  padding: 0.15rem 0.3rem;
-  border: 0;
-  background: none;
-  color: var(--accent);
-  font-size: inherit;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.try-change:hover { background: none; color: var(--text); }
-
 .try-runs { border-top: 1px solid var(--line); }
 .try-lines > .try-runs:first-child { margin-top: 0.85rem; }
 .try-runs .property { align-items: center; min-height: 3rem; }
@@ -1019,6 +1050,47 @@ details.formulas code {
 .legend-dot.hw-resting  { background: #665c97; }
 .legend-dot.hw-ready    { background: #1d2725; border: 1px solid #7d8582; }
 .legend-dot.hw-centre   { background: #1d2725; border: 2px solid #edf1ef; outline: 1px solid #7d8582; }
+
+/* ── Where to go next ────────────────────────────────────────────────── */
+
+.onward { margin-top: 2.75rem; }
+.onward > h2 { margin: 0 0 0.9rem; font-size: 1.15rem; font-weight: 650; }
+
+/* ── Finding an experiment ───────────────────────────────────────────
+   The box under the button in the bar: a field, a line that says how many,
+   and the cards. It keeps its place at the top while the list is worked down. */
+
+.find {
+  width: min(44rem, 100% - 2 * var(--gutter));
+  max-height: calc(100% - 6rem);
+  margin: 4rem auto 0;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+}
+.find[open] { display: flex; flex-direction: column; }
+.find::backdrop { background: rgba(10, 14, 13, 0.55); }
+
+.find form { display: flex; gap: 0.6rem; padding: 1.1rem 1.25rem 0; }
+.find input { flex: 1; min-width: 0; min-height: 2.6rem; font-size: 1rem; }
+.find-news { margin: 0; padding: 0.7rem 1.25rem 0.85rem; color: var(--muted); font-size: 0.9rem; }
+.find-list { overflow-y: auto; overscroll-behavior: contain; padding: 0 1.25rem; }
+.find-list .card:focus-visible { outline-offset: -2px; }
+/* Clipped, not hidden: a box that hides may be of no height at all to the grid
+   it is in, which then gives the row under it the room. */
+.find-list .card p:not(.card-meta) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: clip;
+}
+.find mark { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--text); }
+
+@media (max-width: 760px) {
+  .find { max-height: calc(100% - 1.5rem); margin-top: 0.75rem; }
+}
 
 /* ── Reduced-motion notice ───────────────────────────────────────────
    Only ever inserted when the reader's system asks for reduced motion, by

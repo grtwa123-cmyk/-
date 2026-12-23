@@ -8,6 +8,14 @@ window.i18nRegister("en", {
   "categoryPhysics": "Physics",
   "chemistryHubSubtitle": "Reactions, gases, crystals and spectra, and what an atom is made of.",
   "chemistryHubTitle": "Chemistry",
+  "findClose": "Close",
+  "findCount": "{n} found.",
+  "findFail": "What the search needs did not arrive. Check the network connection and reload the page.",
+  "findHint": "Type what you are curious about: magnet, battery, Chernobyl.",
+  "findNone": "Nothing matches. Try another word.",
+  "findOpen": "Find",
+  "findSome": "The closest {m} of {n}.",
+  "findTitle": "Find an experiment",
   "goIndexBody": "The whole catalogue. Without a network it opens as a plain table.",
   "goIndexTitle": "All experiments",
   "mmRateAxis": "rate v (µM/s)",
@@ -23,5 +31,6 @@ window.i18nRegister("en", {
   "themeAuto": "Auto",
   "themeDark": "Dark",
   "themeLabel": "Theme",
-  "themeLight": "Light"
+  "themeLight": "Light",
+  "wallLoading": "Loading…"
 });

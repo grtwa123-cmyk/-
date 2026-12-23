@@ -82,10 +82,19 @@ h1.site-name { margin: 0; font-size: 1rem; line-height: inherit; }
 .ui-btn.active { background: var(--accent-soft); color: var(--text); font-weight: 650; }
 
 @media (max-width: 760px) {
-  .hub-tabs { width: auto; }
-  .ui-switch { order: 4; align-self: center; margin-bottom: 0.35rem; }
+  .hub-tabs { flex: none; }
+  .find-btn { margin-left: auto; }
+  .ui-switch { order: 4; align-self: center; margin: 0 0 0.35rem; }
   .ui-switch ~ .chrome-row { margin-left: auto; }
   .ui-btn { min-height: 2.1rem; }
+}
+
+/* The subjects and the switch fill the second line in English, and there is
+   room for the search beside the name. */
+@media (min-width: 380px) and (max-width: 760px) {
+  .find-btn { order: 0; }
+  .ui-switch { margin-left: auto; }
+  .ui-switch ~ .chrome-row { margin-left: 0; }
 }
 
 /* ── The links behind the wall ───────────────────────────────────────── */
@@ -161,6 +170,8 @@ body.ui-table { display: block; overflow: visible; }
 .tv-filter:hover { background: var(--sunken); }
 .tv-filter.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 650; }
 
+.tv-tally { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.92rem; }
+
 .tv-table { width: 100%; border-collapse: collapse; }
 
 .tv-table th {
@@ -193,6 +204,8 @@ body.ui-table { display: block; overflow: visible; }
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
+
+.tv-tried { margin-left: 0.6rem; color: var(--muted); font-size: 0.86rem; white-space: nowrap; }
 
 .tv-meta { display: none; }
 .tv-desc { max-width: 42rem; margin-top: 0.25rem; color: var(--muted); font-size: 0.89rem; line-height: 1.6; }

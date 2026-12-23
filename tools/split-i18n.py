@@ -84,6 +84,7 @@ SHARED_SCRIPTS = (
     "assets/sfx.js",
     "assets/reset-defaults.js",
     "assets/url-state.js",
+    "assets/find.js",
 )
 
 # Keys assembled at runtime rather than written down. Each entry names the

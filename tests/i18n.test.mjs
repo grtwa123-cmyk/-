@@ -134,7 +134,10 @@ for (const [locale, want] of [['en-US','en'],['ko-KR','ko'],['zh-CN','zh']]) {
     { encoding: 'utf8' })));
   // A string no page carries is one nobody reads and three people keep
   // translated. Ten had gathered, one of them left over from the last redesign.
-  const carried = new Set(Object.values(man.pages).flat());
+  // What else an experiment is called is read by the search, out of the whole.
+  const { EXPERIMENTS } = await import(path.join(ROOT, 'assets/index/experiments.js'));
+  const carried = new Set([...Object.values(man.pages).flat(),
+    ...EXPERIMENTS.map((e) => e.titleKey.replace(/Title$/, 'Words'))]);
   const orphans = full.filter((k) => !carried.has(k));
   chk('and every string in it is on some page', orphans.length === 0, orphans.slice(0, 6).join(', '));
   chk(`no page carries more than a tenth of the dictionary — ${full.length} keys, `

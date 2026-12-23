@@ -123,6 +123,40 @@ const settle = (p) => p.waitForFunction(() => window.__wall.still(), null, { tim
   await ctx.close();
 }
 
+// ── 1d. Before the words are here ─────────────────────────────────────
+/*
+ * The table is built by a script, so what it says before the dictionary has
+ * come is up to it, and it said projectileTitle, pendulumTitle, waveTitle down
+ * all of its rows. On a quick connection nobody sees it. Here the dictionary is
+ * held back, and then not sent at all.
+ */
+{
+  const ctx = await browser.newContext({ serviceWorkers: 'block', locale: 'ko-KR' });
+  await ctx.addInitScript(() => { localStorage.setItem('ui-mode', 'table'); });
+  const p = await ctx.newPage();
+  let send;
+  const held = new Promise((ok) => { send = ok; });
+  await p.route('**/i18n/**', async (r) => { if (await held) r.continue(); else r.abort(); });
+  await p.goto(B, { waitUntil:'domcontentloaded' });      // the page is not loaded while a word of it is missing
+  await p.waitForFunction(() => document.body.classList.contains('ui-table'));
+  const inside = () => p.evaluate(() => document.getElementById('tableView').innerText);
+  const early = await inside();
+  chk('the table does not show the names of its words while they are on their way', !/[a-z][A-Z]\w/.test(early), early.slice(0, 80));
+  send(true);
+  await p.waitForSelector('.tv-table tbody tr', { timeout: 15000 }).catch(() => {});
+  chk('and is there when they come', /포물선 운동/.test(await inside()), (await inside()).slice(0, 80));
+  await p.close();
+
+  const q = await ctx.newPage();
+  await q.route('**/i18n/**', (r) => r.abort());
+  await q.goto(B, { waitUntil:'load' });
+  await q.waitForSelector('.tv-table tbody tr', { timeout: 15000 }).catch(() => {});
+  const none = await q.evaluate(() => ({ text: document.getElementById('tableView').innerText, rows: document.querySelectorAll('.tv-table tbody tr').length }));
+  chk('and with no dictionary to be had it is in the English of the page', none.rows === TOTAL && /Projectile Motion/.test(none.text) && !/[a-z][A-Z]\w/.test(none.text),
+      (none.text.match(/\w*[a-z][A-Z]\w*/g) || [none.text]).slice(0, 6).join(' '));
+  await ctx.close();
+}
+
 // ── 2. Switching to the table, and it sticks across a reload ──────────
 {
   const ctx = await browser.newContext({ viewport:{width:1280,height:900} });
