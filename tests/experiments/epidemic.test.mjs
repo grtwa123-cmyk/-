@@ -264,7 +264,10 @@ const runs = await sweep(CASES);
 
 // ── The page shows what it measured ──────────────────────────────────
 {
-  await setV('pop', 1500); await setV('contact', 5); await setV('transmit', 0.5);
+  // Of the largest population, for its twelve seeds. The six that 1500 starts
+  // with all recovered before passing it on in 19 runs of 6000, and the wait
+  // below, for an epidemic that was never coming, took the suite down with it.
+  await setV('pop', 3000); await setV('contact', 5); await setV('transmit', 0.5);
   await setV('recover', 1);
   await page.evaluate(() => { window.__epi.reset(); window.__epi.setRunning(true); });
   // Wait on the epidemic, not on the clock.
@@ -313,7 +316,7 @@ const runs = await sweep(CASES);
       shown.peak === both.peakFromRun && shown.peakT === both.peakFromFormula,
       `shown ${shown.peak}/${shown.peakT}, sources ${both.peakFromRun}/${both.peakFromFormula}`);
   chk('nobody is left infectious when it is over, and the three counts add up',
-      shown.i === '0' && Number(shown.s) + Number(shown.r) === 1500,
+      shown.i === '0' && Number(shown.s) + Number(shown.r) === 3000,
       `S ${shown.s} + I ${shown.i} + R ${shown.r}`);
   chk('and the verdict describes what this run did',
       /burnt|번짐|烧穿/.test(shown.verdict), shown.verdict);

@@ -66,30 +66,31 @@ const MK = `const E = window.__eq;
 
 // ── The residual is finite-size, and it vanishes as the system grows ──
 {
-  // Twenty replicates per size, not five. The trend is a factor of two or
-  // three across the range and each replicate carries about that much scatter
-  // on its own, so five of them resolve nothing — the first attempt at this
-  // check reported 2.2 / 4.9 / 3.0 / 2.3 % and would have been a coin toss in
-  // CI. The runs are pure computation and cost almost nothing.
+  // What is compared is a mean |error|, and one |error| scatters by three
+  // quarters of itself. The true ratio of the largest vessel to the smallest is
+  // 0.37 against a bound of 0.6, and twenty runs a size, resampled out of 600,
+  // put it on the wrong side 2.9% of the time. Two hundred leave six sigma.
   const r = await page.evaluate(new Function(`${MK}
     // dH = −16 leaves only a few dozen A and B at equilibrium in a small
     // vessel, which is where Q = [C]/([A][B]) is most sensitive: it is the
     // ratio to their product, so both scarcities compound.
     return [1, 2, 4, 8].map(S => {
       const p = mk({ dH:-16, V:100*S });
+      // The two that are compared; the two between are there to be read.
+      const runs = S === 1 || S === 8 ? 200 : 40;
       let acc = 0, leftA = Infinity;
-      for (let k = 0; k < 20; k++) {
+      for (let k = 0; k < runs; k++) {
         const s = E.settle(p, { nA:300*S, nB:300*S, burn:40, span:60 });
         acc += Math.abs(s.Q - E.predictedK(p)) / E.predictedK(p);
         leftA = Math.min(leftA, s.A);
       }
-      return { S, N: 300*S, leftA, err: acc/20 };
+      return { S, N: 300*S, leftA, err: acc/runs };
     });`));
   chk('the residual shrinks as the system grows — it is finite-size, not error',
       r[3].err < r[0].err * 0.6,
       r.map(x=>`N${x.N}(${x.leftA.toFixed(0)} left):${(x.err*100).toFixed(1)}%`).join(' '));
-  chk('in the largest system the counted K is within 4% of k₀/k₋',
-      r[3].err < 0.04, `${(r[3].err*100).toFixed(2)}%`);
+  chk('in the largest system the counted K is within 3% of k₀/k₋',
+      r[3].err < 0.03, `${(r[3].err*100).toFixed(2)}%`);
 }
 
 // ── Thermodynamics behind K ───────────────────────────────────────────
@@ -206,11 +207,32 @@ const MK = `const E = window.__eq;
     const t = document.getElementById('out-k').textContent;
     return /[\d.]/.test(t) && !/…/.test(t);
   }, { timeout: 45000 }).catch(()=>{});
-  const measured = parseFloat(await txt('out-k'));
-  const predicted = parseFloat(await txt('out-kpred'));
-  chk('the page measures K from its own counts and it matches k₀/k₋',
-      Number.isFinite(measured) && Math.abs(measured - predicted) / predicted < 0.12,
-      `measured ${measured} vs k₀/k₋ ${predicted}`);
+  /*
+   * The first K the panel gives is a mean over 120 frames that still has some
+   * of the climb in it: 0.8% low, give or take 5.1% over 1500 trials, so a bound
+   * of 12% was past it in 2.1% of runs. The panel is held to what the page
+   * measured, and the measurement is asked for forty times, a full window of
+   * 400 frames apart. That mean is 3.2% high, which is what so few molecules do
+   * to a ratio (above, it goes away with more of them), give or take 0.65%.
+   */
+  const panel = await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => {
+    window.__eq.setRunning(false);
+    ok({ said: document.getElementById('out-k').textContent, K: window.__eq.measuredK() });
+  }))));
+  chk('the K on the panel is the one the page measured',
+      Number.isNaN(panel.K) || Math.abs(parseFloat(panel.said) - panel.K) <= 0.02 * panel.K, JSON.stringify(panel));
+  const m = await page.evaluate(() => {
+    const E = window.__eq, p = E.params(), seen = [];
+    for (let k = 0; k < 40; k++) {
+      for (let i = 0; i < 400; i++) E.step(8 / 60, p);
+      while (!Number.isFinite(E.measuredK())) E.step(8 / 60, p);
+      seen.push(E.measuredK());
+    }
+    E.setRunning(true);
+    return { K: seen.reduce((a, b) => a + b, 0) / seen.length, want: E.predictedK(p), kinds: new Set(seen).size };
+  });
+  chk('and the page measures K from its own counts and it matches k₀/k₋',
+      Math.abs(m.K / m.want - 1) < 0.07 && m.kinds > 30, `measured ${m.K.toFixed(3)} vs k₀/k₋ ${m.want.toFixed(3)}, ${m.kinds} different readings`);
   /*
    * Counted over a window, not since the page opened.
    *
@@ -224,16 +246,16 @@ const MK = `const E = window.__eq;
    * slow run. Over a window taken after equilibrium the same three
    * measurements are 1.001, 1.001 and 0.989.
    *
-   * Five seconds gives about 1600 events each way, so the Poisson noise on
-   * the ratio is 3.5% and the bound below is four sigma.
+   * The window is fifteen hundred events long, not five seconds, which on a
+   * slow machine are fewer.
    */
   const evA = await page.evaluate(()=>window.__eq.events());
-  await page.waitForTimeout(5000);
+  await page.waitForFunction((n) => window.__eq.events().fwd > n, evA.fwd + 1500, { timeout: 90000 });
   const evB = await page.evaluate(()=>window.__eq.events());
   const fwd = evB.fwd - evA.fwd, rev = evB.rev - evA.rev;
   chk('both directions keep firing at equilibrium, at the same rate',
       fwd > 1000 && rev > 1000 && Math.abs(fwd/rev - 1) < 0.15,
-      `${fwd} fwd / ${rev} rev over five seconds — ratio ${(fwd/rev).toFixed(3)}`);
+      `${fwd} fwd / ${rev} rev — ratio ${(fwd/rev).toFixed(3)}`);
   /*
    * The direction readout, asked ten times rather than once.
    *
@@ -272,7 +294,15 @@ const MK = `const E = window.__eq;
   // already back above K and called the injection a no-op.
   await page.evaluate(()=>window.__eq.setRunning(false));
   await page.waitForTimeout(120);
-  const before = await page.evaluate(()=>window.__eq.state());
+  // C wanders by a few molecules all the time, so before and after are means
+  // over two hundred looks and not one look each.
+  const meanC = () => page.evaluate(() => {
+    const E = window.__eq, p = E.params();
+    let C = 0;
+    for (let i = 0; i < 200; i++) { E.step(2, p); C += E.state().C / 200; }
+    return C;
+  });
+  const before = await meanC();
   await page.click('#add-a-btn'); await page.waitForTimeout(120);
   const kicked = await page.evaluate(()=>({ ...window.__eq.state(),
     K: window.__eq.predictedK(window.__eq.params()) }));
@@ -281,17 +311,18 @@ const MK = `const E = window.__eq;
   chk('and the readout says which way it will go',
       /making C|C 생성|生成 C/.test(await txt('out-shift')), await txt('out-shift'));
   await page.evaluate(()=>window.__eq.setRunning(true));
-  await page.waitForFunction(() => {
-    const s = window.__eq.state();
-    const K = window.__eq.predictedK(window.__eq.params());
-    return Math.abs(s.q - K) / K < 0.08;
-  }, { timeout: 45000 }).catch(()=>{});
-  const settled = await page.evaluate(()=>({ ...window.__eq.state(),
-    K: window.__eq.predictedK(window.__eq.params()) }));
-  chk('Q walks back to K on its own', Math.abs(settled.q - settled.K)/settled.K < 0.08,
-      `Q ${settled.q.toFixed(3)} vs K ${settled.K.toFixed(3)}`);
-  chk('and there is more C than before the injection', settled.C > before.C,
-      `${before.C} → ${settled.C}`);
+  // Read in the frame it arrives in: Q goes on wandering, by 17% of K, and a
+  // second trip to the page to ask where it was found it somewhere else.
+  const settled = await (await page.waitForFunction(() => {
+    const q = window.__eq.state().q, K = window.__eq.predictedK(window.__eq.params());
+    return Math.abs(q - K) / K < 0.08 && { q, K };
+  }, null, { timeout: 45000 }).catch(() => null))?.jsonValue();
+  chk('Q walks back to K on its own', !!settled, settled ? `Q ${settled.q.toFixed(3)} vs K ${settled.K.toFixed(3)}` : 'never');
+  await page.evaluate(() => window.__eq.setRunning(false));
+  const later = await meanC();
+  await page.evaluate(() => window.__eq.setRunning(true));
+  chk('and there is more C than before the injection', later > before * 1.02,
+      `${before.toFixed(1)} → ${later.toFixed(1)}`);
 }
 {
   await page.click('#pause-btn'); await page.waitForTimeout(300);

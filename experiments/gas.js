@@ -199,25 +199,36 @@
      * the initial draw has to get right by luck.
      */
     let wallHits = 0;
+    const sig = Math.sqrt(p.T * SPEED2);
+    const left = BOX.x0 + R, right = px - R, top = BOX.y0 + R, bottom = BOX.y1 - R;
+    /*
+     * A particle meets a wall in the middle of a step, and the rest of the step
+     * belongs to the speed it leaves with. Setting it down on the wall until
+     * the next step lost that time at every bounce, so it bounced too seldom:
+     * at the stop, where the walls are closest, the pressure read 1.5% low at
+     * sixty frames a second and 2.9% low at thirty. The same gas pushed less on
+     * a slower screen.
+     */
+    const since = (past, v) => Math.min(dt, Math.max(0, past / v));
     for (const q of parts) {
       q.x += q.vx * dt;
       q.y += q.vy * dt;
-      const sig = Math.sqrt(p.T * SPEED2);
       // The impulse a bounce delivers is |v_in| + |v_out| along the normal —
       // with a fresh draw on the way out, the two are no longer the same.
-      if (q.x < BOX.x0 + R) {
-        q.x = BOX.x0 + R; impulseAcc += Math.abs(q.vx) + (q.vx = rayleigh(sig));
-        q.vy = gauss() * sig; wallHits++;
-      } else if (q.x > px - R) {
-        q.x = px - R; impulseAcc += Math.abs(q.vx) - (q.vx = -rayleigh(sig));
-        q.vy = gauss() * sig; wallHits++;
+      if (q.x < left || q.x > right) {
+        const wall = q.x < left ? left : right, away = q.x < left ? 1 : -1;
+        const t = since(q.x - wall, q.vx), out = rayleigh(sig), along = gauss() * sig;
+        impulseAcc += Math.abs(q.vx) + out;
+        q.x = wall + away * out * t; q.y += (along - q.vy) * t;
+        q.vx = away * out; q.vy = along; wallHits++;
       }
-      if (q.y < BOX.y0 + R) {
-        q.y = BOX.y0 + R; impulseAcc += Math.abs(q.vy) + (q.vy = rayleigh(sig));
-        q.vx = gauss() * sig; wallHits++;
-      } else if (q.y > BOX.y1 - R) {
-        q.y = BOX.y1 - R; impulseAcc += Math.abs(q.vy) - (q.vy = -rayleigh(sig));
-        q.vx = gauss() * sig; wallHits++;
+      if (q.y < top || q.y > bottom) {
+        const wall = q.y < top ? top : bottom, away = q.y < top ? 1 : -1;
+        const t = since(q.y - wall, q.vy), out = rayleigh(sig), along = gauss() * sig;
+        impulseAcc += Math.abs(q.vy) + out;
+        q.y = wall + away * out * t;
+        q.x = Math.min(right, Math.max(left, q.x + (along - q.vx) * t));
+        q.vy = away * out; q.vx = along; wallHits++;
       }
     }
     // A faint patter of wall hits — more collisions (hotter / more crowded)
@@ -508,5 +519,7 @@
     /** A gas already at home at these settings, rather than on its way there. */
     fresh: () => { pMeas = 0; impulseAcc = 0; windowT = 0; reseed(); },
     setRunning: (v) => { paused = !v; },
+    /** The page's own step, for as many seconds as one frame would give it. */
+    advance: (dt) => { const p = readParams(); syncCount(p); step(dt, p); },
   };
 })();

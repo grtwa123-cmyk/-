@@ -122,7 +122,7 @@ const txt = id => page.evaluate(i=>document.getElementById(i).textContent.trim()
 {
   const r = await page.evaluate(() => {
     window.__ns.setFitness(1,1,1);
-    const N = 20, p0 = 0.3, REPS = 800;
+    const N = 20, p0 = 0.3, REPS = 4000;
     let fixed = 0, lost = 0, unresolved = 0;
     for (let k=0;k<REPS;k++) {
       let g = window.__ns.founder(N, p0);
@@ -137,10 +137,12 @@ const txt = id => page.evaluate(i=>document.getElementById(i).textContent.trim()
     }
     return { fixed, lost, unresolved, REPS, frac: fixed/REPS };
   });
-  const se = Math.sqrt(0.3*0.7/800);
-  chk('neutral drift: P(A fixes) = p₀ = 0.30 (800 replicates, N=20)',
-      Math.abs(r.frac-0.3) < 3.5*se && r.unresolved === 0,
-      `observed ${r.frac.toFixed(4)}, 3.5σ = ${(3.5*se).toFixed(4)}, unresolved ${r.unresolved}`);
+  // 800 replicates against 3.5σ was red once in two thousand runs. Five times as
+  // many, and 4.5σ of those is once in 150 000 and a bound half as wide.
+  const se = Math.sqrt(0.3*0.7/4000);
+  chk('neutral drift: P(A fixes) = p₀ = 0.30 (4000 replicates, N=20)',
+      Math.abs(r.frac-0.3) < 4.5*se && r.unresolved === 0,
+      `observed ${r.frac.toFixed(4)}, 4.5σ = ${(4.5*se).toFixed(4)}, unresolved ${r.unresolved}`);
 }
 
 // ---- 8. Wright–Fisher is unbiased: E[p'] = p under neutrality ----
