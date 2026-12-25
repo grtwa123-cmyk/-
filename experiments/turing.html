@@ -44,7 +44,7 @@
   <div class="container">
     <header class="site-header">
       <h1 data-i18n="turingTitle">Zebra Stripes from a Reaction</h1>
-      <p data-i18n="turingIntro">A thin piece of gel, 2.4 mm long and cut to the shape of a zebra. To begin with it is mixed evenly all through. Two substances in it react with each other and spread, and that is all they do. Yet stripes appear, down the body and across the legs. Nothing in the program draws them. Alan Turing worked out in 1952 that this could happen. In 1990 it was seen for the first time, in a reaction almost the same as this one.</p>
+      <p data-i18n="turingIntro">A figure of a zebra, 2.6 mm long, in a thin coat of gel. To begin with the gel is mixed evenly all over. Two substances in it react with each other and spread, and that is all they do. Yet stripes appear on the body, and rings round the tail and the hind legs. Nothing in the program draws them. Alan Turing worked out in 1952 that this could happen. In 1990 it was seen for the first time, in a reaction almost the same as this one.</p>
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
@@ -69,13 +69,13 @@
           <h2 data-i18n="controls">Controls</h2>
 
           <div class="control solo">
-            <label data-i18n="tuShape">Shape of the gel</label>
+            <label data-i18n="tuShape">Figure</label>
           </div>
           <div class="molecule-list two" id="shape-list">
             <button type="button" class="mol-btn active" data-key="zebra" aria-pressed="true" data-i18n="tuZebra">Zebra</button>
             <button type="button" class="mol-btn" data-key="leopard" aria-pressed="false" data-i18n="tuLeopard">Leopard</button>
             <button type="button" class="mol-btn" data-key="deer" aria-pressed="false" data-i18n="tuDeer">Sika deer</button>
-            <button type="button" class="mol-btn" data-key="plate" aria-pressed="false" data-i18n="tuPlate">Plain sheet</button>
+            <button type="button" class="mol-btn" data-key="ball" aria-pressed="false" data-i18n="tuBall">Ball</button>
           </div>
 
           <div class="control">
@@ -102,6 +102,19 @@
             <input type="range" id="speed" min="0.25" max="6" step="0.25" value="1" />
           </div>
 
+          <div class="control">
+            <label for="turn" data-i18n="tuTurn">Seen from</label>
+            <span class="value" id="turn-value">25°</span>
+            <input type="range" id="turn" min="-180" max="180" step="1" value="25" />
+          </div>
+
+          <div class="control">
+            <label for="rotate-toggle" data-i18n="rotateLabel">Auto rotate</label>
+            <span class="value">
+              <input type="checkbox" id="rotate-toggle" />
+            </span>
+          </div>
+
           <div class="control solo">
             <label data-i18n="tuFrom">Where the pattern starts</label>
           </div>
@@ -123,11 +136,12 @@
         </section>
 
         <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
-          <canvas role="img" id="stage" width="800" height="760" aria-label="A zebra cut out of gel, with dark violet stripes on straw yellow. Below it, how much iodide and chlorite there is along one line through its body, how fast faint patterns of every fineness grow, and a chart of the patterns made so far." data-i18n-aria="altTuring"></canvas>
+          <canvas role="img" id="stage" width="800" height="760" aria-label="A figure of a zebra on a round plate, in a coat of pale gel with dark violet stripes. Below it, how much iodide and chlorite there is along a line down its side, how fast faint patterns of every fineness grow, and a chart of the patterns made so far." data-i18n-aria="altTuring"></canvas>
 
           <ul class="legend-list" aria-label="Legend" data-i18n-aria="legend">
             <li><span class="legend-dot tu-much"></span><span data-i18n="tuLegendMuch">Much iodide</span></li>
             <li><span class="legend-dot tu-little"></span><span data-i18n="tuLegendLittle">Little iodide</span></li>
+            <li><span class="legend-dot tu-thread"></span><span data-i18n="tuLegendThread">Line measured along</span></li>
             <li><span class="legend-dot tu-iodide"></span><span data-i18n="tuLegendIodide">Iodide</span></li>
             <li><span class="legend-dot tu-chlorite"></span><span data-i18n="tuLegendChlorite">Chlorite</span></li>
             <li><span class="legend-dot tu-measured"></span><span data-i18n="tuLegendMeasured">Measured</span></li>
@@ -169,14 +183,14 @@
           <summary data-i18n="turingNotes">Notes</summary>
           <ul>
             <li data-i18n="tuNote1">The more iodide there is, the more slowly it is used up, so a place with a little more soon has more still. More chlorite forms there too, and chlorite uses iodide up. Starch holds the iodide where it is, while the chlorite spreads. So iodide builds up close by and is kept down a little farther off, and that distance becomes the distance between stripes.</li>
-            <li data-i18n="tuNote2">No mixture is perfectly even. Faint ripples of every fineness are hidden in it, and most of them fade while a few deepen. The dots on the graph of growth show how fast each one does, measured on a strip of the same gel, and the line is the theory. What is left in the end is the ripple that deepens fastest, or one close to it.</li>
-            <li data-i18n="tuNote3">With little iodine there are dark spots on a pale ground. With a lot there are pale spots on a dark one, and in between there are stripes. The three animals differ in their outline, in the iodine and in where the pattern starts, and in nothing else. A pattern let in from one end is laid down as stripes first, whatever it is to be. They may take long to break into spots, or never do.</li>
+            <li data-i18n="tuNote2">No mixture is perfectly even. Faint ripples of every fineness are hidden in it, and most of them fade while a few deepen. The dots on the graph of growth show how fast each one does, measured on a strip of the same gel. The line is the theory, for a gel that lies flat. What is left in the end is the ripple that deepens fastest, or one close to it.</li>
+            <li data-i18n="tuNote3">With little iodine there are dark spots on a pale ground. With a lot there are pale spots on a dark one, and in between there are stripes. The three animals differ in their shape, in the iodine and in where the pattern starts, and in nothing else. A pattern let in from one end is laid down as stripes first, whatever it is to be. They may take long to break into spots, or never do.</li>
             <li data-i18n="tuNote4">Without starch both substances spread equally fast and no pattern holds. The whole gel turns dark and pale by turns instead. That is shown slowly here, so that the picture does not flash. In the experiment of 1990 the starch was only there to make the colour easier to see, and it turned out to be what made the pattern.</li>
-            <li data-i18n="tuNote5">In narrow places, such as legs and a tail, stripes lie across. That is also why the spots of a leopard turn into rings on its tail. A spotted animal can have a striped tail, then, but by this theory a striped one cannot have a spotted tail (Murray).</li>
+            <li data-i18n="tuNote5">On a thin part of the body, such as a tail, stripes tend to close round it into rings. Near the tip of the tail it is less far round than from one spot to the next, so spots have no room side by side. That is why the leopard's spots turn into rings towards the tip of its tail. A spotted animal can have a striped tail, then, but by this theory a striped one cannot have a spotted tail (Murray).</li>
             <li data-i18n="tuNote6">When the body grows, its stripes do not get wider. New ones come in where there is room. The emperor angelfish really does gain stripes in this way. A zebra does not: its stripes are settled in the embryo and grow along with it. The species of zebra have different numbers of them, and one explanation is that the same spacing was laid down in embryos of different sizes (Bard, 1977).</li>
-            <li data-i18n="tuNote7">This is not the reaction that goes on in a real zebra. The animals are only the shape the gel was cut to. Many researchers think that coats are patterned on the same principle, and in cats a gene has been found, Dkk4, that is switched on in the embryo's skin where the dark marks will be. What does it in a zebra nobody knows yet.</li>
-            <li data-i18n="tuNote9">Rub the gel with the mouse or a finger and it is mixed again in that place. Wait a little and the stripes around it grow back in. A zebrafish mends its stripes in the same way when a piece of them is removed.</li>
-            <li data-i18n="tuNote8">What is put in is two equations for the reaction of chlorine dioxide, iodine and malonic acid (Lengyel and Epstein, 1991) and rate constants measured near 5 °C. The solution round the gel is taken to replace all three as they are used up. In a real gel the hold of the starch depends on the iodine as well; here the two dials are kept apart. In experiments the stripes come out 0.13 to 0.33 mm apart. The outlines are from PhyloPic (CC0).</li>
+            <li data-i18n="tuNote7">This is not the reaction that goes on in a real zebra. The animals are only what the gel is laid on. Many researchers think that coats are patterned on the same principle, and in cats a gene has been found, Dkk4, that is switched on in the embryo's skin where the dark marks will be. What does it in a zebra nobody knows yet.</li>
+            <li data-i18n="tuNote9">Rub the figure with the mouse or a finger and the gel is mixed again in that place. Wait a little and the stripes around it grow back in. A zebrafish mends its stripes in the same way when a piece of them is removed. To turn the figure, drag beside it.</li>
+            <li data-i18n="tuNote8">What is put in is two equations for the reaction of chlorine dioxide, iodine and malonic acid (Lengyel and Epstein, 1991) and rate constants measured near 5 °C. The solution round the gel is taken to replace all three as they are used up, and the gel to be so thin that it is the same all through its depth. Hooves, noses and antlers have none. In a real gel the hold of the starch depends on the iodine as well; here the two dials are kept apart. In experiments the stripes come out 0.13 to 0.33 mm apart.</li>
           </ul>
         </details>
 
@@ -223,6 +237,8 @@
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
+  <script src="../assets/figurine.js" defer></script>
+  <script src="../assets/animals.js" defer></script>
   <script src="turing.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/turing.js" defer></script>

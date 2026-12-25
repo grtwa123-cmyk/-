@@ -1050,8 +1050,9 @@ details.formulas code {
 .legend-dot.hw-resting  { background: #665c97; }
 .legend-dot.hw-ready    { background: #1d2725; border: 1px solid #7d8582; }
 .legend-dot.hw-centre   { background: #1d2725; border: 2px solid #edf1ef; outline: 1px solid #7d8582; }
-.legend-dot.tu-much     { background: #241f3d; border: 1px solid #7d8582; }
-.legend-dot.tu-little   { background: #f4ead2; border: 1px solid #7d8582; }
+.legend-dot.tu-much     { background: #221d3a; border: 1px solid #7d8582; }
+.legend-dot.tu-little   { background: #fbf3e2; border: 1px solid #7d8582; }
+.legend-dot.tu-thread   { background: #d9804a; }
 .legend-dot.tu-iodide   { background: #bba7e9; }
 .legend-dot.tu-chlorite { background: #95dad5; }
 .legend-dot.tu-measured { background: #edf1ef; border: 1px solid #7d8582; }

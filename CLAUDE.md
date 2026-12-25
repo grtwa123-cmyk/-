@@ -244,18 +244,18 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   through the page. Splitting each file into model/renderer/ui would make
   eighty new files, a script-ordering problem, and no testability that is not
   already there.
-- **There is one stylesheet, and it is tokenised.** 1121 lines, four
+- **There is one stylesheet, and it is tokenised.** 1122 lines, four
   `!important` — all inside `prefers-reduced-motion`, which is what that is
   for — and no z-index. The landing page links it like every other page;
   `assets/index/index.css` holds only the wall and the table. Splitting it
-  under a no-build site costs requests and buys nothing at this size. Thirty
-  hex values stand outside the token blocks: twenty-three are in legend dots
+  under a no-build site costs requests and buys nothing at this size. Thirty-one
+  hex values stand outside the token blocks: twenty-four are in legend dots
   deliberately mirroring the fixed canvas colours they explain, two are the
   accents of the two subjects that are not the first, and five belong
   to the two 3D scenes, whose ground is dark in both themes. Count before
   writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  2453 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  2457 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
   line for a long time, and so passed over the seven that share one; it runs
   them now.
 - **Every canvas says what it shows**, `role="img"` with a label in three
@@ -615,6 +615,35 @@ gel makes spots, and the question that asks for spots could not be answered: a
 pattern let in from one end comes as stripes first, and they take an hour or two
 to break. Where a state can be come to in more than one way, try them all before
 a sentence says what it is.
+
+**A safeguard has a price, and somebody has to read the bill.** The zebra's gel
+lies on a net of triangles, and a corner with next to no skin of its own is lent
+some, or it would hold up every other. That came to 0.3% of the whole. Then the
+leopard was given a thinner tail, two corners of its net came to lie 0.004 of a
+side apart, and each was lent two hundred shares: 6% more gel than there was skin,
+in four spots, with every pattern looking as it should. The suite found it on the
+day it added up the triangles for itself.
+
+**Before mending the ruler, look at what was drawn for it to measure.** Stripes
+drawn by hand round a rod were found 2.5% too far apart, and two repairs to the
+page's ruler were written before anybody asked about the round ends of the rod,
+where stripes evenly spaced along it are farther apart along the skin. With the
+ends left bare the ruler had been right to 1% all the time.
+
+**The words come first.** Making the figure takes a slow telephone three seconds,
+and a script that does it at once holds up the language as well: a Korean reader
+looked at English all that while. `turing.js` waits for `i18n.ready()` and one
+frame, makes the figure then, and does what was pressed in the meantime
+afterwards.
+
+**What a vertex attribute was set to, it stays.** The plate a figure stands on was
+gone after the first change of figure, because an array left switched on by the
+last thing drawn belonged to a net that had been thrown away. Switch every
+attribute on or off for everything that is drawn.
+
+**Look at a figure from where it is first seen.** The zebra had four legs in the
+model and two on the page: at the angle it opens on the far pair stood exactly
+behind the near one.
 
 **Known flake, do not chase:** `kinetics` fails about 1.24% of runs by
 construction. Four hypotheses were tested and all four killed by

@@ -113,7 +113,7 @@ window.i18nRegister("en", {
   "tryTimes": "{n}×",
   "tryTitle": "Try it yourself",
   "tryWrong": "Measured: {v}. Not what you predicted.",
-  "turingDesc": "In an evenly mixed gel two substances react and spread, and stripes come out of it by themselves. Change the amount of iodine and they turn into a leopard's spots, or a deer's.",
+  "turingDesc": "A small figure of a zebra wears a thin coat of evenly mixed gel. Two substances in it react and spread, and stripes come out by themselves. With another amount of iodine they are a leopard's spots, or a deer's.",
   "turingTitle": "Zebra Stripes from a Reaction",
   "wallLoading": "Loading…",
   "wavePauseBtn": "Pause",
