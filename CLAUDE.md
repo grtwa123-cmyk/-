@@ -165,8 +165,29 @@ JPEG, where no check can read it.
 **`index.html`'s list of links is hand-written.** It is the landing page for a
 crawler, for a screen reader and for a reader with no JavaScript, and tabbing
 through it is how the wall is turned from a keyboard. A new experiment needs a
-row there, a card on its hub and a row in the README's tables;
+row there, a card on its hub, a row in the README's tables, its pairs in
+`tools/build-links.mjs`, and `tasks` in its row of the catalogue;
 `tests/smoke.mjs` will say which is missing.
+
+**Experiments are joined in pairs, not listed per page.** `tools/build-links.mjs`
+has the one list, and the sentence for a pair is `link<A><B>` in the dictionaries.
+It stands at both ends, so it has to read as well from either: "a cell gets
+electricity from a reaction, electrolysis spends it on one", never "this page".
+The tool writes the links into the pages and stamps every card with what
+`assets/index/cards.js` needs. Run it after a pair, a title or a question has
+changed, and `split-i18n.py` after that, which looks in the pages for the
+sentences they need.
+
+**An experiment page never loads the catalogue.** The splitter gives a page every
+key its scripts name, so one `import` of `experiments.js` puts 88 titles and
+descriptions into the page's dictionary. That is what the stamps on the cards are
+for, and why `assets/find.js` fetches it with `import()` when it is first opened.
+
+**What else people call it is written down for the search**, as `<x>Words` beside
+`<x>Title`. The search looks through what the pages say, and that was not enough:
+for 139 of 378 words a Korean pupil might type, the right page was not among the
+first three, because no page on epidemics said 전염병. Only names for what the page
+shows: there is no transistor here, and a search for one has to say so.
 
 **Every page asks two or three questions, and none of them knows its answer.**
 `assets/try.js` is the box, `experiments/try/<page>.js` the questions. One
@@ -223,17 +244,18 @@ Written down so a later pass does not spend a day rediscovering it, or worse,
   through the page. Splitting each file into model/renderer/ui would make
   eighty new files, a script-ordering problem, and no testability that is not
   already there.
-- **There is one stylesheet, and it is tokenised.** 1042 lines, four
+- **There is one stylesheet, and it is tokenised.** 1122 lines, four
   `!important` — all inside `prefers-reduced-motion`, which is what that is
   for — and no z-index. The landing page links it like every other page;
   `assets/index/index.css` holds only the wall and the table. Splitting it
-  under a no-build site costs requests and buys nothing at this size. Eighteen
-  hex values stand outside the token blocks: thirteen are in legend dots
-  deliberately mirroring the fixed canvas colours they explain, and five belong
+  under a no-build site costs requests and buys nothing at this size. Thirty-one
+  hex values stand outside the token blocks: twenty-four are in legend dots
+  deliberately mirroring the fixed canvas colours they explain, two are the
+  accents of the two subjects that are not the first, and five belong
   to the two 3D scenes, whose ground is dark in both themes. Count before
   writing "zero".
 - **i18n key parity is enforced both ways** across all three dictionaries,
-  2252 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
+  2457 keys, in `tests/smoke.mjs`. It searched them for keys at the start of a
   line for a long time, and so passed over the seven that share one; it runs
   them now.
 - **Every canvas says what it shows**, `role="img"` with a label in three
@@ -391,6 +413,15 @@ touches nothing is red every few pushes. The cure was the page's own step behind
 the hook, `advance(dt)`: 1200 samples in two seconds in place of one in twenty,
 bounds of 1% in place of 14%, and a minute off the suite.
 
+**A check that fails by chance can be pointing at something all the same.** On a
+change that had nothing to do with it, CI found the mean of the gene expression
+page 8.6% too high against a bound of 8%. Run again it would have been green.
+Seven of those per cent were luck. The other 1.2 were there every time, and 2.4
+at the ends of the dials: the odds that a gene turns were worked out for one
+turn, and a step has room for two. Before pressing re-run, measure the one
+setting that failed with a hundred times the data, and see whether it comes to
+rest on the theory or beside it.
+
 **A number divided by "however long you have been watching" is not a constant.**
 `phases` reported D as ⟨r²⟩/4t from a single reference — which is exactly what
 the label ⟨r²⟩ = 4Dt says, and is right wherever that law is right. In a solid
@@ -510,6 +541,18 @@ and on a slow machine the crowded hot stops came out with too little in them to
 plot. Spend the time, but do not stop until there is enough. A suite sees this
 with `Emulation.setCPUThrottlingRate` over CDP.
 
+**Test a Korean search one key at a time.** Whole words were all found and the
+box looked finished. Then the suite typed every title through a model of a Korean
+keyboard. On the way to 포물선 the field holds 폼, which the molecule page has in
+폼알데하이드, so the parabola was gone from the list just as it was being spelt.
+Whatever answers a half-typed syllable has to be asked beside the whole ones, not
+after them.
+
+**The service worker asks the network itself.** `page.route` does not see what a
+worker fetches, and after the first load the worker is in charge. A search whose
+files were "blocked" found four experiments. Open the context with
+`serviceWorkers: "block"` when a request has to fail.
+
 **Two counts can agree by chance.** "No two runs give the same number" was
 asked of a count near 1200 that scatters by 40, and one suite in twenty-five
 would have failed on it. Ask it of something with more digits.
@@ -547,6 +590,60 @@ place of the time a cell stays on passed at both: the closed form errs one way,
 the constant the other. Ask how far the answer moves between the two settings
 and hold the page to that, and to a second reading of the same thing by the
 suite.
+
+**A step that is longer than a frame makes the clock run fast.** The zebra page
+asked its loop for one second of the gel's time each frame and stepped until it
+had it, and a step was three quarters of one. So every frame did two, and the
+page that said 60 seconds a second gave 94. No suite saw it, because `advance()`
+does not go through frames. What a frame did too much has to be counted against
+the next one. The limit on flashing had the same hole: held to in every frame, it
+was broken by 40% in every second.
+
+**A better step for one half of a pair can be a worse one for the pair.** Iodide
+stepped forward as it stands and chlorite solved for, both of the first order,
+gave growth to 1%: the two errors lean opposite ways. A midpoint rule for the
+iodide alone, better on every drop it was tried on, made it 4%. Judge a scheme by
+the number the page prints, not by its order.
+
+**Count things, not crossings.** The stripes on the zebra were counted along one
+line through it, and when it had grown to twice the size, with twice the stripes
+on it to see, the count went from nine to eight. They had turned to run along the
+line. What is counted now is separate stripes, over the whole body.
+
+**What a front lays down is not what comes out of noise.** With little iodine the
+gel makes spots, and the question that asks for spots could not be answered: a
+pattern let in from one end comes as stripes first, and they take an hour or two
+to break. Where a state can be come to in more than one way, try them all before
+a sentence says what it is.
+
+**A safeguard has a price, and somebody has to read the bill.** The zebra's gel
+lies on a net of triangles, and a corner with next to no skin of its own is lent
+some, or it would hold up every other. That came to 0.3% of the whole. Then the
+leopard was given a thinner tail, two corners of its net came to lie 0.004 of a
+side apart, and each was lent two hundred shares: 6% more gel than there was skin,
+in four spots, with every pattern looking as it should. The suite found it on the
+day it added up the triangles for itself.
+
+**Before mending the ruler, look at what was drawn for it to measure.** Stripes
+drawn by hand round a rod were found 2.5% too far apart, and two repairs to the
+page's ruler were written before anybody asked about the round ends of the rod,
+where stripes evenly spaced along it are farther apart along the skin. With the
+ends left bare the ruler had been right to 1% all the time.
+
+**The words come first.** Making the figure takes a slow telephone three seconds,
+and a script that does it at once holds up the language as well: a Korean reader
+looked at English all that while. `turing.js` waits for `i18n.ready()` and one
+frame, makes the figure then, and does what was pressed in the meantime
+afterwards.
+
+**What a vertex attribute was set to, it stays.** The plate a figure stands on was
+gone after the first change of figure, because an array left switched on by the
+last thing drawn belonged to a net that had been thrown away. Switch every
+attribute on or off for everything that is drawn.
+
+**Look at a figure from where it is first seen.** The zebra had four legs in the
+model and two on the page: at the angle it opens on the far pair stood exactly
+behind the near one.
 
 **Known flake, do not chase:** `kinetics` fails about 1.24% of runs by
 construction. Four hypotheses were tested and all four killed by

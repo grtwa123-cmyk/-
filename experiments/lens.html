@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.2.0</span>
+        <span class="version-tag">v1.3.0</span>
       </div>
     </header>
 
@@ -164,10 +164,28 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="refraction.html" data-subject="physics" data-motif="refraction" data-tasks="2">
+            <h3 data-i18n="refractionTitle">Refraction &amp; Total Internal Reflection</h3>
+            <p data-i18n="linkRefractionLens">A lens does nothing but refract light at its two faces. A convex one bends it more towards the edge, so that it all meets at one point.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="blackhole.html" data-subject="physics" data-motif="blackhole" data-tasks="2">
+            <h3 data-i18n="bhTitle">Black Hole Lensing</h3>
+            <p data-i18n="linkBlackholeLens">A lens bends light with glass, a black hole with curved spacetime. Both make images.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
@@ -175,5 +193,6 @@
   <script src="lens.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/lens.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

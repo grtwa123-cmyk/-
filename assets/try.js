@@ -15,7 +15,7 @@
  *
  * The questions are in experiments/try/<page>.js, and there are two kinds.
  *
- *   A prediction    ask    the question
+ *   A prediction    ask    the question, always a key: it is remembered by it
  *                   pick   the answers on offer
  *                   runs   the settings to measure at, one row each
  *                   read   what the page has measured, or null until it has
@@ -190,6 +190,7 @@
     if (v !== undefined) own.got[k] = v;
     own.live = null;
     stop();
+    if (solved(at)) window.Tried.add(location.pathname, tasks[at].ask);
     paint();
   }
 
@@ -257,12 +258,23 @@
 
   const measured = (own, k) => own.got[k] !== undefined;
   const solved = (k) => (tasks[k].runs || [0]).every((_, i) => measured(done[k], i));
+  /** Done on this visit, or on an earlier one by the record (assets/tried.js). */
+  const tried = (k) => solved(k) || window.Tried.on(location.pathname).includes(tasks[k].ask);
+
+  /** To the experiments this one has to do with, and the keyboard with it. */
+  function onward() {
+    const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el("onward-title").focus({ preventScroll: true });
+    el("onward").scrollIntoView({ behavior: smooth ? "smooth" : "auto" });
+  }
 
   function after() {
     const again = button(t("tryAgain"), () => { done[at] = { got: [], live: null }; paint(); }, "secondary");
-    const on = at + 1 < tasks.length && button(t("tryNext"), () => open(at + 1));
-    go(on || again);
-    return make("div", { className: "buttons" }, on, again);
+    // The next one not done yet, going round from here, and after the last of
+    // them the way on from this page.
+    const left = tasks.map((_, k) => (at + 1 + k) % tasks.length).find((k) => !tried(k));
+    const on = left === undefined ? button(t("onwardTitle"), onward) : button(t("tryNext"), () => open(left));
+    return make("div", { className: "buttons" }, go(on), again);
   }
 
   function verdict(task, own) {
@@ -298,7 +310,7 @@
         make("span", { className: "property-label", textContent: called(run) }),
         make("span", { className: "property-value" }, value));
     };
-    const change = !over && button(t("tryChange"), () => { stop(); done[at] = { got: [], live: null }; paint(); }, "try-change");
+    const change = !over && button(t("tryChange"), () => { stop(); done[at] = { got: [], live: null }; paint(); }, "text-btn");
     lines.append(
       make("p", { className: "try-guess" }, t("tryGuess", { v: words(task.pick[own.pick]) }), change),
       make("div", { className: "try-runs" }, ...task.runs.map(row)));
@@ -335,9 +347,9 @@
     nav.setAttribute("aria-label", t("tryTitle"));
     nav.replaceChildren(...tasks.map((_, k) => {
       const b = button(String(k + 1), () => { fold.open = true; open(k); });
-      b.setAttribute("aria-label", t(solved(k) ? "tryNumberDone" : "tryNumber", { n: k + 1 }));
+      b.setAttribute("aria-label", t(tried(k) ? "tryNumberDone" : "tryNumber", { n: k + 1 }));
       if (k === at) b.setAttribute("aria-current", "true");
-      if (solved(k)) b.dataset.done = "";
+      if (tried(k)) b.dataset.done = "";
       return b;
     }));
     next = null;
@@ -394,6 +406,7 @@
   window.tryIt = (questions) => {
     tasks = questions({ num, dial, since, average, near, trend, times, t });
     done = tasks.map(() => ({ got: [], live: null }));
+    at = Math.max(0, tasks.findIndex((_, k) => !tried(k)));
     paint();
   };
 

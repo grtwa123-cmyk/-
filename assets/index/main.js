@@ -53,9 +53,8 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // ── Helpers ────────────────────────────────────────────────────────────────
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const mod   = (a, n)    => ((a % n) + n) % n;
-// t() returns undefined until the dictionary has loaded, so the key is the
-// fallback here rather than the return value.
-const tr = (key) => (i18n && i18n.t(key)) || key;
+// A card says nothing until the dictionary has loaded, and is drawn again then.
+const tr = (key) => (i18n && i18n.t(key)) || "";
 
 // ── DOM refs ──────────────────────────────────────────────────────────────
 const host = document.getElementById("scene");
@@ -198,6 +197,7 @@ function repaintWhenFontReady() {
   titleFontReady(titleText()).then(repaint);
 }
 document.addEventListener("langchange", () => { repaint(); repaintWhenFontReady(); });
+document.addEventListener("tried", repaint);
 document.addEventListener("themechange", applySceneTheme);
 repaintWhenFontReady();
 

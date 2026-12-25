@@ -46,8 +46,7 @@ const CAT_KEY = {
   Biology: "categoryBiology",
 };
 
-const tr = (key, fallback) =>
-  (window.i18n && window.i18n.t(key)) || fallback || key;
+const tr = (key, fallback = "") => (window.i18n && window.i18n.t(key)) || fallback;
 
 /*
  * The order the legend lists them in: most of the site first, least of it
@@ -61,7 +60,7 @@ const METHOD_ORDER = ["measured", "integrated", "solved", "formula", "model", "i
 function make(tag, className, ...children) {
   const el = document.createElement(tag);
   if (className) el.className = className;
-  el.append(...children);
+  el.append(...children.filter(Boolean));
   return el;
 }
 
@@ -75,6 +74,7 @@ function mark(glyph) {
 let filter = "All";
 let root = null;
 let plates = [];
+let undo = null;     // has the record back, from when it is cleared until it is written in again
 
 function buildFilters() {
   const bar = make("div", "tv-filters");
@@ -100,6 +100,30 @@ function buildFilters() {
   return bar;
 }
 
+/**
+ * How much of what the pages give to try has been done, for a reader who has
+ * done some of it. Anyone else is not told about a record they do not have.
+ */
+function buildTally() {
+  const done = EXPERIMENTS.reduce((n, e) => n + window.Tried.count(e.url, e.tasks), 0);
+  if (done) undo = null;
+  else if (!undo) return null;
+  const all = EXPERIMENTS.reduce((n, e) => n + e.tasks, 0);
+  const b = make("button", "text-btn", tr(done ? "triedClear" : "triedBack"));
+  b.type = "button";
+  b.addEventListener("click", () => {
+    if (done) undo = window.Tried.clear(); else undo();
+    render();
+    root.querySelector(".tv-tally button").focus();
+  });
+  // The keyboard is on the button, so what it is about is read out with it.
+  const said = make("span", "", done
+    ? tr("triedSum").replace("{a}", done).replace("{b}", all) : tr("triedGone"));
+  said.id = "tv-tally";
+  b.setAttribute("aria-describedby", said.id);
+  return make("p", "tv-tally", said, " ", b);
+}
+
 function buildRow(e) {
   const plate = make("canvas", "tv-plate");
   plate.style.background = PLATE[e.cat];
@@ -112,24 +136,26 @@ function buildRow(e) {
   // The whole row is clickable, but the anchor is what carries the
   // semantics — keyboard and screen readers get a real link, not a
   // click handler bolted onto a <tr>.
-  const link = make("a", "tv-link", tr(e.titleKey, e.titleKey));
+  // Its English is in the markup, for a day when no dictionary can be had.
+  const link = make("a", "tv-link", tr(e.titleKey, document.querySelector(`#wallLinks a[href="${e.url}"]`).textContent));
   link.href = e.url;
+  const done = window.Tried.mark(e.url, e.tasks);
   // A phone has no room for the two columns to the right, so they are said
   // again under the title there and hidden here.
   const meta = make("div", "tv-meta", `${subject} · ${method}`);
   meta.setAttribute("aria-hidden", "true");
   const name = make("td", "tv-name", make("div", "tv-exp", plate, make("div", "",
-    link, meta,
+    link, done && make("span", "tv-tried", done), meta,
     make("div", "tv-desc", tr(e.titleKey.replace(/Title$/, "Desc"), " ")))));
 
   // How the page produces its numbers, and whether a suite checks it.
   const tag = make("span", "method-tag", mark(METHOD_MARK[e.method]), method);
   tag.dataset.method = e.method;
-  tag.title = tr(METHOD_KEY[e.method] + "Why", "");
+  tag.title = tr(METHOD_KEY[e.method] + "Why");
   const how = make("td", "tv-method", tag);
   if (e.verified) {
     const v = make("span", "method-verified", mark("✓"), tr("methodVerified", "Verified"));
-    v.title = tr("methodVerifiedWhy", "");
+    v.title = tr("methodVerifiedWhy");
     how.append(v);
   }
 
@@ -176,18 +202,18 @@ function buildLegend() {
   };
   for (const m of METHOD_ORDER) {
     if (!tally[m]) continue;
-    row(METHOD_MARK[m], tr(METHOD_KEY[m], m), tally[m], tr(METHOD_KEY[m] + "Why", ""));
+    row(METHOD_MARK[m], tr(METHOD_KEY[m], m), tally[m], tr(METHOD_KEY[m] + "Why"));
   }
   // Verified is not a method but a second, independent claim, so it comes
   // after them and is counted the same way the rows are marked.
   row("✓", tr("methodVerified", "Verified"),
-    EXPERIMENTS.filter((e) => e.verified).length, tr("methodVerifiedWhy", ""));
+    EXPERIMENTS.filter((e) => e.verified).length, tr("methodVerifiedWhy"));
 
   // What the marks are for, said where they are explained rather than between
   // the reader and the list.
   return make("section", "tv-legend",
     make("h2", "", tr("methodLegend", "How the numbers are produced")),
-    make("p", "tv-principle", tr("tvPrinciple", "")), dl);
+    make("p", "tv-principle", tr("tvPrinciple")), dl);
 }
 
 const paint = () => { for (const [canvas, motif] of plates) drawPlate(canvas, motif); };
@@ -197,15 +223,22 @@ function render() {
   root.replaceChildren(
     make("header", "tv-head",
       make("h2", "", tr("tvHeading", "Every experiment")),
-      make("p", "", tr("indexTagline", ""))),
-    buildFilters(), buildTable(), buildLegend());
+      make("p", "", tr("indexTagline"))),
+    ...[buildFilters(), buildTally(), buildTable(), buildLegend()].filter(Boolean));
   paint();
 }
 
-/** Mount the plain view into `el` and keep it in step with the language. */
-export function mountTable(el) {
+/**
+ * Mount the plain view into `el` and keep it in step with the language.
+ *
+ * Not before there is one. Drawn while the dictionary was on its way, it said
+ * projectileTitle, pendulumTitle, waveTitle down forty-four rows. ready() is also
+ * over when no dictionary is to be had, and then it is drawn in English.
+ */
+export async function mountTable(el) {
   root = el;
+  if (window.i18n) await window.i18n.ready();
   render();
-  document.addEventListener("langchange", render);
+  for (const kind of ["langchange", "tried"]) document.addEventListener(kind, render);
   addEventListener("resize", paint);
 }

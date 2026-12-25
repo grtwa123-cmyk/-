@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#141817" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
+  <meta name="description" content="In an evenly mixed gel two substances react and spread, and stripes come out of it by themselves. Change the amount of iodine and they turn into a leopard's spots, or a deer's." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zebra Stripes from a Reaction · Chemistry" />
+  <meta property="og:description" content="In an evenly mixed gel two substances react and spread, and stripes come out of it by themselves. Change the amount of iodine and they turn into a leopard's spots, or a deer's." />
+  <meta property="og:url" content="https://grtwa123-cmyk.github.io/-/experiments/turing.html" />
+  <meta property="og:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:image" content="https://grtwa123-cmyk.github.io/-/assets/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;&lt;rect width='64' height='64' rx='10' fill='%238a5a1c'/&gt;&lt;path d='M14 12 C20 24 12 36 18 52 M27 12 C33 22 25 30 30 40 M44 12 C38 24 48 32 42 42 C40 48 34 48 30 52 M54 14 C50 26 58 38 52 52' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/&gt;&lt;/svg&gt;" />
+  <title data-i18n="turingPageTitle">Zebra Stripes from a Reaction · Chemistry</title>
+  <!-- Blocking on purpose: this stamps the theme on <html> before the
+       first paint, so navigating never flashes the wrong one. -->
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/offline.js" defer></script>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body data-theme="chemistry">
+  <div class="site-bar">
+    <div class="site-bar-in">
+      <a class="site-name" href="../index.html" data-i18n="pageTitle">Science Lab</a>
+      <nav class="hub-tabs" aria-label="Subjects" data-i18n-aria="ariaSubjects">
+        <a href="../physics.html" class="hub-tab" data-i18n="categoryPhysics">Physics</a>
+        <a href="../chemistry.html" class="hub-tab active" aria-current="true" data-i18n="categoryChemistry">Chemistry</a>
+        <a href="../biology.html" class="hub-tab" data-i18n="categoryBiology">Biology</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ariaLanguage">
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="site-header">
+      <h1 data-i18n="turingTitle">Zebra Stripes from a Reaction</h1>
+      <p data-i18n="turingIntro">A figure of a zebra, 2.6 mm long, in a thin coat of gel. To begin with the gel is mixed evenly all over. Two substances in it react with each other and spread, and that is all they do. Yet stripes appear on the body, and rings round the tail and the hind legs. Nothing in the program draws them. Alan Turing worked out in 1952 that this could happen. In 1990 it was seen for the first time, in a reaction almost the same as this one.</p>
+      <div class="page-meta">
+        <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
+        <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
+        <span class="version-tag">v1.0.0</span>
+      </div>
+    </header>
+
+    <main class="experiment">
+      <noscript>
+        <p class="noscript-note">This experiment is computed in your browser, so with
+          JavaScript switched off the stage stays blank and the controls do nothing. The
+          description and the notes below are still here to read, and
+          <a href="../index.html">the rest of the site</a> lists the other experiments.</p>
+      </noscript>
+
+      <div class="bench">
+        <section class="try" aria-labelledby="try-title">
+          <details><summary><h2 id="try-title" data-i18n="tryTitle">Try it yourself</h2></summary></details>
+        </section>
+
+        <section class="panel" aria-label="Controls" data-i18n-aria="controls">
+          <h2 data-i18n="controls">Controls</h2>
+
+          <div class="control solo">
+            <label data-i18n="tuShape">Figure</label>
+          </div>
+          <div class="molecule-list two" id="shape-list">
+            <button type="button" class="mol-btn active" data-key="zebra" aria-pressed="true" data-i18n="tuZebra">Zebra</button>
+            <button type="button" class="mol-btn" data-key="leopard" aria-pressed="false" data-i18n="tuLeopard">Leopard</button>
+            <button type="button" class="mol-btn" data-key="deer" aria-pressed="false" data-i18n="tuDeer">Sika deer</button>
+            <button type="button" class="mol-btn" data-key="ball" aria-pressed="false" data-i18n="tuBall">Ball</button>
+          </div>
+
+          <div class="control">
+            <label for="iodine" data-i18n="tuIodine">Iodine</label>
+            <span class="value"><span id="iodine-value">0.35</span> mM</span>
+            <input type="range" id="iodine" min="0.04" max="0.8" step="0.01" value="0.35" />
+          </div>
+
+          <div class="control">
+            <label for="starch" data-i18n="tuStarch">Starch: times it slows the iodide</label>
+            <span class="value" id="starch-value">×50</span>
+            <input type="range" id="starch" min="1" max="60" step="1" value="50" />
+          </div>
+
+          <div class="control">
+            <label for="size" data-i18n="tuSize">Size of the body</label>
+            <span class="value"><span id="size-value">100</span>%</span>
+            <input type="range" id="size" min="50" max="100" step="5" value="100" />
+          </div>
+
+          <div class="control">
+            <label for="speed" data-i18n="tuSpeed">Time shown each second</label>
+            <span class="value" id="speed-value">1 min</span>
+            <input type="range" id="speed" min="0.25" max="6" step="0.25" value="1" />
+          </div>
+
+          <div class="control">
+            <label for="turn" data-i18n="tuTurn">Seen from</label>
+            <span class="value" id="turn-value">25°</span>
+            <input type="range" id="turn" min="-180" max="180" step="1" value="25" />
+          </div>
+
+          <div class="control">
+            <label for="rotate-toggle" data-i18n="rotateLabel">Auto rotate</label>
+            <span class="value">
+              <input type="checkbox" id="rotate-toggle" />
+            </span>
+          </div>
+
+          <div class="control solo">
+            <label data-i18n="tuFrom">Where the pattern starts</label>
+          </div>
+          <div class="molecule-list two" id="from-list">
+            <button type="button" class="mol-btn active" data-key="end" aria-pressed="true" data-i18n="tuFromEnd">At one end</button>
+            <button type="button" class="mol-btn" data-key="all" aria-pressed="false" data-i18n="tuFromAll">Everywhere</button>
+          </div>
+
+          <div class="buttons">
+            <button id="again-btn" type="button" data-i18n="tuAgainBtn">Start again</button>
+            <button id="stir-btn" type="button" class="secondary" data-i18n="tuStirBtn">Stir the middle</button>
+          </div>
+
+          <div class="buttons">
+            <button id="pause-btn" type="button" class="secondary" data-i18n="wavePauseBtn">Pause</button>
+            <button id="reset-btn" type="button" class="secondary" data-i18n="resetBtn">Reset</button>
+            <button id="csv-btn" type="button" class="secondary" data-i18n="csvExportBtn">Export CSV</button>
+          </div>
+        </section>
+
+        <section class="stage" aria-label="Simulation" data-i18n-aria="ariaStage">
+          <canvas role="img" id="stage" width="800" height="760" aria-label="A figure of a zebra on a round plate, in a coat of pale gel with dark violet stripes. Below it, how much iodide and chlorite there is along a line down its side, how fast faint patterns of every fineness grow, and a chart of the patterns made so far." data-i18n-aria="altTuring"></canvas>
+
+          <ul class="legend-list" aria-label="Legend" data-i18n-aria="legend">
+            <li><span class="legend-dot tu-much"></span><span data-i18n="tuLegendMuch">Much iodide</span></li>
+            <li><span class="legend-dot tu-little"></span><span data-i18n="tuLegendLittle">Little iodide</span></li>
+            <li><span class="legend-dot tu-thread"></span><span data-i18n="tuLegendThread">Line measured along</span></li>
+            <li><span class="legend-dot tu-iodide"></span><span data-i18n="tuLegendIodide">Iodide</span></li>
+            <li><span class="legend-dot tu-chlorite"></span><span data-i18n="tuLegendChlorite">Chlorite</span></li>
+            <li><span class="legend-dot tu-measured"></span><span data-i18n="tuLegendMeasured">Measured</span></li>
+            <li><span class="legend-dot tu-theory"></span><span data-i18n="tuLegendTheory">Theory</span></li>
+            <li><span class="legend-dot tu-here"></span><span data-i18n="tuLegendHere">The gel as it is now</span></li>
+          </ul>
+
+          <div class="readouts">
+            <div class="readout">
+              <div class="label" data-i18n="tuOutSpacing">Distance between stripes (mm), measured / theory</div>
+              <div class="num" id="out-spacing">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="tuOutKind">Pattern</div>
+              <div class="num" id="out-kind">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="tuOutCount">Stripes or spots, counted</div>
+              <div class="num" id="out-count">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="tuOutMean">Average iodide (nM), measured / theory</div>
+              <div class="num" id="out-mean">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="tuOutRange">Least and most iodide (nM)</div>
+              <div class="num" id="out-range">—</div>
+            </div>
+            <div class="readout">
+              <div class="label" data-i18n="tuOutBeat">Time from one blink to the next (s)</div>
+              <div class="num" id="out-beat">—</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="notes" aria-label="Notes and formulas" data-i18n-aria="ariaNotes">
+        <details class="formulas" open>
+          <summary data-i18n="turingNotes">Notes</summary>
+          <ul>
+            <li data-i18n="tuNote1">The more iodide there is, the more slowly it is used up, so a place with a little more soon has more still. More chlorite forms there too, and chlorite uses iodide up. Starch holds the iodide where it is, while the chlorite spreads. So iodide builds up close by and is kept down a little farther off, and that distance becomes the distance between stripes.</li>
+            <li data-i18n="tuNote2">No mixture is perfectly even. Faint ripples of every fineness are hidden in it, and most of them fade while a few deepen. The dots on the graph of growth show how fast each one does, measured on a strip of the same gel. The line is the theory, for a gel that lies flat. What is left in the end is the ripple that deepens fastest, or one close to it.</li>
+            <li data-i18n="tuNote3">With little iodine there are dark spots on a pale ground. With a lot there are pale spots on a dark one, and in between there are stripes. The three animals differ in their shape, in the iodine and in where the pattern starts, and in nothing else. A pattern let in from one end is laid down as stripes first, whatever it is to be. They may take long to break into spots, or never do.</li>
+            <li data-i18n="tuNote4">Without starch both substances spread equally fast and no pattern holds. The whole gel turns dark and pale by turns instead. That is shown slowly here, so that the picture does not flash. In the experiment of 1990 the starch was only there to make the colour easier to see, and it turned out to be what made the pattern.</li>
+            <li data-i18n="tuNote5">On a thin part of the body, such as a tail, stripes tend to close round it into rings. Near the tip of the tail it is less far round than from one spot to the next, so spots have no room side by side. That is why the leopard's spots turn into rings towards the tip of its tail. A spotted animal can have a striped tail, then, but by this theory a striped one cannot have a spotted tail (Murray).</li>
+            <li data-i18n="tuNote6">When the body grows, its stripes do not get wider. New ones come in where there is room. The emperor angelfish really does gain stripes in this way. A zebra does not: its stripes are settled in the embryo and grow along with it. The species of zebra have different numbers of them, and one explanation is that the same spacing was laid down in embryos of different sizes (Bard, 1977).</li>
+            <li data-i18n="tuNote7">This is not the reaction that goes on in a real zebra. The animals are only what the gel is laid on. Many researchers think that coats are patterned on the same principle, and in cats a gene has been found, Dkk4, that is switched on in the embryo's skin where the dark marks will be. What does it in a zebra nobody knows yet.</li>
+            <li data-i18n="tuNote9">Rub the figure with the mouse or a finger and the gel is mixed again in that place. Wait a little and the stripes around it grow back in. A zebrafish mends its stripes in the same way when a piece of them is removed. To turn the figure, drag beside it.</li>
+            <li data-i18n="tuNote8">What is put in is two equations for the reaction of chlorine dioxide, iodine and malonic acid (Lengyel and Epstein, 1991) and rate constants measured near 5 °C. The solution round the gel is taken to replace all three as they are used up, and the gel to be so thin that it is the same all through its depth. Hooves, noses and antlers have none. In a real gel the hold of the starch depends on the iodine as well; here the two dials are kept apart. In experiments the stripes come out 0.13 to 0.33 mm apart.</li>
+          </ul>
+        </details>
+
+        <details class="formulas" open>
+          <summary data-i18n="formulas">Formulas</summary>
+          <ul class="equations">
+            <li><span data-i18n="tuEqIodide">Iodide u, brought in at the rate a and slowed σ times by the starch</span> <code>σ ∂u/∂t = a − k₂u − 4r + D∇²u</code></li>
+            <li><span data-i18n="tuEqChlorite">Chlorite v, formed from iodide</span> <code>∂v/∂t = k₂u − r + D∇²v</code></li>
+            <li><span data-i18n="tuEqRate">How fast the two use each other up</span> <code>r = k₃uv / (h + u²)</code></li>
+            <li><span data-i18n="tuEqMean">Average iodide in any pattern at rest</span> <code>⟨u⟩ = a / 5k₂</code></li>
+            <li><span data-i18n="tuEqGrowth">Growth λ of a faint pattern with n stripes to the mm (J: how the rates change near the even state)</span> <code>det(J − (2πn)²D − λ·diag(σ, 1)) = 0</code></li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="diffusion.html" data-subject="biology" data-motif="diffusion" data-tasks="2">
+            <h3 data-i18n="dfTitle">Diffusion Across a Membrane</h3>
+            <p data-i18n="linkDiffusionTuring">Spreading by itself evens everything out. Together with the right reaction it does the opposite and makes a pattern.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="heart.html" data-subject="biology" data-motif="heart" data-tasks="3">
+            <h3 data-i18n="heartTitle">Waves in the Heart</h3>
+            <p data-i18n="linkHeartTuring">A heart cell sets off its neighbours, and so does a drop of iodide in the gel. In the heart that makes waves that run, in the gel stripes that stay.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="lotka.html" data-subject="biology" data-motif="lotka" data-tasks="2">
+            <h3 data-i18n="lotkaTitle">Predator &amp; Prey</h3>
+            <p data-i18n="linkLotkaTuring">Prey feed the animals that eat them. In the gel, iodide gives rise to the chlorite that uses it up.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
+  <script src="../assets/sfx.js" defer></script>
+  <script src="../assets/csv.js" defer></script>
+  <script src="../assets/reset-defaults.js" defer></script>
+  <script src="../assets/url-state.js" defer></script>
+  <script src="../assets/reduced-motion.js" defer></script>
+  <script src="../assets/figurine.js" defer></script>
+  <script src="../assets/animals.js" defer></script>
+  <script src="turing.js" defer></script>
+  <script src="../assets/try.js" defer></script>
+  <script src="try/turing.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
+</body>
+</html>

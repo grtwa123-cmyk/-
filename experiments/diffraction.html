@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.2.0</span>
+        <span class="version-tag">v2.3.0</span>
       </div>
     </header>
 
@@ -173,10 +173,33 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="wave.html" data-subject="physics" data-motif="wave" data-tasks="2">
+            <h3 data-i18n="waveTitle">Wave Interference</h3>
+            <p data-i18n="linkWaveDiffraction">The pattern that two sets of ripples make, light makes too. That is how we know light is a wave.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="refraction.html" data-subject="physics" data-motif="refraction" data-tasks="2">
+            <h3 data-i18n="refractionTitle">Refraction &amp; Total Internal Reflection</h3>
+            <p data-i18n="linkRefractionDiffraction">Both come from one idea of Huygens: every point of a wavefront sends out a new wave.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="photoelectric.html" data-subject="physics" data-motif="photoelectric" data-tasks="3">
+            <h3 data-i18n="peTitle">Photoelectric Effect</h3>
+            <p data-i18n="linkDiffractionPhotoelectric">Light behaves like a wave at the slits, and like a stream of particles when it knocks electrons out.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
@@ -184,5 +207,6 @@
   <script src="diffraction.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/diffraction.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

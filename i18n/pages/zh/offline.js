@@ -8,6 +8,14 @@ window.i18nRegister("zh", {
   "categoryPhysics": "物理",
   "chemistryHubSubtitle": "反应与气体，晶体与光谱，以及构成原子的东西。",
   "chemistryHubTitle": "化学",
+  "findClose": "关闭",
+  "findCount": "找到 {n} 个。",
+  "findFail": "查找所需的文件没有下载成功，请检查网络连接后刷新页面。",
+  "findHint": "输入你感兴趣的内容，例如：磁铁、电池、切尔诺贝利。",
+  "findNone": "没有匹配的实验，换个词试试。",
+  "findOpen": "查找",
+  "findSome": "共 {n} 个，先列出最接近的 {m} 个。",
+  "findTitle": "查找实验",
   "goIndexBody": "完整目录。没有网络时以表格形式打开。",
   "goIndexTitle": "全部实验",
   "mmRateAxis": "速率 v (µM/s)",
@@ -23,5 +31,6 @@ window.i18nRegister("zh", {
   "themeAuto": "自动",
   "themeDark": "深色",
   "themeLabel": "主题",
-  "themeLight": "浅色"
+  "themeLight": "浅色",
+  "wallLoading": "加载中…"
 });

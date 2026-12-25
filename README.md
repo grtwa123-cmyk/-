@@ -1,12 +1,12 @@
 # Science Lab
 
-> A browser-based science sandbox — **44 hands-on physics, chemistry, and biology simulations** rendered with **vanilla HTML, CSS, Canvas, and WebGL**. Molecules, crystals, and DNA are real 3D models you can orbit; every simulation has procedural Web Audio sound tied to its own physics. No build step, no runtime dependencies. The UI ships in English, 한국어, and 中文.
+> A browser-based science sandbox — **45 hands-on physics, chemistry, and biology simulations** rendered with **vanilla HTML, CSS, Canvas, and WebGL**. Molecules, crystals, and DNA are real 3D models you can orbit; every simulation has procedural Web Audio sound tied to its own physics. No build step, no runtime dependencies. The UI ships in English, 한국어, and 中文.
 
 <p>
   <a href="https://grtwa123-cmyk.github.io/-/">
     <img alt="Live demo" src="https://img.shields.io/badge/demo-live-2ea44f?style=flat-square" />
   </a>
-  <img alt="Experiments" src="https://img.shields.io/badge/experiments-44-8957e5?style=flat-square" />
+  <img alt="Experiments" src="https://img.shields.io/badge/experiments-45-8957e5?style=flat-square" />
   <img alt="Dependencies" src="https://img.shields.io/badge/runtime%20deps-0-blue?style=flat-square" />
   <img alt="No build" src="https://img.shields.io/badge/build-none-lightgrey?style=flat-square" />
   <img alt="Languages" src="https://img.shields.io/badge/i18n-EN%20%C2%B7%20KO%20%C2%B7%20ZH-orange?style=flat-square" />
@@ -22,7 +22,15 @@ carries the point and nothing else.
 And every experiment asks two or three questions, for a reader who does not yet
 know which slider is the interesting one. Say what you expect, press *Measure*,
 and the page is run at the settings the question is about. Its answer is
-whatever those runs measured: the questions do not carry one.
+whatever those runs measured: the questions do not carry one. Which of them you
+have done is remembered in your browser and nowhere else, and shown wherever the
+experiments are listed.
+
+At the foot of each experiment are two to four others it has to do with, and why:
+electrolysis after the galvanic cell, because one is the other run backwards, and
+the epidemic after the reactor, because both turn on how many each one makes.
+**Find**, in the bar of every page, looks through what all of them say, in the
+language you are reading, and keeps up with a Korean word while it is being typed.
 
 The landing page offers two ways in, remembered between visits. **Wall** hangs every experiment as a card on the inside of a cylinder: drag, swipe or turn the wheel to go round it, press a card to open it, or tab through them. **Table** is one ordinary table of every experiment, filterable by subject: no WebGL, no CDN, no gesture, and it doubles as the fallback if the wall cannot start. Each experiment has one line drawing of what it does, in white on its subject's colour, and the wall, the table, the three subject pages and the social card all draw from the same set. Each row also says how its numbers are produced, with a mark that differs in **shape** (`●` measured, `∫` integrated, `≈` solved, `◆` real data) so that nobody has to tell colours apart.
 
@@ -53,7 +61,7 @@ evaluating the pattern, and **Illustration** in v1.68.0, when `diode` and
 
 | Badge | What it means | Count |
 | --- | --- | --- |
-| **Measured** | The mechanism runs and the textbook result is read back out of it. Nothing on the page types the answer in. | 35 |
+| **Measured** | The mechanism runs and the textbook result is read back out of it. Nothing on the page types the answer in. | 36 |
 | **Integrated** | The equations of motion are stepped forward in time. What you see is where they go. | 2 |
 | **Real data** | A three-dimensional structure built from measured constants — geometry rather than simulation. | 5 |
 | **Solved** | The governing equation is solved numerically, rather than pieced together from special cases. | 2 |
@@ -91,7 +99,7 @@ page that cannot be interrogated cannot support the claim.
 | [**Ohm's Law — Series & Parallel**](https://grtwa123-cmyk.github.io/-/experiments/circuit.html) | Three resistors wired end to end or side by side, solved from the closed forms. Carriers move at the real current in each wire, so a parallel rail visibly slows as every branch taps its share; bodies warm with dissipated power, and both Kirchhoff residuals stay printed at zero. |
 | [**Nuclear Reactor**](https://grtwa123-cmyk.github.io/-/experiments/reactor.html) | A 3000 MW pressurised-water core, from criticality to meltdown. Six delayed-neutron groups, feedback from the fuel and the coolant, thirteen decay-heat groups, the iodine–xenon chain, cladding that burns in steam, and a water inventory that boils away. The period is measured off the slope of ln n and held to the inhour equation, the heat after a scram to Way–Wigner, the xenon pit to its peak of 1.88× about 8.3 h after shutdown. Cut the power and nothing is told what to do next: the level falls, the cladding bursts and burns, and what is left of the core ends up in the lower head. |
 
-### Chemistry (12)
+### Chemistry (13)
 
 | Experiment | Description |
 | --- | --- |
@@ -105,6 +113,7 @@ page that cannot be interrogated cannot support the claim.
 | [**Chemical Equilibrium & Le Chatelier**](https://grtwa123-cmyk.github.io/-/experiments/equilibrium.html) | A + B ⇌ C by exact stochastic simulation, one reaction event at a time. K is never entered: it is measured from the counts once they settle and lands on k₊/k₋, because at equilibrium the two channels fire equally often — the derivation run forwards rather than asserted. The event counters show equilibrium is not the reaction stopping. Injecting A, moving the piston and heating all shift the position, and only temperature moves K itself; van 't Hoff comes out exact, slope −ΔH°/R and intercept ΔS°/R. The catalyst is the honest test: lower both barriers and equilibrium arrives over 50× sooner with K unchanged to twelve decimals. |
 | [**Build an Atom**](https://grtwa123-cmyk.github.io/-/experiments/atom.html) | Drag protons, neutrons, and electrons onto an atom: proton count names the element (H–Ne), electrons set the charge, neutrons make isotopes, with a real stable/unstable nuclide readout. |
 | [**Hydrogen Spectrum**](https://grtwa123-cmyk.github.io/-/experiments/spectra.html) | The levels are the model, Eₙ = −E₁/n², and everything else follows: a jump releases the difference, one photon carries it, λ = hc/ΔE. Written that way round the Rydberg formula is a *consequence*, which is what makes it worth measuring — **Measure R** fits 1/λ against (1/n₁² − 1/n₂²) over the lines this atom actually emitted and recovers R_H. Which lines exist at all is decided by the cascade: from n = 2 there is only one, from n = 5 there are ten, and the first hop is uniform over the rungs below. Fixing this turned up a real inconsistency — the ladder was drawn from R_∞ (13.605693 eV) while the wavelengths came from R_H, so the page drew one hydrogen and emitted from another, 0.055% apart. |
+| [**Zebra Stripes from a Reaction**](https://grtwa123-cmyk.github.io/-/experiments/turing.html) | Small figures of a zebra, a leopard, a sika deer and a ball in a thin coat of gel: some thirteen thousand corners on the curved skin of each, with the reaction of chlorine dioxide, iodine and malonic acid on them as Lengyel and Epstein wrote it down, its rate constants as measured, and equal diffusion for the two substances that change. Nothing knows of a pattern. Starch holds on to one of the two, and stripes come out, and close into rings round the tail. A faint ripple on the ball grows as the larger root of the two rate equations with l(l + 1)/R² for k², to 4%, and on a flat strip of the same gel to 1%. A front of stripes moves at the marginal-stability speed less 3/2κt, to 1%. Iodide averages a/5k₂ in any pattern, which is exact, and over one blink of a gel without starch, which has no pattern and turns dark and pale instead. Less iodine makes a leopard of it and more a spotted deer, and where the leopard's tail is less far round than from one spot to the next, its spots turn into rings. A body that grows to twice its size keeps its spacing and gets more stripes. The figures are modelled in code; drag beside one to turn it, and rub it to stir its gel. |
 | [**States of Matter**](https://grtwa123-cmyk.github.io/-/experiments/phases.html) | One Lennard-Jones potential and Newton's second law, integrated with velocity Verlet. Nowhere does the code know what a solid is: cool it and the particles hold a triangular lattice with ψ₆ ≈ 0.9 and no diffusion, warm it past T\* ≈ 0.4 and ψ₆ collapses while D jumps by more than 50×. g(r) shows sharp shells, then one broad peak, then nothing. Speeds start as a single spike — every particle at the same speed — and collisions alone carry them onto Maxwell–Boltzmann. Thin the gas and cool it and it pulls itself into a droplet with a surface nobody drew. Thermostat off, the total energy holds to a tenth of a percent. |
 | [**Galvanic Cell**](https://grtwa123-cmyk.github.io/-/experiments/redox.html) | Two metals in solutions of their own ions, a wire and a salt bridge. Each electrode is given Butler–Volmer kinetics, and the voltmeter reads whatever potential makes the two directions of its reaction run at the same speed. That turns out to be Nernst's: the Daniell cell reads 1.10 V, and a decade of concentration moves a two-electron half-cell by 30 mV and a one-electron one by 59. Driven hard, the same expression gives Tafel's slope, which is twice as steep. |
 
@@ -169,7 +178,7 @@ port to collide with `npm run serve`.
 | Suite | What it holds to |
 | --- | --- |
 | `lint` | Every tracked `.js` file parses, and so does every inline `<script>`. Blocks are picked by type, so the black hole's GLSL shader and import map are left alone. Plus `.editorconfig` conformance, and four patterns that have each shipped as a defect: a theme colour on a canvas that stays dark, an HTML entity in a dictionary, a focus ring removed from everything, and a time step that can be negative. |
-| `smoke` | Catalogue entries resolve to real files and defined title keys, `en`/`ko`/`zh` key sets are identical, every experiment is linked from its hub, from the landing page and from the tables above, the landing page still lists them all with JavaScript off, and the landing page, hubs and one experiment per category load with no console error. |
+| `smoke` | Catalogue entries resolve to real files and defined title keys, `en`/`ko`/`zh` key sets are identical, every experiment is linked from its hub, from the landing page and from the tables above, the links between experiments are the ones `tools/build-links.mjs` writes and lead from any of them to every other, the landing page still lists them all with JavaScript off, and the landing page, hubs and one experiment per category load with no console error. |
 | `offline` | The worker installs and takes control, a visited experiment still loads with its stylesheet and simulation once the server is stopped, a page never visited gets the offline notice, an older version's cache is deleted on activate, and nothing cross-origin is stored. Also the half that would fail silently: a file the worker has cached is still fetched fresh while online. The outage is a real one — the suite runs its own server and closes it, because `setOffline` does not reach a service worker's own `fetch()` and every check passed without a worker at all until it did. |
 | `i18n` | Each locale fetches exactly one dictionary, switching loads on demand without refetching, subdirectory pages resolve the path, and no element ever shows a raw key. Also that the per-page chunks on disk, and the English in the markup, are what `tools/split-i18n.py` writes, that no page needs the full-dictionary fallback, that the fallback works when a key is cut out of a served chunk, and that a hint broken over lines on a canvas loses nothing. |
 | `reduced-motion` | Ten simulations hold still under `prefers-reduced-motion`, stay painted and responsive, and resume on Play — and are untouched without the preference. |
@@ -182,6 +191,8 @@ port to collide with `npm run serve`.
 | `audio`, `quality`, `csv-export` | That no page opens an `AudioContext` before a gesture; that the finer time step changes the sampling and no answer; and that an exported file says what the page does, value for value and at full precision. |
 | `method-badges` | The badge each page shows about itself. The method on the page must match the catalogue, **Verified** must match what is actually in `tests/experiments/`, and anything badged **Measured** must expose a hook a measurement can be read from — so the claim can never outrun the evidence. |
 | `try-*` | The questions every page asks. `try-physics`, `try-scenes`, `try-chemistry` and `try-biology` work through all of them as a reader does, click by click, and hold what each page concluded to the textbook's answer, which is written in the suites and nowhere on the site. Then they hand the page readings it did not take and want a different conclusion, because one that was typed in would have passed too. `try` is about the box itself: that a run moves the page's own dials and is dropped when a reader moves one, that it works from a keyboard, folds on a phone, and never opens under a hand that is holding a slider. |
+| `onward` | From one experiment to the next, and what has been done so far: each link with its drawing on its own subject's colour, a question done remembered and said the same way on a card, in the table and on the wall, the last question leading on to the links, the record cleared and had back, and all of it with storage shut off or holding nonsense. |
+| `find` | The search. Every title finds its experiment first in three languages, and so within the first three does every other name a thing is known by. Each Korean title is typed key by key through a model of a Korean keyboard, and its experiment has to be in the list at every key. Then the box: the keyboard, what is fetched and when, a word still being composed, and what a reader is told when the files do not come. |
 | `url-state` | That a link carries a setup. A moved slider appears in the query string and a default one does not, a shared URL brings the *model* back and not merely the slider positions, Reset empties it, and eight slider moves add nothing to the back button. And that the query string is treated as the untrusted input it is: out of range, off the step grid, not a number, longer than any real value, an id that is not a control — nine malformed values, all refused, none of them reaching the page. |
 | `bespoke3d` | The two pages that draw with Three.js, the Solar System tour and the black-hole renderer, each checked both with three.js delivered and with the CDN blocked — because a reader behind a corporate proxy gets the second one. |
 
@@ -211,23 +222,30 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 │   └── pages/<lang>/<page>.js  Per-page chunks, generated
 ├── tools/
 │   ├── build-font.py           Regenerates the Pretendard subsets (manual, rare)
+│   ├── build-links.mjs         Which experiments lead to which; writes the links
+│   ├── build-seo.mjs           Sitemap, social card and every count of experiments
 │   └── split-i18n.py           Recuts the per-page dictionary chunks
 ├── assets/
 │   ├── fonts/                  Self-hosted Pretendard subset + OFL licence
 │   ├── theme.js                Light / dark, stamped before first paint
 │   ├── gl3d.js                 WebGL ball-and-stick 3D viewer (orbit + lighting)
+│   ├── figurine.js             Small bodies modelled in code: nets of their skin, and WebGL to draw them
+│   ├── animals.js              The zebra, the leopard, the deer and the ball it is used for
 │   ├── sfx.js                  Procedural Web Audio SFX engine + mute toggle
 │   ├── reset-defaults.js       One meaning for Reset, snapshotted per page
 │   ├── url-state.js            The query string mirrors the controls
 │   ├── try.js                  Something to try: asks, runs the page, reads it
-│   └── index/                  Landing-page modules
+│   ├── tried.js                Which of those have been done, kept in the browser
+│   ├── find.js                 The search in the bar, and the box it opens
+│   └── index/                  Landing-page modules, and what other pages share
 │       ├── index.css           What only the landing page has
 │       ├── main.js             Scene, camera, input, scroll, transitions
 │       ├── card-texture.js     One card: subject, title, drawing
 │       ├── boot.js            Picks wall vs table, loads the CDN only for the wall
 │       ├── table-view.js      Plain table of the catalogue (no dependencies)
 │       ├── motifs.js           The drawings, one per experiment
-│       ├── plates.js           Puts them on the subject pages
+│       ├── cards.js            Puts them on the cards of every other page
+│       ├── search.js           Looks for an experiment by a reader's words
 │       └── experiments.js      Frozen catalogue of experiments
 └── experiments/                <name>.html and <name>.js for each experiment;
     │                           blackhole.html carries its own script and shader
@@ -243,7 +261,7 @@ Playwright. `smoke` alone will skip its browser section and still run the rest
 - **One stylesheet, one set of tokens.** Surfaces are flat, edges are hairlines, and the only colour outside a simulation is the subject's own: blue for physics, ochre for chemistry, green for biology. `:root` defines the colours and `body[data-theme="chemistry"]` swaps three of them, in light and in dark.
 - **i18n** is one loader file. `data-i18n="key"` on any element + `i18n.applyLang('ko')` walks the DOM, replaces text content, updates `<html lang>`, and emits a `langchange` event the landing page listens for to re-render its canvas cards. A page uses less than a tenth of the dictionary, so it fetches only its own chunk — a few KB. The chunks are cut from source by `tools/split-i18n.py`, which also writes the dictionary's English back into the markup so that a page read before its script has run says the same thing, and a key that misses one pulls the whole dictionary in behind it and repaints, so getting a chunk wrong costs a request rather than showing a raw key.
 - **Numerical integration.** RK4, leapfrog, and sub-stepped Euler depending on the experiment. Mass and momentum are conserved where the physics calls for it.
-- **Real 3D where the science is 3D.** `assets/gl3d.js` is a small ball-and-stick viewer written straight on WebGL — perspective camera, depth buffer, Blinn–Phong shading, and orbit on both axes — with no runtime dependency, so the molecule, crystal, and DNA models keep working offline. Scenes are just lists of spheres and cylinders; a 2D overlay canvas carries the labels, positioned by projecting world points back to CSS pixels. The loop redraws only when something actually changed, so a model sitting still costs no frames at all.
+- **Real 3D where the science is 3D.** `assets/gl3d.js` is a small ball-and-stick viewer written straight on WebGL — perspective camera, depth buffer, Blinn–Phong shading, and orbit on both axes — with no runtime dependency, so the molecule, crystal, and DNA models keep working offline. Scenes are just lists of spheres and cylinders; a 2D overlay canvas carries the labels, positioned by projecting world points back to CSS pixels. `assets/figurine.js` does the same for a body with a skin: a few limbs of round cones run into each other like clay, a closed net of even triangles is laid over them, and what is computed on that net is painted on it, with the edge between two colours settled for every pixel. The loop redraws only when something actually changed, so a model sitting still costs no frames at all.
 - **Light and dark.** A three-state toggle — auto, light, dark — with auto following the operating system, so a reader who has already told their machine which they want is not asked twice. `assets/theme.js` is loaded *blocking* from `<head>` and stamps the resolved theme on `<html>` before the first paint, because the alternative is a flash of the wrong theme on every navigation; the stylesheets then have exactly two cases to style and never an "auto" to reason about. Every colour is a token with a light and a dark value. The simulation canvases stay dark in both — their colours are data, chosen against a dark field — and all sit on one ground, `#121716`. The landing wall is WebGL and cannot be styled, so the page colour is handed to the renderer.
 - **One font, pinned.** The site self-hosts a 458 KB subset of [Pretendard](https://github.com/orioncactus/pretendard) (SIL OFL 1.1) rather than naming a stack of system faces. That is not decoration: the landing wall draws each card title into a canvas and wraps it by *measuring* it, so when `-apple-system` / `Segoe UI` / `Apple SD Gothic Neo` resolved to a different Korean face on every platform, the same card could break onto a different number of lines depending on who was looking. `tools/build-font.py` cuts the upstream variable font down to KS X 1001 — the 2 350-syllable national standard, which already contains every syllable the three dictionaries use — plus the Latin and the Greek and mathematical symbols the copy actually contains, found by scanning the source rather than by keeping a list. Pretendard carries no CJK ideographs, so Chinese still falls through to the system stack; `assets/fonts/coverage.json` records exactly which characters do, and the `fonts` suite fails if that ever stops being true.
 - **Procedural sound.** `assets/sfx.js` is a tiny Web Audio engine — every effect is synthesised from oscillators and noise buffers (no audio files, nothing to download), tied to each experiment's real events: a Geiger crackle per radioactive decay, the generator's hum rising with the wheel speed, a Doppler-shifted tone, electrolysis fizz, titration drips, and more. Audio unlocks on the first gesture, and a button in the bar at the top (remembered in `localStorage`) mutes the whole site.
@@ -265,7 +283,7 @@ The site requires WebGL 1.0 for the landing page and the WebGL experiments. Touc
 
 ## Accessibility & i18n
 
-- **Keyboard reachable everywhere.** Every interactive element is a real `<a>`, `<button>`, or `<input>`. The landing wall is a canvas, so its page carries a list with anchor links to all 44 experiments right after the header: a screen reader and a crawler read it, tabbing through it turns the wall to each card, and with JavaScript off it is the page. The 3D models take focus and are fully operable from the keyboard: **arrow keys** orbit (hold <kbd>Shift</kbd> for bigger steps), <kbd>+</kbd> / <kbd>−</kbd> zoom, and <kbd>0</kbd> restores the starting view.
+- **Keyboard reachable everywhere.** Every interactive element is a real `<a>`, `<button>`, or `<input>`. The landing wall is a canvas, so its page carries a list with anchor links to all 45 experiments right after the header: a screen reader and a crawler read it, tabbing through it turns the wall to each card, and with JavaScript off it is the page. The 3D models take focus and are fully operable from the keyboard: **arrow keys** orbit (hold <kbd>Shift</kbd> for bigger steps), <kbd>+</kbd> / <kbd>−</kbd> zoom, and <kbd>0</kbd> restores the starting view.
 - **`prefers-reduced-motion`** is honoured across the whole site: the landing wall appears in place and opens a card without the zoom, CSS animations are short-circuited via a media query in `styles.css`, and the 3D viewers start held still — a JS animation loop can't be reached by the media query, so `gl3d.js` checks the preference itself and the on-screen control reflects it, leaving the reader free to start the rotation.
 - **Focus rings** use `:focus-visible` so mouse users don't see them on click but keyboard users always do.
 - **Three languages.** Switching language re-walks the DOM and repaints the canvas cards on the index. The chosen language is persisted to `localStorage`.

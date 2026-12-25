@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.2.0</span>
+        <span class="version-tag">v1.3.0</span>
       </div>
     </header>
 
@@ -176,10 +176,28 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="coalescent.html" data-subject="biology" data-motif="coalescent" data-tasks="2">
+            <h3 data-i18n="clTitle">The Coalescent — Where a Family Tree Comes From</h3>
+            <p data-i18n="linkCoalescentSelection">The same kind of population, followed backwards in one and forwards in the other.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="lotka.html" data-subject="biology" data-motif="lotka" data-tasks="2">
+            <h3 data-i18n="lotkaTitle">Predator &amp; Prey</h3>
+            <p data-i18n="linkSelectionLotka">One follows how many survive, the other which genes do.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
@@ -187,5 +205,6 @@
   <script src="selection.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/selection.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

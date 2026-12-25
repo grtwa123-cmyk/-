@@ -56,7 +56,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.2.0</span>
+        <span class="version-tag">v2.3.0</span>
       </div>
       <p class="intro" data-i18n="ssSub">Drag to turn, scroll or pinch to zoom. Press a planet, here or in the scene, to go there.</p>
       <noscript>
@@ -95,6 +95,27 @@
       <div class="property-list">
         <div class="property"><span class="property-label" data-i18n="ssElapsed">Elapsed</span><span class="property-value" id="tDays">0 d</span></div>
       </div>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="orbit.html" data-subject="physics" data-motif="orbit" data-tasks="3">
+            <h3 data-i18n="orbitsTitle">Gravity &amp; Orbits</h3>
+            <p data-i18n="linkOrbitSolarsystem">How long a planet's year is depends only on its distance from the Sun. That is why Jupiter's lasts nearly twelve of ours.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="solar.html" data-subject="physics" data-motif="solar" data-tasks="2">
+            <h3 data-i18n="solarTitle">Solar System &amp; Black Holes</h3>
+            <p data-i18n="linkSolarSolarsystem">One works out how the planets move, the other takes you up close to each of them.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="spectra.html" data-subject="chemistry" data-motif="spectra" data-tasks="2">
+            <h3 data-i18n="spectraTitle">Hydrogen Spectrum</h3>
+            <p data-i18n="linkSpectraSolarsystem">That the Sun is mostly hydrogen and helium was learned from the spectrum of sunlight.</p>
+            <p class="card-meta"><span data-i18n="categoryChemistry">Chemistry</span></p>
+          </a>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -113,6 +134,8 @@
   </script>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="solarsystem.js"></script>
   <script src="../assets/url-state.js" defer></script>
@@ -128,5 +151,6 @@
       }
     }, { once: true });
   </script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

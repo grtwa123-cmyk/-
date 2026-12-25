@@ -1,7 +1,7 @@
 # What's next
 
-The catalogue is 43 experiments, every one of them `verified`: 21 physics,
-12 chemistry, 10 biology. 57 test suites, 1630-odd checks. The asymmetry this
+The catalogue is 45 experiments, every one of them `verified`: 21 physics,
+13 chemistry, 11 biology. 67 test suites, some 2400 checks. The asymmetry this
 plan was about — biology at seven against physics at twenty — is closed. All
 three items are built. What is left is in §3.
 
@@ -236,30 +236,7 @@ nobody has to measure them again to decide they are fine.
   assay 15 ms, 200 `coalescent` trees 17 ms, `projectile.bestAngle` 35 ms.
   Everything except neuron is inside one frame or close to it.
 
-
-- **The 540 / 560 px breakpoints are not an inconsistency.** Four blocks in
-  `styles.css` sit within 20 px of each other and style four unrelated things:
-  the theme button's label at 560, the subnav's collapse to one column at 540,
-  the method badge's type size at 560, the sound toggle's size at 540. Each
-  fires when its own component runs out of room, and between 540 and 560 the
-  result is the intended sequence — a shortened theme button in a subnav that
-  is still three columns — not a half-adapted layout. Consolidating them onto
-  one number would move two components off the width they were fitted at, for
-  a tidiness nobody can see. Left as is.
-
-- **Eight raw colours in `styles.css` should be tokens.** Sixteen hex values
-  sit outside the token blocks; five are legend dots that mirror fixed canvas
-  colours on purpose and three are gradients, so the debt is the other eight —
-  `#0b1024` four times and `#fff` twice as foregrounds on coloured chrome,
-  plus `#b8c2db` and `#ecf0fb`. Small, and worth doing next time that part of
-  the sheet is open. An earlier audit recorded this as zero, which was a
-  miscount.
-
-- **`solved` is a category of one.** `circuit` carries it and no other page
-  does. Either the badge earns a second page or it should be folded into
-  `measured` — a badge with one member is a footnote, not a category. This is
-  now the oldest item on the list.
-- **Physics is 21 of 43.** Not a problem to fix by adding, and with biology
+- **Physics is 21 of 45.** Not a problem to fix by adding, and with biology
   caught up there is no case for adding to it soon.
 - **A theme worth pulling on across the catalogue.** Three pages in a row
   turned on the same thing: a textbook law is a limit, and the page is running
