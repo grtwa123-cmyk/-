@@ -17,9 +17,13 @@
  * 11% off. Diffuse thermal walls fixed that, and the check is that the two
  * axes actually exchange — not that they happen to be equal right now.
  *
- * The pressure reading is a smoothed rolling window, so consecutive samples
- * are strongly correlated and the run-to-run spread is about 6%. Bounds here
- * come from that measured spread, not from a number that looked tidy.
+ * A pressure window is 0.4 s of gas, and forty of them, which is what sixteen
+ * seconds of watching buys, know the pressure to 2 to 4%. Bounds of 15 and 20%
+ * stood round that, and behind them the page read up to 3% low for as long as
+ * it had been there: a bounce cost a particle the rest of its step, so the gas
+ * pushed less where the walls were close and less again on a slow screen. The
+ * page's own step behind the hook does four thousand windows in half a
+ * second. Hence 3% and 1% below, and a check on the frame rate itself.
  */
 import { browser, chk, url, finish, lang } from '../lib/harness.mjs';
 
@@ -38,55 +42,37 @@ const setV = (id, v) => page.$eval('#' + id, (el, val) => {
   el.dispatchEvent(new Event('change', { bubbles: true }));
 }, v);
 
-/** Settle, then average the reading. Never via Reset — that restores defaults. */
-/*
- * Sample by pressure windows, not by seconds.
- *
- * This waited 2 600 ms for the gas to settle and then averaged for seven
- * seconds of wall-clock, which meant the evidence behind every number here
- * depended on how busy the machine was. It failed on a loaded runner with the
- * worst point 32% off its ideal and four checks going down together — a
- * shortage of samples, not a disagreement about physics.
- *
- * The pressure is a rolling average over PWINDOW = 0.4 s, so a closed window
- * is the natural unit of evidence and gas.js now counts them. Six windows to
- * settle and eighteen to average are what seven idle seconds used to buy; a
- * loaded machine now takes longer and gets the same number of them.
- *
- * Eighteen was still not enough, and it took a CI runner to say so: the
- * pressure-against-N fit came back P ∝ N^1.158 against a bound of 0.15, and
- * the same commit passed on its twin. Ten repeats of that fit at eighteen
- * windows put the exponent at 0.995 ± 0.052 — unbiased, so there is nothing
- * wrong with the claim, and 0.15 is 2.9σ, which fails about one run in
- * two hundred and fifty. Ten more at forty windows give 1.006 ± 0.039, where
- * the same bound is 3.8σ. The bound is not widened; the measurement is made
- * better, which is the only one of the two that is honest here.
+/**
+ * Four thousand pressure windows at one setting, by the page's own step, from a
+ * gas that is already at home there. `hz` is the frame rate the step stands for.
  */
-const SETTLE_WINDOWS = 6;
-const AVG_WINDOWS = 40;
+const sample = (cfg, windows = 4000, hz = 60) => page.evaluate(([cfg, want, hz]) => {
+  const g = window.__gas;
+  g.setRunning(false);
+  for (const [id, v] of Object.entries(cfg)) {
+    const el = document.getElementById(id);
+    el.value = v; el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  g.fresh();
+  for (let i = 0; i < 4 * hz; i++) g.advance(1 / hz);
+  let P = 0, kT = 0;
+  const imbalance = [];
+  for (let k = 0; k < want; k++) {
+    for (const was = g.windows(); g.windows() === was;) g.advance(1 / hz);
+    P += g.measuredPressure();
+    let sx = 0, sy = 0;
+    for (const q of g.particles()) { sx += q.vx * q.vx; sy += q.vy * q.vy; }
+    imbalance.push((sx - sy) / (sx + sy));
+    kT += (sx + sy) / (2 * g.count() * 25);
+  }
+  return { P: P / want, ideal: g.predictedPressure(), area: g.area(), n: g.count(), imbalance, kT: kT / want };
+}, [cfg, windows, hz]);
 
-async function sample(cfg, windows = AVG_WINDOWS) {
+/** The page running by itself, until it has closed so many windows. */
+async function watch(cfg, windows) {
   for (const [k, v] of Object.entries(cfg)) await setV(k, v);
-  const from = await page.evaluate(() => window.__gas.windows());
-  await page.waitForFunction(
-    (w) => window.__gas.windows() >= w, from + SETTLE_WINDOWS, { timeout: 60000 });
-  return page.evaluate(async (want) => {
-    const g = window.__gas;
-    const ps = [], ax = [], kt = [];
-    const start = g.windows();
-    while (g.windows() - start < want) {
-      await new Promise((ok) => setTimeout(ok, 170));
-      ps.push(g.measuredPressure());
-      let sx = 0, sy = 0;
-      const list = g.particles();
-      for (const q of list) { sx += q.vx * q.vx; sy += q.vy * q.vy; }
-      ax.push((sx - sy) / (sx + sy));
-      kt.push((sx + sy) / (2 * list.length * 25));
-    }
-    const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-    return { P: mean(ps), ideal: g.predictedPressure(), area: g.area(),
-             n: g.count(), imbalance: ax, kT: mean(kt), T: g.params().T };
-  }, windows);
+  const from = await page.evaluate(() => { window.__gas.setRunning(true); return window.__gas.windows(); });
+  await page.waitForFunction((w) => window.__gas.windows() >= w, from + windows, { timeout: 60000 });
 }
 
 const fit = (xs, ys) => {
@@ -106,7 +92,7 @@ const all = [];
   all.push(...rows);
   const e = fit(rows.map((r) => r.x), rows.map((r) => r.P));
   chk('pressure is proportional to how many particles are in the box',
-      Math.abs(e - 1) < 0.15,
+      Math.abs(e - 1) < 0.03,
       `P ∝ N^${e.toFixed(3)} — ${rows.map((r) => `${r.n}:${r.P.toFixed(3)}`).join(' ')}`);
 }
 {
@@ -115,7 +101,7 @@ const all = [];
   all.push(...rows);
   const e = fit(rows.map((r) => r.x), rows.map((r) => r.P));
   chk('and to the temperature the walls hold them at',
-      Math.abs(e - 1) < 0.15,
+      Math.abs(e - 1) < 0.03,
       `P ∝ T^${e.toFixed(3)} — ${rows.map((r) => `${r.x}:${r.P.toFixed(3)}`).join(' ')}`);
 }
 {
@@ -124,24 +110,25 @@ const all = [];
   all.push(...rows);
   const e = fit(rows.map((r) => r.area), rows.map((r) => r.P));
   chk('and inversely to the area the piston leaves them — Boyle, counted out of the bounces',
-      Math.abs(e + 1) < 0.15,
+      Math.abs(e + 1) < 0.03,
       `P ∝ A^${e.toFixed(3)} — ${rows.map((r) => `${Math.round(r.area)}:${r.P.toFixed(3)}`).join(' ')}`);
 }
 {
   const off = all.map((r) => r.P / r.ideal);
   const worst = Math.max(...off.map((v) => Math.abs(v - 1)));
   const mean = off.reduce((a, b) => a + b) / off.length;
-  /*
-   * Per point the spread is about 6%, and the largest of nine such draws
-   * reaches into the mid teens often enough — 20% is the honest bound on the
-   * worst one. The mean is where the strength is: nine settings averaged has
-   * a standard error near 2%, so a lean of 6% is three sigma and any of the
-   * defects this page actually had walks straight past it.
-   */
+  // Over thirty trials a setting scattered by 0.25 to 0.5%, so the mean of nine by 0.15%.
   chk(`and the tally sits on N·T/A at every one of the ${all.length} settings`,
-      worst < 0.20, `worst ${(worst * 100).toFixed(1)}% off, mean ratio ${mean.toFixed(4)}`);
+      worst < 0.03, `worst ${(worst * 100).toFixed(2)}% off, mean ratio ${mean.toFixed(4)}`);
   chk('with no lean left in it once the nine are averaged',
-      Math.abs(mean - 1) < 0.06, `mean measured/ideal = ${mean.toFixed(4)}`);
+      Math.abs(mean - 1) < 0.01, `mean measured/ideal = ${mean.toFixed(4)}`);
+}
+{
+  // Where the walls are closest and the gas is hottest, at half the frames.
+  // 0.3% high, give or take 0.1. It read 2.9% low while a bounce cost the rest of a step.
+  const slow = await sample({ temp: 600, volume: 30, count: 160 }, 12000, 30);
+  chk('and a screen that draws half as many frames has the same pressure',
+      Math.abs(slow.P / slow.ideal - 1) < 0.01, `measured/ideal = ${(slow.P / slow.ideal).toFixed(4)} at 30 frames a second`);
 }
 
 // ── The box the impulse is divided by is the box the gas is in ───────
@@ -150,12 +137,11 @@ const all = [];
   // wall, so the extremes they reach have to bound exactly the area the
   // prediction is computed over. Dividing by the drawn box instead put a
   // piston-dependent 2.6–10% into the reading and it looked like physics.
-  const r = await page.evaluate(async () => {
+  const r = await page.evaluate(() => {
     const g = window.__gas;
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    const t0 = performance.now();
-    while (performance.now() - t0 < 2500) {
-      await new Promise((ok) => setTimeout(ok, 40));
+    for (let i = 0; i < 6000; i++) {
+      g.advance(1 / 60);
       for (const q of g.particles()) {
         if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x;
         if (q.y < y0) y0 = q.y; if (q.y > y1) y1 = q.y;
@@ -164,19 +150,16 @@ const all = [];
     return { span: (x1 - x0) * (y1 - y0), area: g.area() };
   });
   chk('the area the prediction uses is the area the particles reach',
-      Math.abs(r.span / r.area - 1) < 0.02,
+      Math.abs(r.span / r.area - 1) < 0.005,
       `centres span ${Math.round(r.span)}, prediction uses ${Math.round(r.area)}`);
 }
 
 // ── The walls do the thermalising ────────────────────────────────────
 {
-  const r = await sample({ temp: 400, volume: 80, count: 200 }, 15);
-  // Averaged over the window, not read off one frame: a snapshot of 200
-  // particles carries a 7% standard error all by itself, so a single-frame
-  // reading against a 12% bound is a coin toss — which it duly lost on the
-  // second run, at 338 against a set point of 400.
+  const r = await sample({ temp: 400, volume: 80, count: 200 });
+  // Good to 0.2%. Fifteen windows gave 4%, and 370 for 400 was an ordinary draw.
   chk('the gas comes out at the temperature on the dial',
-      Math.abs(r.kT / 400 - 1) < 0.12, `set 400, measured ${r.kT.toFixed(1)}`);
+      Math.abs(r.kT / 400 - 1) < 0.02, `set 400, measured ${r.kT.toFixed(1)}`);
 
   // The point of the diffuse walls: they are the only thing coupling x to y.
   // A frozen imbalance is constant to the last bit; an exchanging one moves.
@@ -184,24 +167,22 @@ const all = [];
   const mean = imb.reduce((a, b) => a + b) / imb.length;
   const sd = Math.sqrt(imb.reduce((a, b) => a + (b - mean) ** 2, 0) / imb.length);
   chk('the two axes exchange energy rather than keeping whatever the first draw gave them',
-      sd > 1e-3 && Math.abs(mean) < 0.09,
+      sd > 1e-2 && Math.abs(mean) < 0.03,
       `imbalance drifts by ${(sd * 100).toFixed(2)}% about a mean of ${(mean * 100).toFixed(2)}%`);
 }
 
 // ── The speeds are Maxwell–Boltzmann ─────────────────────────────────
 {
-  await setV('temp', 300); await setV('volume', 90); await setV('count', 240);
-  await page.waitForTimeout(2600);
-  const r = await page.evaluate(async () => {
-    // Pool many frames so the histogram is not one snapshot of 240 particles.
+  await sample({ temp: 300, volume: 90, count: 240 }, 1);
+  const r = await page.evaluate(() => {
+    // Three thousand looks half a second apart, some 1500 s of gas.
     const g = window.__gas;
     const BINS = 14;
     const hist = new Array(BINS).fill(0);
     let n = 0, sv2 = 0;
-    const t0 = performance.now();
     const speeds = [];
-    while (performance.now() - t0 < 9000) {
-      await new Promise((ok) => setTimeout(ok, 400));
+    for (let k = 0; k < 3000; k++) {
+      for (let i = 0; i < 30; i++) g.advance(1 / 60);
       for (const q of g.particles()) {
         const v = Math.hypot(q.vx, q.vy);
         speeds.push(v); sv2 += v * v; n++;
@@ -223,28 +204,24 @@ const all = [];
     return { hist, exp: exp.map((v) => v / tot), n };
   });
   /*
-   * A particle's speed only changes when it hits a wall, so pooling frames
-   * does not buy independent draws: over nine seconds each particle turns
-   * over a handful of times, which is a few thousand real samples, not the
-   * tens of thousands the raw count suggests. Five points is about 3σ on that
-   * — and a first pass at 2.5 points passed on the clean page and failed under
-   * a planted defect that cannot touch a velocity, which is how a bound gets
-   * found out. It still has no trouble with a distribution of the wrong shape:
-   * Gaussian instead of Rayleigh misses by twenty.
+   * A particle's speed only changes when it hits a wall, so looks close together
+   * are the same look. Nine seconds of them were worth a few thousand speeds and
+   * asked for five points; 1500 s put the worst bin 0.17 ± 0.06 points out over
+   * thirty trials. A Gaussian in place of the Rayleigh misses by twenty.
    */
   let worst = 0;
   for (let b = 0; b < r.hist.length; b++) {
     worst = Math.max(worst, Math.abs(r.hist[b] / r.n - r.exp[b]));
   }
   chk('the speeds the walls hand back are Maxwell–Boltzmann',
-      worst < 0.05, `worst bin off by ${(worst * 100).toFixed(2)} points over ${r.n} samples`);
+      worst < 0.01, `worst bin off by ${(worst * 100).toFixed(2)} points over ${r.n} samples`);
 }
 
 // ── The live page ────────────────────────────────────────────────────
 {
-  await sample({ temp: 300, volume: 70, count: 120 }, 10);
+  await watch({ temp: 300, volume: 70, count: 120 }, 10);
   // One round trip: the tally moves between frames, so reading the DOM in a
-  // second call and comparing it to a windowed mean would only be measuring
+  // second call and comparing it to the tally would only be measuring
   // how long the round trip took.
   const shown = await page.evaluate(() => ({
     meas: document.getElementById('out-pmeas')?.textContent.trim(),
@@ -272,7 +249,7 @@ const all = [];
     const g = window.__gas;
     const m = [], i = [];
     for (let k = 0; k < 12; k++) {
-      await new Promise((ok) => setTimeout(ok, 220));
+      for (const was = g.windows(); g.windows() === was;) await new Promise((ok) => requestAnimationFrame(ok));
       m.push(g.measuredPressure()); i.push(g.predictedPressure());
     }
     const spread = (a) => Math.max(...a) - Math.min(...a);
@@ -280,7 +257,7 @@ const all = [];
   });
   chk('and it is a measurement — it wanders where the prediction sits still',
       drift.m > drift.mean * 0.004 && drift.i === 0,
-      `tally moved ${(100 * drift.m / drift.mean).toFixed(2)}% over 12 frames, `
+      `tally moved ${(100 * drift.m / drift.mean).toFixed(2)}% over 12 windows, `
       + `prediction moved ${drift.i}`);
   chk('and the particle count readout is the particles there are',
       parseInt(shown.n, 10) === shown.count, `${shown.n} vs ${shown.count}`);

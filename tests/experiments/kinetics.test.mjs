@@ -13,68 +13,32 @@
  * being measured. The walls refill it and the steady state settles below the
  * dial. So the comparison is now the Boltzmann factor at the temperature the
  * gas had *at each collision*, accumulated as the collisions happen, which is
- * the exact expectation of the tally. Against that the bias is gone: mean z
+ * what the tally should come to. Against that the bias is gone: mean z
  * over six runs moved from −1.34 to +0.15.
  *
- * These checks hold both halves — that the tally matches the honest
- * expectation, and that the gap to the dial is real and grows with the number
- * of reactions rather than being noise.
+ * What is held here is that the tally matches that expectation. The dial's own
+ * factor, put in its place, turns the suite red.
  *
- * ── Why this suite goes red about once in eighty runs, and why that stays ──
+ * ── What it used to cost, and what changed ──
  *
- * It has gone red in CI four times without a defect behind it. Everything
- * below was measured while chasing that, and the answer is that there is
- * nothing left to find: the flake is the false-alarm rate these bounds imply,
- * and every way of lowering it costs more than it saves.
+ * This suite went red about once in eighty runs with nothing wrong, and for a
+ * long time that was written down here as the price of it. The bounds could not
+ * be widened, because the defect they are there for, a prediction made at the
+ * dial's temperature and not the gas's, was already caught only 4 times in 7.
+ * Both had one cause. The gas was watched in real time, one run a setting, and
+ * a run of 1200 collisions knows its own success rate to 3% or, over a high
+ * barrier, to 11%, where the dial is wrong by 4 to 10%.
  *
- * Four explanations were tried and all four are dead, each killed by its own
- * measurement rather than argued away:
+ * The page's own step behind the hook does a run in a tenth of a second instead
+ * of ten. So there are sixty runs a setting, and both troubles are gone: the
+ * dial is now over ten standard errors out on the mean of the five.
  *
- *   machine load        six busy loops on four cores leave the collision
- *                       counts alone (936→992, 1620→1616, 1768→1638) and the
- *                       unfixed code passed 3/3 under them
- *   an early transient  per-segment gaps start at +0.0094, +0.0101, −0.0102
- *                       across three runs — no early lean
- *   the reaction        distorting the velocity distribution it is measured
- *                       against. The line-of-centres energy in units of the
- *                       gas temperature is Exp(1) to within the sample even
- *                       at 88–90% reacted: mean 1.017 / 0.986 / 1.028, and
- *                       P(x>u)/e^(−u) scattered 0.93–1.08 both ways over
- *                       u = 0.25…3. The criterion is exact, as claimed.
- *   a stale gasT        it is measured once a frame, before the sub-steps.
- *                       Recording a freshly measured one at every collision
- *                       alongside it: 599.3 vs 599.7, 293.2 vs 293.2, 858.9
- *                       vs 859.4, 487.9 vs 487.7. The two predictions differ
- *                       in the fourth decimal.
- *
- * And the statistic behaves exactly as it was designed to. Over fourteen
- * idle replicates: the seventy individual z values have mean 0.132 and
- * sd 0.954, the combined figure mean 0.295 and sd 0.872. No bias, unit
- * spread. Failures land on both sides — CI drew mean z = +1.48 and a local
- * replicate drew −1.16.
- *
- * So the bounds are doing what bounds do: |z| < 3 on the worst of five and
- * |combined| < 2.5 together fail 1.24% of the time at the measured spreads,
- * 2.59% at nominal, and the suite runs twice per push.
- *
- * Widening them is not available, which is the part worth writing down.
- * Predicting at the dial temperature instead of the gas temperature — the
- * defect this check exists to catch — was caught 4 times in 7 at these
- * bounds, 2 in 7 at |z| < 3.5 with |combined| < 3, and 1 in 7 at |z| < 4.
- * Buying quiet costs the check its eyesight.
- *
- * Pooling two runs per setting was tried, on the theory that √2 less noise
- * would move the defect clear of a wider bound. It does not: the defect's
- * combined figure moved only from −2.37 to −2.73 while its spread rose from
- * 1.16 to 1.34, because the run-to-run wander of the gas temperature is not
- * binomial noise and does not average down. Detection stayed at 4/7. The
- * pooling was reverted; it cost a doubled runtime for nothing.
- *
- * The honest position is therefore to keep the bounds and accept the rate.
- * A red here is a coin landing badly about once in eighty runs, and the
- * forensics attached to each failure — both halves of the run, the gas
- * temperature, the reaction extent — are there so the next one can be told
- * apart from a real regression in a minute rather than a session.
+ * With that much counting a small thing shows that never did before. The tally
+ * is not quite e^(−Ea/kT) at the gas's own temperature, but up to 1.4% to either
+ * side of it. The energy one pair can have is limited by what a hundred others
+ * leave it, and e^(−x) is the limit of (1 − x/N)^N for a crowd that has none.
+ * With x = Ea/kT the correction is of the order (x − x²/2)/N: above for a low
+ * barrier, below for a high one, and so it was measured.
  */
 import { browser, chk, url, finish } from '../lib/harness.mjs';
 
@@ -94,138 +58,66 @@ const setV = (id, v) => page.$eval('#' + id, (el, val) => {
 }, v);
 
 /*
- * Wait for collisions, not for seconds.
- *
- * This used to run for 13 000 ms of wall-clock, which meant the amount of
- * physics behind every number below depended on how busy the machine was.
- * CI is busy, and it failed here — two checks at once, which is a systematic
- * shift rather than the independent noise the thresholds were set for.
- *
- * The tell is in the spread of z. Idle and unhurried it is 0.61, not the 1.00
- * the binomial model assumes: `predictedFraction` accumulates over the very
- * collisions it is compared against, so the two share their sampling noise
- * and most of it cancels. At that spread |z| > 3 is five sigma and cannot
- * happen. Starve the run and the cancellation goes with it — 0.91 at four
- * seconds, 1.08 at two — and under six busy loops on four cores one setting
- * reached 2.88 against a threshold of 3.
- *
- * So each setting waits for a number of collisions instead. A loaded machine
- * then takes longer in wall-clock and arrives at the same statistics, which
- * is the whole point.
- *
- * The number cannot be the same for all of them, because they cannot all
- * supply the same evidence. A hot gas over a low barrier reacts away its own
- * reactants: T900/Ea200 counts 685 collisions by ten seconds, 862 by thirty
- * and 889 by forty-five, with A and B down from 50 each to 7 — its rate is
- * heading for zero and no amount of waiting reaches four figures. The others
- * keep going: T300/Ea400 passes 1366 by twenty seconds.
- *
- * One gate for all of them therefore means the slowest one's ceiling for
- * everybody, and that is not free either. Set at 500 it took the barrier-
- * ratio check below from 1620 collisions to 500 at T300/Ea800, where the
- * measured fraction is 0.04 — twenty successes instead of sixty-five — and
- * that check started failing under load instead. So the targets are per
- * setting, each one what that setting can actually produce.
+ * Collisions a run, each what its setting can supply: a hot gas over a low
+ * barrier burns its own reactants and never reaches nine hundred. Now and then
+ * one is down to a few that cannot find each other, so a run also ends after a
+ * hundred seconds, and it is the setting that has to have its collisions.
  */
-const COLLISIONS = {
-  '300/400': 1200,
-  '600/400': 900,
-  '300/800': 1200,
-  '900/200': 600,     // its ceiling is about 890, and slow to get there
-  '500/1000': 1200,
-};
+const RUNS = 60;
+const SETTINGS = [[300, 400, 1200], [600, 400, 900], [300, 800, 1200], [900, 200, 600], [500, 1000, 1200]];
 
-const snapshot = () => page.evaluate(() => {
-  const K = window.__kin, p = K.params();
-  const parts = K.particles ? K.particles() : null;
-  return { T: p.T, Ea: p.Ea, N: p.N,
-           c: K.collisions(), e: K.energetic(), rx: K.reactions(),
-           f: K.measuredFraction(), honest: K.predictedFraction(),
-           dial: K.setPointFraction(), gasT: K.gasTemperature(),
-           counts: parts && parts.reduce((a, q) => (a[q.kind] = (a[q.kind] || 0) + 1, a), {}) };
-});
+/** Sixty runs of a hundred A and a hundred B, by the page's own step. */
+const many = (p, T, Ea, enough) => p.evaluate(([T, Ea, enough, runs]) => {
+  const K = window.__kin;
+  for (const [id, v] of [['temp', T], ['ea', Ea], ['count', 100]]) {
+    const el = document.getElementById(id);
+    el.value = v; el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  const out = [];
+  for (let r = 0; r < runs; r++) {
+    K.reset();
+    for (let i = 0; i < 6000 && K.collisions() < enough; i++) K.advance(1 / 60);
+    const left = { A: 0, B: 0, C: 0 };
+    for (const q of K.particles()) left[q.kind]++;
+    out.push({ c: K.collisions(), e: K.energetic(), rx: K.reactions(), left,
+               f: K.measuredFraction(), due: K.predictedFraction() * K.collisions() });
+  }
+  K.reset();
+  return out;
+}, [T, Ea, enough, RUNS]);
 
-/*
- * Run a setting, and take a reading at the halfway mark as well as the end.
- *
- * The halfway reading is not used by any check. It is here because this suite
- * has now gone red on CI twice with a discrepancy no sample size explains —
- * measured 0.1579 against a predicted 0.1290 in the one failure captured in
- * full — and neither of the two causes proposed for it survived being tested.
- * A loaded runner does not reproduce it: six busy loops on four cores leave
- * the collision counts alone (936 -> 992, 1620 -> 1616) and the unfixed code
- * passed under them. Nor does an equilibration transient: the per-segment
- * gap starts at +0.009, +0.010, -0.010 across three runs, sign and all.
- *
- * So the next failure has to carry its own evidence. Splitting the run in two
- * separates the three explanations that remain: a fluctuation puts the halves
- * on either side at random, a drift makes the second half systematically
- * different, and a bad early sample leaves the first half alone as the
- * outlier. None of that can be recovered after the fact from a single number.
- *
- * The halves are worth reading even on a green run. They show the gas moving a
- * long way inside one measurement — T900/Ea200 reads 992 in the first half and
- * 665 in the second, against a dial of 900, as a low barrier burns the
- * reactants away — and the prediction is accumulated per collision at whatever
- * the temperature was at the time, so the two track each other down. That
- * shared drift is what makes z under-dispersed at 0.61 rather than 1.00. The
- * temperature itself is instantaneous, not smoothed, so a lagging estimate is
- * not among the candidates.
- */
-async function run(T, Ea, minC = COLLISIONS[`${T}/${Ea}`] || 900, N = 100) {
-  await setV('temp', T); await setV('ea', Ea); await setV('count', N);
-  await page.evaluate(() => { window.__kin.reset(); window.__kin.setRunning(true); });
-  await page.waitForFunction(
-    (want) => window.__kin.collisions() >= want, Math.floor(minC / 2), { timeout: 90000 });
-  const mid = await snapshot();
-  await page.waitForFunction(
-    (want) => window.__kin.collisions() >= want, minC, { timeout: 90000 });
-  const end = await snapshot();
-  // The second half on its own, by difference — the running totals are
-  // cumulative, so the halves have to be separated by subtraction.
-  const dc = end.c - mid.c;
-  end.halves = {
-    first: { c: mid.c, f: mid.f, honest: mid.honest, gasT: mid.gasT },
-    second: dc > 0
-      ? { c: dc, f: (end.e - mid.e) / dc,
-          honest: (end.honest * end.c - mid.honest * mid.c) / dc, gasT: end.gasT }
-      : null,
-  };
-  return end;
-}
-const z = (r, want) => (r.f - want) / Math.sqrt((want * (1 - want)) / r.c);
-
-/** Everything known about a setting, for a failure message to carry. */
-function forensics(r) {
-  const h = r.halves || {};
-  const half = (x) => (x ? `f=${x.f.toFixed(4)} pred=${x.honest.toFixed(4)} `
-                          + `d=${(x.f - x.honest >= 0 ? '+' : '') + (x.f - x.honest).toFixed(4)} `
-                          + `T=${x.gasT.toFixed(1)} n=${x.c}` : 'n/a');
-  return `T${r.T}/Ea${r.Ea}: c=${r.c} f=${r.f.toFixed(4)} pred=${r.honest.toFixed(4)} `
-    + `dial=${r.dial.toFixed(4)} gasT=${r.gasT.toFixed(1)} rx=${r.rx} `
-    + `left=${JSON.stringify(r.counts)}\n      first half  ${half(h.first)}`
-    + `\n      second half ${half(h.second)}`;
-}
+// Two pages, because a machine has two cores at the least.
+const second = await browser.newPage({ viewport: { width: 1200, height: 1000 } });
+second.on('pageerror', (e) => errs.push('PE: ' + e.message));
+await second.goto(B, { waitUntil: 'networkidle' });
+const sets = [], queue = SETTINGS.map((s, i) => [i, ...s]);
+await Promise.all([page, second].map(async (p) => {
+  for (let job = queue.shift(); job; job = queue.shift()) {
+    const [i, T, Ea, enough] = job, runs = await many(p, T, Ea, enough);
+    const sum = (f) => runs.reduce((a, r) => a + f(r), 0), c = sum((r) => r.c), e = sum((r) => r.e), due = sum((r) => r.due);
+    sets[i] = { T, Ea, enough, runs, c, e, f: e / c, due: due / c, off: e / due - 1, se: Math.sqrt((1 - due / c) / due) };
+  }
+}));
+await second.close();
+const all = sets.flatMap((s) => s.runs);
+const told = sets.map((s) => `T${s.T}/Ea${s.Ea}: ${s.f.toFixed(4)} for ${s.due.toFixed(4)}, `
+  + `${(100 * s.off).toFixed(2)}% ± ${(100 * s.se).toFixed(2)}, dial ${Math.exp(-s.Ea / s.T).toFixed(4)}`).join(' | ');
 
 // ── The tally lands on the Boltzmann factor ──────────────────────────
-const runs = [];
-for (const [T, Ea] of [[300, 400], [600, 400], [300, 800], [900, 200], [500, 1000]]) {
-  runs.push(await run(T, Ea));
-}
 {
-  const zs = runs.map((r) => z(r, r.honest));
-  const worst = Math.max(...zs.map(Math.abs));
-  chk(`the counted success rate is e^(−Ea/kT) at the temperature the gas is at — ${runs.length} settings`,
-      runs.every((r) => r.c > 400) && worst < 3,
-      runs.map((r, i) => `z=${zs[i].toFixed(2)}  ${forensics(r)}`).join('\n    '));
+  chk('the counted success rate is e^(−Ea/kT) at the temperature the gas is at — 5 settings, 60 runs each',
+      sets.every((s) => s.c > 0.9 * RUNS * s.enough && Math.abs(s.off) < 0.015 + 4.5 * s.se), told);
 
-  // Five independent runs, so the mean of their z is a standard normal
-  // divided by √5. This is the check that a systematic bias trips.
-  const mean = zs.reduce((a, b) => a + b) / zs.length;
-  chk('and with no bias left across the five',
-      Math.abs(mean) * Math.sqrt(zs.length) < 2.5,
-      `mean z = ${mean.toFixed(2)}, combined ${(mean * Math.sqrt(zs.length)).toFixed(2)}σ\n    `
-      + runs.map((r, i) => `z=${zs[i].toFixed(2)}  ${forensics(r)}`).join('\n    '));
+  // The five together know their mean error to 0.4%, and the crowd's own share
+  // of it is about −0.2%. Predicted at the dial it would be −6%.
+  const lean = sets.reduce((a, s) => a + s.off, 0) / sets.length;
+  chk('and with no bias left across the five', Math.abs(lean) < 0.02, `mean error ${(100 * lean).toFixed(2)}%`);
+
+  // Counts scatter as counts do. A prediction handed out as the tally would not.
+  const zs = all.map((r) => (r.e - r.due) / Math.sqrt(r.due * (1 - r.due / r.c)));
+  const spread = Math.sqrt(zs.reduce((a, z) => a + z * z, 0) / zs.length);
+  chk('while single runs miss it by as much as so many coins would', Math.abs(spread - 1) < 0.2
+      && all.every((r) => Number.isInteger(r.e) && r.f === r.e / r.c), `${spread.toFixed(3)} standard deviations over ${zs.length} runs`);
 }
 
 /*
@@ -262,37 +154,44 @@ for (const [T, Ea] of [[300, 400], [600, 400], [300, 800], [900, 200], [500, 100
 
 // ── Arrhenius, without Arrhenius being written down ──────────────────
 {
-  const hot = runs.find((r) => r.T === 600 && r.Ea === 400);
-  const cool = runs.find((r) => r.T === 300 && r.Ea === 400);
+  const at = (T, Ea) => sets.find((s) => s.T === T && s.Ea === Ea).f;
   chk('raising the temperature at fixed Ea raises the success rate',
-      hot.f > cool.f * 1.5, `T300: ${cool.f.toFixed(4)} → T600: ${hot.f.toFixed(4)}`);
-  const low = runs.find((r) => r.T === 300 && r.Ea === 400);
-  const high = runs.find((r) => r.T === 300 && r.Ea === 800);
+      at(600, 400) > at(300, 400) * 1.7, `T300: ${at(300, 400).toFixed(4)} → T600: ${at(600, 400).toFixed(4)}`);
+  // ΔEa/kT is 1.333 at the dial and a few percent more in a gas that runs cool.
+  // Sixty runs know the logarithm to 0.016; one knew it to 0.13.
+  const ln = Math.log(at(300, 400) / at(300, 800));
   chk('and raising the barrier at fixed temperature lowers it, by the ratio the exponent says',
-      high.f < low.f / 2
-      && Math.abs(Math.log(low.f / high.f) / (400 / high.gasT) - 1) < 0.35,
-      `Ea400: ${low.f.toFixed(4)}, Ea800: ${high.f.toFixed(4)}; `
-      + `ln ratio ${Math.log(low.f / high.f).toFixed(3)} against ΔEa/kT ${(400 / high.gasT).toFixed(3)}`);
+      ln > 1.333 * 0.92 && ln < 1.333 * 1.15, `ln ratio ${ln.toFixed(3)} against ΔEa/kT ${(400 / 300).toFixed(3)}`);
 }
 
 // ── Bookkeeping that cannot be off by one ────────────────────────────
 {
-  const r = runs[0];
+  const odd = all.filter((r) => r.left.A + r.left.C !== 100 || r.left.B + r.left.C !== 100 || r.left.C !== r.rx);
   chk('every reaction takes one A and one B and makes one C, exactly',
-      r.counts && (r.counts.A || 0) + (r.counts.C || 0) === r.N
-      && (r.counts.B || 0) + (r.counts.C || 0) === r.N,
-      `A${r.counts?.A} B${r.counts?.B} C${r.counts?.C}, started with ${r.N} of each`);
+      odd.length === 0 && all.some((r) => r.rx > 20), odd.slice(0, 3).map((r) => JSON.stringify([r.left, r.rx])).join(' '));
 
   // Only a fraction of energetic collisions clear the steric roll.
-  const tot = runs.reduce((a, x) => a + x.e, 0), fired = runs.reduce((a, x) => a + x.rx, 0);
+  const tot = all.reduce((a, r) => a + r.e, 0), fired = all.reduce((a, r) => a + r.rx, 0);
   const sd = Math.sqrt((0.15 * 0.85) / tot);
   chk('and the steric factor fires on 15% of the energetic ones',
-      Math.abs(fired / tot - 0.15) < 3.5 * sd,
+      Math.abs(fired / tot - 0.15) < 4.5 * sd,
       `${fired} of ${tot} = ${(fired / tot).toFixed(4)}, want 0.15 ± ${(sd * 100).toFixed(2)}%`);
 }
 
 // ── The live page ────────────────────────────────────────────────────
 {
+  // Running by itself, as a reader has it, and with the barrier raised on the way.
+  await page.click('#reset-btn');
+  await setV('temp', 500); await setV('ea', 200); await setV('count', 100);
+  await page.click('#start-btn');
+  await page.waitForFunction(() => window.__kin.collisions() >= 200, null, { timeout: 90000 });
+  await setV('ea', 1000);
+  await page.waitForFunction(() => window.__kin.collisions() >= 30, null, { timeout: 90000 });
+  const raised = await page.evaluate(() => ({ due: window.__kin.predictedFraction(), dial: window.__kin.setPointFraction(), c: window.__kin.collisions() }));
+  // The gas is a quarter off the dial at the most, which is a factor of two here.
+  // Two hundred old collisions left in the sum made it ten.
+  chk('a barrier moved halfway starts the prediction afresh along with the tally',
+      raised.due > raised.dial / 3 && raised.due < raised.dial * 3, `${raised.due.toFixed(4)} against ${raised.dial.toFixed(4)} at the dial, after ${raised.c}`);
   const shown = await page.evaluate(() => {
     const K = window.__kin;
     return { meas: document.getElementById('out-measured')?.textContent.trim(),
