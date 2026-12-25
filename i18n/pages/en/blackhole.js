@@ -2,6 +2,8 @@ window.i18nRegister("en", {
   "ariaLanguage": "Language",
   "ariaStage": "Simulation",
   "ariaSubjects": "Subjects",
+  "bhAuto": "Auto",
+  "bhAutoNow": "Auto ({q})",
   "bhDesc": "A real-time Schwarzschild black hole: the GPU integrates photon geodesics per pixel, bending starlight into an Einstein ring around a Doppler-boosted accretion disk.",
   "bhDisk": "Disk brightness",
   "bhDistance": "Camera distance",

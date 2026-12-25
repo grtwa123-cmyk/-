@@ -2,6 +2,8 @@ window.i18nRegister("zh", {
   "ariaLanguage": "语言",
   "ariaStage": "模拟",
   "ariaSubjects": "学科",
+  "bhAuto": "自动",
+  "bhAutoNow": "自动（{q}）",
   "bhDesc": "实时史瓦西黑洞：GPU 每个像素积分光子测地线，把星光弯成爱因斯坦环，环绕多普勒增强的吸积盘。",
   "bhDisk": "吸积盘亮度",
   "bhDistance": "相机距离",
