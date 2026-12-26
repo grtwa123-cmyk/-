@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { browser, chk, url, finish, lang } from "./lib/harness.mjs";
+import { browser, chk, url, finish, lang, serveCdn } from "./lib/harness.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WAVE = url("experiments/wave.html");
@@ -215,6 +215,98 @@ const query = (p) => new URL(p.url()).search;
       r.d > r.a && q.get("sep") === r.slider && q.get("width") === "100",
       `a=${r.a}µm d=${r.d}µm, URL says sep=${q.get("sep")}`);
   await ctx.close();
+}
+
+// ── The rows of buttons go with the link ─────────────────────────────
+{
+  /*
+   * Every button of every row, not a sample: which acid, which metal, which
+   * pendulum. A link used to carry the dials alone, and most of these pages opened
+   * on another experiment than the one it was copied from. Some buttons move
+   * dials and others are put out by one, so the whole of what a reader sees is
+   * compared, and one dial has been moved by hand since the button was pressed.
+   */
+  const names = fs.readdirSync(path.join(ROOT, "experiments")).filter((f) => f.endsWith(".html")
+    && /class="(molecule|mode)-list/.test(fs.readFileSync(path.join(ROOT, "experiments", f), "utf8")));
+  const jobs = [];
+  const seen = () => [
+    ...[...document.querySelectorAll(".molecule-list, .mode-list")].filter((r) => r.dataset.url !== "skip")
+      .map((r) => `${r.id}:${r.querySelector(".mol-btn.active")?.dataset.key}`),
+    ...window.__urlState.controls().map((d) => `${d.id}:${window.__urlState.read(d)}`)].join(" ");
+  const lost = [], bare = [];
+  let links = 0;
+  const go = async (p, u) => {
+    await p.goto(u);
+    await p.waitForFunction(() => window.__urlState);
+  };
+  const crew = (work, queue) => Promise.all(Array.from({ length: 3 }, async () => {
+    const ctx = await browser.newContext({ viewport: { width: 1200, height: 950 } });
+    await serveCdn(ctx);
+    const p = await ctx.newPage();
+    while (queue.length) await work(p, queue.shift());
+    await ctx.close();
+  }));
+  await crew(async (p, f) => {
+    await go(p, url(`experiments/${f}`));
+    for (const key of await p.evaluate(() => [...document.querySelectorAll(
+      ".molecule-list:not([data-url=skip]) .mol-btn[data-key], .mode-list:not([data-url=skip]) .mol-btn[data-key]")]
+      .filter((b) => !b.classList.contains("active")).map((b) => b.dataset.key))) jobs.push([f, key]);
+  }, names.slice());
+  const buttons = jobs.length;
+  await crew(async (p, [f, key]) => {
+    for (const dial of [false, true]) {
+      await go(p, url(`experiments/${f}`));
+      await p.evaluate(([k, move]) => {
+        document.querySelector(`.mol-btn[data-key="${k}"]`).click();
+        const d = move && window.__urlState.controls().find((c) => c.type === "range" && c.offsetParent);
+        if (!d) return;
+        d.value = d.value === d.max ? d.min : d.max;
+        for (const kind of ["input", "change"]) d.dispatchEvent(new Event(kind, { bubbles: true }));
+      }, [key, dial]);
+      // Its own debounce writes it: calling write() would hide a button that
+      // changes the page and leaves the address as it was.
+      const wrote = await p.waitForFunction(() => location.search, null, { timeout: 5000 }).catch(() => null);
+      if (!wrote) { bare.push(`${f} ${key}`); continue; }
+      await p.evaluate(() => window.__urlState.write());
+      const here = await p.evaluate(seen), link = p.url();
+      await go(p, link);
+      const there = await p.evaluate(seen);
+      await flush(p);
+      links++;
+      if (here !== there) lost.push(`${link.split("/").pop()} → ${there}`);
+      else if (p.url() !== link) lost.push(`${link.split("/").pop()} became ${query(p)}`);
+    }
+  }, jobs);
+  chk(`pressing a button writes it in the address — ${buttons} buttons on ${names.length} pages`,
+      buttons > 40 && bare.length === 0, bare.slice(0, 4).join(" | "));
+  chk(`and the link opens the page as it was left — ${links} links`,
+      links > 80 && lost.length === 0, lost.slice(0, 3).join(" | "));
+
+  // The apparatus itself and not only the button that stands for it.
+  const PEN = url("experiments/pendulum.html");
+  const { ctx, p, errs } = await open(`${PEN}?mode-list=newton&balls=7`);
+  const balls = await p.evaluate(() => window.__pen.cradleState().length);
+  chk("a link to Newton's cradle hangs the seven balls it says",
+      balls === 7 && errs.length === 0, `${balls} balls ${errs.slice(0, 1)}`);
+  await ctx.close();
+
+  // Melting is a temperature and a density. A density put back by hand to the
+  // page's first is not in the link, and may not be the preset's either.
+  const g = await open(`${url("experiments/phases.html")}?preset-list=gas&temp=1.5`);
+  const rho = await g.p.$eval("#density", (e) => e.value);
+  chk("a dial the link leaves out is at the page's default, not the preset's",
+      rho === "0.8" || rho === "0.80", rho);
+  await g.ctx.close();
+
+  const none = [];
+  for (const v of ["nonsense", "%22%5D", "a".repeat(300), ""]) {
+    const r = await open(`${PEN}?mode-list=${v}`);
+    const on = await r.p.$eval("#mode-list .active", (b) => b.dataset.key);
+    await flush(r.p);
+    if (on !== "wave" || query(r.p) !== "" || r.errs.length) none.push(`${v.slice(0, 9)} → ${on} ${r.errs.slice(0, 1)}`);
+    await r.ctx.close();
+  }
+  chk("a button that is not there is not pressed", none.length === 0, none.join(" | "));
 }
 
 // ── It does not fill the back button ─────────────────────────────────
