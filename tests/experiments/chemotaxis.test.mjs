@@ -373,14 +373,22 @@ const crossover = (v, tau, t) => 2 * v * v * tau * tau * (t / tau - 1 + Math.exp
  * ℓ = D/v_d, with v_d = (v/k)(1 − √(1 − k²)). Both D and v_d come from the
  * closed forms; ℓ is fitted from the bars.
  */
-async function profile(v, tau, beta, settle, sample) {
-  const d = await page.evaluate(async (a) => {
-    window.__chemo.set({ n: 500, v: a.v, tau: a.tau, beta: a.beta });
+/*
+ * Averaged for 2500 s and not for 900. A dish of slow swimmers takes a minute
+ * and a half to forget itself, so 900 s of it are ten looks, and ℓ came out with
+ * a scatter of 2 to 4% at the slowest: 10.9% low in one of a dozen trials, past
+ * a bound of 10%, with the three speeds 13.4% apart where 12 is allowed. The
+ * bounds stay. Every dish has a page of its own, and they run side by side.
+ */
+const SETTLE = 500, SAMPLE = 2500;
+async function profile(p, v, tau, beta) {
+  const d = await p.evaluate(async (a) => {
+    window.__chemo.set({ n: 600, v: a.v, tau: a.tau, beta: a.beta });
     window.__chemo.advance(a.settle);
     window.__chemo.clearStats();
     window.__chemo.advance(a.sample);
     return window.__chemo.read();
-  }, { v, tau, beta, settle, sample });
+  }, { v, tau, beta, settle: SETTLE, sample: SAMPLE });
   const xs = [], ys = [];
   for (let i = 0; i < K.NBIN; i++) {
     if (d.profile[i] < 1) continue;
@@ -390,15 +398,25 @@ async function profile(v, tau, beta, settle, sample) {
   const f = lsq(xs, ys);
   return { l: 1 / f.slope, r2: f.r2, want: d.l, D: d.D, drift: d.drift, k: d.k };
 }
+const profiles = async (cases) => {
+  const dishes = await Promise.all(cases.map(async () => {
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(`${BASE}/experiments/chemotaxis.html`, { waitUntil: 'domcontentloaded' });
+    await p.waitForFunction(() => window.__chemo, null, { timeout: 20000 });
+    return p;
+  }));
+  const out = await Promise.all(cases.map((c, i) => profile(dishes[i], ...c)));
+  await Promise.all(dishes.map((p) => p.close()));
+  return out;
+};
 
 {
   const out = [];
   let worst = 0, worstR2 = 1;
-  for (const [v, tau, beta] of [[60, 0.6, 2], [60, 0.6, 3], [90, 0.6, 2], [60, 1.0, 2]]) {
-    // Settle for several traversal times, then average for as long again.
-    const p0 = await page.evaluate((a) => window.__chemo.predict(a.v, a.tau, a.beta), { v, tau, beta });
-    const settle = Math.min(500, 5 * 716 / p0.drift);
-    const r = await profile(v, tau, beta, settle, Math.min(900, 2 * settle));
+  const cases = [[60, 0.6, 2], [60, 0.6, 3], [90, 0.6, 2], [60, 1.0, 2]];
+  for (const [i, r] of (await profiles(cases)).entries()) {
+    const [v, tau, beta] = cases[i];
     const err = Math.abs(r.l / r.want - 1);
     worst = Math.max(worst, err); worstR2 = Math.min(worstR2, r.r2);
     out.push({ v, tau, beta, k: r.k.toFixed(3), D: r.D.toFixed(0),
@@ -421,10 +439,9 @@ async function profile(v, tau, beta, settle, sample) {
 {
   const out = [];
   const ls = [];
-  for (const v of [40, 80, 120]) {
-    const p0 = await page.evaluate((a) => window.__chemo.predict(a.v, 0.6, 2), { v });
-    const settle = Math.min(500, 5 * 716 / p0.drift);
-    const r = await profile(v, 0.6, 2, settle, Math.min(900, 2 * settle));
+  const speeds = [40, 80, 120];
+  for (const [i, r] of (await profiles(speeds.map((v) => [v, 0.6, 2]))).entries()) {
+    const v = speeds[i];
     ls.push(r.l);
     out.push({ v, 'D = v²τ/2': r.D.toFixed(0), 'v_d': r.drift.toFixed(2),
                'τW/β': (0.6 * K.DISH.w / 2).toFixed(0), 'ℓ fitted': r.l.toFixed(0) });

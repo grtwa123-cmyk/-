@@ -548,10 +548,22 @@ the constant the other. Ask how far the answer moves between the two settings
 and hold the page to that, and to a second reading of the same thing by the
 suite.
 
-**Known flake, do not chase:** `kinetics` fails about 1.24% of runs by
-construction. Four hypotheses were tested and all four killed by
-measurement; the bounds cannot be widened without losing the defect they
-exist to catch. The whole investigation is in the suite header.
+**"It fails by construction" is a statement about how much was measured.**
+`kinetics` stood here for a long time as a flake not to be chased: red in 1.24%
+of runs, and its bounds could not be widened without losing the defect they were
+for, which they caught 4 times in 7. Both were true of one run a setting in real
+time. The page's own step behind the hook does sixty times that in half the
+time, and the same defect is now more than ten standard errors out. Before
+writing a rate of false alarms down as a price, ask whether the page has an
+`advance(dt)`. More counting also shows what was under the noise: the gas had
+read up to 3% low, by the frame rate, behind a bound of 15%.
+
+**Let the numbers wait on nothing that chance can keep from coming.** The
+epidemic's live check waited for an outbreak of six seeds, which die out by
+themselves once in 300 runs, and then the suite did not fail a check, it ran out
+of time. A run of `kinetics` can be left with two particles that never meet. Ask
+of every `waitForFunction` in a suite with chance in it what happens on the day
+it does not come.
 
 ---
 

@@ -289,7 +289,9 @@ const MK = `const M = window.__md;
       return { lc: M.largestCluster(), cf: M.condensedFraction() };
     };
     const mean = (a) => a.reduce((s,x)=>s+x,0)/a.length;
-    const cold = [run(0.35), run(0.35)];
+    // Five. One in thirty is still two drops of half the size when time is up,
+    // and with two runs that was enough to bring the mean near the bound.
+    const cold = [0,1,2,3,4].map(() => run(0.35));
     return { coldCf: mean(cold.map(c=>c.cf)), coldLc: mean(cold.map(c=>c.lc)),
              hot: run(1.5) };`));
   chk('cooled and dilute, the particles gather into a condensed phase',
@@ -348,10 +350,17 @@ const MK = `const M = window.__md;
       for (let b=0;b<bins;b++){ const e=n*exp[b]/se; if(e>3) chi += (obs[b]-e)**2/e; }
       return chi;
     };
+    // Twenty looks, a thousand steps apart. One look at a hundred particles
+    // gives χ² = 8.5 ± 4.2 with a tail past 30, and failed once in 760 runs.
+    let chiAfter = 0, cvAfter = 0;
+    for (let k=0;k<20;k++){
+      for (let i=0;i<1000;i++){ M.step(); if(i%10===0) M.setTemperature(T); }
+      const v = Array.from(M.speeds());
+      chiAfter += compare(v, M.temperature())/20; cvAfter += cv(v)/20;
+    }
     const Tm = M.temperature();
-    const after = Array.from(M.speeds());
-    return { chiBefore: compare(before, 1.0), chiAfter: compare(after, Tm), Tm,
-             cvSeeded, cvAfter: cv(after),
+    return { chiBefore: compare(before, 1.0), chiAfter, Tm,
+             cvSeeded, cvAfter,
              meanKE: M.kinetic()/M.system().N };`));
   const MB_CV = Math.sqrt(4 / Math.PI - 1);          // 0.5227 in two dimensions
   const worstSeeded = Math.max(...r.cvSeeded);
@@ -359,8 +368,8 @@ const MK = `const M = window.__md;
       worstSeeded < 0.25,
       `spread/mean ≤ ${worstSeeded.toFixed(4)} across 5 builds, against ${MB_CV.toFixed(4)} for Maxwell–Boltzmann`);
   chk('collisions drive them onto the Maxwell–Boltzmann distribution',
-      Math.abs(r.cvAfter - MB_CV) < 0.15 && r.cvAfter > worstSeeded * 2
-      && r.chiAfter < r.chiBefore / 5 && r.chiAfter < 30,
+      Math.abs(r.cvAfter - MB_CV) < 0.06 && r.cvAfter > worstSeeded * 2
+      && r.chiAfter < r.chiBefore / 5 && r.chiAfter < 15,
       `spread/mean ${worstSeeded.toFixed(4)} → ${r.cvAfter.toFixed(4)} (want ${MB_CV.toFixed(4)}), `
       + `χ² ${r.chiBefore.toFixed(1)} → ${r.chiAfter.toFixed(1)}`);
   chk('T* really is the mean kinetic energy per particle',
@@ -425,8 +434,13 @@ const MK = `const M = window.__md;
       + `rms/a ${solidState.rmsOverA.toFixed(3)} (0.35 splits solid from melting), `
       + `T* ${solidState.T.toFixed(3)}, t ${solidState.t.toFixed(1)}`);
 
-  await page.click('#preset-list .mol-btn[data-key="liquid"]');
-  await page.waitForTimeout(4000);
+  // Twelve units of its own time, as the solid was given. Four seconds of the
+  // clock were as many as the machine could make of them.
+  const poured = await page.evaluate(() => {
+    document.querySelector('#preset-list .mol-btn[data-key="liquid"]').click();
+    return window.__md.time();
+  });
+  await page.waitForFunction((t) => window.__md.time() > t + 12, poured, { timeout: 90000 });
   const psiLiquid = parseFloat(await txt('out-psi'));
   chk('the liquid preset drops the order well below the solid',
       psiLiquid < psiSolid * 0.7, `${psiSolid} → ${psiLiquid}`);
