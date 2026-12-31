@@ -362,7 +362,10 @@ function urlProbe(name) {
   await eachPage({ reducedMotion: 'reduce', viewport: { width: 1100, height: 900 } },
   async (page, name) => {
     try {
-      await page.goto(url(`experiments/${name}.html`),
+      // Quality is chosen, or the black hole would lower it by itself between
+      // one photograph and the next, and that is no animation.
+      const still = name === 'blackhole' ? '?ui-quality=low' : '';
+      await page.goto(url(`experiments/${name}.html${still}`),
                       { waitUntil: 'domcontentloaded', timeout: 25000 });
       await page.waitForTimeout(700);
     } catch (e) { broke.push(`${name}: ${String(e.message || e).split('\n')[0]}`); return; }
@@ -550,7 +553,10 @@ function urlProbe(name) {
   await eachPage(retina, async (page, name) => {
     try {
       await page.setViewportSize(name in BELOW_ON_PURPOSE ? small : retina.viewport);
-      await page.goto(url(`experiments/${name}.html`),
+      // Medium by choice: left to itself the page goes down to Low here, there
+      // being no graphics card. That it opens at Medium is for its own suite.
+      const fixed = name in BELOW_ON_PURPOSE ? '?ui-quality=medium' : '';
+      await page.goto(url(`experiments/${name}.html${fixed}`),
                       { waitUntil: 'domcontentloaded', timeout: 25000 });
       /*
        * Wait for a canvas that has been laid out and sized, rather than half

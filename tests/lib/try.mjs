@@ -24,11 +24,17 @@ const HANGUL = /[가-힣]/, HAN = /[一-鿿]/;
  * preset chosen, started, and paused. Every second question is asked of one, its
  * rows measured from the last to the first, and has to come to the same thing.
  * Two of them used to wait for ever for a page that was paused.
+ *
+ * The black hole's quality is the exception: it is moved to Low and not to the
+ * last option. That is Ultra, at which one frame costs four times what it does
+ * at Medium, and a click waits for about eleven of them. With no graphics card
+ * to draw it, a click on CI ran past its thirty seconds.
  */
 const untidy = () => {
   for (const d of window.__urlState.controls()) {
     if (d.type === "checkbox") d.checked = !d.checked;
     else if (d.type === "range") d.value = d.max;
+    else if (d.id === "ui-quality") d.value = "low";
     else if (d.options) d.selectedIndex = d.options.length - 1;
     for (const kind of ["input", "change"]) d.dispatchEvent(new Event(kind, { bubbles: true }));
   }

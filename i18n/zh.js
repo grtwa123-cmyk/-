@@ -1574,6 +1574,8 @@ window.i18nRegister("zh", {
   bhSpinCCW: "旋转：逆时针",
   bhSpinCW: "旋转：顺时针",
   bhQuality: "画质",
+  bhAuto: "自动",
+  bhAutoNow: "自动（{q}）",
   bhLow: "低",
   bhMedium: "中",
   bhHigh: "高",

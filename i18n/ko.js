@@ -1574,6 +1574,8 @@ window.i18nRegister("ko", {
   bhSpinCCW: "회전: 반시계 방향",
   bhSpinCW: "회전: 시계 방향",
   bhQuality: "품질",
+  bhAuto: "자동",
+  bhAutoNow: "자동 ({q})",
   bhLow: "낮음",
   bhMedium: "보통",
   bhHigh: "높음",

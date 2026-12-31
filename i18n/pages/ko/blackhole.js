@@ -2,6 +2,8 @@ window.i18nRegister("ko", {
   "ariaLanguage": "언어",
   "ariaStage": "시뮬레이션",
   "ariaSubjects": "과목",
+  "bhAuto": "자동",
+  "bhAutoNow": "자동 ({q})",
   "bhDesc": "슈바르츠실트 블랙홀 주변에서 빛이 휘는 경로를 픽셀마다 실시간으로 계산합니다. 별빛이 고리 모양으로 휘는 아인슈타인 고리와, 도플러 효과로 한쪽이 더 밝은 강착 원반을 볼 수 있습니다.",
   "bhDisk": "원반 밝기",
   "bhDistance": "카메라 거리",

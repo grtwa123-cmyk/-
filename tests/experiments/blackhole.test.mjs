@@ -223,6 +223,121 @@ async function shadow(M, D) {
       Math.abs(both.plain.towards / both.plain.away - 1) < 0.06, JSON.stringify(both.plain));
 }
 
+// ── the quality that lowers itself ────────────────────────────────────────
+/*
+ * How fast this machine draws must not decide what is found here, so the page
+ * is run on a clock of the test's own: `frames(gap, n)` is n frames, each of
+ * them gap milliseconds after the one before. The last check is the exception.
+ * It leaves the page alone with the real clock and no graphics card.
+ *
+ * Playwright waits by the page's frames too, which here come only when they are
+ * asked for. So every wait below looks again by the clock on the wall.
+ */
+{
+  const wait = { timeout: 60000, polling: 100 };
+  const open = async (query = '', options = {}, own = true) => {
+    const c = await browser.newContext({ viewport: { width: 320, height: 420 }, ...options });
+    await serveCdn(c);
+    if (own) {
+      await c.addInitScript(() => {
+        let clock = 1000, due = [];
+        performance.now = () => clock;
+        window.requestAnimationFrame = (f) => due.push(f);
+        window.__frames = (gap, n) => {
+          for (let i = 0; i < n; i++) { clock += gap; const now = due; due = []; for (const f of now) f(clock); }
+        };
+      });
+    }
+    const p = await c.newPage();
+    p.on('pageerror', (e) => errs.push(e.message));
+    await p.goto(`${BASE}/experiments/blackhole.html${query}`);
+    await p.waitForFunction(() => window.__bh && window.__urlState, null, wait);
+    return {
+      p, close: () => c.close(),
+      frames: (gap, n) => p.evaluate(([g, k]) => window.__frames(g, k), [gap, n]),
+      look: () => p.evaluate(() => {
+        const canvas = document.querySelector('canvas'), q = document.getElementById('ui-quality');
+        return { level: window.__bh.state().level, select: q.value, says: q.selectedOptions[0].textContent,
+          share: +(canvas.width / canvas.getBoundingClientRect().width / devicePixelRatio).toFixed(2) };
+      }),
+    };
+  };
+  const is = (v, level, share, select = 'auto') => v.level === level && v.select === select && Math.abs(v.share - share) < 0.02;
+
+  const fast = await open();
+  const opened = await fast.look();
+  chk('it opens on Auto, and Auto opens at Medium', is(opened, 'medium', 0.8) && opened.says === 'Auto (Medium)', JSON.stringify(opened));
+  await fast.frames(700, 3);
+  await fast.frames(1000 / 60, 150);
+  const held = await fast.look();
+  chk('three frames held up while the shader is compiled do not lower it', is(held, 'medium', 0.8), JSON.stringify(held));
+  await fast.frames(1000 / 30, 140);
+  const saving = await fast.look();
+  chk('nor does a phone that is held to 30 frames a second', is(saving, 'medium', 0.8), JSON.stringify(saving));
+  await fast.close();
+
+  const slow = await open();
+  await slow.frames(100, 10);
+  const soon = await slow.look();
+  await slow.frames(100, 30);
+  const low = await slow.look();
+  chk('ten frames a second lower it to Low, after two seconds and not at once',
+      is(soon, 'medium', 0.8) && is(low, 'low', 0.55), JSON.stringify([soon, low]));
+  const said = [low.says];
+  for (const code of ['ko', 'zh', 'en']) {
+    await slow.p.click(`.lang-btn[data-lang="${code}"]`);
+    await slow.p.waitForFunction((c) => document.documentElement.lang === c, code, wait);
+    said.push((await slow.look()).says);
+  }
+  chk('and the select says so in three languages',
+      said.join() === 'Auto (Low),자동 (낮음),自动（低）,Auto (Low)', said.join());
+  await slow.p.evaluate(() => {
+    const m = document.getElementById('ui-mass');
+    m.value = '1.5'; m.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  await slow.p.waitForFunction(() => location.search.includes('ui-mass'), null, wait);
+  const link = await slow.p.evaluate(() => location.search);
+  chk('a link sent from there does not carry the Low, which nobody chose', link === '?ui-mass=1.5', link);
+  await slow.frames(250, 12);
+  const fps = await slow.p.locator('#ui-fps').textContent();
+  chk('the frame rate it shows is the real one, below ten as well', fps === '4', `${fps} at four a second`);
+
+  const kept = [];
+  for (const [name, share] of [['medium', 0.8], ['high', 1], ['ultra', 1.25]]) {
+    await slow.p.selectOption('#ui-quality', name);
+    await slow.frames(300, 20);
+    const v = await slow.look();
+    if (!is(v, name, share, name)) kept.push(JSON.stringify(v));
+  }
+  chk('what the reader chose stays, however slow it is', kept.length === 0, kept.join(' '));
+  await slow.p.selectOption('#ui-quality', 'auto');
+  const again = await slow.look();
+  await slow.frames(100, 30);
+  const after = await slow.look();
+  chk('and choosing Auto again starts again from Medium',
+      is(again, 'medium', 0.8) && is(after, 'low', 0.55), JSON.stringify([again, after]));
+  await slow.close();
+
+  const sent = await open('?ui-quality=medium');
+  await sent.frames(100, 30);
+  const chosen = await sent.look();
+  chk('what a link chose stays as well', is(chosen, 'medium', 0.8, 'medium'), JSON.stringify(chosen));
+  await sent.close();
+
+  const calm = await open('', { reducedMotion: 'reduce' });
+  await calm.frames(100, 30);
+  const still = await calm.look();
+  chk('a page standing still for less motion is lowered too, since it goes on drawing',
+      is(still, 'low', 0.55), JSON.stringify(still));
+  await calm.close();
+
+  const real = await open('', { viewport: { width: 1600, height: 1000 } }, false);
+  await real.p.waitForFunction(() => window.__bh.state().level === 'low', null, wait).catch(() => {});
+  const own = await real.look();
+  chk('and with no graphics card and the real clock it gets there by itself', is(own, 'low', 0.55), JSON.stringify(own));
+  await real.close();
+}
+
 // ── the badge, and the chrome ─────────────────────────────────────────────
 {
   chk('the page is badged integrated, which is what a geodesic per pixel is',

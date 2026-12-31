@@ -1574,6 +1574,8 @@ window.i18nRegister("en", {
   bhSpinCCW: "Spin: counter-clockwise",
   bhSpinCW: "Spin: clockwise",
   bhQuality: "Quality",
+  bhAuto: "Auto",
+  bhAutoNow: "Auto ({q})",
   bhLow: "Low",
   bhMedium: "Medium",
   bhHigh: "High",
