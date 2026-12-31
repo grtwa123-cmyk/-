@@ -551,10 +551,15 @@ const arrivals = async () => {
   chk('for a reader who asked for no motion some stripes stand on the zebra and nothing moves, not even when told to turn', await shot() === was && JSON.parse(was)[0] >= 450 && begun >= 4, `${was}, ${begun / 2} of them along the line`);
   await calm.context().close();
 
+  // A link names the buttons as well as the dials, and a button moves a dial of its own.
+  const lit = (p) => p.$$eval('.molecule-list .active', (l) => l.map((n) => n.dataset.key).join());
+  const sent = await open({}, '?shape-list=leopard&from-list=end&iodine=0.2&size=60&turn=-90'), s = await shown(sent);
+  chk('a link opens on the figure, the start, the gel and the side it names', s.shape === 'leopard' && s.from === 'end' && await lit(sent) === 'leopard,end' && s.dials.iodine === 0.2 && s.dials.size === 60 && s.dials.turn === -90 && near(s.mm, 0.6 * 1.25, 1e-9) && await sent.evaluate(() => __turing.live.q.iodine === 0.2 && __turing.view().eye.z[0] < -0.9), JSON.stringify([s.shape, s.from, s.dials]));
+  await sent.context().close();
   // Pressed before the figure is there, as a reader does who knows what they want.
-  const quick = await open({}, '?iodine=0.6&size=60&turn=-90', () => { document.addEventListener('DOMContentLoaded', () => document.querySelector('[data-key=leopard]').click()); }), s = await shown(quick);
-  chk('a link that carries dials opens on a gel and a side made to them, and what is pressed before there is a figure is done once there is', s.shape === 'leopard' && s.from === 'all' && s.dials.iodine === 0.08 && s.dials.size === 60 && s.dials.turn === -90 && near(s.mm, 0.6 * 1.25, 1e-9) && await quick.evaluate(() => __turing.live.q.iodine === 0.08 && __turing.view().eye.z[0] < -0.9), JSON.stringify([s.shape, s.dials]));
-  await quick.context().close();
+  const early = await open({}, '', () => { document.addEventListener('DOMContentLoaded', () => setTimeout(() => { window.before = !window.__turing; document.querySelector('[data-key=deer]').click(); })); }), q0 = await shown(early);
+  chk('and what is chosen before there is a figure is what the first gel is laid by', await early.evaluate(() => window.before && __turing.live.q.iodine === 0.55) && q0.shape === 'deer' && q0.from === 'all' && await lit(early) === 'deer,all' && q0.dials.iodine === 0.55, JSON.stringify([q0.shape, q0.from, q0.dials]));
+  await early.context().close();
 
   const blind = await open({}, '', () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { return /webgl/.test(kind) ? null : get.call(this, kind, ...more); }; const P = CanvasRenderingContext2D.prototype, write = P.fillText; window.said = []; P.fillText = function (t, ...more) { window.said.push(t); return write.call(this, t, ...more); }; });
   await fresh(blind, 'deer', {}, 5); const told = await settle(blind), said = await blind.evaluate(() => { window.said.length = 0; window.dispatchEvent(new Event('resize')); return window.said.join(' '); });

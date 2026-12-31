@@ -708,40 +708,40 @@
   const SPIN = 15, spin = el("rotate-toggle");         // degrees a second
   /** Turned to another side, and the dial with it. */
   function face(to) { yaw = to - 360 * Math.floor((to + 180) / 360); input.turn.value = String(Math.round(yaw)); syncLabels(); }
+  // The figure takes a moment to make. What is chosen before then is taken down at once all the same, for a link chooses by
+  // pressing the buttons and is read back off them right away, and the first gel is laid by it.
   /** Another mixture under the same pattern. */
-  function mix() { live.mix(set.iodine, set.starch); ripples = growths(set.iodine, set.starch); turn(); }
-  // The figure takes a moment to make. Whatever is pressed before then waits for it.
-  const waiting = [], soon = (act) => (ev) => { if (live) act(ev); else waiting.push(() => act(ev)); };
-  for (const [k, i] of Object.entries(input)) i.addEventListener("input", () => { syncLabels(); if (live && (k === "iodine" || k === "starch")) mix(); if (k === "turn") yaw = set.turn; });
+  function mix() { if (!live) return; live.mix(set.iodine, set.starch); ripples = growths(set.iodine, set.starch); turn(); }
+  for (const [k, i] of Object.entries(input)) i.addEventListener("input", () => { syncLabels(); if (k === "iodine" || k === "starch") mix(); if (k === "turn") yaw = set.turn; });
 
   const shapeButtons = [...document.querySelectorAll("#shape-list .mol-btn")], fromButtons = [...document.querySelectorAll("#from-list .mol-btn")];
   const light = (list, key) => { for (const b of list) { const on = b.dataset.key === key; b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); } };
-  function begin(where) { from = where; light(fromButtons, from); restart(); }
+  function begin(where) { from = where; light(fromButtons, from); if (live) restart(); }
   for (const b of shapeButtons) {
-    b.addEventListener("click", soon(() => {
-      const key = b.dataset.key, { iodine, from: where } = MIX[key];
-      choose(key);
-      light(shapeButtons, key);
-      if (iodine) { input.iodine.value = String(iodine); syncLabels(); mix(); input.iodine.dispatchEvent(new Event("change", { bubbles: true })); }
+    b.addEventListener("click", () => {
+      const { iodine, from: where } = MIX[shape = b.dataset.key];
+      light(shapeButtons, shape);
+      if (live) choose(shape);
+      if (iodine) { input.iodine.value = String(iodine); syncLabels(); mix(); }
       begin(where || from);
       window.SFX?.click({ gain: 0.2 });
-    }));
+    });
   }
-  for (const b of fromButtons) b.addEventListener("click", soon(() => { begin(b.dataset.key); window.SFX?.click({ gain: 0.2 }); }));
+  for (const b of fromButtons) b.addEventListener("click", () => { begin(b.dataset.key); window.SFX?.click({ gain: 0.2 }); });
 
   const STIR = 0.17;                                   // mm
   function stirred([x, y, z], far = STIR) { live.stir(x, y, z, far); calm = 0; marked = false; look(); }
-  el("again-btn").addEventListener("click", soon(() => restart()));
+  el("again-btn").addEventListener("click", () => { if (live) restart(); });
   // On the flank that is turned to us, or there would be nothing to see.
-  el("stir-btn").addEventListener("click", soon(() => { const { net, body: { piece: [px, y] } } = figure, x = px - net.middle, z = net.side(x, y); stirred([x, y, Math.cos(yaw * Math.PI / 180) < 0 ? -z : z], 0.42); }));
+  el("stir-btn").addEventListener("click", () => { if (!live) return; const { net, body: { piece: [px, y] } } = figure, x = px - net.middle, z = net.side(x, y); stirred([x, y, Math.cos(yaw * Math.PI / 180) < 0 ? -z : z], 0.42); });
   const pauseBtn = el("pause-btn");
   const setPaused = (on) => { paused = on; pauseBtn.textContent = on ? i18nText("waveResumeBtn", "Resume") : i18nText("wavePauseBtn", "Pause"); };
   pauseBtn.addEventListener("click", () => setPaused(!paused));
-  el("reset-btn").addEventListener("click", soon(() => {
+  el("reset-btn").addEventListener("click", () => {
     // reset-defaults.js has put back the dials and pressed the buttons that were lit at the start.
     marks = []; pitch = LEAN; yaw = set.turn;
-    setPaused(false); begin(MIX[shape].from || "all"); hurry();
-  }));
+    setPaused(false); begin(MIX[shape].from || "all"); if (live) hurry();
+  });
   document.addEventListener("langchange", () => { syncLabels(); setPaused(paused); if (live) updateReadouts(); resize(); });
 
   // Rubbing the coat mixes what is under the finger. Dragging anywhere else turns the figure.
@@ -839,13 +839,12 @@
     pitch = LEAN;
     yaw = set.turn;
     openGlass();
-    choose("zebra");
+    choose(shape);
     ripples = growths(set.iodine, set.starch);
     restart();
     hurry();
     resize();
     if (document.fonts) document.fonts.ready.then(resize);    // a line broken to fit another face
-    for (const act of waiting.splice(0)) act();
     requestAnimationFrame(tick);
     window.__turing = hook;
   }

@@ -304,42 +304,61 @@ await page.goto(B, { waitUntil:'networkidle' }); await page.waitForTimeout(500);
   const pts = await page.evaluate(()=>window.__mm.getPoints());
   chk('"Run assay series" records a full 12-point series', pts.length===12,
       `${pts.length} points`);
-  // A six-second assay per point is a small number of random events, and a
-  // least-squares fit on 1/v weights the noisiest of them most heavily — that
-  // is the standard objection to the Lineweaver-Burk plot, and the page says
-  // as much. Measured over 25 sweeps the estimator is unbiased but wide:
-  // Kₘ mean 25.4 against a true 25, sd 3.0, worst single run 39% out. A single
-  // fit held to 30% is therefore a test that fails on correct behaviour, which
-  // is how this first went red on CI.
-  //
-  // So the claim under test is the one that is actually true: repeat the assay
-  // and the average converges on the real constants. sd/√5 is 5.4% for Kₘ, so
-  // 18% is better than three sigma while still catching a genuinely broken
-  // fit, and each individual run only has to be sane.
-  const fits = [await page.evaluate(()=>window.__mm.fitFromPoints())];
-  for (let i = 0; i < 4; i++) {
-    await page.click('#reset-btn'); await page.waitForTimeout(150);
-    await page.click('#sweep-btn');
-    await page.waitForFunction(()=>window.__mm.getPoints().length>=12,{timeout:60000}).catch(()=>{});
-    fits.push(await page.evaluate(()=>window.__mm.fitFromPoints()));
-  }
-  const ok = fits.every((f) => f && Number.isFinite(f.Km) && Number.isFinite(f.Vmax));
-  const mean = (pick) => fits.reduce((a, f) => a + pick(f), 0) / fits.length;
-  const mKm = ok ? mean((f)=>f.Km) : NaN, mVmax = ok ? mean((f)=>f.Vmax) : NaN;
-  chk('the series fit is unbiased: 5 assays average onto Kₘ 25, Vₘₐₓ 24',
-      ok && Math.abs(mKm-25)/25 < 0.18 && Math.abs(mVmax-24)/24 < 0.12,
-      ok ? `mean Kₘ ${mKm.toFixed(1)}, mean Vₘₐₓ ${mVmax.toFixed(2)} ` +
-           `(runs: ${fits.map(f=>f.Km.toFixed(1)).join(', ')})` : 'a sweep produced no fit');
-  chk('no single assay is wildly off (each within 60%)',
-      ok && fits.every((f)=>Math.abs(f.Km-25)/25 < 0.6 && Math.abs(f.Vmax-24)/24 < 0.5),
-      ok ? fits.map(f=>`${f.Km.toFixed(1)}/${f.Vmax.toFixed(1)}`).join(' ') : '');
-  await page.click('#sweep-btn');
-  await page.waitForFunction(()=>window.__mm.getPoints().length>=12,{timeout:60000}).catch(()=>{});
-  chk('the fit readout is filled in once there are points',
-      /K/.test(await txt('out-fit')), await txt('out-fit'));
-  const rising = pts.every((q,k)=>k===0 || q.v > pts[k-1].v*0.92);
-  chk('the recorded series rises and saturates', rising && pts[11].v > pts[0].v*4,
-      pts.map(q=>q.v.toFixed(1)).join(' '));
+  // What a click records: twelve concentrations from 4 to 250, each with the
+  // rate its own six seconds of turnovers make. A count of n is good to 1/√n.
+  const due = await page.evaluate((list) => list.map((q) => {
+    const M = window.__mm, p = { ...M.params(), S: q.S };
+    return M.predicted(p);
+  }), pts);
+  chk('each point of it is a counted rate at its own concentration',
+      pts[0].S === 4 && pts[11].S === 250 && pts.every((q, k) => (!k || q.S > pts[k-1].S) && q.n > 100 && Math.abs(q.v/due[k] - 1) < 5/Math.sqrt(q.n)),
+      pts.map((q,k)=>`${q.S}: ${q.v.toFixed(1)}/${due[k].toFixed(1)}`).join(' '));
+  const fit = await page.evaluate(()=>({ f: window.__mm.fitFromPoints(), said: document.getElementById('out-fit').textContent }));
+  chk('the fit readout is the fit to those points',
+      fit.f !== null && fit.said.includes(fit.f.Km.toFixed(1)) && fit.said.includes(fit.f.Vmax.toFixed(2)), `${fit.said} for ${JSON.stringify(fit.f)}`);
+
+  /*
+   * A least-squares fit on 1/v leans hardest on the noisiest points, which is
+   * the standing objection to the Lineweaver–Burk plot and is said on the page.
+   * Over 3388 such series Kₘ came out at 25.41 ± 2.97 with a tail to 42, and
+   * Vₘₐₓ at 24.14 ± 1.39.
+   *
+   * So five series, which is what there was time to click through, averaged
+   * outside 18% once in 275 runs, one of the five was outside 60% once in 230,
+   * and a series had a point 8% below the one before it once in 1100. Six
+   * hundred by the page's own step take six seconds and know Kₘ to 0.5%. The
+   * 1.6% it lies above 25 is the estimator's own and not chance.
+   */
+  const many = await page.evaluate((list) => {
+    const M = window.__mm, base = M.params(), Km = [], Vmax = [], mean = list.map(() => 0), RUNS = 600;
+    M.setRunning(false);
+    for (let r = 0; r < RUNS; r++) {
+      const series = list.map((S, k) => {
+        const p = { ...base, S };
+        M.rebuild(p);
+        for (let t = 0; t < 6; t += 0.5) M.step(t + 0.5, p);
+        const v = M.measuredRate();
+        mean[k] += v / RUNS;
+        return { S, v, n: M.stats().turnovers };
+      });
+      M.setPoints(series);
+      const f = M.fitFromPoints();
+      Km.push(f ? f.Km : NaN); Vmax.push(f ? f.Vmax : NaN);
+    }
+    M.setPoints([]);
+    document.getElementById('reset-btn').click();
+    M.setRunning(true);
+    return { Km, Vmax, mean };
+  }, pts.map((q) => q.S));
+  const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  chk('the series fit is unbiased: 600 of them average onto Kₘ 25, Vₘₐₓ 24',
+      Math.abs(avg(many.Km)/25 - 1) < 0.05 && Math.abs(avg(many.Vmax)/24 - 1) < 0.025,
+      `mean Kₘ ${avg(many.Km).toFixed(2)}, mean Vₘₐₓ ${avg(many.Vmax).toFixed(2)}`);
+  const close = many.Km.filter((v) => Math.abs(v/25 - 1) < 0.3).length / many.Km.length;
+  chk('and nineteen in twenty of them are within 30% of Kₘ', close > 0.95, `${(100*close).toFixed(1)}%`);
+  chk('the recorded series rises at every step and saturates',
+      many.mean.every((v, k) => !k || v > many.mean[k-1]) && many.mean[11] > many.mean[0]*5 && many.mean[11] < many.mean[10]*1.1,
+      many.mean.map((v) => v.toFixed(2)).join(' '));
 }
 {
   const before = (await page.evaluate(()=>window.__mm.getPoints().length));
