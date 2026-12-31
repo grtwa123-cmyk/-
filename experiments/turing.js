@@ -706,24 +706,25 @@
   function face(to) { yaw = to - 360 * Math.floor((to + 180) / 360); input.turn.value = String(Math.round(yaw)); syncLabels(); }
   /** Another mixture under the same pattern. */
   function mix() { live.mix(set.iodine, set.starch); ripples = growths(set.iodine, set.starch); turn(); }
-  // The figure takes a moment to make. Whatever is pressed before then waits for it.
+  // The figure takes a moment to make, and what is done to the gel before then waits for it. Which figure it is to be and what
+  // is mixed for it does not wait: a link moves the dials after the buttons, and the button's own mixture may not come last.
   const waiting = [], soon = (act) => (ev) => { if (live) act(ev); else waiting.push(() => act(ev)); };
   for (const [k, i] of Object.entries(input)) i.addEventListener("input", () => { syncLabels(); if (live && (k === "iodine" || k === "starch")) mix(); if (k === "turn") yaw = set.turn; });
 
   const shapeButtons = [...document.querySelectorAll("#shape-list .mol-btn")], fromButtons = [...document.querySelectorAll("#from-list .mol-btn")];
   const light = (list, key) => { for (const b of list) { const on = b.dataset.key === key; b.classList.toggle("active", on); b.setAttribute("aria-pressed", String(on)); } };
-  function begin(where) { from = where; light(fromButtons, from); restart(); }
+  function begin(where) { from = where; light(fromButtons, from); if (live) restart(); }
   for (const b of shapeButtons) {
-    b.addEventListener("click", soon(() => {
+    b.addEventListener("click", () => {
       const key = b.dataset.key, { iodine, from: where } = MIX[key];
-      choose(key);
+      if (live) choose(key); else shape = key;
       light(shapeButtons, key);
-      if (iodine) { input.iodine.value = String(iodine); syncLabels(); mix(); input.iodine.dispatchEvent(new Event("change", { bubbles: true })); }
+      if (iodine) { input.iodine.value = String(iodine); syncLabels(); if (live) mix(); input.iodine.dispatchEvent(new Event("change", { bubbles: true })); }
       begin(where || from);
       window.SFX?.click({ gain: 0.2 });
-    }));
+    });
   }
-  for (const b of fromButtons) b.addEventListener("click", soon(() => { begin(b.dataset.key); window.SFX?.click({ gain: 0.2 }); }));
+  for (const b of fromButtons) b.addEventListener("click", () => { begin(b.dataset.key); window.SFX?.click({ gain: 0.2 }); });
 
   const STIR = 0.17;                                   // mm
   function stirred([x, y, z], far = STIR) { live.stir(x, y, z, far); calm = 0; marked = false; look(); }
@@ -833,7 +834,7 @@
     pitch = LEAN;
     yaw = set.turn;
     openGlass();
-    choose("zebra");
+    choose(shape);
     ripples = growths(set.iodine, set.starch);
     restart();
     hurry();

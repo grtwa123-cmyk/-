@@ -530,9 +530,13 @@ const arrivals = async () => {
   await calm.context().close();
 
   // Pressed before the figure is there, as a reader does who knows what they want.
-  const quick = await open({}, '?iodine=0.6&size=60&turn=-90', () => { document.addEventListener('DOMContentLoaded', () => document.querySelector('[data-key=leopard]').click()); }), s = await shown(quick);
-  chk('a link that carries dials opens on a gel and a side made to them, and what is pressed before there is a figure is done once there is', s.shape === 'leopard' && s.from === 'all' && s.dials.iodine === 0.08 && s.dials.size === 60 && s.dials.turn === -90 && near(s.mm, 0.6 * 1.25, 1e-9) && await quick.evaluate(() => __turing.live.q.iodine === 0.08 && __turing.view().eye.z[0] < -0.9), JSON.stringify([s.shape, s.dials]));
+  const quick = await open({}, '?iodine=0.6&size=60&turn=-90', () => { window.addEventListener('DOMContentLoaded', () => { window.early = !window.__turing; document.querySelector('[data-key=leopard]').click(); }); }), s = await shown(quick);
+  chk('a link that carries dials opens on a gel and a side made to them, and what is pressed before there is a figure is done once there is', await quick.evaluate(() => window.early) && s.shape === 'leopard' && s.from === 'all' && s.dials.iodine === 0.08 && s.dials.size === 60 && s.dials.turn === -90 && near(s.mm, 0.6 * 1.25, 1e-9) && await quick.evaluate(() => __turing.live.q.iodine === 0.08 && __turing.view().eye.z[0] < -0.9), JSON.stringify([s.shape, s.dials]));
   await quick.context().close();
+  // The dials of a link are moved after its buttons are pressed, and they have the last word.
+  const sent = await open({}, '?shape-list=leopard&from-list=end&iodine=0.8'), on = await shown(sent);
+  chk('a link to an animal in another mixture than its own opens on that animal in that mixture', on.shape === 'leopard' && on.from === 'end' && on.dials.iodine === 0.8 && await sent.evaluate(() => __turing.live.q.iodine === 0.8 && document.querySelector('#shape-list .active').dataset.key === 'leopard'), JSON.stringify([on.shape, on.from, on.dials]));
+  await sent.context().close();
 
   const blind = await open({}, '', () => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { return /webgl/.test(kind) ? null : get.call(this, kind, ...more); }; const P = CanvasRenderingContext2D.prototype, write = P.fillText; window.said = []; P.fillText = function (t, ...more) { window.said.push(t); return write.call(this, t, ...more); }; });
   await fresh(blind, 'deer', {}, 5); const told = await settle(blind), said = await blind.evaluate(() => { window.said.length = 0; window.dispatchEvent(new Event('resize')); return window.said.join(' '); });
