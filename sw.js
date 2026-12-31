@@ -83,6 +83,18 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(networkFirst(req));
 });
 
+/*
+ * What a response is kept under. The pages write their dials into the query
+ * string, and no file here depends on one, so wave.html?spacing=220 is
+ * wave.html. Kept apart, a page whose slider had been touched was not found
+ * again on a reload without a network, and its reader was told they had never
+ * opened it. The landing page likewise has two addresses and is one file.
+ */
+function keyFor(request) {
+  const url = new URL(request.url);
+  return url.origin + url.pathname.replace(/\/index\.html$/, "/");
+}
+
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
   try {
@@ -91,11 +103,11 @@ async function networkFirst(request) {
     // is a 404 served offline forever, and an opaque response cannot be
     // inspected to know either way.
     if (response && response.ok && response.type === "basic") {
-      cache.put(request, response.clone()).catch(() => {});
+      cache.put(keyFor(request), response.clone()).catch(() => {});
     }
     return response;
   } catch (err) {
-    const hit = await cache.match(request);
+    const hit = await cache.match(keyFor(request));
     if (hit) return hit;
     if (request.mode === "navigate") {
       const shell = await cache.match(FALLBACK);

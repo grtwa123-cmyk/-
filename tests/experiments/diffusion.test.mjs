@@ -214,9 +214,11 @@ async function flux(cfg, secs, reps) {
 
 // ── a bigger hole passes more, but not in proportion ─────────────────────
 {
+  // A hundred and fifty dishes a hole. With twenty-four, twice the hole passed
+  // 1.44 ± 0.12 times as much, which is under four sigma from passing less.
   const out = [];
   for (const poreH of [20, 40, 80, 160]) {
-    const f = await flux({ n: 400, share: 100, poreH, pores: 1, step: 9 }, 1.2, 24);
+    const f = await flux({ n: 400, share: 100, poreH, pores: 1, step: 9 }, 1.2, 150);
     out.push({ poreH, net: f.net });
   }
   let rises = true;

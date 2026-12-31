@@ -123,7 +123,10 @@ const run = (N, n, mu, trees) => page.evaluate(async (a) => {
  * Both are exact, and neither needs a limit.
  */
 {
-  const d = await run(8, 2, 0, 4000);
+  // One tree's depth scatters by 94% of its mean, so four thousand of them know
+  // it to 1.5% and 4% was 2.7 sigma: red once in 140 runs. Twenty-five thousand
+  // know it to 0.6%.
+  const d = await run(8, 2, 0, 25000);
   const want = 8;                        // geometric with p = 1/N, mean N
   chk('with a sample of two the depth is exactly N generations, within 4%',
       Math.abs(d.meanT / want - 1) < 0.04, `${d.meanT.toFixed(3)} vs ${want}`);
@@ -151,12 +154,14 @@ async function spectrum(N, n, trees) {
 {
   const rows = [], out = [];
   let worst = 0;
-  for (const [N, n, trees] of [[60, 6, 6000], [40, 10, 5000], [16, 10, 6000]]) {
+  for (const [N, n, trees] of [[60, 6, 20000], [40, 10, 20000], [16, 10, 20000]]) {
     const sp = await spectrum(N, n, trees);
     for (const r of sp) {
       const e = Math.abs(r.mean / r.exact - 1);
       // Only judge levels the run actually visited often enough to average.
-      if (r.reached * (N === 16 ? 6000 : 5000) < 400) continue;
+      // Twenty thousand trees know the worst of these eighteen to 0.7%. The five
+      // or six thousand there were knew it to 1.4%: red once in 640 runs.
+      if (r.reached * trees < 1500) continue;
       worst = Math.max(worst, e);
       rows.push({ N, n, ...r });
     }
