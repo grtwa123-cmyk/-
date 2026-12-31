@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.2.0</span>
+        <span class="version-tag">v1.3.0</span>
       </div>
     </header>
 
@@ -169,10 +169,33 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="wave.html" data-subject="physics" data-motif="wave" data-tasks="2">
+            <h3 data-i18n="waveTitle">Wave Interference</h3>
+            <p data-i18n="linkWaveString">Two waves running through each other in opposite directions add up to one that stands still.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="resonance.html" data-subject="physics" data-motif="resonance" data-tasks="3">
+            <h3 data-i18n="resTitle">Driven Oscillation &amp; Resonance</h3>
+            <p data-i18n="linkStringResonance">A string rings loudly at certain frequencies only. Each of its harmonics is a resonance.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="spectra.html" data-subject="chemistry" data-motif="spectra" data-tasks="2">
+            <h3 data-i18n="spectraTitle">Hydrogen Spectrum</h3>
+            <p data-i18n="linkSpectraString">A string has only certain frequencies and an atom only certain energies, for the same reason: each holds a wave that is shut in.</p>
+            <p class="card-meta"><span data-i18n="categoryChemistry">Chemistry</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
@@ -180,5 +203,6 @@
   <script src="string.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/string.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

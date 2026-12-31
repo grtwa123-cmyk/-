@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.2.0</span>
+        <span class="version-tag">v1.3.0</span>
       </div>
     </header>
 
@@ -127,10 +127,33 @@
           <p id="pattern-body">—</p>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="molecule.html" data-subject="chemistry" data-motif="molecule" data-tasks="2">
+            <h3 data-i18n="moleculeTitle">Molecule Viewer</h3>
+            <p data-i18n="linkCrystalMolecule">Most molecules are a handful of atoms and done. In a crystal the same arrangement repeats without end.</p>
+            <p class="card-meta"><span data-i18n="categoryChemistry">Chemistry</span></p>
+          </a>
+          <a class="card" href="phases.html" data-subject="chemistry" data-motif="phases" data-tasks="2">
+            <h3 data-i18n="mdTitle">States of Matter — One Potential, Three Phases</h3>
+            <p data-i18n="linkCrystalPhases">Cool particles slowly and they line up into a crystal by themselves.</p>
+            <p class="card-meta"><span data-i18n="categoryChemistry">Chemistry</span></p>
+          </a>
+          <a class="card" href="semiconductor.html" data-subject="physics" data-motif="semi" data-tasks="2">
+            <h3 data-i18n="semiTitle">Semiconductors &amp; Battery</h3>
+            <p data-i18n="linkSemiconductorCrystal">Germanium crystallises like diamond. Swap a few of its atoms for phosphorus or boron and it conducts far better.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/gl3d.js" defer></script>
   <script src="../assets/reduced-motion.js" defer></script>
@@ -138,5 +161,6 @@
   <script src="crystal.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/crystal.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

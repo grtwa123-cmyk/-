@@ -2,7 +2,8 @@
  * One card of the wall, drawn on a canvas that Three.js takes as a texture.
  *
  * The subject, the title, and the experiment's own drawing in white on the
- * subject's colour. That is the whole card. It used to be a pane of glass:
+ * subject's colour, and once a reader has done some of what the page gives to
+ * try, how many. That is the whole card. It used to be a pane of glass:
  * a two-colour gradient, a vignette, grain, a gloss line, a glow behind the
  * figure, an index number, two English tags and "OPEN →", forty-three times
  * over, and the one thing that tells an experiment from its neighbour, the
@@ -102,6 +103,9 @@ export function makeCard(exp, t) {
   x.font = SUBJECT_FONT;
   x.fillStyle = "rgba(255, 255, 255, 0.82)";
   x.fillText(t(CAT_KEY[exp.cat]), EDGE, 62);
+  x.textAlign = "right";
+  x.fillText(window.Tried.mark(exp.url, exp.tasks), CARD_W - EDGE, 62);
+  x.textAlign = "left";
 
   // Three lines at most: a longer title is set smaller, not taller, so the
   // drawing under it stands in the same place on every card.

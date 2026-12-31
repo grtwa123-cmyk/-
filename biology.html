@@ -48,57 +48,57 @@
     </header>
 
     <main class="card-grid">
-      <a class="card" href="experiments/dna.html">
+      <a class="card" href="experiments/dna.html" data-subject="biology" data-motif="dna" data-tasks="2">
         <h2 data-i18n="dnaTitle">DNA Double Helix</h2>
         <p data-i18n="dnaDesc">Type a 5'→3' DNA sequence and the antiparallel complement, hydrogen bonds, and a rotating B-form helix snap into place. GC content, melting temperature, and an mRNA transcript update live.</p>
       </a>
 
-      <a class="card" href="experiments/lotka.html">
+      <a class="card" href="experiments/lotka.html" data-subject="biology" data-motif="lotka" data-tasks="2">
         <h2 data-i18n="lotkaTitle">Predator &amp; Prey</h2>
         <p data-i18n="lotkaDesc">Foxes and rabbits, integrated and then measured. The time average of each population over one whole cycle turns out to be exactly the fixed point it never sits at — Volterra's theorem, holding to a part in 10⁴ on swings five times its size — while the cycle itself runs up to 28% slower than the textbook 2π/√(αγ).</p>
       </a>
 
-      <a class="card" href="experiments/epidemic.html">
+      <a class="card" href="experiments/epidemic.html" data-subject="biology" data-motif="epidemic" data-tasks="2">
         <h2 data-i18n="epidemicTitle">Epidemic — R₀ Counted</h2>
         <p data-i18n="epidemicDesc">Individuals meet, transmit and recover; R₀ is counted out of the run, and the final size then lands on r = 1 − exp(−R₀r), an equation with no closed form.</p>
       </a>
 
-      <a class="card" href="experiments/expression.html">
+      <a class="card" href="experiments/expression.html" data-subject="biology" data-motif="expression" data-tasks="2">
         <h2 data-i18n="expressionTitle">Gene Expression Noise</h2>
         <p data-i18n="expressionDesc">Identical cells transcribing one gene end up holding different amounts. Leave the gene on and the variance equals the mean exactly; let it switch off and the extra width measures the bursts.</p>
       </a>
 
-      <a class="card" href="experiments/diffusion.html">
+      <a class="card" href="experiments/diffusion.html" data-subject="biology" data-motif="diffusion" data-tasks="2">
         <h2 data-i18n="dfTitle">Diffusion Across a Membrane</h2>
         <p data-i18n="dfDesc">A few hundred walkers that know nothing about concentration, and a wall with holes in it. Fick's law comes out of counting — the traffic is heavy both ways, and the flow is only the difference.</p>
       </a>
 
-      <a class="card" href="experiments/chemotaxis.html">
+      <a class="card" href="experiments/chemotaxis.html" data-subject="biology" data-motif="chemotaxis" data-tasks="2">
         <h2 data-i18n="ctTitle">Chemotaxis — Run and Tumble</h2>
         <p data-i18n="ctDesc">A bacterium is too small to tell which way the food is. It swims, tumbles, and only remembers what things were like a moment ago — and that one comparison is enough to climb the gradient.</p>
       </a>
 
-      <a class="card" href="experiments/coalescent.html">
+      <a class="card" href="experiments/coalescent.html" data-subject="biology" data-motif="coalescent" data-tasks="2">
         <h2 data-i18n="clTitle">The Coalescent — Where a Family Tree Comes From</h2>
         <p data-i18n="clDesc">Everyone picks a parent at random. Follow a handful of people back and their lines merge — not because anything drew them together, but because there are only so many parents to pick from.</p>
       </a>
 
-      <a class="card" href="experiments/selection.html">
+      <a class="card" href="experiments/selection.html" data-subject="biology" data-motif="selection" data-tasks="3">
         <h2 data-i18n="nsTitle">Natural Selection &amp; Genetic Drift</h2>
         <p data-i18n="nsDesc">Give three genotypes different survival odds and watch an allele sweep, vanish, or settle at a balanced frequency — with a real finite population running against the infinite-population curve.</p>
       </a>
 
-      <a class="card" href="experiments/enzyme.html">
+      <a class="card" href="experiments/enzyme.html" data-subject="biology" data-motif="enzyme" data-tasks="2">
         <h2 data-i18n="mmTitle">Enzyme Kinetics — Michaelis–Menten</h2>
         <p data-i18n="mmDesc">Every enzyme molecule is its own state machine, jumping between free, bound and inhibited with the mechanism's rate constants. Count the products and the hyperbola draws itself — and each inhibitor moves exactly the constant it should.</p>
       </a>
 
-      <a class="card" href="experiments/neuron.html">
+      <a class="card" href="experiments/neuron.html" data-subject="biology" data-motif="neuron" data-tasks="3">
         <h2 data-i18n="hhTitle">Nerve Impulse — Hodgkin–Huxley</h2>
         <p data-i18n="hhDesc">Four coupled equations and two kinds of ion gate. Nothing checks for a threshold, yet one appears — and it is sharp enough that a thousandth more current turns silence into a full spike.</p>
       </a>
 
-      <a class="card" href="experiments/heart.html">
+      <a class="card" href="experiments/heart.html" data-subject="biology" data-motif="heart" data-tasks="3">
         <h2 data-i18n="heartTitle">Waves in the Heart</h2>
         <p data-i18n="heartDesc">A sheet of heart muscle where every cell fires, sets off its neighbours and then has to rest. One beat at the wrong moment curls into a spiral that goes round by itself, and a shock puts it out.</p>
       </a>
@@ -106,6 +106,8 @@
   </div>
 
   <script src="i18n.js" defer></script>
-  <script type="module" src="assets/index/plates.js"></script>
+  <script src="assets/tried.js" defer></script>
+  <script src="assets/find.js" defer></script>
+  <script type="module" src="assets/index/cards.js"></script>
 </body>
 </html>

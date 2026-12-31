@@ -408,16 +408,12 @@ const CONTRAST = `
 
 // ── One colour per subject, said in two places ───────────────────────
 {
-  // The hubs paint a plate from --plate before any script has run; the wall,
-  // the table and the social card take theirs from the catalogue module.
+  // A card's plate is painted by the stylesheet before any script has run; the
+  // wall, the table and the social card take theirs from the catalogue module.
   const { PLATE } = await import(new URL("../assets/index/experiments.js", import.meta.url).href);
   const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
-  const of = (sel) => {
-    const block = css.slice(css.indexOf(sel)).match(/\{([^}]*)\}/)[1];
-    return (block.match(/--plate:\s*(#[0-9a-f]{6})/i) || [])[1];
-  };
-  const inCss = { Physics: of("\n:root {"), Chemistry: of('\nbody[data-theme="chemistry"]'),
-                  Biology: of('\nbody[data-theme="biology"]') };
+  const inCss = Object.fromEntries(Object.keys(PLATE).map((k) =>
+    [k, (css.match(new RegExp(`--plate-${k.toLowerCase()}:\\s*(#[0-9a-f]{6});`)) || [])[1]]));
   chk("the subjects' colours are the same in the stylesheet and in the catalogue",
       Object.keys(PLATE).every((k) => PLATE[k] === inCss[k]),
       `${JSON.stringify(PLATE)} vs ${JSON.stringify(inCss)}`);

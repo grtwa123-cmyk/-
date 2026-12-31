@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="model" data-i18n="methodModel" data-i18n-title="methodModelWhy" title="A three-dimensional structure built from measured constants — geometry rather than simulation.">Real data</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.2.0</span>
+        <span class="version-tag">v1.3.0</span>
       </div>
     </header>
 
@@ -154,10 +154,33 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="expression.html" data-subject="biology" data-motif="expression" data-tasks="2">
+            <h3 data-i18n="expressionTitle">Gene Expression Noise</h3>
+            <p data-i18n="linkDnaExpression">A gene written in DNA is of use only once it is copied into mRNA, and in each cell that happens by chance.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="coalescent.html" data-subject="biology" data-motif="coalescent" data-tasks="2">
+            <h3 data-i18n="clTitle">The Coalescent — Where a Family Tree Comes From</h3>
+            <p data-i18n="linkDnaCoalescent">Count how many letters differ between two people's DNA and you can judge how long ago their common ancestor lived.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="molecule.html" data-subject="chemistry" data-motif="molecule" data-tasks="2">
+            <h3 data-i18n="moleculeTitle">Molecule Viewer</h3>
+            <p data-i18n="linkMoleculeDna">The hydrogen bonds by which water molecules hold on to each other hold the two strands of DNA together as well.</p>
+            <p class="card-meta"><span data-i18n="categoryChemistry">Chemistry</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
@@ -166,5 +189,6 @@
   <script src="dna.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/dna.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

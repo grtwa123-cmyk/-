@@ -15,12 +15,19 @@
  * carried to steady state rather than a few seconds of animation, and
  * nothing samples the clock.
  *
- * The bounds are measured, not picked. Over ten repetitions of four
- * never-off settings the Fano factor landed in [0.910, 1.086] with σ ≈ 0.045,
- * so the bound below is 0.18 — four sigma. Over four bursty settings the
- * relative error against the formula stayed inside 6% on any single run with
- * σ ≈ 2.9%, so that bound is 15%. Mean error never exceeded 3.2% and the
- * duty cycle never missed by more than 2.1 points.
+ * The bounds are measured, not picked, and on the distribution itself: at
+ * rest such a field is a Poisson whose mean is drawn from a Beta(kon/γ,
+ * koff/γ), so the whole suite can be drawn thousands of times in node. With
+ * 1500 cells, as it was, one run in 350 went red with nothing wrong, most of
+ * them for the ratio of two spreads at the end. Now there are 6000. The mean
+ * scatters by 1.1% at the two settings where it scatters most, the Fano
+ * factor by 1.8% of itself, and by 0.018 about 1 where the gene never
+ * switches off. Every bound is between four and a half and six times that:
+ * none was crossed in 2800 draws of all of them.
+ *
+ * What the old bounds hid came out when one of them was crossed on CI, at a
+ * mean 8.6% too high. Seven of those were luck. The other 1.2 were there every
+ * time: see "A gene that turns twice in a step".
  */
 import { browser, chk, url, finish, lang } from '../lib/harness.mjs';
 import fs from 'node:fs';
@@ -42,7 +49,7 @@ const setV = (id, v) => page.$eval('#' + id, (el, val) => {
 }, v);
 const txt = (id) => page.evaluate((i) => document.getElementById(i)?.textContent.trim(), id);
 
-const CELLS = 1500;
+const CELLS = 6000;
 const sweep = (list) => page.evaluate(
   ([cases, cells]) => cases.map((q) => ({ q, ...window.__expr.run({ cells, ...q }) })),
   [list, CELLS]);
@@ -78,7 +85,7 @@ const show = (r) => `k=${r.q.k} kon=${r.q.kon} koff=${r.q.koff} γ=${r.q.g}`;
    */
   const worst = Math.max(...poisson.map((r) => Math.abs(r.fano - 1)));
   chk('with the gene never switching off the variance equals the mean — Fano is 1',
-      poisson.every((r) => Math.abs(r.fano - 1) < 0.18),
+      poisson.every((r) => Math.abs(r.fano - 1) < 0.09),
       poisson.map((r) => `${show(r)}: F=${r.fano.toFixed(3)}`).join(', ')
       + ` — worst |F−1| = ${worst.toFixed(3)}`);
 
@@ -86,7 +93,7 @@ const show = (r) => `k=${r.q.k} kon=${r.q.kon} koff=${r.q.koff} γ=${r.q.g}`;
   // width right only in the mean would pass the line above and fail here.
   const lean = poisson.reduce((s, r) => s + (r.fano - 1), 0) / poisson.length;
   chk('and it is 1 at every setting, with no lean across them',
-      Math.abs(lean) < 0.09,
+      Math.abs(lean) < 0.045,
       `mean F−1 = ${lean.toFixed(4)} over ${poisson.length} settings`);
 }
 
@@ -95,7 +102,7 @@ const show = (r) => `k=${r.q.k} kon=${r.q.kon} koff=${r.q.koff} γ=${r.q.g}`;
   const rows = flat.map((r) => ({ r, e: r.mean / r.meanTheory - 1 }));
   const worst = Math.max(...rows.map((x) => Math.abs(x.e)));
   chk(`the mean copy number is k·kon/(γ(kon+koff)) — ${flat.length} settings`,
-      worst < 0.08,
+      worst < 0.05,
       rows.map(({ r, e }) => `${show(r)}: ${r.mean.toFixed(1)} vs `
         + `${r.meanTheory.toFixed(1)} (${(e * 100).toFixed(1)}%)`).join(', '));
 }
@@ -111,7 +118,7 @@ const show = (r) => `k=${r.q.k} kon=${r.q.kon} koff=${r.q.koff} γ=${r.q.g}`;
   const rows = bursty.map((r) => ({ r, e: r.fano / r.fanoTheory - 1 }));
   const worst = Math.max(...rows.map((x) => Math.abs(x.e)));
   chk(`switching the gene off widens it by exactly 1 + k·koff/((kon+koff)(kon+koff+γ))`,
-      worst < 0.15,
+      worst < 0.09,
       rows.map(({ r, e }) => `${show(r)}: F=${r.fano.toFixed(2)} vs `
         + `${r.fanoTheory.toFixed(2)} (${(e * 100).toFixed(1)}%)`).join(', '));
 
@@ -129,9 +136,34 @@ const show = (r) => `k=${r.q.k} kon=${r.q.kon} koff=${r.q.koff} γ=${r.q.g}`;
   const rows = flat.map((r) => ({ r, d: r.duty - r.dutyTheory }));
   const worst = Math.max(...rows.map((x) => Math.abs(x.d)));
   chk('the fraction of genes switched on is kon/(kon+koff)',
-      worst < 0.06,
+      worst < 0.03,
       rows.map(({ r, d }) => `${show(r)}: ${(r.duty * 100).toFixed(1)}% vs `
         + `${(r.dutyTheory * 100).toFixed(1)}% (${(d * 100).toFixed(1)}pp)`).join(', '));
+}
+
+// ── A gene that turns twice in a step ────────────────────────────────
+{
+  /*
+   * A gene switched off five times as readily as on. Its odds used to be
+   * worked out one turn at a time, and it was on for 1.7% longer than its
+   * rates allow, with 1.7% too many molecules to show for it. No bound that a
+   * single look at a field can afford sees that, so this is one field looked
+   * at twenty-four times, half a minute apart. Over thirty-six such fields
+   * the mean scattered by 0.15% and the time spent on by 0.20%.
+   */
+  const q = await page.evaluate(() => {
+    const { build, step, measure, DT } = window.__expr;
+    const st = build({ cells: 60000, k: 60, kon: 1, koff: 5, g: 2, speed: 1 });
+    const forward = (minutes) => { for (let i = Math.round(minutes / DT); i > 0; i--) step(st); };
+    forward(4);
+    let mean = 0, duty = 0;
+    for (let i = 0; i < 24; i++) { forward(0.5); const m = measure(st); mean += m.mean / 24; duty += m.duty / 24; }
+    return { mean, duty };
+  });
+  chk('a gene that is switched off as fast as it can be is on for as long as its rates allow, to 0.9%',
+      Math.abs(q.mean / 5 - 1) < 0.009 && Math.abs(q.duty * 6 - 1) < 0.009,
+      `${q.mean.toFixed(4)} molecules for 5 (${(100 * (q.mean / 5 - 1)).toFixed(2)}%), `
+      + `on ${(100 * q.duty).toFixed(3)}% of the time for 16.667% (${(100 * (q.duty * 6 - 1)).toFixed(2)}%)`);
 }
 
 // ── Bursting at a fixed mean ─────────────────────────────────────────
@@ -148,7 +180,7 @@ const show = (r) => `k=${r.q.k} kon=${r.q.kon} koff=${r.q.koff} γ=${r.q.g}`;
   ]);
   const [steady, burst] = pair;
   chk('two genes with the same mean but different bursting are different cells to be',
-      Math.abs(steady.mean - burst.mean) < 1.5
+      Math.abs(steady.mean - burst.mean) < 1
       && burst.fano > 4 * steady.fano
       && burst.silent > steady.silent + 0.2,
       `means ${steady.mean.toFixed(2)} vs ${burst.mean.toFixed(2)}; `
@@ -186,27 +218,26 @@ const show = (r) => `k=${r.q.k} kon=${r.q.kon} koff=${r.q.koff} γ=${r.q.g}`;
    * amount. The spread of the Fano estimate should fall like 1/√cells, so
    * sixteen times the cells should quarter it.
    *
-   * Forty runs at each size, batched into one call rather than one round trip
-   * apiece — which makes forty cheaper than the eight this used to do. Eight
-   * is not enough to estimate a standard deviation, let alone the ratio of
-   * two: measured over twelve trials the ratio ranged 0.13 to 0.82 against a
-   * bound of 0.6, and went over it once in twelve. At forty the same twelve
-   * trials sit between 0.19 and 0.31 with a median of 0.25, which is the
-   * quarter the theory asks for, so the bound comes down to 0.4.
+   * A standard deviation taken from n runs is itself off by 1/√(2n), and the
+   * ratio of two by half as much again. Eight runs at each size went over a
+   * bound of 0.6 once in twelve, and forty over one of 0.4 once in five
+   * hundred, which twelve trials could not show and 8000 did. So there are a
+   * hundred and twenty now, of fields half as large, for the same work, and
+   * 0.4 is five sigma away.
    */
   const spread = (cells, reps) => page.evaluate(([c, r]) => {
     const v = [];
     for (let i = 0; i < r; i++) {
-      v.push(window.__expr.run({ cells: c, k: 20, kon: 1, koff: 0, g: 1 }).fano);
+      v.push(window.__expr.run({ cells: c, k: 20, kon: 1, koff: 0, g: 1 }, 8).fano);
     }
     const m = v.reduce((a, b) => a + b, 0) / v.length;
     return Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / v.length);
   }, [cells, reps]);
-  const small = await spread(200, 40);
-  const big = await spread(3200, 40);
+  const small = await spread(100, 120);
+  const big = await spread(1600, 120);
   chk('the estimate sharpens as more cells are counted, roughly as 1/√cells',
       big < small * 0.4,
-      `σ(F) = ${small.toFixed(3)} at 200 cells, ${big.toFixed(3)} at 3200 `
+      `σ(F) = ${small.toFixed(3)} at 100 cells, ${big.toFixed(3)} at 1600 `
       + `(ratio ${(big / small).toFixed(2)}, 1/4 expected)`);
 }
 

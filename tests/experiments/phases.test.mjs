@@ -117,13 +117,6 @@ const MK = `const M = window.__md;
   chk('diffusion rises as the system is heated',
       at(0.15).D < at(0.80).D && at(0.80).D < at(3.00).D,
       r.map(x=>`T${x.target}:${x.D.toExponential(1)}`).join(' '));
-  // Compared over the same observation window, so this is a ratio of two
-  // things measured the same way rather than of a transport coefficient
-  // against a plateau artefact.
-  chk('melting is a transition, not a slope: displacement jumps by an order of magnitude',
-      at(0.80).rmsOverA / Math.max(at(0.15).rmsOverA, 1e-9) > 5,
-      `rms/a ${at(0.15).rmsOverA.toFixed(3)} → ${at(0.80).rmsOverA.toFixed(3)}`
-      + ` (${(at(0.80).rmsOverA / at(0.15).rmsOverA).toFixed(1)}×)`);
   /*
    * The two cold ones count as one. A hundred and fifty crystals at T* = 0.15
    * gave −2.08 ± 0.02, but one in twenty had a flaw in it and stood near −1.1,
@@ -167,16 +160,16 @@ const MK = `const M = window.__md;
 {
   const t0 = Date.now();
   const d = await page.evaluate(new Function(`${MK}
-    const solid = [];
+    const solid = [], wandered = [];
     for (let r = 0; r < 16; r++) {
       M.build(mk({ T: 0.15, rho: 0.8 }));
       for (let i = 0; i < 20000; i++) { M.step(); if (i % 10 === 0) M.setTemperature(0.15); }
       M.takeMsdReference();
       for (let i = 0; i < 7500; i++) M.step();
-      solid.push(M.diffusion());
+      solid.push(M.diffusion()); wandered.push(Math.sqrt(M.msd()) / M.system().a);
     }
-    const liquid = M.measure(mk({ T: 0.80, rho: 0.8 }), { equil: 6000, sample: 8000 }).D;
-    return { solid, liquid };`));
+    const { D: liquid, rmsOverA: flowed } = M.measure(mk({ T: 0.80, rho: 0.8 }), { equil: 6000, sample: 7500 });
+    return { solid, liquid, wandered, flowed };`));
   const below = d.solid.filter((x) => x < 0).length;
   const med = [...d.solid].map(Math.abs).sort((a, b) => a - b)[8];
   chk('a solid does not diffuse: D is as often below zero as above it',
@@ -187,6 +180,19 @@ const MK = `const M = window.__md;
       med < 0.005 * d.liquid,
       `median |D| ${med.toExponential(2)} vs liquid ${d.liquid.toExponential(2)} `
       + `— ${(100 * med / d.liquid).toFixed(2)}%`);
+  /*
+   * How far the particles got in the same time, so a ratio of two things
+   * measured the same way and not of a transport coefficient against a
+   * plateau. It was asked of one crystal, and a crystal now and then has a
+   * flaw in it that glides: a row or two land one lattice vector over, rms/a
+   * is 0.45 and not 0.16, and the check was red in 2 runs of 36. The middle
+   * one of sixteen does not mind. Over 160 crystals and 160 liquids that is
+   * 0.161 against 1.99 ± 0.19, and the ratio is below 8.9 once in ten thousand.
+   */
+  const middle = [...d.wandered].sort((a, b) => a - b)[8];
+  chk('melting is a transition, not a slope: displacement jumps by an order of magnitude',
+      d.flowed > 7 * middle && middle > 0,
+      `rms/a ${middle.toFixed(3)} → ${d.flowed.toFixed(3)} (${(d.flowed / middle).toFixed(1)}×)`);
 }
 
 // ── The thermostat delivers the temperature it is asked for ───────────

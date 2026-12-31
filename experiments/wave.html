@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.2.1</span>
+        <span class="version-tag">v2.3.0</span>
       </div>
     </header>
 
@@ -174,10 +174,38 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="doppler.html" data-subject="physics" data-motif="doppler" data-tasks="3">
+            <h3 data-i18n="dopplerTitle">Doppler Effect</h3>
+            <p data-i18n="linkWaveDoppler">Move the source and its waves crowd together in front. Put down two sources and their waves make a pattern.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="diffraction.html" data-subject="physics" data-motif="diffraction" data-tasks="3">
+            <h3 data-i18n="diffTitle">Double-Slit Interference &amp; Diffraction</h3>
+            <p data-i18n="linkWaveDiffraction">The pattern that two sets of ripples make, light makes too. That is how we know light is a wave.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="string.html" data-subject="physics" data-motif="standing" data-tasks="3">
+            <h3 data-i18n="swTitle">Standing Waves &amp; Harmonics</h3>
+            <p data-i18n="linkWaveString">Two waves running through each other in opposite directions add up to one that stands still.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="heart.html" data-subject="biology" data-motif="heart" data-tasks="3">
+            <h3 data-i18n="heartTitle">Waves in the Heart</h3>
+            <p data-i18n="linkWaveHeart">Ripples meet and pass through each other. Waves in the heart meet and vanish.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
@@ -185,5 +213,6 @@
   <script src="wave.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/wave.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

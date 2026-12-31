@@ -36,6 +36,9 @@ const check = (name, ok, detail = "") => results.push({ name, ok, detail });
 const { EXPERIMENTS } = await import(
   pathToFileURL(path.join(root, "assets/index/experiments.js")).href
 );
+const { PAIRS, SECTION, nameOf, linksOf, withLinks, withStamps, english } = await import(
+  pathToFileURL(path.join(root, "tools/build-links.mjs")).href
+);
 
 const missingFiles = EXPERIMENTS.filter((e) => !fs.existsSync(path.join(root, e.url)));
 check("every catalogue entry points at a file that exists",
@@ -179,7 +182,9 @@ check("and no key is written twice in the same one", twice.length === 0, twice.s
  * own wavelength, in three languages. It had shared a key with the Doppler page
  * since both said "Wavelength λ", and rewording it for one reworded it for the
  * other. So a key stands on two experiment pages only if it is one of these,
- * which mean the same wherever they are, or is on most pages of the site.
+ * which mean the same wherever they are, or is on most pages of the site. The
+ * links at the foot of a page are other pages' titles on purpose, and are held
+ * to something else further down.
  */
 {
   const COMMON = new Set(("wavePauseBtn waveResumeBtn pauseBtn startBtn csvExportBtn timeScaleLabel "
@@ -192,14 +197,14 @@ check("and no key is written twice in the same one", twice.length === 0, twice.s
   for (const page of pages) {
     for (const file of [`${page}.html`, `${page}.js`].map((f) => path.join(root, "experiments", f))) {
       if (!fs.existsSync(file)) continue;
-      for (const [, k] of fs.readFileSync(file, "utf8").matchAll(/["'`]([A-Za-z][A-Za-z0-9_]*)["'`]/g)) {
+      for (const [, k] of fs.readFileSync(file, "utf8").replace(SECTION, "").matchAll(/["'`]([A-Za-z][A-Za-z0-9_]*)["'`]/g)) {
         if (dict.en.has(k)) on.set(k, (on.get(k) ?? new Set()).add(page));
       }
     }
   }
   const shared = [...on].filter(([, s]) => s.size > 1 && s.size <= pages.length / 2);
   const surprise = shared.filter(([k]) => !COMMON.has(k)).map(([k, s]) => `${k} on ${[...s].join(" and ")}`);
-  const stale = [...COMMON].filter((k) => !shared.some(([q]) => q === k));
+  const stale = [...COMMON].filter((k) => (on.get(k)?.size ?? 0) < 2);     // a word that has come to be on most pages is still one
   check(`no two experiments print the same key unless it is a word they have in common — ${shared.length} such words`,
     surprise.length === 0 && stale.length === 0,
     [...surprise.slice(0, 5), ...stale.map((k) => `${k} is on the list and shared by nobody`)].join("; "));
@@ -208,6 +213,58 @@ check("and no key is written twice in the same one", twice.length === 0, twice.s
 const missingTitles = EXPERIMENTS.filter((e) => !dict.en.has(e.titleKey));
 check("every catalogue title key is defined",
   missingTitles.length === 0, missingTitles.map((e) => e.titleKey).join(", "));
+
+// ── From one experiment to the next ───────────────────────────────────────
+// The links at the foot of the pages are written by tools/build-links.mjs from
+// one list of pairs, so what can go wrong is the list, or pages that were not
+// written again after it, a title or a number of questions had changed.
+{
+  const names = EXPERIMENTS.map(nameOf), en = english();
+  const keyOf = (pair) => `link${pair.map((n) => n[0].toUpperCase() + n.slice(1)).join("")}`;
+  const odd = PAIRS.filter(([a, b], k) => a === b || !names.includes(a) || !names.includes(b)
+    || PAIRS.findIndex((p) => p.includes(a) && p.includes(b)) !== k);
+  check(`every pair to link is of two experiments there are, and is in the list once — ${PAIRS.length} pairs`,
+    odd.length === 0, odd.map((p) => p.join("–")).join(", "));
+
+  const sentences = [...dict.en].filter((k) => /^link[A-Z]/.test(k)), keys = PAIRS.map(keyOf);
+  const unsaid = [...keys.filter((k) => !sentences.includes(k)).map((k) => `no ${k}`),
+                  ...sentences.filter((k) => !keys.includes(k)).map((k) => `${k} is for no pair`)];
+  check("and has its sentence, and no sentence is without a pair", unsaid.length === 0, unsaid.slice(0, 5).join(", "));
+
+  if (!odd.length && !unsaid.length) {
+    const amiss = names.filter((n) => linksOf(n).length < 2 || linksOf(n).length > 4);
+    check("every experiment leads on to two, three or four others", amiss.length === 0,
+      amiss.map((n) => `${n} to ${linksOf(n).length}`).join(", "));
+    const seen = new Set([names[0]]);
+    for (const n of seen) for (const { to } of linksOf(n)) seen.add(nameOf(to));       // a Set grows under its own loop
+    check("and by those links there is a way from any of them to all the rest",
+      seen.size === names.length, `none to ${names.filter((n) => !seen.has(n)).join(", ")}`);
+
+    const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
+    const stale = [...EXPERIMENTS.filter((e) => withLinks(read(e.url), nameOf(e), en) !== read(e.url)).map((e) => e.url),
+                   ...Object.values(HUB).filter((h) => withStamps(read(h)) !== read(h))];
+    check("and what stands in the pages and on the hubs' cards is what node tools/build-links.mjs writes",
+      stale.length === 0, stale.slice(0, 5).join(", "));
+  }
+
+  // "Tried 1 of 3" is out of the number in the catalogue. The questions are in
+  // files a page runs, so each is run here, with nothing behind it.
+  const nothing = new Proxy(function () {}, { get: (_, k) => (k === Symbol.toPrimitive ? () => 1 : nothing), apply: () => nothing });
+  const wrong = [], asked = new Map();
+  for (const e of EXPERIMENTS) {
+    const window = { tryIt: (questions) => { asked.set(e, questions(nothing)); } };
+    vm.runInNewContext(fs.readFileSync(path.join(root, "experiments/try", `${nameOf(e)}.js`), "utf8"), { ...window, window, document: nothing });
+    if (asked.get(e).length !== e.tasks) wrong.push(`${nameOf(e)} asks ${asked.get(e).length}, the catalogue says ${e.tasks}`);
+  }
+  check("the catalogue knows how many things each page gives to try", wrong.length === 0, wrong.join(", "));
+  // And it is by its words that a question is remembered as done.
+  const asks = [...asked.values()].flat().map((q) => q.ask);
+  const nameless = asks.filter((k, i) => typeof k !== "string" || !dict.en.has(k) || asks.indexOf(k) !== i);
+  check(`and every question is a key of its own — ${asks.length} questions`, nameless.length === 0, nameless.slice(0, 4).join(", "));
+
+  const mute = EXPERIMENTS.map((e) => e.titleKey.replace(/Title$/, "Words")).filter((k) => !dict.en.has(k));
+  check("every experiment has the other words people look for it by", mute.length === 0, mute.join(", "));
+}
 
 // ── Hub reachability ──────────────────────────────────────────────────────
 const hubs = { Physics: "physics.html", Chemistry: "chemistry.html", Biology: "biology.html" };

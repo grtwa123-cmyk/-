@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v2.2.0</span>
+        <span class="version-tag">v2.3.0</span>
       </div>
     </header>
 
@@ -121,10 +121,33 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="projectile.html" data-subject="physics" data-motif="projectile" data-tasks="3">
+            <h3 data-i18n="projectileTitle">Projectile Motion</h3>
+            <p data-i18n="linkProjectileImpact">Until the ball lands it is projectile motion. From the moment it touches the ground it is a matter of impulse.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="pendulum.html" data-subject="physics" data-motif="pendulum" data-tasks="3">
+            <h3 data-i18n="pendulumTitle">Pendulums</h3>
+            <p data-i18n="linkPendulumImpact">In Newton's cradle momentum passes from ball to ball. A falling egg hands its momentum to the floor.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+          <a class="card" href="gas.html" data-subject="chemistry" data-motif="gas" data-tasks="2">
+            <h3 data-i18n="gasTitle">Ideal Gas &amp; Kinetic Theory</h3>
+            <p data-i18n="linkGasImpact">Each particle gives the wall a tiny impulse as it bounces. Add them all up and you have the pressure.</p>
+            <p class="card-meta"><span data-i18n="categoryChemistry">Chemistry</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
@@ -132,5 +155,6 @@
   <script src="impact.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/impact.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

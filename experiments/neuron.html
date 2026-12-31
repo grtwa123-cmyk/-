@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.2.0</span>
+        <span class="version-tag">v1.3.0</span>
       </div>
     </header>
 
@@ -174,10 +174,33 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="heart.html" data-subject="biology" data-motif="heart" data-tasks="3">
+            <h3 data-i18n="heartTitle">Waves in the Heart</h3>
+            <p data-i18n="linkHeartNeuron">A heart cell, like a nerve, has to rest for a while after it fires.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="diffusion.html" data-subject="biology" data-motif="diffusion" data-tasks="2">
+            <h3 data-i18n="dfTitle">Diffusion Across a Membrane</h3>
+            <p data-i18n="linkNeuronDiffusion">A nerve has a voltage because ions spread from where there are many to where there are few.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="circuit.html" data-subject="physics" data-motif="circuit" data-tasks="3">
+            <h3 data-i18n="circuitTitle">Ohm’s Law — Series &amp; Parallel</h3>
+            <p data-i18n="linkCircuitNeuron">The membrane of a nerve is an electric circuit too. Its ion channels are resistors that change with the voltage.</p>
+            <p class="card-meta"><span data-i18n="categoryPhysics">Physics</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
   <script src="../assets/url-state.js" defer></script>
@@ -185,5 +208,6 @@
   <script src="neuron.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/neuron.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

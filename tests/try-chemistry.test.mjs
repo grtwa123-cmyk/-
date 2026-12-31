@@ -18,6 +18,7 @@ await workThrough({
   atom: ["Carbon still, but heavier", TARGET],
   molecule: ["Water", "One is straight, one is bent"],
   crystal: ["Face-centered cubic", "Looser"],
+  turing: ["Same width, more of them", "It turns dark and pale over and over", TARGET],
 });
 
 await finish("What there is to try: chemistry");

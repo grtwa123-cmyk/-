@@ -8,6 +8,14 @@ window.i18nRegister("ko", {
   "categoryPhysics": "물리",
   "chemistryHubSubtitle": "반응과 기체, 결정과 스펙트럼, 그리고 원자의 구조를 다룹니다.",
   "chemistryHubTitle": "화학",
+  "findClose": "닫기",
+  "findCount": "{n}개를 찾았습니다.",
+  "findFail": "찾는 데 필요한 파일을 받지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로 고쳐 주세요.",
+  "findHint": "궁금한 것을 적어 보세요. 예: 자석, 건전지, 체르노빌, ㄷㅍㄹ",
+  "findNone": "맞는 실험이 없습니다. 다른 말로 찾아보세요.",
+  "findOpen": "찾기",
+  "findSome": "{n}개 가운데 가까운 것부터 {m}개입니다.",
+  "findTitle": "실험 찾기",
   "goIndexBody": "모든 실험의 목록입니다. 인터넷에 연결되어 있지 않으면 표로 열립니다.",
   "goIndexTitle": "전체 실험",
   "mmRateAxis": "속도 v (µM/s)",
@@ -23,5 +31,7 @@ window.i18nRegister("ko", {
   "themeAuto": "자동",
   "themeDark": "어둡게",
   "themeLabel": "테마",
-  "themeLight": "밝게"
+  "themeLight": "밝게",
+  "triedMark": "과제 {a}/{b}",
+  "wallLoading": "불러오는 중…"
 });

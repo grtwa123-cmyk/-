@@ -48,7 +48,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="measured" data-i18n="methodMeasured" data-i18n-title="methodMeasuredWhy" title="The mechanism runs and the textbook result is read back out of it. Nothing on this page types the answer in.">Measured</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.2.0</span>
+        <span class="version-tag">v1.3.0</span>
       </div>
     </header>
 
@@ -181,10 +181,28 @@
           </ul>
         </details>
       </section>
+
+      <section class="onward" id="onward" aria-labelledby="onward-title">
+        <h2 id="onward-title" tabindex="-1" data-i18n="onwardTitle">Where to go next</h2>
+        <div class="card-grid">
+          <a class="card" href="diffusion.html" data-subject="biology" data-motif="diffusion" data-tasks="2">
+            <h3 data-i18n="dfTitle">Diffusion Across a Membrane</h3>
+            <p data-i18n="linkDiffusionChemotaxis">Particles and bacteria both wander at random. A bacterium also remembers a moment ago, and that is enough to gather where the food is.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+          <a class="card" href="expression.html" data-subject="biology" data-motif="expression" data-tasks="2">
+            <h3 data-i18n="expressionTitle">Gene Expression Noise</h3>
+            <p data-i18n="linkChemotaxisExpression">Chance is useful to bacteria. Turning at random finds them food, and because no two cells are alike a few live through a danger nobody foresaw.</p>
+            <p class="card-meta"><span data-i18n="categoryBiology">Biology</span></p>
+          </a>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="../i18n.js" defer></script>
+  <script src="../assets/tried.js" defer></script>
+  <script src="../assets/find.js" defer></script>
   <script src="../assets/sfx.js" defer></script>
   <script src="../assets/csv.js" defer></script>
   <script src="../assets/reset-defaults.js" defer></script>
@@ -193,5 +211,6 @@
   <script src="chemotaxis.js" defer></script>
   <script src="../assets/try.js" defer></script>
   <script src="try/chemotaxis.js" defer></script>
+  <script type="module" src="../assets/index/cards.js"></script>
 </body>
 </html>

@@ -48,62 +48,67 @@
     </header>
 
     <main class="card-grid">
-      <a class="card" href="experiments/molecule.html">
+      <a class="card" href="experiments/molecule.html" data-subject="chemistry" data-motif="molecule" data-tasks="2">
         <h2 data-i18n="moleculeTitle">Molecule Viewer</h2>
         <p data-i18n="moleculeDesc">Browse common molecules — atoms, bonds, geometry, and the patterns they reveal across matter.</p>
       </a>
 
-      <a class="card" href="experiments/crystal.html">
+      <a class="card" href="experiments/crystal.html" data-subject="chemistry" data-motif="crystal" data-tasks="2">
         <h2 data-i18n="crystalTitle">Crystal Lattice</h2>
         <p data-i18n="crystalDesc">Browse common crystal structures — simple cubic, BCC, FCC, NaCl, CsCl, diamond — and compare their atoms, coordination, and packing.</p>
       </a>
 
-      <a class="card" href="experiments/titration.html">
+      <a class="card" href="experiments/titration.html" data-subject="chemistry" data-motif="titration" data-tasks="2">
         <h2 data-i18n="titrationTitle">Acid–Base Titration</h2>
         <p data-i18n="titrationDesc">An exact charge balance solved at every point, with the equivalence volume then located as the steepest point of the curve rather than calculated — it lands on the calculated volume to a fraction of a part per million, the pH halfway there is pKa, and the pH at it is 7 for a strong acid and the hydrolysis result for a weak one.</p>
       </a>
 
-      <a class="card" href="experiments/gas.html">
+      <a class="card" href="experiments/gas.html" data-subject="chemistry" data-motif="gas" data-tasks="2">
         <h2 data-i18n="gasTitle">Ideal Gas &amp; Kinetic Theory</h2>
         <p data-i18n="gasDesc">Bounce particles in a piston chamber: pressure measured from real wall impacts tracks PV = NkT, and compressing the piston rides the isotherm.</p>
       </a>
 
-      <a class="card" href="experiments/decay.html">
+      <a class="card" href="experiments/decay.html" data-subject="chemistry" data-motif="decay" data-tasks="2">
         <h2 data-i18n="decayTitle">Radioactive Decay</h2>
         <p data-i18n="decayDesc">Watch a population of nuclei decay one by one — pure chance per nucleus builds the exact exponential half-life curve.</p>
       </a>
 
-      <a class="card" href="experiments/electrolysis.html">
+      <a class="card" href="experiments/electrolysis.html" data-subject="chemistry" data-motif="electrolysis" data-tasks="2">
         <h2 data-i18n="elTitle">Electrolysis of Water</h2>
         <p data-i18n="elDesc">Split water above 1.23 V and collect H₂ and O₂ in the exact 2:1 ratio dictated by Faraday's laws — every mole on screen comes from Q = nzF.</p>
       </a>
 
-      <a class="card" href="experiments/redox.html">
+      <a class="card" href="experiments/redox.html" data-subject="chemistry" data-motif="redox" data-tasks="2">
         <h2 data-i18n="rxTitle">Galvanic Cell</h2>
         <p data-i18n="rxDesc">Two metals and a salt bridge. The Nernst equation is not used to compute the voltage — it is where the electrode kinetics settle, and the 59.2 mV moves with the temperature.</p>
       </a>
 
-      <a class="card" href="experiments/kinetics.html">
+      <a class="card" href="experiments/kinetics.html" data-subject="chemistry" data-motif="kinetics" data-tasks="2">
         <h2 data-i18n="kinTitle">Reaction Rates &amp; Collision Theory</h2>
         <p data-i18n="kinDesc">A and B react only when a collision beats the activation barrier — the measured success rate converges to the Boltzmann factor exp(−Eₐ/kT).</p>
       </a>
 
-      <a class="card" href="experiments/atom.html">
+      <a class="card" href="experiments/atom.html" data-subject="chemistry" data-motif="atom" data-tasks="2">
         <h2 data-i18n="atomTitle">Build an Atom</h2>
         <p data-i18n="atomDesc">Drag protons, neutrons, and electrons together: the proton count names the element, electrons set the charge, neutrons make isotopes — with a live stable/unstable readout.</p>
       </a>
 
-      <a class="card" href="experiments/spectra.html">
+      <a class="card" href="experiments/spectra.html" data-subject="chemistry" data-motif="spectra" data-tasks="2">
         <h2 data-i18n="spectraTitle">Hydrogen Spectrum</h2>
         <p data-i18n="spectraDesc">Lift the electron and let it fall: every jump between shells throws out one photon, and the Balmer lines land exactly where a spectroscope sees them.</p>
       </a>
 
-      <a class="card" href="experiments/equilibrium.html">
+      <a class="card" href="experiments/equilibrium.html" data-subject="chemistry" data-motif="equilibrium" data-tasks="3">
         <h2 data-i18n="eqTitle">Chemical Equilibrium &amp; Le Chatelier</h2>
         <p data-i18n="eqDesc">A + B ⇌ C, one molecule at a time. The equilibrium constant is never entered — it is measured from the counts and comes out as k₁/k₋₁. Disturb the mixture and the shift is a result, not a rule.</p>
       </a>
 
-      <a class="card" href="experiments/phases.html">
+      <a class="card" href="experiments/turing.html" data-subject="chemistry" data-motif="turing" data-tasks="3">
+        <h2 data-i18n="turingTitle">Zebra Stripes from a Reaction</h2>
+        <p data-i18n="turingDesc">A small figure of a zebra wears a thin coat of evenly mixed gel. Two substances in it react and spread, and stripes come out by themselves. With another amount of iodine they are a leopard's spots, or a deer's.</p>
+      </a>
+
+      <a class="card" href="experiments/phases.html" data-subject="chemistry" data-motif="phases" data-tasks="2">
         <h2 data-i18n="mdTitle">States of Matter — One Potential, Three Phases</h2>
         <p data-i18n="mdDesc">One Lennard-Jones curve and Newton's second law. Nothing codes for solid, liquid or gas — change the temperature and the same particles freeze, flow and fly apart, with g(r) and the Maxwell–Boltzmann speeds coming out as measurements.</p>
       </a>
@@ -111,6 +116,8 @@
   </div>
 
   <script src="i18n.js" defer></script>
-  <script type="module" src="assets/index/plates.js"></script>
+  <script src="assets/tried.js" defer></script>
+  <script src="assets/find.js" defer></script>
+  <script type="module" src="assets/index/cards.js"></script>
 </body>
 </html>
