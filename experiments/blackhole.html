@@ -78,7 +78,7 @@
       <div class="page-meta">
         <span class="method-tag" data-method="integrated" data-i18n="methodIntegrated" data-i18n-title="methodIntegratedWhy" title="The equations of motion are stepped forward in time. What you see is where they go.">Integrated</span>
         <span class="method-verified" data-i18n="methodVerified" data-i18n-title="methodVerifiedWhy" title="An automated suite holds this page's physics against its closed form on every commit.">Verified</span>
-        <span class="version-tag">v1.6.0</span>
+        <span class="version-tag">v1.7.0</span>
       </div>
       <p class="intro" data-i18n="bhIntro">Each pixel follows one photon backwards through curved spacetime. The dark circle is not the hole but its shadow, 2.6 times as wide, and the arch over it is the far side of the disk, bent up into view.</p>
       <noscript>
@@ -115,8 +115,9 @@
       <div class="control">
         <label for="ui-quality" data-i18n="bhQuality">Quality</label>
         <select id="ui-quality">
+          <option value="auto" id="ui-quality-auto" selected data-i18n="bhAuto">Auto</option>
           <option value="low" data-i18n="bhLow">Low</option>
-          <option value="medium" selected data-i18n="bhMedium">Medium</option>
+          <option value="medium" data-i18n="bhMedium">Medium</option>
           <option value="high" data-i18n="bhHigh">High</option>
           <option value="ultra" data-i18n="bhUltra">Ultra</option>
         </select>
@@ -423,7 +424,7 @@
     // stepScale : 스텝 크기 배율 (커지면 빨라지지만 광자구 근처가 거칠어짐)
     // pixel     : 렌더 해상도 배율 (devicePixelRatio에 곱함)
     // fxaa      : 광자 링·원반 가장자리 계단 현상을 다듬는 후처리 AA
-    // 60fps가 안 나오면 Quality를 Low로 — GPU에 따라 Medium이 기본 타협점.
+    // 기본값은 Auto: Medium으로 시작하고, 기기가 느리면 Low로 내린다.
     // Ultra는 슈퍼샘플링(1.25×)까지 더한 스크린샷용 프리셋.
     const PRESETS = {
       low:    { steps: 140, stepScale: 1.55, pixel: 0.55, bloom: false, fxaa: false },
@@ -574,7 +575,47 @@
       uniforms.uSpin.value *= -1;
       paintSpin();
     });
-    $("ui-quality").addEventListener("change", (e) => applyPreset(e.target.value));
+    /*
+     * Auto opens at Medium and goes down to Low on a device that cannot keep
+     * up. The other four are the reader's own and nothing here changes them.
+     * That is why Auto is a choice of its own: were the select moved to Low
+     * instead, the address bar would carry it, and a link sent from a slow
+     * phone would open at Low on a fast desktop.
+     */
+    let level = "medium";
+    const auto = () => $("ui-quality").value === "auto";
+    function setLevel(name) {
+      level = name;
+      applyPreset(name);
+      gaps = [];
+      paintAuto();
+    }
+    function paintAuto() {
+      const now = level === "low" ? T("bhLow", "Low") : T("bhMedium", "Medium");
+      $("ui-quality-auto").textContent = auto()
+        ? T("bhAutoNow", "Auto ({q})").replace("{q}", now) : T("bhAuto", "Auto");
+    }
+    document.addEventListener("langchange", paintAuto);
+    $("ui-quality").addEventListener("change", () => setLevel(auto() ? "medium" : $("ui-quality").value));
+
+    /*
+     * Slow is half the frames of two seconds taking more than 40 ms each, that
+     * is under 25 a second. Not 33: a phone saving its battery is held to 30 a
+     * second whatever it draws, and Low would cost it the picture and gain it
+     * nothing. The middle frame and not the mean, because compiling the shader
+     * or a page loading in another tab holds up a few frames for long, and a
+     * slow device holds up all of them.
+     */
+    const SLOW = 40, WATCH = 2000, ENOUGH = 8;
+    let gaps = [];
+    function watchPace(gap) {
+      if (!auto() || level === "low") return;
+      gaps.push(gap);
+      if (gaps.length < ENOUGH || gaps.reduce((a, b) => a + b, 0) < WATCH) return;
+      const middle = gaps.sort((a, b) => a - b)[gaps.length >> 1];
+      gaps = [];
+      if (middle > SLOW) setLevel("low");
+    }
     $("ui-glow").addEventListener("input", (e) => {
       bloomPass.strength = parseFloat(e.target.value);
       $("ui-glow-val").textContent = bloomPass.strength.toFixed(2);
@@ -608,7 +649,7 @@
       fxaaPass.material.uniforms.resolution.value.set(1 / (w * dpr), 1 / (h * dpr));
     }
     new ResizeObserver(onResize).observe(host);
-    applyPreset("medium");
+    setLevel("medium");
 
     /*
      * The handle tests/experiments/blackhole.test.mjs reads the render
@@ -621,11 +662,12 @@
       setDist(d) { cam.dist = d; updateCamera(); return cam.dist; },
       setPitch(p) { cam.pitch = p; updateCamera(); },
       setDisk(g) { uniforms.uDiskGain.value = g; },
-      preset(name) { applyPreset(name); },
+      preset(name) { $("ui-quality").value = name; setLevel(name); },
       state: () => ({
         M: uniforms.uM.value,
         dist: cam.dist,
         tanHalfFov: uniforms.uTanHalfFov.value,
+        level,
       }),
       /**
        * How wide the shadow looks from here, in degrees. One frame is drawn
@@ -695,12 +737,17 @@
     };
 
     // ════════ 메인 루프 ════════
-    let prev = performance.now();
+    let prev = performance.now(), drawn = prev;
     let fpsFrames = 0, fpsTime = 0;
 
     function frame(now) {
-      const dt = Math.min((now - prev) / 1000, 0.1);
+      const dt = Math.max(0, Math.min((now - prev) / 1000, 0.1));
       prev = now;
+      // How long the last frame really took. dt is cut off at a tenth of a
+      // second, and stands still for a reader who asked for less motion.
+      const gap = performance.now() - drawn;
+      drawn += gap;
+      watchPace(gap);
 
       // 원반 위상: spin 방향으로 누적 → 토글해도 무늬가 점프하지 않음
       uniforms.uPhase.value += uniforms.uSpin.value * dt;
@@ -715,7 +762,7 @@
 
       // 우측 패널: 거리(M 단위) + fps (0.5초마다 갱신)
       $("ui-dist").textContent = (cam.dist / uniforms.uM.value).toFixed(1);
-      fpsFrames++; fpsTime += dt;
+      fpsFrames++; fpsTime += gap / 1000;
       if (fpsTime >= 0.5) {
         $("ui-fps").textContent = Math.round(fpsFrames / fpsTime);
         fpsFrames = 0; fpsTime = 0;
@@ -728,7 +775,7 @@
     // every pixel runs an ODE step per frame, which keeps any device hot.
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) { cancelAnimationFrame(rafId); rafId = 0; }
-      else if (!rafId) { prev = performance.now(); rafId = requestAnimationFrame(frame); }
+      else if (!rafId) { prev = drawn = performance.now(); gaps = []; rafId = requestAnimationFrame(frame); }
     });
   </script>
   <script src="../assets/url-state.js" defer></script>
