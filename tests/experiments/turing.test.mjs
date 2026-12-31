@@ -509,6 +509,28 @@ const hands = async () => {
     chk('at a standstill it is drawn as finely as it can be', drew === fine && fine === 4 * own, `${drew / 3} triangles of ${fine / 3}`);
   }
 
+  {
+    // The other buttons are the browser's. A menu may come up over the page, and then it is never told that the button was let go.
+    await fresh(a, 'leopard', {}, 5); await settle(a); await drag(a, 'turn', 25); await shown(a); await a.evaluate(() => scrollTo(0, 0));
+    const dial = () => a.inputValue('#turn'), was = [await coat(), await dial()], [p, q] = await at(-0.1, 0.84);
+    await a.mouse.click(p, q, { button: 'right' });
+    await a.mouse.move(box.x + 60, box.y + 40); await a.mouse.down({ button: 'right' }); await a.mouse.move(box.x + 160, box.y + 40, { steps: 4 }); await a.mouse.up({ button: 'right' });
+    chk('the right button neither rubs nor turns', await coat() === was[0] && await dial() === was[1], `${was} and ${await coat()},${await dial()}`);
+    await a.mouse.move(box.x + 60, box.y + 40); await a.mouse.down(); await a.mouse.move(box.x + 110, box.y + 40, { steps: 4 }); const held = await dial();
+    await a.evaluate(() => { window.addEventListener('pointerup', (ev) => ev.stopImmediatePropagation(), { capture: true, once: true }); });
+    await a.mouse.up(); await a.mouse.move(box.x + 260, box.y + 40, { steps: 4 });
+    chk('and a figure let go of without the page being told is let go of', held !== was[1] && await dial() === held, `${was[1]}, ${held} held and ${await dial()} after`);
+    // From as far above as it goes, all the way round.
+    const over = {};
+    await a.mouse.move(box.x + 60, box.y + 20); await a.mouse.down(); await a.mouse.move(box.x + 60, box.y + 600, { steps: 6 }); await a.mouse.up();
+    for (const kind of ['zebra', 'leopard', 'deer', 'ball']) {
+      await press(a, `#shape-list [data-key=${kind}]`); over[kind] = [];
+      for (let turn = -180; turn < 180; turn += 30) { await drag(a, 'turn', turn); await shown(a); over[kind].push(await a.evaluate(() => { const L = __turing.view(), { pos, N, bone } = __turing.figure.net, all = [...Array.from({ length: N }, (_, i) => pos.slice(3 * i, 3 * i + 3)), ...bone.flatMap((b) => b.at.map((q) => q.slice(0, 3)))].map((q) => L.eye.at(...q)); return Math.min(...all.map(([x, y]) => Math.min(x, y, L.w - x, L.h - y))); })); }
+    }
+    const high = (await shown(a)).pitch;
+    chk('seen from high above none of the figures runs out of the picture, whichever way it is turned', high > 1 && Object.values(over).flat().every((x) => x > 2), `${high.toFixed(2)}: ${Object.entries(over).map(([k, l]) => `${k} ${Math.min(...l).toFixed(0)} px`).join(', ')}`);
+  }
+
   await fresh(a, 'zebra', {}, 5); await advance(a, 12);
   const [dl] = await Promise.all([a.waitForEvent('download'), press(a, '#csv-btn')]);
   const text = fs.readFileSync(await dl.path(), 'utf8').replace(/^﻿/, ''), rows = text.trim().split(/\r?\n/).filter((l) => !l.startsWith('#')).slice(1).map((l) => l.split(',').map(Number));

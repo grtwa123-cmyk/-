@@ -348,7 +348,11 @@
       for (let e = 0; e < sides.n; e++) for (const [i, j] of [[sides.a[e], sides.b[e]], [sides.b[e], sides.a[e]]]) if (!coat.area[i] && !edge.has(i) && (coat.area[j] || edge.has(j))) found.set(i, [...(found.get(i) || []), j]);
       for (const [i, next] of found) { edge.set(i, true); rim.push([i, next]); }
     }
-    const made = { who, body, net, fine, coat, line, long, rim, like: pairs(coat, 0.36 / body.mm), share: new Float32Array(net.N), ink: new Float32Array(fine.N) };
+    // How far out from its middle the body goes at every height, antlers and all: what has to fit in the picture, whichever way it is turned.
+    const round = [], out = (x, y, z) => { const q = Math.min(23, Math.floor(24 * y / net.size[1])), r = Math.hypot(x, z), b = round[q] ||= [0, 0]; b[0] = Math.max(b[0], y); b[1] = Math.max(b[1], r); };
+    for (let i = 0; i < pos.length; i += 3) out(pos[i], Math.max(0, pos[i + 1]), pos[i + 2]);
+    for (const { at } of net.bone) for (const [x, y, z, r] of at) out(x, y + r, z);
+    const made = { who, body, net, fine, coat, line, long, rim, round: round.filter(Boolean), like: pairs(coat, 0.36 / body.mm), share: new Float32Array(net.N), ink: new Float32Array(fine.N) };
     cast.set(who, made);
     return made;
   }
@@ -510,7 +514,7 @@
   const plate = () => { const [x, y, z] = figure.net.size; return Math.max(0.55 * x, 0.45 * y, 0.72 * z); };
   /** From where the figure is looked at: so near that the figure and the plate just fit, and no nearer or farther as it is turned. */
   function eye() {
-    const out = plate(), tall = figure.net.size[1], fit = [[0, 0, out], [0, 0, -out], [0, tall, 0.3 * out], [0, tall, -0.3 * out]];
+    const out = plate(), tall = figure.net.size[1], fit = [[0, out], ...figure.round].flatMap(([y, r]) => [[0, y, r], [0, y, -r]]);
     let y = tall / 2, high = 2 * tall;
     for (let r = 0; r < 6; r++) {
       const at = Figurine.camera({ yaw: 0, pitch, middle: [0, y, 0], high, wide: L.w, tall: L.h }), on = fit.map((p) => at.at(...p)[1] / L.h), top = Math.min(...on), foot = Math.max(...on), wide = 2.12 * out / high * L.h / L.w;
@@ -759,6 +763,7 @@
   let hand = null;
   canvas.addEventListener("pointerdown", (ev) => {
     if (!view || !painter) return;
+    if (ev.button !== 0) return;                       // the other buttons are the browser's, for its menu
     const p = spot(ev), on = touchedAt(p);
     if (!inFigure(p)) return;
     hand = { id: ev.pointerId, from: on, at: p, turn: yaw, pitch, touch: ev.pointerType === "touch" };
@@ -769,6 +774,7 @@
   canvas.addEventListener("pointermove", (ev) => {
     if (!view || !painter) return;
     const p = spot(ev);
+    if (hand && !hand.touch && !(ev.buttons & 1)) hand = null;    // let go where the page was not told of it, as outside the window
     if (!hand || hand.id !== ev.pointerId) { canvas.style.cursor = !inFigure(p) ? "" : touchedAt(p) ? "crosshair" : "grab"; return; }
     if (hand.from) { const on = touchedAt(p); if (on) { hand.rubbed = true; stirred(on); } return; }
     // Once round for the width of the picture, as if the near side of the plate were held.
