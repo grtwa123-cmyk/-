@@ -205,7 +205,9 @@
     if (!LANGS.includes(lang)) lang = "en";
     current = lang;
     setStoredLang(lang);
-    loadLang(lang, () => { paint(lang); if (done) done(); });
+    // A reader who has gone back to the language they had, because this one was
+    // slow to come, is not taken out of it again when it does.
+    loadLang(lang, () => { if (lang === current) paint(lang); if (done) done(); });
   }
 
   /**
