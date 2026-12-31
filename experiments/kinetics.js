@@ -443,8 +443,10 @@
   inputs.ea.addEventListener("input", () => {
     updateLabels(readParams());
     // Changing Ea redefines what counts as success — restart the tally so
-    // the measured fraction compares against the current Boltzmann factor.
-    nCollisions = 0; nEnergetic = 0; nReactions = 0;
+    // the measured fraction compares against the current Boltzmann factor. Both
+    // halves of it: the prediction's sum was once left standing, and the page
+    // then read 461% where 14% was due, until enough collisions had diluted it.
+    nCollisions = 0; nEnergetic = 0; nReactions = 0; sumBoltz = 0;
   });
   inputs.count.addEventListener("input", () => { updateLabels(readParams()); reset(); });
 
@@ -510,6 +512,8 @@
     /** And the same factor at the dial, which the gas does not sit at. */
     setPointFraction: () => Math.exp(-readParams().Ea / readParams().T),
     setRunning: (v) => { running = v; },
+    /** The page's own step, for as many seconds as one frame would give it. */
+    advance: (dt) => step(dt, readParams()),
     reset,
   };
 })();

@@ -12,6 +12,11 @@
  * hand-written list of thirty-six pages' sliders would be out of date within a
  * week.
  *
+ * Nor are form elements all of it. Many pages choose their acid, their
+ * metal or their whole apparatus with a row of buttons, and a link that left
+ * the row out opened Newton's cradle as a wave of pendulums. A row is written
+ * as its own id and the data-key of the button that is lit.
+ *
  * Three rules keep the URLs worth sharing:
  *
  *   · only values that differ from the page's own defaults are written, so a
@@ -107,14 +112,31 @@
     return true;
   }
 
+  /** The rows of buttons a URL may address, by the same rule as the controls. */
+  function pickers() {
+    return [...document.querySelectorAll(".molecule-list[id], .mode-list[id]")].filter(
+      (row) => row.dataset.url !== "skip" && row.querySelector(".mol-btn[data-key]"));
+  }
+
+  /** The key of the lit button, or "" where moving a dial has put them all out. */
+  const lit = (row) => row.querySelector(".mol-btn.active")?.dataset.key ?? "";
+
+  /** Press the button a link names, unless it is lit already or not there. */
+  function press(row, key) {
+    if (key === null || key === lit(row)) return false;
+    const btn = [...row.querySelectorAll(".mol-btn")].find((b) => b.dataset.key === key);
+    if (btn) btn.click();
+    return Boolean(btn);
+  }
+
   const fire = (el) => {
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
   };
 
   function init() {
-    const list = controls();
-    if (!list.length) return;
+    const list = controls(), rows = pickers();
+    if (!list.length && !rows.length) return;
 
     // The defaults, taken before anything from the URL touches them. This runs
     // on DOMContentLoaded, by which point every deferred script has executed,
@@ -123,9 +145,14 @@
     // the 0.3 in the markup. Running any earlier read the markup instead and
     // then lost the URL's value to the preset a moment later.
     const defaults = new Map(list.map((el) => [el.id, read(el)]));
+    const opening = new Map(rows.map((row) => [row.id, lit(row)]));
 
     const write = () => {
       const q = new URLSearchParams();
+      for (const row of rows) {
+        const key = lit(row);
+        if (key && key !== opening.get(row.id)) q.set(row.id, key);
+      }
       for (const el of list) {
         const v = read(el);
         if (v !== defaults.get(el.id)) q.set(el.id, v);
@@ -153,19 +180,26 @@
       params = new URLSearchParams();
     }
     if ([...params.keys()].length) {
+      // The rows first, because a button may move the dials. A dial the link
+      // does not name was at its default when the link was written, so where
+      // a button has just moved one it goes back.
+      const pressed = rows.filter((row) => press(row, params.get(row.id)));
       const touched = [];
       for (const el of list) {
-        if (!params.has(el.id)) continue;
-        if (apply(el, params.get(el.id))) touched.push(el);
+        const took = params.has(el.id) && apply(el, params.get(el.id));
+        const back = pressed.length && !params.has(el.id) && apply(el, defaults.get(el.id));
+        if (took || back) touched.push(el);
       }
       for (const el of touched) fire(el);
       // Re-derive from what the page settled on, which drops anything it
       // clamped, ignored or is simply not offering.
-      if (touched.length) schedule(); else write();
+      if (touched.length || pressed.length) schedule(); else write();
     }
 
     document.addEventListener("input", schedule, true);
     document.addEventListener("change", schedule, true);
+    // A button sets the dials it moves without an event from any of them.
+    for (const row of rows) row.addEventListener("click", schedule);
 
     // Exposed so the checks can drive it without racing the debounce.
     window.__urlState = { controls: () => list, defaults, write, read, apply };

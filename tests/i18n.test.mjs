@@ -56,6 +56,38 @@ for (const [locale, want] of [['en-US','en'],['ko-KR','ko'],['zh-CN','zh']]) {
   await ctx.close();
 }
 
+// ── The language pressed last is the one the page is in ──────────────────
+{
+  // Korean is slow to come, and the reader goes back to English, which is here
+  // already. It used to be painted over with Korean when that arrived, while
+  // everything the page's own script wrote stayed English.
+  // The worker would fetch the file itself, where no route can hold it.
+  const ctx = await browser.newContext({ locale:'en-US', serviceWorkers:'block', viewport:{width:1100,height:900} });
+  const page = await ctx.newPage();
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await page.route('**/i18n/pages/ko/*.js', async (r) => { await held; await r.continue(); });
+  await page.goto(`${B}/physics.html`,{waitUntil:'networkidle'});
+  const shown = () => page.evaluate(() => [document.documentElement.lang, window.i18n.getLang(),
+    document.querySelector('.lang-btn.active').dataset.lang, document.querySelector('h1').textContent.trim()].join(' '));
+  const before = await shown();
+  await page.click('.lang-btn[data-lang="ko"]');
+  await page.click('.lang-btn[data-lang="en"]');
+  release();
+  // In once the page has it, and painted, if it is going to be, in the same turn.
+  await page.evaluate(() => new Promise((r) => window.i18n.ready().then(() => {
+    const s = document.createElement('script');       // these run in the order they were asked for
+    s.src = 'i18n/pages/ko/chemistry.js'; s.async = false; s.onload = r;
+    document.head.appendChild(s);
+  })));
+  const after = await shown();
+  chk('a dictionary that comes late does not take the page out of the language chosen since',
+    /^en en en /.test(before) && after===before, `${before} → ${after}`);
+  await lang(page, 'ko');
+  chk('and is there when its button is pressed again', /^ko ko ko .*[가-힣]/.test(await shown()), await shown());
+  await ctx.close();
+}
+
 // ── Subdirectory pages resolve the dictionary path ───────────────────────
 {
   const ctx = await browser.newContext({ locale:'ko-KR', viewport:{width:1100,height:900} });

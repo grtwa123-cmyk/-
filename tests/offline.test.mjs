@@ -150,6 +150,37 @@ async function warmed(base, pagePath) {
   chk("and its simulation and controls on the page",
       state.canvas && state.controls > 3, `canvas ${state.canvas}, ${state.controls} controls`);
   chk("and nothing threw without a network", errs.length === 0, errs.slice(0, 2).join(" | "));
+
+  /*
+   * The address is not the one it was fetched under as soon as a dial has
+   * moved. The worker looked for the whole of it, and told a reader who
+   * reloaded that they had never opened the page they were looking at.
+   */
+  await page.$eval("#spacing", (el) => {
+    el.value = "220";
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }).catch(() => {});
+  await page.waitForFunction(() => location.search, null, { timeout: 5000 }).catch(() => {});
+  await page.reload({ waitUntil: "load" }).catch(() => {});
+  const again = await page.evaluate(() => ({
+    at: location.search,
+    h1: document.querySelector("h1").textContent,
+    d: window.__wave && window.__wave.params().d,
+  })).catch((e) => ({ at: "", h1: e.message.slice(0, 40), d: 0 }));
+  chk("nor is it lost when a dial has moved: the reload has the page and the dial",
+      again.at === "?spacing=220" && again.d === 220, JSON.stringify(again));
+  await ctx.close();
+}
+
+// ── The landing page is one page under two addresses ─────────────────
+{
+  // Read at the site's root, and linked to by every other page as index.html.
+  const srv = await siteServer(new Map());
+  const { ctx, page } = await warmed(srv.base, "");
+  await srv.stop();
+  await page.goto(`${srv.base}/index.html`, { waitUntil: "domcontentloaded" }).catch(() => {});
+  const wall = await page.evaluate(() => Boolean(document.getElementById("wallLinks"))).catch(() => false);
+  chk("the landing page, visited as /, is there offline as index.html", wall, await page.title());
   await ctx.close();
 }
 
