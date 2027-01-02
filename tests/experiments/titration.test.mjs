@@ -96,7 +96,7 @@ const strong = all.filter((s) => !s.weak);
 // ── pKa, halfway there ───────────────────────────────────────────────
 {
   const worst = Math.max(...weak.map((s) => Math.abs(s.halfPH - s.pKa)));
-  chk('the pH halfway to the equivalence volume is pKa — the weak acid, ${weak.length} settings',
+  chk(`the pH halfway to the equivalence volume is pKa — the weak acid, ${weak.length} settings`,
       worst < 2e-3,
       `worst ${ex(worst)} pH units; ` + weak
         .map((s) => `${n(s.halfPH, 4)} vs ${n(s.pKa, 4)}`).join(', '));
