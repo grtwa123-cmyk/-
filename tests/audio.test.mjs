@@ -16,7 +16,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { browser, chk, url, finish } from "./lib/harness.mjs";
+import { browser, chk, url, finish, serveCdn } from "./lib/harness.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -124,6 +124,67 @@ async function watch(pagePath) {
     return d.ok;
   });
   chk("a drone stopped while still waiting stays stopped", stopped === false, String(stopped));
+  await ctx.close();
+}
+
+// ── A tab nobody is looking at is quiet ──────────────────────────────
+{
+  /*
+   * A hidden page stops drawing, and with that stops telling its drone anything,
+   * so the last note went on: as loud after as before, on all six. What reaches
+   * the speakers is measured on the way to them, and a context that is not
+   * running sends nothing.
+   */
+  const open = async (name, away) => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: "block" });
+    await serveCdn(ctx);
+    await ctx.addInitScript((startAway) => {
+      let hidden = startAway;
+      Object.defineProperty(document, "hidden", { get: () => hidden });
+      window.__look = (away) => { hidden = away; document.dispatchEvent(new Event("visibilitychange")); };
+      window.__made = [];
+      const AC = window.AudioContext;
+      window.AudioContext = class extends AC {
+        constructor(...a) { super(...a); this.ear = this.createAnalyser(); window.__made.push(this); }
+      };
+      const connect = AudioNode.prototype.connect;
+      AudioNode.prototype.connect = function (to, ...a) {
+        if (to === this.context.destination) connect.call(this, this.context.ear);
+        return connect.call(this, to, ...a);
+      };
+      window.__loud = () => window.__made.reduce((top, c) => {
+        if (c.state !== "running") return top;
+        const b = new Float32Array(2048);
+        c.ear.getFloatTimeDomainData(b);
+        return Math.max(top, Math.sqrt(b.reduce((s, v) => s + v * v, 0) / b.length));
+      }, 0);
+    }, away);
+    const page = await ctx.newPage();
+    await page.goto(url(`experiments/${name}.html`), { waitUntil: "load" });
+    await page.waitForFunction(() => window.SFX && window.__urlState);
+    return { ctx, page };
+  };
+  const until = (page, f) => page.waitForFunction(f, null, { timeout: 8000 }).then(() => true, () => false);
+
+  const names = ["doppler", "generator", "diode", "semiconductor", "solarsystem", "blackhole"];
+  const bad = [];
+  for (const name of names) {
+    const { ctx, page } = await open(name, false);
+    await page.mouse.click(5, 400);
+    const on = await until(page, () => window.__loud() > 0.001);
+    await page.evaluate(() => window.__look(true));
+    const off = await until(page, () => window.__loud() === 0);
+    await page.evaluate(() => window.__look(false));
+    const back = await until(page, () => window.__loud() > 0.001);
+    if (!on || !off || !back) bad.push(`${name}: heard ${on}, quiet when hidden ${off}, heard again ${back}`);
+    await ctx.close();
+  }
+  chk(`a hidden page falls silent and is heard again when it is back — ${names.length} that hum`, bad.length === 0, bad.join(" | "));
+
+  const { ctx, page } = await open("doppler", true);
+  await page.evaluate(() => window.__look(false));
+  const d = await page.evaluate(() => { new window.SFX.Drone({ freq: 200, gain: 0 }).stop(); return window.__made.length; });
+  chk("and one opened in the background opens no context by being looked at", d === 0, `${d} context(s)`);
   await ctx.close();
 }
 

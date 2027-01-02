@@ -553,6 +553,13 @@
     }
   });
 
+  // A finger on a particle carries it; anywhere else it is scrolling the page.
+  stage.addEventListener("touchstart", (e) => {
+    const pt = pointerPos(e.touches[0]);
+    const bk = overBucket(pt);
+    if (drag || pickExisting(pt) || (bk && remaining(bk) > 0)) e.preventDefault();
+  }, { passive: false });
+
   stage.addEventListener("pointermove", (e) => {
     if (!drag) return;
     const pt = pointerPos(e);

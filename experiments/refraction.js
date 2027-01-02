@@ -475,19 +475,40 @@
     const ang = Math.atan2(x, -y);          // 0 = straight up
     return Math.max(0, Math.min(89, (Math.abs(ang) * 180) / Math.PI));
   }
-  stage.addEventListener("pointerdown", (e) => {
+  // How far a finger is from the incoming ray as drawn.
+  function onRay(clientX, clientY) {
+    const rect = stage.getBoundingClientRect();
+    const x = ((clientX - rect.left) / rect.width) * W - originX();
+    const y = ((clientY - rect.top) / rect.height) * H - originY();
+    const t = readParams().theta1, ux = -Math.sin(t), uy = -Math.cos(t);
+    const along = Math.max(0, Math.min(Math.min(W, H) * 0.42, x * ux + y * uy));
+    return Math.hypot(x - along * ux, y - along * uy) < 26;
+  }
+  function aim(e) {
     dragging = true;
+    waiting = null;
     stage.setPointerCapture(e.pointerId);
     inputs.angle.value = String(Math.round(angleFromPointer(e.clientX, e.clientY)));
     updateLabels(readParams());
+  }
+  // A finger beside the ray may only be scrolling the page: it counts when it
+  // goes sideways or is lifted where it came down.
+  let waiting = null;
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" && !onRay(e.clientX, e.clientY)) waiting = { x: e.clientX, y: e.clientY };
+    else aim(e);
   });
+  stage.addEventListener("touchstart", (e) => {
+    if (onRay(e.touches[0].clientX, e.touches[0].clientY)) e.preventDefault();
+  }, { passive: false });
   stage.addEventListener("pointermove", (e) => {
+    if (waiting && Math.abs(e.clientX - waiting.x) > Math.abs(e.clientY - waiting.y)) aim(e);
     if (!dragging) return;
     inputs.angle.value = String(Math.round(angleFromPointer(e.clientX, e.clientY)));
     updateLabels(readParams());
   });
-  const endDrag = () => { dragging = false; };
-  stage.addEventListener("pointerup", endDrag);
+  const endDrag = () => { dragging = false; waiting = null; };
+  stage.addEventListener("pointerup", (e) => { if (waiting) aim(e); endDrag(); });
   stage.addEventListener("pointercancel", endDrag);
 
   // ── Wiring ─────────────────────────────────────────────────────────────
