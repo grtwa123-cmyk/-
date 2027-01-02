@@ -49,7 +49,7 @@
 
   function ensure() {
     if (ctx) {
-      if (ctx.state === "suspended") ctx.resume();
+      if (ctx.state === "suspended" && !document.hidden) ctx.resume();
       return ctx;
     }
     if (!gestured) return null;
@@ -75,7 +75,12 @@
   };
   ["pointerdown", "keydown", "touchstart"].forEach((ev) =>
     window.addEventListener(ev, unlock, { passive: true }));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) unlock(); });
+  // A page in the background stops drawing, and with that stops telling its drone
+  // anything: six of them went on humming from a tab nobody was looking at. Coming
+  // back is no gesture, so a page opened in the background stays without a context.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) { if (gestured) unlock(); } else if (ctx) ctx.suspend();
+  });
 
   const now = () => ctx.currentTime;
   const clampF = (f) => Math.max(1, Math.min(f, 20000));

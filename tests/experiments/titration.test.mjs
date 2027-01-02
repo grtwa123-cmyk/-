@@ -31,7 +31,9 @@ const n = (x, d = 3) => (Number.isFinite(x) ? x.toFixed(d) : String(x));
 const ex = (x, d = 2) => (Number.isFinite(x) ? x.toExponential(d) : String(x));
 
 const SETTINGS = [[0.10, 25, 0.10], [0.05, 40, 0.20], [0.20, 10, 0.05],
-                  [0.15, 30, 0.12], [0.05, 10, 0.20]];
+                  [0.15, 30, 0.12], [0.05, 10, 0.20],
+                  // Past the burette's fifty millilitres, and as far past as the dials go.
+                  [0.20, 40, 0.10], [0.15, 40, 0.05], [0.20, 40, 0.05]];
 
 const all = await page.evaluate((settings) => {
   const T = window.__titration;
@@ -94,7 +96,7 @@ const strong = all.filter((s) => !s.weak);
 // ── pKa, halfway there ───────────────────────────────────────────────
 {
   const worst = Math.max(...weak.map((s) => Math.abs(s.halfPH - s.pKa)));
-  chk('the pH halfway to the equivalence volume is pKa — the weak acid, five settings',
+  chk(`the pH halfway to the equivalence volume is pKa — the weak acid, ${weak.length} settings`,
       worst < 2e-3,
       `worst ${ex(worst)} pH units; ` + weak
         .map((s) => `${n(s.halfPH, 4)} vs ${n(s.pKa, 4)}`).join(', '));
@@ -286,6 +288,40 @@ const strong = all.filter((s) => !s.weak);
       Math.abs(moved.m.veq / 50 - 1) < 1e-5
       && moved.txt === `${moved.m.veq.toFixed(2)} / ${moved.m.veqFormula.toFixed(2)}`,
       `${moved.txt} mL`);
+}
+
+// ── More acid than the burette has base for ──────────────────────────
+{
+  /*
+   * 8 mmol of acid wants 160 mL of the weakest base, and there are 50. Looked
+   * for among those 50, the steepest place was the first drop: the page put the
+   * equivalence volume at 0.00 mL and called pH 5 an excess of base.
+   */
+  const seen = [];
+  for (const acid of ['hcl', 'acetic']) {
+    const r = await page.evaluate(async (key) => {
+      const set = (id, v) => {
+        const el = document.getElementById(id);
+        el.value = String(v);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      set('acid-conc', 0.2); set('acid-vol', 40); set('base-conc', 0.05);
+      window.__titration.selectAcid(key);
+      window.__titration.setVolume(50);
+      await new Promise((d) => requestAnimationFrame(() => requestAnimationFrame(d)));
+      const txt = (id) => document.getElementById(id).textContent.trim();
+      return { veq: txt('out-veq'), pct: parseFloat(txt('out-pct')), region: txt('out-region'), ph: parseFloat(txt('out-ph')) };
+    }, acid);
+    seen.push(r);
+  }
+  const [hcl, acetic] = seen;
+  chk('a burette too small for the acid says how much would have been needed',
+      seen.every((r) => r.veq === '160.00 / 160.00'), seen.map((r) => r.veq).join(', '));
+  chk('and that fifty of a hundred and sixty is less than a third of the way',
+      seen.every((r) => Math.abs(r.pct - 31.25) <= 0.5), seen.map((r) => r.pct).join(', '));
+  chk('still short of the equivalence point, with the pH on the acid side',
+      seen.every((r) => r.ph < 7 && !/excess base|equivalence point$/i.test(r.region)),
+      `${hcl.region} at ${hcl.ph}, ${acetic.region} at ${acetic.ph}`);
 }
 
 // ── Controls ─────────────────────────────────────────────────────────

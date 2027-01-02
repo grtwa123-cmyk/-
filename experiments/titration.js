@@ -139,17 +139,24 @@
      * this quietly return the wrong answer for any other parameters — which
      * is exactly what it did until a probe asked it for two settings in a
      * row.
+     *
+     * And as far as it takes. Forty millilitres of a strong solution want more
+     * of a weak one than the burette holds, and the steepest place on what was
+     * left was the first drop: pH 5 was called an excess of base, at
+     * 5636798561% of the way. The pH is past the jump once it is over 11.
      */
+    let span = VMAX;
+    while (phAt(span, p) < 11 && span < 64 * VMAX) span *= 2;
     const scan = [];
-    for (let i = 0; i <= CURVE_N; i++) scan.push(phAt((VMAX * i) / CURVE_N, p));
+    for (let i = 0; i <= CURVE_N; i++) scan.push(phAt((span * i) / CURVE_N, p));
     let bi = 1;
     let best = -Infinity;
     for (let i = 1; i < CURVE_N; i++) {
       const d = scan[i + 1] - scan[i - 1];
       if (d > best) { best = d; bi = i; }
     }
-    let a = Math.max(1e-9, (VMAX * (bi - 1)) / CURVE_N);
-    let b = Math.min(VMAX, (VMAX * (bi + 1)) / CURVE_N);
+    let a = Math.max(1e-9, (span * (bi - 1)) / CURVE_N);
+    let b = Math.min(span, (span * (bi + 1)) / CURVE_N);
     const slope = (v) => {
       const e = Math.max(1e-9, (b - a) * 1e-3);
       return Math.log((phAt(v + e, p) - phAt(v - e, p)) / (2 * e));
@@ -580,15 +587,26 @@
     const y = ((e.clientY - rect.top) / rect.height) * H;
     const g = graphRect();
     if (x < g.x0 - 20 || y < g.y0 - 10) return;      // the apparatus: ignore
+    // A finger may only be scrolling the page: it counts when it goes sideways
+    // or is lifted where it came down.
+    if (e.pointerType === "touch") waiting = { x: e.clientX, y: e.clientY };
+    else scrub(e);
+  });
+  let waiting = null;
+  function scrub(e) {
+    waiting = null;
     scrubbing = true;
     running = false;
     syncStartBtn();
     stage.setPointerCapture(e.pointerId);
     scrubTo(e.clientX);
+  }
+  stage.addEventListener("pointermove", (e) => {
+    if (waiting && Math.abs(e.clientX - waiting.x) > Math.abs(e.clientY - waiting.y)) scrub(e);
+    if (scrubbing) scrubTo(e.clientX);
   });
-  stage.addEventListener("pointermove", (e) => { if (scrubbing) scrubTo(e.clientX); });
-  const endScrub = () => { scrubbing = false; };
-  stage.addEventListener("pointerup", endScrub);
+  const endScrub = () => { scrubbing = false; waiting = null; };
+  stage.addEventListener("pointerup", (e) => { if (waiting) scrub(e); endScrub(); });
   stage.addEventListener("pointercancel", endScrub);
 
   // ── Wiring ─────────────────────────────────────────────────────────────

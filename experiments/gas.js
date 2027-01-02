@@ -416,16 +416,22 @@
     const rect = stage.getBoundingClientRect();
     return (((clientX - rect.left) / rect.width) * W - view.ox) / view.k;
   }
-  stage.addEventListener("pointerdown", (e) => {
+  function onPiston(e) {
     const x = canvasX(e.clientX);
     const rect = stage.getBoundingClientRect();
     const y = (((e.clientY - rect.top) / rect.height) * H - view.oy) / view.k;
     const px = pistonX(readParams().fr);
-    if (Math.abs(x - (px + PISTON_W / 2)) < 26 + ROD_LEN && y > BOX.y0 - 10 && y < BOX.y1 + 10) {
-      draggingPiston = true;
-      stage.setPointerCapture(e.pointerId);
-    }
+    return Math.abs(x - (px + PISTON_W / 2)) < 26 + ROD_LEN && y > BOX.y0 - 10 && y < BOX.y1 + 10;
+  }
+  stage.addEventListener("pointerdown", (e) => {
+    if (!onPiston(e)) return;
+    draggingPiston = true;
+    stage.setPointerCapture(e.pointerId);
   });
+  // A finger on the piston moves it; anywhere else it is scrolling the page.
+  stage.addEventListener("touchstart", (e) => {
+    if (onPiston(e.touches[0])) e.preventDefault();
+  }, { passive: false });
   // Keep every particle inside the (possibly smaller) chamber. step()
   // normally handles this, but it doesn't run while paused — without an
   // explicit confine, dragging the piston inward while paused leaves
